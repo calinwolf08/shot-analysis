@@ -106,3 +106,31 @@ Optional `reference-data/targets-config.json` (all keys optional;
   "perSegment": true
 }
 ```
+
+## Keyframe targets (what the app scores with now)
+
+The app scores the keyframe checks (`live-targets-keyframes.json`), built
+from this library by:
+
+    npm run targets:build:pros:keyframes            # targets + profiles + report
+    npm run targets:build:pros:keyframes -- --dry-run   # report only
+
+Same approach as above (approved attempts, labelled key frames, camera angle
+corrected, each pro weighted equally, 20th–80th percentile band, style checks
+unscored). Writes `app/static/reference/live-targets-keyframes.json`,
+`pro-keyframe-profiles.json` (each pro's values and scores) and
+`pro-keyframe-report.md` (the statistics). Camera-angle limits per check are
+in `keyframe-targets-config.json` (keys are a check, e.g. `knee_bend`, or a
+full id, e.g. `load.knee_bend`), chosen from the angle study in the report.
+
+Clips can also be added without the review page:
+
+    npx tsx scripts/extract-pro-poses.ts <player>         # poses.json, app's MediaPipe settings
+    npx tsx scripts/detect-pro-attempts.ts <player>       # labels.json attempts (app detector)
+    npx tsx scripts/detect-pro-attempts.ts --add <player>/<clip>:<release frame>,...
+
+Current library (reviewed from contact sheets): Anthony Edwards, Buddy Hield,
+Damian Lillard (2 clips), Duncan Robinson, JJ Redick, Kevin Durant and Klay
+Thompson (clip 1) are used. James Harden's clip (filmed from behind, ~47° off
+side-on) and Klay Thompson's clip 2 (the pose track is on a background
+player) are kept but every attempt is excluded.

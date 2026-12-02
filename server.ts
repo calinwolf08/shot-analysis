@@ -56,14 +56,10 @@ const PORT = parseInt(process.argv[2] || "3000", 10);
 const VALIDATIONS_DIR = path.join(process.cwd(), "validations");
 const TEST_DATA_DIR = path.join(process.cwd(), "test-data");
 const PROS_DIR =
-  process.env.PROS_DIR ??
-  path.join(process.cwd(), "reference-data", "players");
+  process.env.PROS_DIR ?? path.join(process.cwd(), "reference-data", "players");
 const APP_STATIC_DIR = path.join(process.cwd(), "app", "static");
 /** App files the review page reads (targets, wording). */
-const APP_STATIC_FILES = new Set([
-  "reference/live-targets-v3.json",
-  "config/feedback-wording.json",
-]);
+const APP_STATIC_FILES = new Set(["reference/live-targets-v3.json"]);
 
 // Ensure validations directory exists
 await fs.mkdir(VALIDATIONS_DIR, { recursive: true });
@@ -284,12 +280,17 @@ async function handlePros(
     res.end(html);
     return true;
   }
-  if (req.method === "GET" && (p === "/dist/pro-review.js" || p === "/dist/pro-review.js.map")) {
+  if (
+    req.method === "GET" &&
+    (p === "/dist/pro-review.js" || p === "/dist/pro-review.js.map")
+  ) {
     try {
       const file = p.endsWith(".map") ? `${proBundlePath}.map` : proBundlePath;
       const body = await fs.readFile(file, "utf-8");
       res.writeHead(200, {
-        "Content-Type": p.endsWith(".map") ? "application/json" : "application/javascript",
+        "Content-Type": p.endsWith(".map")
+          ? "application/json"
+          : "application/javascript",
       });
       res.end(body);
     } catch {
@@ -352,7 +353,10 @@ async function handlePros(
     return true;
   }
   if (req.method === "POST" && p === "/api/pros/clips") {
-    const body = JSON.parse(await readBody(req)) as { player?: string; clip?: string };
+    const body = JSON.parse(await readBody(req)) as {
+      player?: string;
+      clip?: string;
+    };
     const clip = safeId(body.clip ?? "");
     if (!body.player || !clip) {
       sendError(res, "player and clip are required", 400);
@@ -363,7 +367,10 @@ async function handlePros(
     return true;
   }
   if (p.startsWith("/api/pros/files/")) {
-    const parts = p.slice("/api/pros/files/".length).split("/").map(decodeURIComponent);
+    const parts = p
+      .slice("/api/pros/files/".length)
+      .split("/")
+      .map(decodeURIComponent);
     if (parts.length !== 3) {
       sendError(res, "Not found", 404);
       return true;
@@ -381,7 +388,8 @@ async function handlePros(
         const content = await fs.readFile(target);
         res.writeHead(200, {
           "Content-Type":
-            CONTENT_TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream",
+            CONTENT_TYPES[path.extname(file).toLowerCase()] ??
+            "application/octet-stream",
         });
         res.end(content);
       } catch {
@@ -392,7 +400,12 @@ async function handlePros(
     if (req.method === "POST") {
       await fs.mkdir(path.dirname(target), { recursive: true });
       if (file === "labels.json") {
-        const saved = await writeLabels(PROS_DIR, player, clip, JSON.parse(await readBody(req)));
+        const saved = await writeLabels(
+          PROS_DIR,
+          player,
+          clip,
+          JSON.parse(await readBody(req)),
+        );
         sendJson(res, saved);
       } else if (file === "poses.json") {
         const body = await readBody(req);

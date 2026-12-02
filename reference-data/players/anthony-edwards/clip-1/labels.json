@@ -1,0 +1,200 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:07:17.627Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 42,
+      "endFrame": 70,
+      "keyframes": {
+        "setup": 41.0,
+        "load": 50.0,
+        "setPoint": 59.0,
+        "release": 62.0
+      },
+      "camera": {
+        "autoAngle": 35.2,
+        "autoDetail": {
+          "shoulders": 31.4,
+          "hips": 39.1,
+          "frames": [
+            43,
+            51
+          ]
+        },
+        "angle": 35.2,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 161,
+      "endFrame": 184,
+      "keyframes": {
+        "setup": 160.0,
+        "load": 167.0,
+        "setPoint": 176.0,
+        "release": 179.0
+      },
+      "camera": {
+        "autoAngle": 32.3,
+        "autoDetail": {
+          "shoulders": 28.3,
+          "hips": 36.3,
+          "frames": [
+            162,
+            175
+          ]
+        },
+        "angle": 32.3,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 271,
+      "endFrame": 300,
+      "keyframes": {
+        "setup": 272.0,
+        "load": 280.0,
+        "setPoint": 290.0,
+        "release": 293.0
+      },
+      "camera": {
+        "autoAngle": 31.4,
+        "autoDetail": {
+          "shoulders": 28.3,
+          "hips": 34.6,
+          "frames": [
+            272,
+            294
+          ]
+        },
+        "angle": 31.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 382,
+      "endFrame": 411,
+      "keyframes": {
+        "setup": 382.0,
+        "load": 389.0,
+        "setPoint": 400.0,
+        "release": 403.0
+      },
+      "camera": {
+        "autoAngle": 38.7,
+        "autoDetail": {
+          "shoulders": 36.8,
+          "hips": 40.5,
+          "frames": [
+            379,
+            391
+          ]
+        },
+        "angle": 38.7,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setup.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "load.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "rise.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+        "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+    }
+  ]
+}

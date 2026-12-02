@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:21:45.706Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 667,
+      "endFrame": 698,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 56.1,
+        "autoDetail": {
+          "shoulders": 61.9,
+          "hips": 50.3,
+          "frames": [
+            653,
+            686
+          ]
+        },
+        "angle": 56.1,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "pose track is on a player in the background: Klay is at the left edge of the frame, partly cut off, and MediaPipe never finds him",
+      "metricFlags": {},
+      "notes": "found by the app detector; whole clip unusable with the app's pose settings"
+    }
+  ]
+}

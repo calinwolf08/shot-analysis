@@ -1,0 +1,147 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:21:04.626Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 35,
+      "endFrame": 60,
+      "keyframes": {
+        "setup": 25.0,
+        "load": 39.0,
+        "setPoint": 50.0,
+        "release": 53.0
+      },
+      "camera": {
+        "autoAngle": 20.7,
+        "autoDetail": {
+          "shoulders": 22.8,
+          "hips": 18.6,
+          "frames": [
+            23,
+            48
+          ]
+        },
+        "angle": 20.7,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.hand_height": "arm landmarks cross over (elbow reads 0 at f48)",
+        "rise.wrist_hinge": "arm landmarks cross over (elbow reads 0 at f48)",
+        "rise.elbow_bend": "arm landmarks cross over (elbow reads 0 at f48)",
+        "setPoint.hand_height": "arm landmarks cross over (elbow reads 0 at f48)",
+        "setPoint.wrist_hinge": "arm landmarks cross over (elbow reads 0 at f48)",
+        "setPoint.elbow_bend": "arm landmarks cross over (elbow reads 0 at f48)"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand; camera pans and zooms in from f54 (pose lost)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 147,
+      "endFrame": 165,
+      "keyframes": {
+        "setup": 140.0,
+        "load": 147.0,
+        "setPoint": 156.0,
+        "release": 158.0
+      },
+      "camera": {
+        "autoAngle": 21.8,
+        "autoDetail": {
+          "shoulders": 22.9,
+          "hips": 20.7,
+          "frames": [
+            133,
+            154
+          ]
+        },
+        "angle": 21.8,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "elbow reads 15-40 deg holding the ball (arm landmarks off)",
+        "setup.ball_close": "elbow reads 15-40 deg holding the ball (arm landmarks off)",
+        "setup.wrist_hinge": "elbow reads 15-40 deg holding the ball (arm landmarks off)",
+        "setup.elbow_bend": "elbow reads 15-40 deg holding the ball (arm landmarks off)"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 253,
+      "endFrame": 275,
+      "keyframes": {
+        "setup": 350.0,
+        "load": 358.0,
+        "setPoint": 367.0,
+        "release": 369.0
+      },
+      "camera": {
+        "autoAngle": 18.4,
+        "autoDetail": {
+          "shoulders": 19.5,
+          "hips": 17.3,
+          "frames": [
+            239,
+            261
+          ]
+        },
+        "angle": 18.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "release.hand_height": "no pose f369-375 (camera zooming)",
+        "release.wrist_hinge": "no pose f369-375 (camera zooming)",
+        "release.elbow_bend": "no pose f369-375 (camera zooming)",
+        "release.knee_bend": "no pose f369-375 (camera zooming)",
+        "release.back": "no pose f369-375 (camera zooming)",
+        "release.hips_over_knees": "no pose f369-375 (camera zooming)"
+      },
+      "notes": "added by hand (missed by the app detector); keyframes labelled by hand"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 350,
+      "endFrame": 382,
+      "keyframes": {
+        "setup": 242.0,
+        "load": 250.0,
+        "setPoint": 261.0,
+        "release": 263.0
+      },
+      "camera": {
+        "autoAngle": 27.7,
+        "autoDetail": {
+          "shoulders": 31.4,
+          "hips": 24,
+          "frames": [
+            347,
+            365
+          ]
+        },
+        "angle": 27.7,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes labelled by hand"
+    }
+  ]
+}

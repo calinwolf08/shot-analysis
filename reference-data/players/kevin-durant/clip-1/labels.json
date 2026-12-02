@@ -1,0 +1,160 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:16:07.196Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 15,
+      "endFrame": 46,
+      "keyframes": {
+        "setup": 8.0,
+        "load": 22.0,
+        "setPoint": 35.0,
+        "release": 38.0
+      },
+      "camera": {
+        "autoAngle": 7.8,
+        "autoDetail": {
+          "shoulders": 7.4,
+          "hips": 8.1,
+          "frames": [
+            1,
+            32
+          ]
+        },
+        "angle": 7.8,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes labelled by hand (app put Setup at f0 and Release before Set Point)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 106,
+      "endFrame": 124,
+      "keyframes": {
+        "load": 110.0,
+        "setPoint": 120.0,
+        "release": 122.0
+      },
+      "camera": {
+        "autoAngle": 5.8,
+        "autoDetail": {
+          "shoulders": 4.6,
+          "hips": 7,
+          "frames": [
+            106,
+            124
+          ]
+        },
+        "angle": 5.8,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "track on a man in the foreground until f107 (camera cut)",
+        "setup.ball_close": "track on a man in the foreground until f107 (camera cut)",
+        "setup.wrist_hinge": "track on a man in the foreground until f107 (camera cut)",
+        "setup.elbow_bend": "track on a man in the foreground until f107 (camera cut)",
+        "setup.knee_bend": "track on a man in the foreground until f107 (camera cut)",
+        "setup.back": "track on a man in the foreground until f107 (camera cut)",
+        "setup.hips_over_knees": "track on a man in the foreground until f107 (camera cut)",
+        "rise.hand_height": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "rise.wrist_hinge": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "rise.elbow_bend": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "setPoint.hand_height": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "setPoint.wrist_hinge": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "setPoint.elbow_bend": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "release.hand_height": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "release.wrist_hinge": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "release.elbow_bend": "far-side shooting arm at low resolution: hand reads below the shoulder at release"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand; small, low-res figure"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 166,
+      "endFrame": 185,
+      "keyframes": {
+        "load": 164.0,
+        "setPoint": 175.0,
+        "release": 177.0
+      },
+      "camera": {
+        "autoAngle": 9.4,
+        "autoDetail": {
+          "shoulders": 10.9,
+          "hips": 7.9,
+          "frames": [
+            174,
+            181
+          ]
+        },
+        "angle": 9.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "camera cut at f156, mid-dip; f156-157 pose garbage",
+        "setup.ball_close": "camera cut at f156, mid-dip; f156-157 pose garbage",
+        "setup.wrist_hinge": "camera cut at f156, mid-dip; f156-157 pose garbage",
+        "setup.elbow_bend": "camera cut at f156, mid-dip; f156-157 pose garbage",
+        "setup.knee_bend": "camera cut at f156, mid-dip; f156-157 pose garbage",
+        "setup.back": "camera cut at f156, mid-dip; f156-157 pose garbage",
+        "setup.hips_over_knees": "camera cut at f156, mid-dip; f156-157 pose garbage",
+        "rise.hand_height": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "rise.wrist_hinge": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "rise.elbow_bend": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "setPoint.hand_height": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "setPoint.wrist_hinge": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "setPoint.elbow_bend": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "release.hand_height": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "release.wrist_hinge": "far-side shooting arm at low resolution: hand reads below the shoulder at release",
+        "release.elbow_bend": "far-side shooting arm at low resolution: hand reads below the shoulder at release"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 257,
+      "endFrame": 285,
+      "keyframes": {
+        "setup": 256.0,
+        "load": 263.0,
+        "setPoint": 276.0,
+        "release": 280.0
+      },
+      "camera": {
+        "autoAngle": 33.1,
+        "autoDetail": {
+          "shoulders": 27.5,
+          "hips": 38.7,
+          "frames": [
+            256,
+            275
+          ]
+        },
+        "angle": 33.1,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": true
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes labelled by hand"
+    }
+  ]
+}

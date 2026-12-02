@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:16:07.147Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 28,
+      "endFrame": 48,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 47.8,
+        "autoDetail": {
+          "shoulders": 49.6,
+          "hips": 45.9,
+          "frames": [
+            18,
+            37
+          ]
+        },
+        "angle": 47.8,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "filmed from behind, ~47 deg off side-on (past every check's camera-angle limit); shooting-arm landmarks collapse (elbow reads 2-19 deg at the catch)",
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 122,
+      "endFrame": 147,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 46.1,
+        "autoDetail": {
+          "shoulders": 47.1,
+          "hips": 45,
+          "frames": [
+            121,
+            137
+          ]
+        },
+        "angle": 46.1,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "filmed from behind, ~47 deg off side-on (past every check's camera-angle limit); shooting-arm landmarks collapse (elbow reads 2-19 deg at the catch)",
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 216,
+      "endFrame": 235,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 48.9,
+        "autoDetail": {
+          "shoulders": 52.1,
+          "hips": 45.6,
+          "frames": [
+            210,
+            223
+          ]
+        },
+        "angle": 48.9,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "filmed from behind, ~47 deg off side-on (past every check's camera-angle limit); shooting-arm landmarks collapse (elbow reads 2-19 deg at the catch)",
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 306,
+      "endFrame": 322,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 48.4,
+        "autoDetail": {
+          "shoulders": 52.3,
+          "hips": 44.6,
+          "frames": [
+            296,
+            312
+          ]
+        },
+        "angle": 48.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "filmed from behind, ~47 deg off side-on (past every check's camera-angle limit); shooting-arm landmarks collapse (elbow reads 2-19 deg at the catch)",
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 395,
+      "endFrame": 413,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 47.7,
+        "autoDetail": {
+          "shoulders": 50.5,
+          "hips": 44.8,
+          "frames": [
+            386,
+            403
+          ]
+        },
+        "angle": 47.7,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "filmed from behind, ~47 deg off side-on (past every check's camera-angle limit); shooting-arm landmarks collapse (elbow reads 2-19 deg at the catch)",
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    }
+  ]
+}

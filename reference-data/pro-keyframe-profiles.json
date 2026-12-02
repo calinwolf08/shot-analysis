@@ -1,0 +1,1891 @@
+{
+  "version": 1,
+  "catalog": "keyframes",
+  "builtAt": "2026-12-02T23:26:25.842Z",
+  "pros": [
+    {
+      "id": "anthony-edwards",
+      "name": "Anthony Edwards",
+      "shootingHand": "right",
+      "shots": 4,
+      "angles": [31.4, 38.7],
+      "checks": {
+        "setup.back": {
+          "value": 14.3681,
+          "spread": 2.3335,
+          "n": 4
+        },
+        "setup.hips_over_knees": {
+          "value": -0.4725,
+          "spread": 0.022,
+          "n": 4
+        },
+        "load.back": {
+          "value": 12.6061,
+          "spread": 4.1799,
+          "n": 4
+        },
+        "load.hips_over_knees": {
+          "value": -0.7863,
+          "spread": 0.0797,
+          "n": 4
+        },
+        "rise.back": {
+          "value": -10.365,
+          "spread": 0.9489,
+          "n": 4
+        },
+        "rise.hips_over_knees": {
+          "value": -0.2307,
+          "spread": 0.0158,
+          "n": 4
+        },
+        "setPoint.hold": {
+          "value": 0.0821,
+          "spread": 0.0057,
+          "n": 4
+        },
+        "setPoint.back": {
+          "value": -10.6986,
+          "spread": 0.8645,
+          "n": 4
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.0627,
+          "spread": 0.0314,
+          "n": 4
+        },
+        "release.back": {
+          "value": -9.5006,
+          "spread": 0.6274,
+          "n": 4
+        },
+        "release.hips_over_knees": {
+          "value": -0.0419,
+          "spread": 0.0364,
+          "n": 4
+        }
+      },
+      "score": {
+        "overall": 0.23,
+        "overallRange": [0, 0.34],
+        "leaveOneOut": 0.82,
+        "checksAtZero": 0.583
+      }
+    },
+    {
+      "id": "buddy-hield",
+      "name": "Buddy Hield",
+      "shootingHand": "right",
+      "shots": 8,
+      "angles": [20.5, 36.3],
+      "checks": {
+        "setup.back": {
+          "value": 11.3622,
+          "spread": 1.689,
+          "n": 8
+        },
+        "setup.hips_over_knees": {
+          "value": -0.177,
+          "spread": 0.1532,
+          "n": 8
+        },
+        "load.back": {
+          "value": 15.7689,
+          "spread": 1.6105,
+          "n": 8
+        },
+        "load.hips_over_knees": {
+          "value": -0.4734,
+          "spread": 0.0329,
+          "n": 8
+        },
+        "rise.back": {
+          "value": 5.5741,
+          "spread": 0.6312,
+          "n": 8
+        },
+        "rise.hips_over_knees": {
+          "value": -0.4052,
+          "spread": 0.0395,
+          "n": 8
+        },
+        "setPoint.hold": {
+          "value": 0.0396,
+          "spread": 0.0032,
+          "n": 8
+        },
+        "setPoint.back": {
+          "value": 4.4603,
+          "spread": 0.8792,
+          "n": 8
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.3247,
+          "spread": 0.0443,
+          "n": 8
+        },
+        "release.back": {
+          "value": -1.378,
+          "spread": 0.2443,
+          "n": 8
+        },
+        "release.hips_over_knees": {
+          "value": -0.119,
+          "spread": 0.0144,
+          "n": 8
+        },
+        "load.hand_height": {
+          "value": 0.3406,
+          "spread": 0.0327,
+          "n": 8
+        },
+        "rise.hand_height": {
+          "value": -0.1324,
+          "spread": 0.0858,
+          "n": 8
+        },
+        "setPoint.hand_height": {
+          "value": -0.0205,
+          "spread": 0.0943,
+          "n": 8
+        },
+        "release.hand_height": {
+          "value": 0.4739,
+          "spread": 0.0198,
+          "n": 8
+        },
+        "setup.hand_height": {
+          "value": 0.7683,
+          "spread": 0.0192,
+          "n": 6
+        }
+      },
+      "score": {
+        "overall": 0.08,
+        "overallRange": [0, 0.43],
+        "leaveOneOut": 0.28,
+        "checksAtZero": 0.833
+      }
+    },
+    {
+      "id": "damian-lillard",
+      "name": "Damian Lillard",
+      "shootingHand": "right",
+      "shots": 6,
+      "angles": [13.8, 25.6],
+      "checks": {
+        "setup.back": {
+          "value": 8.5447,
+          "spread": 5.3396,
+          "n": 3
+        },
+        "setup.hips_over_knees": {
+          "value": -0.269,
+          "spread": 0.2198,
+          "n": 3
+        },
+        "load.back": {
+          "value": 22.1361,
+          "spread": 8.7394,
+          "n": 6
+        },
+        "load.hips_over_knees": {
+          "value": -0.6914,
+          "spread": 0.0295,
+          "n": 6
+        },
+        "rise.back": {
+          "value": 14.5491,
+          "spread": 1.2231,
+          "n": 5
+        },
+        "rise.hips_over_knees": {
+          "value": -0.5647,
+          "spread": 0.0865,
+          "n": 5
+        },
+        "setPoint.hold": {
+          "value": 0.2843,
+          "spread": 0.0388,
+          "n": 6
+        },
+        "setPoint.back": {
+          "value": 8.7541,
+          "spread": 4.6347,
+          "n": 6
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.2395,
+          "spread": 0.101,
+          "n": 6
+        },
+        "release.back": {
+          "value": 2.6654,
+          "spread": 2.8925,
+          "n": 6
+        },
+        "release.hips_over_knees": {
+          "value": -0.135,
+          "spread": 0.0429,
+          "n": 5
+        },
+        "load.hand_height": {
+          "value": 0.105,
+          "spread": 0.0101,
+          "n": 6
+        },
+        "load.ball_close": {
+          "value": 0.8301,
+          "spread": 0.0798,
+          "n": 5
+        },
+        "load.wrist_hinge": {
+          "value": 150.1641,
+          "spread": 28.3506,
+          "n": 5
+        },
+        "load.elbow_bend": {
+          "value": 139.2543,
+          "spread": 1.7797,
+          "n": 5
+        },
+        "load.knee_bend": {
+          "value": 110.8039,
+          "spread": 11.4695,
+          "n": 5
+        },
+        "rise.hand_height": {
+          "value": -0.3056,
+          "spread": 0.0523,
+          "n": 5
+        },
+        "rise.wrist_hinge": {
+          "value": 146.2616,
+          "spread": 22.4039,
+          "n": 4
+        },
+        "rise.elbow_bend": {
+          "value": 108.6341,
+          "spread": 28.5343,
+          "n": 4
+        },
+        "rise.knee_bend": {
+          "value": 127.7027,
+          "spread": 7.4849,
+          "n": 4
+        },
+        "setPoint.hand_height": {
+          "value": -0.0679,
+          "spread": 0.0393,
+          "n": 5
+        },
+        "setPoint.wrist_hinge": {
+          "value": 142.176,
+          "spread": 11.627,
+          "n": 4
+        },
+        "setPoint.elbow_bend": {
+          "value": 95.8804,
+          "spread": 18.2697,
+          "n": 4
+        },
+        "setPoint.knee_bend": {
+          "value": 151.571,
+          "spread": 10.3169,
+          "n": 5
+        },
+        "release.hand_height": {
+          "value": 0.3176,
+          "spread": 0.0958,
+          "n": 5
+        },
+        "release.wrist_hinge": {
+          "value": 152.3635,
+          "spread": 4.4052,
+          "n": 4
+        },
+        "release.elbow_bend": {
+          "value": 151.3672,
+          "spread": 4.855,
+          "n": 4
+        },
+        "release.knee_bend": {
+          "value": 165.0739,
+          "spread": 5.7628,
+          "n": 4
+        },
+        "setup.hand_height": {
+          "value": 0.6432,
+          "spread": 0.0828,
+          "n": 3
+        }
+      },
+      "score": {
+        "overall": 0.28,
+        "overallRange": [0, 0.75],
+        "leaveOneOut": 0.64,
+        "checksAtZero": 0.701
+      }
+    },
+    {
+      "id": "duncan-robinson",
+      "name": "Duncan Robinson",
+      "shootingHand": "right",
+      "shots": 3,
+      "angles": [4.8, 23.3],
+      "checks": {
+        "setup.back": {
+          "value": 12.4897,
+          "spread": 0.8104,
+          "n": 3
+        },
+        "setup.hips_over_knees": {
+          "value": -0.4944,
+          "spread": 0.1715,
+          "n": 3
+        },
+        "load.back": {
+          "value": 16.1903,
+          "spread": 0.0318,
+          "n": 3
+        },
+        "load.hips_over_knees": {
+          "value": -0.8393,
+          "spread": 0.1294,
+          "n": 3
+        },
+        "rise.back": {
+          "value": 6.9225,
+          "spread": 4.8517,
+          "n": 3
+        },
+        "rise.hips_over_knees": {
+          "value": -0.6387,
+          "spread": 0.0181,
+          "n": 3
+        },
+        "setPoint.hold": {
+          "value": 0.1277,
+          "spread": 0.0317,
+          "n": 3
+        },
+        "setPoint.back": {
+          "value": 3.0027,
+          "spread": 1.7328,
+          "n": 3
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.2443,
+          "spread": 0.0856,
+          "n": 3
+        },
+        "release.back": {
+          "value": 4.9004,
+          "spread": 0.0429,
+          "n": 3
+        },
+        "release.hips_over_knees": {
+          "value": -0.2179,
+          "spread": 0.0085,
+          "n": 3
+        },
+        "setup.knee_bend": {
+          "value": 122.7787,
+          "spread": 2.5244,
+          "n": 3
+        },
+        "load.hand_height": {
+          "value": 0.2073,
+          "spread": 0.0088,
+          "n": 3
+        },
+        "load.ball_close": {
+          "value": 0.6211,
+          "spread": 0.0242,
+          "n": 3
+        },
+        "load.wrist_hinge": {
+          "value": 153.9774,
+          "spread": 2.3254,
+          "n": 3
+        },
+        "load.elbow_bend": {
+          "value": 101.6152,
+          "spread": 8.6073,
+          "n": 3
+        },
+        "load.knee_bend": {
+          "value": 90.9689,
+          "spread": 12.6855,
+          "n": 3
+        },
+        "rise.hand_height": {
+          "value": 0.09,
+          "spread": 0.0271,
+          "n": 3
+        },
+        "rise.wrist_hinge": {
+          "value": 143.0312,
+          "spread": 9.0462,
+          "n": 3
+        },
+        "rise.elbow_bend": {
+          "value": 78.6659,
+          "spread": 5.3123,
+          "n": 3
+        },
+        "rise.knee_bend": {
+          "value": 108.3622,
+          "spread": 3.0385,
+          "n": 3
+        },
+        "setPoint.hand_height": {
+          "value": 0.2269,
+          "spread": 0.0139,
+          "n": 3
+        },
+        "setPoint.wrist_hinge": {
+          "value": 159.8012,
+          "spread": 6.7939,
+          "n": 3
+        },
+        "setPoint.elbow_bend": {
+          "value": 76.6907,
+          "spread": 12.4854,
+          "n": 3
+        },
+        "setPoint.knee_bend": {
+          "value": 152.1765,
+          "spread": 2.5532,
+          "n": 3
+        },
+        "release.hand_height": {
+          "value": 0.533,
+          "spread": 0.0235,
+          "n": 3
+        },
+        "release.wrist_hinge": {
+          "value": 168.0105,
+          "spread": 5.2429,
+          "n": 3
+        },
+        "release.elbow_bend": {
+          "value": 162.8114,
+          "spread": 2.8363,
+          "n": 3
+        },
+        "release.knee_bend": {
+          "value": 157.5102,
+          "spread": 1.021,
+          "n": 3
+        },
+        "setup.hand_height": {
+          "value": 0.3781,
+          "spread": 0.1271,
+          "n": 3
+        },
+        "setup.ball_close": {
+          "value": 0.4666,
+          "spread": 0.3619,
+          "n": 3
+        },
+        "setup.wrist_hinge": {
+          "value": 149.5972,
+          "spread": 2.5796,
+          "n": 3
+        },
+        "setup.elbow_bend": {
+          "value": 72.7489,
+          "spread": 13.722,
+          "n": 3
+        }
+      },
+      "score": {
+        "overall": 0.09,
+        "overallRange": [0.05, 0.16],
+        "leaveOneOut": 0.77,
+        "checksAtZero": 0.686
+      }
+    },
+    {
+      "id": "jj-redick",
+      "name": "JJ Redick",
+      "shootingHand": "right",
+      "shots": 4,
+      "angles": [18.4, 27.7],
+      "checks": {
+        "setup.back": {
+          "value": 11.9021,
+          "spread": 8.7428,
+          "n": 3
+        },
+        "setup.hips_over_knees": {
+          "value": -0.0183,
+          "spread": 0.0267,
+          "n": 3
+        },
+        "load.back": {
+          "value": 20.2624,
+          "spread": 9.0661,
+          "n": 3
+        },
+        "load.hips_over_knees": {
+          "value": -0.4002,
+          "spread": 0.0233,
+          "n": 3
+        },
+        "rise.back": {
+          "value": 11.6669,
+          "spread": 1.962,
+          "n": 3
+        },
+        "rise.hips_over_knees": {
+          "value": -0.2569,
+          "spread": 0.0524,
+          "n": 3
+        },
+        "setPoint.hold": {
+          "value": 0.0244,
+          "spread": 0.0192,
+          "n": 4
+        },
+        "setPoint.back": {
+          "value": 9.3932,
+          "spread": 6.6604,
+          "n": 3
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.0985,
+          "spread": 0.0506,
+          "n": 3
+        },
+        "setup.knee_bend": {
+          "value": 167.2914,
+          "spread": 0.6387,
+          "n": 3
+        },
+        "load.hand_height": {
+          "value": 0.2463,
+          "spread": 0.0149,
+          "n": 3
+        },
+        "load.ball_close": {
+          "value": 0.7135,
+          "spread": 0.0537,
+          "n": 3
+        },
+        "load.wrist_hinge": {
+          "value": 173.6478,
+          "spread": 6.4785,
+          "n": 3
+        },
+        "load.elbow_bend": {
+          "value": 157.2955,
+          "spread": 9.4505,
+          "n": 3
+        },
+        "load.knee_bend": {
+          "value": 138.1371,
+          "spread": 21.9045,
+          "n": 3
+        },
+        "rise.knee_bend": {
+          "value": 142.1049,
+          "spread": 3.0213,
+          "n": 3
+        },
+        "setPoint.knee_bend": {
+          "value": 157.0427,
+          "spread": 5.1749,
+          "n": 3
+        }
+      },
+      "score": {
+        "overall": 0.9,
+        "overallRange": [0.52, 1.6],
+        "leaveOneOut": 0.95,
+        "checksAtZero": 0.41
+      }
+    },
+    {
+      "id": "kevin-durant",
+      "name": "Kevin Durant",
+      "shootingHand": "right",
+      "shots": 4,
+      "angles": [5.8, 33.1],
+      "checks": {
+        "load.back": {
+          "value": 32.2548,
+          "spread": 5.6538,
+          "n": 4
+        },
+        "load.hips_over_knees": {
+          "value": -0.4422,
+          "spread": 0.0468,
+          "n": 4
+        },
+        "rise.back": {
+          "value": 2.6181,
+          "spread": 1.4487,
+          "n": 4
+        },
+        "rise.hips_over_knees": {
+          "value": -0.2852,
+          "spread": 0.2395,
+          "n": 4
+        },
+        "setPoint.hold": {
+          "value": 0.0568,
+          "spread": 0.048,
+          "n": 4
+        },
+        "setPoint.back": {
+          "value": -0.9207,
+          "spread": 0.4609,
+          "n": 4
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.1323,
+          "spread": 0.0886,
+          "n": 4
+        },
+        "release.back": {
+          "value": -2.5488,
+          "spread": 1.2345,
+          "n": 4
+        },
+        "release.hips_over_knees": {
+          "value": -0.0507,
+          "spread": 0.0731,
+          "n": 4
+        },
+        "load.knee_bend": {
+          "value": 131.4289,
+          "spread": 3.7859,
+          "n": 3
+        },
+        "rise.knee_bend": {
+          "value": 134.4433,
+          "spread": 16.2747,
+          "n": 3
+        },
+        "setPoint.knee_bend": {
+          "value": 147.6252,
+          "spread": 5.4285,
+          "n": 3
+        },
+        "release.knee_bend": {
+          "value": 159.6222,
+          "spread": 6.5545,
+          "n": 3
+        }
+      },
+      "score": {
+        "overall": 0.29,
+        "overallRange": [0.04, 0.75],
+        "leaveOneOut": 0.74,
+        "checksAtZero": 0.593
+      }
+    },
+    {
+      "id": "klay-thompson",
+      "name": "Klay Thompson",
+      "shootingHand": "right",
+      "shots": 5,
+      "angles": [5.5, 30.4],
+      "checks": {
+        "setup.back": {
+          "value": 15.5641,
+          "spread": 0.8843,
+          "n": 5
+        },
+        "setup.hips_over_knees": {
+          "value": -0.0676,
+          "spread": 0.0857,
+          "n": 5
+        },
+        "load.back": {
+          "value": 17.0044,
+          "spread": 1.8946,
+          "n": 5
+        },
+        "load.hips_over_knees": {
+          "value": -0.2812,
+          "spread": 0.0252,
+          "n": 5
+        },
+        "rise.back": {
+          "value": 5.6689,
+          "spread": 1.9056,
+          "n": 5
+        },
+        "rise.hips_over_knees": {
+          "value": -0.3156,
+          "spread": 0.0347,
+          "n": 5
+        },
+        "setPoint.hold": {
+          "value": 0.0813,
+          "spread": 0.0123,
+          "n": 5
+        },
+        "setPoint.back": {
+          "value": 3.6281,
+          "spread": 2.005,
+          "n": 5
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.1598,
+          "spread": 0.0372,
+          "n": 5
+        },
+        "release.back": {
+          "value": 1.2459,
+          "spread": 2.3547,
+          "n": 5
+        },
+        "release.hips_over_knees": {
+          "value": -0.1072,
+          "spread": 0.0834,
+          "n": 5
+        },
+        "setup.knee_bend": {
+          "value": 162.1312,
+          "spread": 11.1013,
+          "n": 4
+        },
+        "load.hand_height": {
+          "value": 0.1413,
+          "spread": 0.0551,
+          "n": 5
+        },
+        "load.ball_close": {
+          "value": 0.6991,
+          "spread": 0.1551,
+          "n": 4
+        },
+        "load.wrist_hinge": {
+          "value": 171.2091,
+          "spread": 2.2866,
+          "n": 4
+        },
+        "load.elbow_bend": {
+          "value": 114.0534,
+          "spread": 3.9818,
+          "n": 4
+        },
+        "load.knee_bend": {
+          "value": 157.4352,
+          "spread": 1.3445,
+          "n": 4
+        },
+        "rise.hand_height": {
+          "value": 0.0875,
+          "spread": 0.1034,
+          "n": 5
+        },
+        "rise.wrist_hinge": {
+          "value": 145.267,
+          "spread": 5.7339,
+          "n": 4
+        },
+        "rise.elbow_bend": {
+          "value": 90.6168,
+          "spread": 2.0264,
+          "n": 4
+        },
+        "rise.knee_bend": {
+          "value": 144.3657,
+          "spread": 6.32,
+          "n": 4
+        },
+        "setPoint.hand_height": {
+          "value": 0.105,
+          "spread": 0.1399,
+          "n": 3
+        },
+        "setPoint.knee_bend": {
+          "value": 160.4267,
+          "spread": 1.8744,
+          "n": 4
+        },
+        "release.hand_height": {
+          "value": 0.4286,
+          "spread": 0.1715,
+          "n": 5
+        },
+        "release.wrist_hinge": {
+          "value": 157.5942,
+          "spread": 14.3272,
+          "n": 4
+        },
+        "release.elbow_bend": {
+          "value": 137.3461,
+          "spread": 13.4819,
+          "n": 4
+        },
+        "release.knee_bend": {
+          "value": 169.3205,
+          "spread": 3.2186,
+          "n": 4
+        },
+        "setup.hand_height": {
+          "value": 0.8052,
+          "spread": 0.2946,
+          "n": 5
+        },
+        "setup.ball_close": {
+          "value": 1.1136,
+          "spread": 0.0182,
+          "n": 4
+        },
+        "setup.wrist_hinge": {
+          "value": 158.5188,
+          "spread": 11.2088,
+          "n": 4
+        },
+        "setup.elbow_bend": {
+          "value": 114.1291,
+          "spread": 6.8488,
+          "n": 4
+        }
+      },
+      "score": {
+        "overall": 0.24,
+        "overallRange": [0.17, 0.31],
+        "leaveOneOut": 0.28,
+        "checksAtZero": 0.647
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "player": "anthony-edwards",
+      "clip": "clip-1",
+      "shot": 1,
+      "angle": 35.2,
+      "overall": 0.26,
+      "values": {
+        "setup.back": 12.2201,
+        "setup.hips_over_knees": -0.473,
+        "load.back": 9.4576,
+        "load.hips_over_knees": -0.7616,
+        "rise.back": -10.3856,
+        "rise.hips_over_knees": -0.2979,
+        "setPoint.hold": 0.0816,
+        "setPoint.back": -10.8662,
+        "setPoint.hips_over_knees": -0.1459,
+        "release.back": -8.7154,
+        "release.hips_over_knees": -0.0738
+      }
+    },
+    {
+      "player": "anthony-edwards",
+      "clip": "clip-1",
+      "shot": 2,
+      "angle": 32.3,
+      "overall": 0.33,
+      "values": {
+        "setup.back": 12.9605,
+        "setup.hips_over_knees": -0.4391,
+        "load.back": 10.1855,
+        "load.hips_over_knees": -0.6786,
+        "rise.back": -8.9151,
+        "rise.hips_over_knees": -0.2195,
+        "setPoint.hold": 0.0923,
+        "setPoint.back": -10.2935,
+        "setPoint.hips_over_knees": -0.0165,
+        "release.back": -9.603,
+        "release.hips_over_knees": -0.0318
+      }
+    },
+    {
+      "player": "anthony-edwards",
+      "clip": "clip-1",
+      "shot": 3,
+      "angle": 31.4,
+      "overall": 0.34,
+      "values": {
+        "setup.back": 16.9909,
+        "setup.hips_over_knees": -0.48,
+        "load.back": 15.9173,
+        "load.hips_over_knees": -0.7934,
+        "rise.back": -10.6926,
+        "rise.hips_over_knees": -0.2082,
+        "setPoint.hold": 0.0747,
+        "setPoint.back": -9.6429,
+        "setPoint.hips_over_knees": -0.0349,
+        "release.back": -8.9724,
+        "release.hips_over_knees": 0.0026
+      }
+    },
+    {
+      "player": "anthony-edwards",
+      "clip": "clip-1",
+      "shot": 4,
+      "angle": 38.7,
+      "overall": 0,
+      "values": {
+        "setup.back": 15.2369,
+        "setup.hips_over_knees": -0.5023,
+        "load.back": 14.9367,
+        "load.hips_over_knees": -0.9312,
+        "rise.back": -11.6513,
+        "rise.hips_over_knees": -0.1972,
+        "setPoint.hold": 0.0796,
+        "setPoint.back": -12.2528,
+        "setPoint.hips_over_knees": -0.059,
+        "release.back": -10.8732,
+        "release.hips_over_knees": -0.072
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 1,
+      "angle": 20.5,
+      "overall": 0.43,
+      "values": {
+        "setup.knee_bend": 166.6803,
+        "setup.back": 11.7555,
+        "setup.hips_over_knees": 0.0315,
+        "load.hand_height": 0.3233,
+        "load.ball_close": 0.7654,
+        "load.wrist_hinge": 153.0017,
+        "load.elbow_bend": 89.8046,
+        "load.knee_bend": 129.2863,
+        "load.back": 16.3089,
+        "load.hips_over_knees": -0.4414,
+        "rise.hand_height": -0.1755,
+        "rise.wrist_hinge": 174.381,
+        "rise.elbow_bend": 52.6159,
+        "rise.knee_bend": 113.5128,
+        "rise.back": 5.711,
+        "rise.hips_over_knees": -0.4366,
+        "setPoint.hand_height": -0.0539,
+        "setPoint.wrist_hinge": 167.3604,
+        "setPoint.hold": 0.0433,
+        "setPoint.elbow_bend": 59.7279,
+        "setPoint.knee_bend": 118.3656,
+        "setPoint.back": 4.4515,
+        "setPoint.hips_over_knees": -0.3743,
+        "release.hand_height": 0.4934,
+        "release.wrist_hinge": 162.5629,
+        "release.elbow_bend": 162.0517,
+        "release.knee_bend": 149.8843,
+        "release.back": -2.5011,
+        "release.hips_over_knees": -0.1197
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 2,
+      "angle": 31.5,
+      "overall": 0.06,
+      "values": {
+        "setup.hand_height": 0.8934,
+        "setup.back": 13.2757,
+        "setup.hips_over_knees": -0.0441,
+        "load.hand_height": 0.3801,
+        "load.back": 13.6223,
+        "load.hips_over_knees": -0.4492,
+        "rise.hand_height": -0.0722,
+        "rise.back": 4.6197,
+        "rise.hips_over_knees": -0.3634,
+        "setPoint.hand_height": 0.0355,
+        "setPoint.hold": 0.0368,
+        "setPoint.back": 2.6127,
+        "setPoint.hips_over_knees": -0.2731,
+        "release.hand_height": 0.4216,
+        "release.back": -0.6367,
+        "release.hips_over_knees": -0.1267
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 3,
+      "angle": 32,
+      "overall": 0,
+      "values": {
+        "setup.hand_height": 0.7249,
+        "setup.back": 12.8232,
+        "setup.hips_over_knees": -0.0496,
+        "load.hand_height": 0.1877,
+        "load.back": 15.7844,
+        "load.hips_over_knees": -0.4151,
+        "rise.hand_height": -0.0581,
+        "rise.back": 4.8978,
+        "rise.hips_over_knees": -0.4012,
+        "setPoint.hand_height": 0.0548,
+        "setPoint.hold": 0.0455,
+        "setPoint.back": 3.2005,
+        "setPoint.hips_over_knees": -0.2847,
+        "release.hand_height": 0.4677,
+        "release.back": -1.5671,
+        "release.hips_over_knees": -0.1214
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 4,
+      "angle": 26.3,
+      "overall": 0.03,
+      "values": {
+        "setup.hand_height": 0.7381,
+        "setup.back": 9.0255,
+        "setup.hips_over_knees": 0.0171,
+        "load.hand_height": 0.3486,
+        "load.back": 14.8135,
+        "load.hips_over_knees": -0.4282,
+        "rise.hand_height": -0.2202,
+        "rise.back": 5.1072,
+        "rise.hips_over_knees": -0.4487,
+        "setPoint.hand_height": -0.0923,
+        "setPoint.hold": 0.0409,
+        "setPoint.back": 4.5743,
+        "setPoint.hips_over_knees": -0.3744,
+        "release.hand_height": 0.4532,
+        "release.back": -1.5704,
+        "release.hips_over_knees": -0.1339
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 5,
+      "angle": 30.4,
+      "overall": 0.02,
+      "values": {
+        "setup.hand_height": 0.7244,
+        "setup.back": 13.2115,
+        "setup.hips_over_knees": -0.1721,
+        "load.hand_height": 0.4159,
+        "load.back": 14.9225,
+        "load.hips_over_knees": -0.4684,
+        "rise.hand_height": -0.1913,
+        "rise.back": 6.4861,
+        "rise.hips_over_knees": -0.3911,
+        "setPoint.hand_height": -0.1006,
+        "setPoint.hold": 0.0379,
+        "setPoint.back": 6.4625,
+        "setPoint.hips_over_knees": -0.3359,
+        "release.hand_height": 0.4938,
+        "release.back": -1.4712,
+        "release.hips_over_knees": -0.1344
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 6,
+      "angle": 35.6,
+      "overall": 0,
+      "values": {
+        "setup.back": 10.3203,
+        "setup.hips_over_knees": -0.5522,
+        "load.hand_height": 0.3498,
+        "load.back": 16.5967,
+        "load.hips_over_knees": -0.5305,
+        "rise.hand_height": -0.0944,
+        "rise.back": 6.9855,
+        "rise.hips_over_knees": -0.4467,
+        "setPoint.hand_height": 0.0192,
+        "setPoint.hold": 0.0397,
+        "setPoint.back": 5.5513,
+        "setPoint.hips_over_knees": -0.3523,
+        "release.hand_height": 0.502,
+        "release.back": 0.3799,
+        "release.hips_over_knees": -0.0818
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 7,
+      "angle": 36.3,
+      "overall": 0.08,
+      "values": {
+        "setup.hand_height": 0.737,
+        "setup.back": 7.7161,
+        "setup.hips_over_knees": -0.4368,
+        "load.hand_height": 0.358,
+        "load.back": 17.098,
+        "load.hips_over_knees": -0.474,
+        "rise.hand_height": -0.0748,
+        "rise.back": 5.7804,
+        "rise.hips_over_knees": -0.3163,
+        "setPoint.hand_height": 0.0411,
+        "setPoint.hold": 0.0374,
+        "setPoint.back": 4.1545,
+        "setPoint.hips_over_knees": -0.2302,
+        "release.hand_height": 0.4752,
+        "release.back": -1.8073,
+        "release.hips_over_knees": -0.0888
+      }
+    },
+    {
+      "player": "buddy-hield",
+      "clip": "clip-1",
+      "shot": 8,
+      "angle": 32.1,
+      "overall": 0,
+      "values": {
+        "setup.hand_height": 0.7926,
+        "setup.back": 12.4387,
+        "setup.hips_over_knees": -0.3357,
+        "load.hand_height": 0.364,
+        "load.back": 17.2495,
+        "load.hips_over_knees": -0.5983,
+        "rise.hand_height": -0.143,
+        "rise.back": 5.1416,
+        "rise.hips_over_knees": -0.4211,
+        "setPoint.hand_height": -0.0407,
+        "setPoint.hold": 0.0343,
+        "setPoint.back": 4.6734,
+        "setPoint.hips_over_knees": -0.3489,
+        "release.hand_height": 0.4844,
+        "release.back": -1.4855,
+        "release.hips_over_knees": -0.1367
+      }
+    },
+    {
+      "player": "damian-lillard",
+      "clip": "clip-1",
+      "shot": 2,
+      "angle": 17.4,
+      "overall": 0.14,
+      "values": {
+        "load.hand_height": 0.1942,
+        "load.ball_close": 0.9233,
+        "load.wrist_hinge": 109.8468,
+        "load.elbow_bend": 134.2918,
+        "load.knee_bend": 81.9577,
+        "load.back": 32.1666,
+        "load.hips_over_knees": -0.802,
+        "rise.hand_height": -0.1288,
+        "rise.wrist_hinge": 133.6566,
+        "rise.elbow_bend": 101.7771,
+        "rise.knee_bend": 148.9682,
+        "rise.back": 14.588,
+        "rise.hips_over_knees": -0.3215,
+        "setPoint.hand_height": 0.0675,
+        "setPoint.wrist_hinge": 139.58,
+        "setPoint.hold": 0.0412,
+        "setPoint.elbow_bend": 99.7855,
+        "setPoint.knee_bend": 157.0265,
+        "setPoint.back": 12.9872,
+        "setPoint.hips_over_knees": -0.2,
+        "release.hand_height": 0.3998,
+        "release.wrist_hinge": 170.7149,
+        "release.elbow_bend": 163.8341,
+        "release.knee_bend": 174.2115,
+        "release.back": 3.7322,
+        "release.hips_over_knees": -0.126
+      }
+    },
+    {
+      "player": "damian-lillard",
+      "clip": "clip-1",
+      "shot": 3,
+      "angle": 24.3,
+      "overall": 0.26,
+      "values": {
+        "setup.hand_height": 0.5729,
+        "setup.ball_close": 0.5686,
+        "setup.wrist_hinge": 132.8372,
+        "setup.elbow_bend": 107.3724,
+        "setup.back": 9.6892,
+        "setup.hips_over_knees": -0.1168,
+        "load.hand_height": 0.0436,
+        "load.ball_close": 0.7951,
+        "load.wrist_hinge": 133.9186,
+        "load.elbow_bend": 138.8057,
+        "load.knee_bend": 118.4925,
+        "load.back": 30.6354,
+        "load.hips_over_knees": -0.6535,
+        "rise.hand_height": -0.0626,
+        "rise.wrist_hinge": 151.1521,
+        "rise.elbow_bend": 73.9445,
+        "rise.knee_bend": 117.0161,
+        "rise.back": 15.434,
+        "rise.hips_over_knees": -0.6368,
+        "setPoint.hand_height": -0.5133,
+        "setPoint.wrist_hinge": 157.8417,
+        "setPoint.hold": 0.1491,
+        "setPoint.elbow_bend": 71.9463,
+        "setPoint.knee_bend": 163.976,
+        "setPoint.back": 14.2133,
+        "setPoint.hips_over_knees": -0.0936,
+        "release.hand_height": 0.3724,
+        "release.wrist_hinge": 171.8948,
+        "release.elbow_bend": 144.4998,
+        "release.back": -0.1337
+      }
+    },
+    {
+      "player": "damian-lillard",
+      "clip": "clip-1",
+      "shot": 4,
+      "angle": 25.6,
+      "overall": 0,
+      "values": {
+        "setup.hand_height": 0.6182,
+        "setup.back": 12.748,
+        "setup.hips_over_knees": -0.2545,
+        "load.hand_height": 0.1061,
+        "load.back": 24.5919,
+        "load.hips_over_knees": -0.6447,
+        "rise.hand_height": -0.068,
+        "rise.back": 17.8148,
+        "rise.hips_over_knees": -0.6853,
+        "setPoint.hand_height": 0.0371,
+        "setPoint.hold": 0.0668,
+        "setPoint.back": 11.9576,
+        "setPoint.hips_over_knees": -0.3323,
+        "release.hand_height": 0.3353,
+        "release.back": 5.2395,
+        "release.hips_over_knees": -0.1033
+      }
+    },
+    {
+      "player": "damian-lillard",
+      "clip": "clip-2",
+      "shot": 1,
+      "angle": 21.9,
+      "overall": 0.22,
+      "values": {
+        "load.hand_height": 0.0968,
+        "load.ball_close": 0.6878,
+        "load.wrist_hinge": 155.7639,
+        "load.elbow_bend": 142.6761,
+        "load.knee_bend": 104.0088,
+        "load.back": 16.9296,
+        "load.hips_over_knees": -0.7518,
+        "rise.hand_height": -0.0411,
+        "rise.wrist_hinge": 122.848,
+        "rise.elbow_bend": 114.2873,
+        "rise.knee_bend": 117.4044,
+        "rise.back": 10.9423,
+        "rise.hips_over_knees": -0.5653,
+        "setPoint.hand_height": 0.0409,
+        "setPoint.wrist_hinge": 144.3565,
+        "setPoint.hold": 0.0841,
+        "setPoint.elbow_bend": 92.22,
+        "setPoint.knee_bend": 143.5746,
+        "setPoint.back": 5.1499,
+        "setPoint.hips_over_knees": -0.2911,
+        "release.hand_height": 0.2236,
+        "release.wrist_hinge": 176.8406,
+        "release.elbow_bend": 150.5287,
+        "release.knee_bend": 167.1315,
+        "release.back": -0.1418,
+        "release.hips_over_knees": -0.0928
+      }
+    },
+    {
+      "player": "damian-lillard",
+      "clip": "clip-2",
+      "shot": 2,
+      "angle": 22.3,
+      "overall": 0.75,
+      "values": {
+        "load.hand_height": 0.0916,
+        "load.ball_close": 0.8965,
+        "load.wrist_hinge": 175.2734,
+        "load.elbow_bend": 139.9922,
+        "load.knee_bend": 124.1376,
+        "load.back": 14.8561,
+        "load.hips_over_knees": -0.6602,
+        "setPoint.hand_height": 0.0109,
+        "setPoint.wrist_hinge": 127.5431,
+        "setPoint.hold": 0.0723,
+        "setPoint.elbow_bend": 118.6324,
+        "setPoint.knee_bend": 142.9501,
+        "setPoint.back": 9.3835,
+        "setPoint.hips_over_knees": -0.3381,
+        "release.hand_height": 0.2548,
+        "release.wrist_hinge": 89.2735,
+        "release.elbow_bend": 145.6128,
+        "release.knee_bend": 169.3394,
+        "release.back": 7.7644,
+        "release.hips_over_knees": -0.1568
+      }
+    },
+    {
+      "player": "damian-lillard",
+      "clip": "clip-2",
+      "shot": 3,
+      "angle": 13.8,
+      "overall": 0.34,
+      "values": {
+        "setup.hand_height": 0.7267,
+        "setup.ball_close": 0.6239,
+        "setup.wrist_hinge": 148.6305,
+        "setup.elbow_bend": 107.1728,
+        "setup.knee_bend": 128.5309,
+        "setup.back": 3.9118,
+        "setup.hips_over_knees": -0.4157,
+        "load.hand_height": 0.0916,
+        "load.ball_close": 0.8403,
+        "load.wrist_hinge": 175.4969,
+        "load.elbow_bend": 140.6478,
+        "load.knee_bend": 125.9837,
+        "load.back": 14.2082,
+        "load.hips_over_knees": -0.6316,
+        "rise.hand_height": -1.137,
+        "rise.wrist_hinge": 175.4969,
+        "rise.elbow_bend": 140.6478,
+        "rise.knee_bend": 125.9837,
+        "rise.back": 14.2082,
+        "rise.hips_over_knees": -0.6316,
+        "setPoint.hold": 1.201,
+        "setPoint.knee_bend": 150.5017,
+        "setPoint.back": -0.185,
+        "setPoint.hips_over_knees": -0.1896,
+        "release.knee_bend": 150.5017,
+        "release.back": -0.185,
+        "release.hips_over_knees": -0.1896
+      }
+    },
+    {
+      "player": "duncan-robinson",
+      "clip": "clip-1",
+      "shot": 1,
+      "angle": 11.9,
+      "overall": 0.06,
+      "values": {
+        "setup.hand_height": 0.2843,
+        "setup.ball_close": 0.4871,
+        "setup.wrist_hinge": 148.54,
+        "setup.elbow_bend": 82.6856,
+        "setup.knee_bend": 131.2217,
+        "setup.back": 11.0001,
+        "setup.hips_over_knees": -0.2951,
+        "load.hand_height": 0.2207,
+        "load.ball_close": 0.6591,
+        "load.wrist_hinge": 151.0908,
+        "load.elbow_bend": 108.0113,
+        "load.knee_bend": 81.7428,
+        "load.back": 14.3817,
+        "load.hips_over_knees": -0.9449,
+        "rise.hand_height": 0.131,
+        "rise.wrist_hinge": 143.5455,
+        "rise.elbow_bend": 74.7136,
+        "rise.knee_bend": 110.6076,
+        "rise.back": 7.5609,
+        "rise.hips_over_knees": -0.6238,
+        "setPoint.hand_height": 0.2123,
+        "setPoint.wrist_hinge": 160.3782,
+        "setPoint.hold": 0.1248,
+        "setPoint.elbow_bend": 75.6595,
+        "setPoint.knee_bend": 151.67,
+        "setPoint.back": 3.0058,
+        "setPoint.hips_over_knees": -0.242,
+        "release.hand_height": 0.5332,
+        "release.wrist_hinge": 160.7394,
+        "release.elbow_bend": 160.3355,
+        "release.knee_bend": 157.5646,
+        "release.back": 4.6784,
+        "release.hips_over_knees": -0.2237
+      }
+    },
+    {
+      "player": "duncan-robinson",
+      "clip": "clip-1",
+      "shot": 2,
+      "angle": 23.3,
+      "overall": 0.05,
+      "values": {
+        "setup.hand_height": 0.4795,
+        "setup.ball_close": 0.7479,
+        "setup.wrist_hinge": 147.1591,
+        "setup.elbow_bend": 73.8283,
+        "setup.knee_bend": 105.5497,
+        "setup.back": 15.1977,
+        "setup.hips_over_knees": -0.539,
+        "load.hand_height": 0.1844,
+        "load.ball_close": 0.6506,
+        "load.wrist_hinge": 152.173,
+        "load.elbow_bend": 102.5123,
+        "load.knee_bend": 91.0944,
+        "load.back": 20.4013,
+        "load.hips_over_knees": -0.7401,
+        "rise.hand_height": -0.0296,
+        "rise.wrist_hinge": 150.061,
+        "rise.elbow_bend": 78.1059,
+        "rise.knee_bend": 105.931,
+        "rise.back": 10.4914,
+        "rise.hips_over_knees": -0.6399,
+        "setPoint.hand_height": 0.207,
+        "setPoint.wrist_hinge": 164.5601,
+        "setPoint.hold": 0.1633,
+        "setPoint.elbow_bend": 67.967,
+        "setPoint.knee_bend": 155.6672,
+        "setPoint.back": 4.5699,
+        "setPoint.hips_over_knees": -0.1718,
+        "release.hand_height": 0.5111,
+        "release.wrist_hinge": 162.9135,
+        "release.elbow_bend": 159.1415,
+        "release.knee_bend": 156.4567,
+        "release.back": 5.0106,
+        "release.hips_over_knees": -0.1969
+      }
+    },
+    {
+      "player": "duncan-robinson",
+      "clip": "clip-1",
+      "shot": 3,
+      "angle": 4.8,
+      "overall": 0.16,
+      "values": {
+        "setup.hand_height": 0.3825,
+        "setup.ball_close": 0.2077,
+        "setup.wrist_hinge": 152.6878,
+        "setup.elbow_bend": 62.2506,
+        "setup.knee_bend": 129.2734,
+        "setup.back": 11.6256,
+        "setup.hips_over_knees": -0.6487,
+        "load.hand_height": 0.2139,
+        "load.ball_close": 0.5594,
+        "load.wrist_hinge": 158.2935,
+        "load.elbow_bend": 94.6859,
+        "load.knee_bend": 99.7585,
+        "load.back": 14.3572,
+        "load.hips_over_knees": -0.8217,
+        "rise.hand_height": 0.1519,
+        "rise.wrist_hinge": 136.5635,
+        "rise.elbow_bend": 82.9526,
+        "rise.knee_bend": 108.2625,
+        "rise.back": 3.2752,
+        "rise.hips_over_knees": -0.6521,
+        "setPoint.hand_height": 0.2578,
+        "setPoint.wrist_hinge": 155.2022,
+        "setPoint.hold": 0.1003,
+        "setPoint.elbow_bend": 85.0956,
+        "setPoint.knee_bend": 149.6995,
+        "setPoint.back": 1.6685,
+        "setPoint.hips_over_knees": -0.3081,
+        "release.hand_height": 0.5514,
+        "release.wrist_hinge": 179.3514,
+        "release.elbow_bend": 168.3162,
+        "release.knee_bend": 158.3526,
+        "release.back": 5.0209,
+        "release.hips_over_knees": -0.2302
+      }
+    },
+    {
+      "player": "jj-redick",
+      "clip": "clip-1",
+      "shot": 1,
+      "angle": 20.7,
+      "overall": 0.59,
+      "values": {
+        "setup.hand_height": -0.0068,
+        "setup.ball_close": 0.305,
+        "setup.wrist_hinge": 160.5782,
+        "setup.elbow_bend": 175.124,
+        "setup.knee_bend": 170.4251,
+        "setup.back": 16.4206,
+        "setup.hips_over_knees": 0.2758,
+        "load.hand_height": 0.1983,
+        "load.ball_close": 0.6582,
+        "load.wrist_hinge": 174.5405,
+        "load.elbow_bend": 167.0908,
+        "load.knee_bend": 128.3304,
+        "load.back": 34.302,
+        "load.hips_over_knees": -0.5169,
+        "rise.knee_bend": 127.3754,
+        "rise.back": 19.0142,
+        "rise.hips_over_knees": -0.2852,
+        "setPoint.hold": 0.0256,
+        "setPoint.knee_bend": 134.258,
+        "setPoint.back": 17.2621,
+        "setPoint.hips_over_knees": -0.2068,
+        "release.hand_height": 0.3391,
+        "release.wrist_hinge": 172.5871,
+        "release.elbow_bend": 104.5433,
+        "release.knee_bend": 159.7732,
+        "release.back": 9.3163,
+        "release.hips_over_knees": 0.0546
+      }
+    },
+    {
+      "player": "jj-redick",
+      "clip": "clip-1",
+      "shot": 2,
+      "angle": 21.8,
+      "overall": 0.52,
+      "values": {
+        "setup.knee_bend": 161.3007,
+        "setup.back": 21.7467,
+        "setup.hips_over_knees": -0.1566,
+        "load.hand_height": 0.2652,
+        "load.ball_close": 0.8662,
+        "load.wrist_hinge": 178.7363,
+        "load.elbow_bend": 143.9757,
+        "load.knee_bend": 114.8326,
+        "load.back": 29.174,
+        "load.hips_over_knees": -0.5205,
+        "rise.hand_height": 0.094,
+        "rise.wrist_hinge": 146.8579,
+        "rise.elbow_bend": 68.8588,
+        "rise.knee_bend": 127.9414,
+        "rise.back": 18.3944,
+        "rise.hips_over_knees": -0.317,
+        "setPoint.hand_height": 0.1375,
+        "setPoint.wrist_hinge": 173.5969,
+        "setPoint.hold": 0.0708,
+        "setPoint.elbow_bend": 87.0243,
+        "setPoint.knee_bend": 166.6566,
+        "setPoint.back": 13.2167,
+        "setPoint.hips_over_knees": 0.0878,
+        "release.hand_height": 0.1858,
+        "release.wrist_hinge": 148.0391,
+        "release.elbow_bend": 132.7804,
+        "release.knee_bend": 161.2075,
+        "release.back": 8.3069,
+        "release.hips_over_knees": 0.0383
+      }
+    },
+    {
+      "player": "jj-redick",
+      "clip": "clip-1",
+      "shot": 3,
+      "angle": 18.4,
+      "overall": 1.6,
+      "values": {
+        "setup.hand_height": 0.275,
+        "setup.ball_close": 0.6209,
+        "setup.wrist_hinge": 167.9081,
+        "setup.elbow_bend": 160.5292,
+        "setup.knee_bend": 169.9817,
+        "setup.back": -1.9153,
+        "setup.hips_over_knees": -0.1717,
+        "load.hand_height": 0.275,
+        "load.ball_close": 0.6209,
+        "load.wrist_hinge": 167.9081,
+        "load.elbow_bend": 160.5292,
+        "load.knee_bend": 169.9817,
+        "load.back": -1.9153,
+        "load.hips_over_knees": -0.1717,
+        "rise.hand_height": -1.0677,
+        "rise.wrist_hinge": 167.9081,
+        "rise.elbow_bend": 160.5292,
+        "rise.knee_bend": 169.9817,
+        "rise.back": -1.9153,
+        "rise.hips_over_knees": -0.1717,
+        "setPoint.hand_height": -1.0677,
+        "setPoint.wrist_hinge": 167.9081,
+        "setPoint.hold": 0,
+        "setPoint.elbow_bend": 160.5292,
+        "setPoint.knee_bend": 169.9817,
+        "setPoint.back": -1.9153,
+        "setPoint.hips_over_knees": -0.1717
+      }
+    },
+    {
+      "player": "jj-redick",
+      "clip": "clip-1",
+      "shot": 4,
+      "angle": 27.7,
+      "overall": null,
+      "values": {
+        "setPoint.hold": 0
+      }
+    },
+    {
+      "player": "kevin-durant",
+      "clip": "clip-1",
+      "shot": 1,
+      "angle": 7.8,
+      "overall": 0.13,
+      "values": {
+        "setup.hand_height": 0.7753,
+        "setup.ball_close": 0.9239,
+        "setup.knee_bend": 149.2751,
+        "setup.back": 19.5073,
+        "setup.hips_over_knees": -0.1155,
+        "load.knee_bend": 122.3471,
+        "load.back": 29.6666,
+        "load.hips_over_knees": -0.4655,
+        "rise.hand_height": 0.159,
+        "rise.knee_bend": 153.8256,
+        "rise.back": -0.5297,
+        "rise.hips_over_knees": -0.0188,
+        "setPoint.hand_height": 0.159,
+        "setPoint.hold": 0,
+        "setPoint.knee_bend": 153.8256,
+        "setPoint.back": -0.5297,
+        "setPoint.hips_over_knees": -0.0188,
+        "release.hand_height": 0.417,
+        "release.knee_bend": 160.6981,
+        "release.back": -3.084,
+        "release.hips_over_knees": -0.0122
+      }
+    },
+    {
+      "player": "kevin-durant",
+      "clip": "clip-1",
+      "shot": 2,
+      "angle": 5.8,
+      "overall": 0.04,
+      "values": {
+        "load.knee_bend": 134.7244,
+        "load.back": 28.0554,
+        "load.hips_over_knees": -0.4905,
+        "rise.knee_bend": 142.7099,
+        "rise.back": -0.8051,
+        "rise.hips_over_knees": -0.2338,
+        "setPoint.hold": 0,
+        "setPoint.knee_bend": 142.7099,
+        "setPoint.back": -0.8051,
+        "setPoint.hips_over_knees": -0.2338,
+        "release.knee_bend": 165.1749,
+        "release.back": -1.8741,
+        "release.hips_over_knees": -0.0806
+      }
+    },
+    {
+      "player": "kevin-durant",
+      "clip": "clip-1",
+      "shot": 3,
+      "angle": 9.4,
+      "overall": 0.23,
+      "values": {
+        "load.hand_height": 0.0394,
+        "load.ball_close": 0.7777,
+        "load.wrist_hinge": 154.3954,
+        "load.elbow_bend": 107.4252,
+        "load.knee_bend": 137.2366,
+        "load.back": 35.7424,
+        "load.hips_over_knees": -0.3072,
+        "rise.knee_bend": 106.4902,
+        "rise.back": 10.3279,
+        "rise.hips_over_knees": -0.5097,
+        "setPoint.hold": 0.1644,
+        "setPoint.knee_bend": 146.3707,
+        "setPoint.back": -0.0704,
+        "setPoint.hips_over_knees": -0.1321,
+        "release.knee_bend": 152.8905,
+        "release.back": -1.3687,
+        "release.hips_over_knees": -0.1155
+      }
+    },
+    {
+      "player": "kevin-durant",
+      "clip": "clip-1",
+      "shot": 4,
+      "angle": 33.1,
+      "overall": 0.75,
+      "values": {
+        "setup.hand_height": 0.4977,
+        "setup.back": 21.0891,
+        "setup.hips_over_knees": -0.417,
+        "load.hand_height": -0.0508,
+        "load.back": 36.9605,
+        "load.hips_over_knees": -0.5288,
+        "rise.hand_height": 0.154,
+        "rise.back": 1.156,
+        "rise.hips_over_knees": -0.4187,
+        "setPoint.hand_height": 0.1158,
+        "setPoint.hold": 0.0669,
+        "setPoint.back": -2.8101,
+        "setPoint.hips_over_knees": -0.1483,
+        "release.hand_height": 0.6065,
+        "release.back": -4.3884,
+        "release.hips_over_knees": 0.0273
+      }
+    },
+    {
+      "player": "klay-thompson",
+      "clip": "clip-1",
+      "shot": 1,
+      "angle": 30.4,
+      "overall": 0.31,
+      "values": {
+        "setup.hand_height": 1.1909,
+        "setup.back": 16.3873,
+        "setup.hips_over_knees": -0.1817,
+        "load.hand_height": 0.3363,
+        "load.back": 13.5551,
+        "load.hips_over_knees": -0.3036,
+        "rise.hand_height": 0.1529,
+        "rise.back": 3.4176,
+        "rise.hips_over_knees": -0.3499,
+        "setPoint.hand_height": 0.1985,
+        "setPoint.hold": 0.0405,
+        "setPoint.back": 1.663,
+        "setPoint.hips_over_knees": -0.1459,
+        "release.hand_height": 0.34,
+        "release.back": -1.6514,
+        "release.hips_over_knees": -0.0194
+      }
+    },
+    {
+      "player": "klay-thompson",
+      "clip": "clip-1",
+      "shot": 2,
+      "angle": 23.6,
+      "overall": 0.17,
+      "values": {
+        "setup.hand_height": 0.9299,
+        "setup.ball_close": 1.1101,
+        "setup.wrist_hinge": 168.9547,
+        "setup.elbow_bend": 101.7357,
+        "setup.knee_bend": 172.8155,
+        "setup.back": 12.8669,
+        "setup.hips_over_knees": -0.062,
+        "load.hand_height": 0.064,
+        "load.ball_close": 0.8685,
+        "load.wrist_hinge": 163.4219,
+        "load.elbow_bend": 117.6676,
+        "load.knee_bend": 155.8491,
+        "load.back": 18.3229,
+        "load.hips_over_knees": -0.3231,
+        "rise.hand_height": 0.1919,
+        "rise.wrist_hinge": 141.1209,
+        "rise.elbow_bend": 85.0995,
+        "rise.knee_bend": 138.8101,
+        "rise.back": 3.8426,
+        "rise.hips_over_knees": -0.3433,
+        "setPoint.hand_height": 0.2509,
+        "setPoint.wrist_hinge": 178.4548,
+        "setPoint.hold": 0.0767,
+        "setPoint.elbow_bend": 74.6733,
+        "setPoint.knee_bend": 155.5088,
+        "setPoint.back": 4.3178,
+        "setPoint.hips_over_knees": -0.2122,
+        "release.hand_height": 0.487,
+        "release.wrist_hinge": 152.7925,
+        "release.elbow_bend": 148.5357,
+        "release.knee_bend": 159.7344,
+        "release.back": 0.8125,
+        "release.hips_over_knees": -0.1985
+      }
+    },
+    {
+      "player": "klay-thompson",
+      "clip": "clip-1",
+      "shot": 3,
+      "angle": 13.5,
+      "overall": 0.25,
+      "values": {
+        "setup.hand_height": 0.4561,
+        "setup.ball_close": 1.1362,
+        "setup.wrist_hinge": 153.7768,
+        "setup.elbow_bend": 107.363,
+        "setup.knee_bend": 152.5123,
+        "setup.back": 23.7252,
+        "setup.hips_over_knees": 0.0015,
+        "load.hand_height": 0.063,
+        "load.ball_close": 0.8213,
+        "load.wrist_hinge": 173.0697,
+        "load.elbow_bend": 120.3197,
+        "load.knee_bend": 161.5868,
+        "load.back": 26.1572,
+        "load.hips_over_knees": -0.274,
+        "rise.hand_height": 0.0167,
+        "rise.wrist_hinge": 162.7088,
+        "rise.elbow_bend": 87.6619,
+        "rise.knee_bend": 142.9277,
+        "rise.back": 7.5322,
+        "rise.hips_over_knees": -0.2802,
+        "setPoint.hand_height": -0.0981,
+        "setPoint.wrist_hinge": 133.3292,
+        "setPoint.hold": 0.0898,
+        "setPoint.elbow_bend": 80.1241,
+        "setPoint.knee_bend": 157.4103,
+        "setPoint.back": 6.2807,
+        "setPoint.hips_over_knees": -0.2053,
+        "release.hand_height": 0.2514,
+        "release.wrist_hinge": 172.0844,
+        "release.elbow_bend": 101.5125,
+        "release.knee_bend": 169.59,
+        "release.back": 4.1939,
+        "release.hips_over_knees": -0.0642
+      }
+    },
+    {
+      "player": "klay-thompson",
+      "clip": "clip-1",
+      "shot": 4,
+      "angle": 5.5,
+      "overall": 0.24,
+      "values": {
+        "setup.hand_height": 0.9006,
+        "setup.ball_close": 1.1161,
+        "setup.wrist_hinge": 164.1083,
+        "setup.elbow_bend": 110.748,
+        "setup.knee_bend": 167.9556,
+        "setup.back": 12.2177,
+        "setup.hips_over_knees": -0.1226,
+        "load.hand_height": 0.1747,
+        "load.ball_close": 0.6807,
+        "load.wrist_hinge": 171.9752,
+        "load.elbow_bend": 103.6582,
+        "load.knee_bend": 156.9968,
+        "load.back": 13.8924,
+        "load.hips_over_knees": -0.2531,
+        "rise.hand_height": 0.0948,
+        "rise.wrist_hinge": 142.4248,
+        "rise.elbow_bend": 86.0387,
+        "rise.knee_bend": 159.6228,
+        "rise.back": 6.8517,
+        "rise.hips_over_knees": -0.2639,
+        "setPoint.hold": 0.0845,
+        "setPoint.knee_bend": 169.8585,
+        "setPoint.back": 3.491,
+        "setPoint.hips_over_knees": -0.1193,
+        "release.hand_height": 0.592,
+        "release.wrist_hinge": 170.742,
+        "release.elbow_bend": 158.4972,
+        "release.knee_bend": 172.4445,
+        "release.back": 2.6167,
+        "release.hips_over_knees": -0.1726
+      }
+    },
+    {
+      "player": "klay-thompson",
+      "clip": "clip-1",
+      "shot": 5,
+      "angle": 6.8,
+      "overall": 0.24,
+      "values": {
+        "setup.hand_height": 0.6468,
+        "setup.ball_close": 1.0923,
+        "setup.wrist_hinge": 148.5613,
+        "setup.elbow_bend": 134.57,
+        "setup.knee_bend": 156.4027,
+        "setup.back": 12.7766,
+        "setup.hips_over_knees": 0.0028,
+        "load.hand_height": 0.1013,
+        "load.ball_close": 0.456,
+        "load.wrist_hinge": 175.2872,
+        "load.elbow_bend": 115.4124,
+        "load.knee_bend": 155.2455,
+        "load.back": 12.8342,
+        "load.hips_over_knees": -0.2639,
+        "rise.hand_height": 0.0098,
+        "rise.wrist_hinge": 134.9285,
+        "rise.elbow_bend": 102.7497,
+        "rise.knee_bend": 135.1442,
+        "rise.back": 5.9474,
+        "rise.hips_over_knees": -0.3521,
+        "setPoint.hold": 0.1047,
+        "setPoint.knee_bend": 158.0298,
+        "setPoint.back": 2.1176,
+        "setPoint.hips_over_knees": -0.1226,
+        "release.hand_height": 0.4514,
+        "release.wrist_hinge": 134.5759,
+        "release.elbow_bend": 140.924,
+        "release.knee_bend": 174.087,
+        "release.back": -0.4036,
+        "release.hips_over_knees": -0.0711
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:16:33.317Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 25,
+      "endFrame": 51,
+      "keyframes": {
+        "setup": 22.0,
+        "load": 30.0,
+        "setPoint": 39.0,
+        "release": 43.0
+      },
+      "camera": {
+        "autoAngle": 30.4,
+        "autoDetail": {
+          "shoulders": 26.5,
+          "hips": 34.3,
+          "frames": [
+            25,
+            39
+          ]
+        },
+        "angle": 30.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes labelled by hand (app Release 6 frames late)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 147,
+      "endFrame": 174,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 23.6,
+        "autoDetail": {
+          "shoulders": 23.3,
+          "hips": 23.9,
+          "frames": [
+            144,
+            163
+          ]
+        },
+        "angle": 23.6,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 279,
+      "endFrame": 302,
+      "keyframes": {
+        "setup": 273.0,
+        "load": 280.0,
+        "setPoint": 287.0,
+        "release": 290.0
+      },
+      "camera": {
+        "autoAngle": 13.5,
+        "autoDetail": {
+          "shoulders": 14.1,
+          "hips": 13,
+          "frames": [
+            270,
+            289
+          ]
+        },
+        "angle": 13.5,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes labelled by hand (app Load at the set point)"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 395,
+      "endFrame": 415,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 5.5,
+        "autoDetail": {
+          "shoulders": 5.1,
+          "hips": 5.9,
+          "frames": [
+            387,
+            404
+          ]
+        },
+        "angle": 5.5,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setPoint.hand_height": "shooting arm drawn through the head at set point",
+        "setPoint.wrist_hinge": "shooting arm drawn through the head at set point",
+        "setPoint.elbow_bend": "shooting arm drawn through the head at set point"
+      },
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 493,
+      "endFrame": 512,
+      "keyframes": {
+        "setup": 486.0,
+        "load": 493.0,
+        "setPoint": 502.0,
+        "release": 506.0
+      },
+      "camera": {
+        "autoAngle": 6.8,
+        "autoDetail": {
+          "shoulders": 5.5,
+          "hips": 8,
+          "frames": [
+            489,
+            503
+          ]
+        },
+        "angle": 6.8,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setPoint.hand_height": "elbow reads 33-46 deg at set point (arm landmarks off)",
+        "setPoint.wrist_hinge": "elbow reads 33-46 deg at set point (arm landmarks off)",
+        "setPoint.elbow_bend": "elbow reads 33-46 deg at set point (arm landmarks off)"
+      },
+      "notes": "found by the app detector; keyframes labelled by hand (app Load at the set point)"
+    }
+  ]
+}

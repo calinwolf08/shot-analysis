@@ -1,0 +1,218 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:10:20.846Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 17,
+      "endFrame": 45,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 20.5,
+        "autoDetail": {
+          "shoulders": 18.4,
+          "hips": 22.5,
+          "frames": [
+            7,
+            32
+          ]
+        },
+        "angle": 20.5,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "ball still in the air at Setup (catch)",
+        "setup.ball_close": "ball still in the air at Setup (catch)",
+        "setup.elbow_bend": "arms reaching for the catch at Setup",
+        "setup.wrist_hinge": "arms reaching for the catch at Setup"
+      },
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 168,
+      "endFrame": 196,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 31.5,
+        "autoDetail": {
+          "shoulders": 31.3,
+          "hips": 31.7,
+          "frames": [
+            161,
+            183
+          ]
+        },
+        "angle": 31.5,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 347,
+      "endFrame": 378,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 32,
+        "autoDetail": {
+          "shoulders": 32.8,
+          "hips": 31.1,
+          "frames": [
+            343,
+            367
+          ]
+        },
+        "angle": 32,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 473,
+      "endFrame": 504,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 26.3,
+        "autoDetail": {
+          "shoulders": 23.3,
+          "hips": 29.2,
+          "frames": [
+            466,
+            490
+          ]
+        },
+        "angle": 26.3,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 635,
+      "endFrame": 664,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 30.4,
+        "autoDetail": {
+          "shoulders": 29.8,
+          "hips": 31,
+          "frames": [
+            631,
+            650
+          ]
+        },
+        "angle": 30.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 6,
+      "startFrame": 824,
+      "endFrame": 854,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 35.6,
+        "autoDetail": {
+          "shoulders": 37.7,
+          "hips": 33.4,
+          "frames": [
+            817,
+            843
+          ]
+        },
+        "angle": 35.6,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "ball still in the air at Setup (catch)",
+        "setup.ball_close": "ball still in the air at Setup (catch)",
+        "setup.elbow_bend": "arms reaching for the catch at Setup",
+        "setup.wrist_hinge": "arms reaching for the catch at Setup"
+      },
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 7,
+      "startFrame": 1036,
+      "endFrame": 1056,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 36.3,
+        "autoDetail": {
+          "shoulders": 39.1,
+          "hips": 33.4,
+          "frames": [
+            1022,
+            1045
+          ]
+        },
+        "angle": 36.3,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 8,
+      "startFrame": 1184,
+      "endFrame": 1203,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 32.1,
+        "autoDetail": {
+          "shoulders": 34.2,
+          "hips": 30,
+          "frames": [
+            1170,
+            1192
+          ]
+        },
+        "angle": 32.1,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    }
+  ]
+}

@@ -150,10 +150,10 @@ Checked on a real user clip: detection picks frames 141 / 155 / 163 / 166 /
 
 ### Phase 2: app scoring and data — done
 
-- Targets: the Curry-built `live-targets-keyframes.json` is the placeholder
-  until the pro videos are in (no pro target building yet). Hand override:
-  hold at set point 0–2 frames (0–0.067 s at 30 fps). "Score against [pro]"
-  is hidden (`PRO_TARGETS_READY = false`) and the insights "Closest pros"
+- Targets: `live-targets-keyframes.json` is now built from the pro library
+  (`npm run targets:build:pros:keyframes`, see "Pro targets" below); the
+  Curry-built file and its hand hold override were the placeholder until then.
+  "Score against [pro]" is hidden (`PRO_TARGETS_READY = false`) and the insights "Closest pros"
   section is gone; pro work comes back when pro targets exist for the
   keyframe checks.
 - `scoring/keyframes` (app): `scoreShotKeyframes(checks, targets, enabled)`
@@ -231,9 +231,38 @@ Kept: `static/reference/live-targets-v3.json` (written and read by the
 library's pro tooling, `targets:build:pros` / pro review), and
 `docs/metrics-by-phase.md` (marked superseded).
 
+## Pro targets
+
+`npm run targets:build:pros:keyframes` (`src/testing/build-pro-keyframe-targets.ts`,
+pure logic in `src/pro-reference/keyframe-build.ts`) builds the app's targets
+from the reviewed pro clips in `reference-data/players`:
+
+1. Poses: `scripts/extract-pro-poses.ts` runs the app's MediaPipe settings
+   (full model, VIDEO mode, one person, 30 fps) in headless Chromium.
+2. Attempts: `scripts/detect-pro-attempts.ts` runs the app's shot detector;
+   shots it misses are added by hand (`--add`). Each attempt was then reviewed
+   on contact sheets: approved / excluded, keyframes corrected where detection
+   was wrong, checks flagged where the pose is off (hidden arm, track on
+   another person, out of frame). Decisions live in each clip's `labels.json`.
+3. Targets: per check, each pro's values (cos²-angle weighted) → pooled with
+   every pro weighted equally; band = 20th–80th percentile, ideal = median,
+   `rampSd` = pooled robust spread. Checks where pros differ far more than any
+   one varies (ratio > 2) are style: shown, not scored. Needs ≥ 3 shots from
+   ≥ 2 pros to be scored.
+4. Camera-angle limits per check come from a within-pro slope study (in the
+   report); the limits are in `reference-data/keyframe-targets-config.json`.
+
+Outputs: the targets file, `reference-data/pro-keyframe-profiles.json` (each
+pro's values and scores) and `reference-data/pro-keyframe-report.md`
+(statistics, per-pro scores, leave-one-pro-out scores, what review changed).
+
 ## Open risks
 
-- Targets come from 7 Curry shots: bands may be tight. Review real shots
-  against them before tuning (overrides in the targets file survive rebuilds).
-- Setup and Rise keyframes have no hand labels; they're detected only.
-- Curry shoots in one motion, so the hold band will sit near zero.
+- 7 pros, 34 shots: some checks (Setup and Set point arm checks) rest on 2
+  pros; most clips are 20–40° off side-on, so arm checks have few usable shots.
+- The app's keyframe detection put at least one keyframe in the wrong place on
+  about a third of the pro shots (Load at the set point, Release before Set
+  point, Setup in the catch); pros were measured at the reviewed keyframes, a
+  user's shot is measured at detected ones.
+- Knee bend reads more bent the further the camera is from side-on (about
+  7–10° per 10°), so knee checks only use shots within 25°.

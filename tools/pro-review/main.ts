@@ -35,15 +35,8 @@ import {
 } from "../../src/pro-reference/calibration";
 import { openCalibration } from "./calibrate";
 import type { LiveTargetsV3 } from "../../src/metrics/v3";
-import {
-  drawGeometry,
-  geometryFor,
-  geometryFamily,
-} from "../../app/src/lib/features/reference/metric-geometry";
-import {
-  drawTargetZone,
-  targetZone,
-} from "../../app/src/lib/features/reference/target-zone";
+import { drawGeometry, geometryFor, geometryFamily } from "./metric-geometry";
+import { drawTargetZone, targetZone } from "./target-zone";
 import { createPoseDetector } from "../../src/pose/factory";
 import { createVideoElementProvider } from "../../src/providers/video-element";
 
@@ -1108,19 +1101,14 @@ document.addEventListener("keydown", (e) => {
 // ---- boot ------------------------------------------------------------------------
 
 async function boot(): Promise<void> {
-  const [targets, wording] = await Promise.all([
-    api<LiveTargetsV3>("/app-static/reference/live-targets-v3.json"),
-    api<Wording>("/app-static/config/feedback-wording.json").catch(() => null),
-  ]);
-  S.targets = targets;
+  // The app's v3 wording file was removed with the v3 scoring; the page
+  // uses its built-in "{phrase} by {n}" wording.
+  S.targets = await api<LiveTargetsV3>(
+    "/app-static/reference/live-targets-v3.json",
+  );
   S.trends = await api<typeof S.trends>("/api/pros/angle-trends").catch(
     () => ({}),
   );
-  if (wording?.metrics)
-    S.wording = {
-      format: wording.format ?? S.wording.format,
-      metrics: wording.metrics,
-    };
   await loadLibrary();
   draw();
 }

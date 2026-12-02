@@ -1,0 +1,119 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:11:40.118Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 25,
+      "endFrame": 50,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 26.6,
+        "autoDetail": {
+          "shoulders": 27.4,
+          "hips": 25.8,
+          "frames": [
+            11,
+            41
+          ]
+        },
+        "angle": 26.6,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "motion blur at the load; pose off the body",
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 140,
+      "endFrame": 159,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 17.4,
+        "autoDetail": {
+          "shoulders": 24.1,
+          "hips": 10.6,
+          "frames": [
+            131,
+            152
+          ]
+        },
+        "angle": 17.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": true
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setup.hand_height": "legs out of frame, camera zooming",
+        "setup.ball_close": "legs out of frame, camera zooming",
+        "setup.wrist_hinge": "legs out of frame, camera zooming",
+        "setup.elbow_bend": "legs out of frame, camera zooming",
+        "setup.knee_bend": "legs out of frame, camera zooming",
+        "setup.back": "legs out of frame, camera zooming",
+        "setup.hips_over_knees": "legs out of frame, camera zooming"
+      },
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 301,
+      "endFrame": 329,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 24.3,
+        "autoDetail": {
+          "shoulders": 28.7,
+          "hips": 19.8,
+          "frames": [
+            300,
+            322
+          ]
+        },
+        "angle": 24.3,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": true
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "release.knee_bend": "feet out of frame",
+        "release.hips_over_knees": "feet out of frame"
+      },
+      "notes": "found by the app detector"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 475,
+      "endFrame": 505,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 25.6,
+        "autoDetail": {
+          "shoulders": 31,
+          "hips": 20.2,
+          "frames": [
+            474,
+            493
+          ]
+        },
+        "angle": 25.6,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": true
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector"
+    }
+  ]
+}

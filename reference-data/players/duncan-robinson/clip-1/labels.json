@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-02T23:16:33.276Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 16,
+      "endFrame": 40,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 11.9,
+        "autoDetail": {
+          "shoulders": 10.5,
+          "hips": 13.4,
+          "frames": [
+            17,
+            34
+          ]
+        },
+        "angle": 11.9,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; handheld camera pans and zooms; in-frame angles unaffected"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 186,
+      "endFrame": 210,
+      "keyframes": {
+        "setup": 182.0
+      },
+      "camera": {
+        "autoAngle": 23.3,
+        "autoDetail": {
+          "shoulders": 22.1,
+          "hips": 24.6,
+          "frames": [
+            175,
+            203
+          ]
+        },
+        "angle": 23.3,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; Setup moved past the catch hop (app put it mid-hop)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 293,
+      "endFrame": 318,
+      "keyframes": {
+        "setup": 293.0
+      },
+      "camera": {
+        "autoAngle": 4.8,
+        "autoDetail": {
+          "shoulders": 3.3,
+          "hips": 6.3,
+          "frames": [
+            287,
+            313
+          ]
+        },
+        "angle": 4.8,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; Setup moved past the catch on the move (app put it mid-stride)"
+    }
+  ]
+}
