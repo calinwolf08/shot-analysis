@@ -43,8 +43,8 @@ const measure = (frames: F[], aspect = P.width / P.height) =>
 const shots: ShotKeyframes[] = L.shots.map((s) => measure(windowOf(s)));
 
 describe("keyframe catalog", () => {
-  it("has the agreed 33 checks, every one with a name, help and both phrases", () => {
-    expect(ALL_CHECK_KEYS).toHaveLength(33);
+  it("has the agreed 34 checks, every one with a name, help and both phrases", () => {
+    expect(ALL_CHECK_KEYS).toHaveLength(34);
     for (const c of CHECKS) {
       const d = CHECK_DEFS[c];
       expect(d.name, c).toBeTruthy();
@@ -55,6 +55,7 @@ describe("keyframe catalog", () => {
     }
     expect(CHECK_DEFS.ball_close.keyframes).toEqual(["setup", "load"]);
     expect(CHECK_DEFS.hold.keyframes).toEqual(["setPoint"]);
+    expect(CHECK_DEFS.ball_path.keyframes).toEqual(["rise"]);
   });
 
   it("parses only check ids that exist at that keyframe", () => {
@@ -123,6 +124,12 @@ describe("keyframe detection (Curry reference shots)", () => {
       expect(v("release.elbow_bend")).toBeGreaterThan(145);
       // Hands go from hip height to above the head.
       expect(v("release.hand_height")).toBeGreaterThan(0.3);
+      // Ball path: read on the way up, in front of the body.
+      const bp = s.checks["rise.ball_path"]!;
+      expect(bp.reliable).toBe(true);
+      expect(bp.value).toBeGreaterThan(0);
+      expect(bp.value).toBeLessThan(1.2);
+      expect(bp.frame!).toBeLessThanOrEqual(Math.ceil(s.keyframes.setPoint!));
     }
   });
 
@@ -218,6 +225,17 @@ describe("keyframe targets", () => {
     ).toBe("high");
     expect(scoreCheck(t, { value: NaN, reliable: false }).score).toBeNull();
     expect(scoreCheck(t, undefined).score).toBeNull();
+  });
+
+  it("a coach-set override can set the score step too", () => {
+    const t = {
+      ...targets.checks["rise.ball_path"]!,
+      override: { passMin: 0, passMax: 0.72, scored: true, rampSd: 0.04 },
+    };
+    expect(scoreCheck(t, { value: 0.6, reliable: true }).score).toBe(0);
+    const pulled = scoreCheck(t, { value: 0.84, reliable: true });
+    expect(pulled.direction).toBe("high");
+    expect(pulled.score).toBeCloseTo(3, 6);
   });
 
   it("keeps hand-set overrides across rebuilds", () => {

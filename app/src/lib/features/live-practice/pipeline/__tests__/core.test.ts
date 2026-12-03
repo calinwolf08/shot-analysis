@@ -60,7 +60,7 @@ describe("analyzeAndScore (isomorphic core)", () => {
       "setPoint",
       "release",
     ]);
-    expect(scorecard.checks).toHaveLength(33);
+    expect(scorecard.checks).toHaveLength(34);
     for (const c of scorecard.checks) {
       if (c.score !== null) expect(c.score).toBeGreaterThanOrEqual(0);
     }
@@ -118,7 +118,7 @@ describe("analyzeAndScore (isomorphic core)", () => {
     } as unknown as typeof analysis;
     const refreshed = ensureKeyframes(outdated, stored, "right")!;
     expect(refreshed.recomputed).toBe(true);
-    expect(refreshed.analysis.keyframes!.schemaVersion).toBe(5);
+    expect(refreshed.analysis.keyframes!.schemaVersion).toBe(6);
     // …but without a track it keeps what it has.
     expect(ensureKeyframes(outdated, null, "right")!.recomputed).toBe(false);
     // Already current → untouched; no pose track → can't migrate.

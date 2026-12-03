@@ -297,6 +297,20 @@ export function checkGeometry(
         put(c, "wrist", wr, zone, [hc, wr]);
         break;
       }
+      case "ball_path": {
+        // How far in front of the body the ball may travel on the way up:
+        // a strip in front of the torso line, from the hips to the shoulders.
+        let zone: Zone | null = null;
+        if (hc && sc && torso) {
+          const mid = (hc.x + sc.x) / 2;
+          const a = mid + f * c.passMin * torso;
+          const b = mid + f * c.passMax * torso;
+          const [x0, x1] = pad(Math.min(a, b), Math.max(a, b), wr?.x ?? null);
+          zone = { kind: "band", x: x0, y: sc.y, w: x1 - x0, h: hc.y - sc.y };
+        }
+        put(c, "wrist", wr, zone, [hc, sc]);
+        break;
+      }
       case "wrist_hinge": {
         const zone =
           wr && el && ix

@@ -23,22 +23,35 @@ Follow-through has no checks and no icon; the scrubber still plays through it.
 
 ### Checks
 
-| Check (id)                          | Setup         | Load          | Rise    | Set point            | Release | Unit                              |
-| ----------------------------------- | ------------- | ------------- | ------- | -------------------- | ------- | --------------------------------- |
-| Hand height (`hand_height`)         | vs hip centre | vs hip centre | vs head | vs head              | vs head | torso                             |
-| Ball close to body (`ball_close`)   | ✓             | ✓             |         |                      |         | torso (horizontal, toward facing) |
-| Wrist hinge (`wrist_hinge`)         | ✓             | ✓             | ✓       | ✓                    | ✓       | deg                               |
-| Hold at set point (`hold`)          |               |               |         | ✓ (Rise → Set point) |         | s                                 |
-| Elbow bend (`elbow_bend`)           | ✓             | ✓             | ✓       | ✓                    | ✓       | deg                               |
-| Knee bend (`knee_bend`)             | ✓             | ✓             | ✓       | ✓                    | ✓       | deg                               |
-| Back posture (`back`)               | ✓             | ✓             | ✓       | ✓                    | ✓       | deg, + = leaning forward          |
-| Hips over knees (`hips_over_knees`) | ✓             | ✓             | ✓       | ✓                    | ✓       | thigh, + = hips ahead             |
+| Check (id)                          | Setup         | Load          | Rise          | Set point            | Release | Unit                               |
+| ----------------------------------- | ------------- | ------------- | ------------- | -------------------- | ------- | ---------------------------------- |
+| Hand height (`hand_height`)         | vs hip centre | vs hip centre | vs head       | vs head              | vs head | torso                              |
+| Ball close to body (`ball_close`)   | ✓             | ✓             |               |                      |         | torso (horizontal, toward facing)  |
+| Ball path (`ball_path`)             |               |               | ✓ (see below) |                      |         | torso (in front of the torso line) |
+| Wrist hinge (`wrist_hinge`)         | ✓             | ✓             | ✓             | ✓                    | ✓       | deg                                |
+| Hold at set point (`hold`)          |               |               |               | ✓ (Rise → Set point) |         | s                                  |
+| Elbow bend (`elbow_bend`)           | ✓             | ✓             | ✓             | ✓                    | ✓       | deg                                |
+| Knee bend (`knee_bend`)             | ✓             | ✓             | ✓             | ✓                    | ✓       | deg                                |
+| Back posture (`back`)               | ✓             | ✓             | ✓             | ✓                    | ✓       | deg, + = leaning forward           |
+| Hips over knees (`hips_over_knees`) | ✓             | ✓             | ✓             | ✓                    | ✓       | thigh, + = hips ahead              |
 
-33 checks. Ids are `<keyframe>.<check>` (e.g. `rise.knee_bend`). All positions
+34 checks. Ids are `<keyframe>.<check>` (e.g. `rise.knee_bend`). All positions
 are absolute (no deltas between phases).
 
-Body parts (for grouping and help text): Hands (hand height, ball close, wrist
-hinge, hold), Elbow, Knees, Back, Hips.
+Body parts (for grouping and help text): Hands (hand height, ball close, ball
+path, wrist hinge, hold), Elbow, Knees, Back, Hips.
+
+**Ball path (push vs pull).** How far the wrist is in front of the torso line
+(hip centre → shoulder centre, at the wrist's height) when it first passes
+chest height (halfway from hips to shoulders) between ball low and set point.
+A push keeps the hands close as they climb; a pull takes the ball out in
+front and back in. It is stored on the Rise keyframe, with `frame` = where it
+was read. Its target is **coach-set**, not a pro band: an `override` with its
+own score step (`override.rampSd`), so pushers (Hield, Robinson, Redick:
+0.53–0.68) pass, slight pullers (Lillard 0.73–0.75, Klay 0.84) score just
+outside and pullers (Edwards 0.83, Durant 0.86) further out. It isn't
+corrected for camera angle: the uncorrected value showed no angle effect in
+the pro study (t 0.4), while the 1/cos correction over-corrected (t 2.2).
 
 ### Scoring and colors
 
@@ -51,16 +64,17 @@ hinge, hold), Elbow, Knees, Back, Hips.
 
 One phrase per direction, always "<part> too <direction>", followed by "by N":
 
-| Check              | Below band             | Above band              |
-| ------------------ | ---------------------- | ----------------------- |
-| Hand height        | Hands too low          | Hands too high          |
-| Ball close to body | Ball too close to body | Ball too far from body  |
-| Wrist hinge        | Wrist too bent         | Wrist too flat          |
-| Hold at set point  | Hold too short         | Hold too long           |
-| Elbow bend         | Elbow too bent         | Elbow too straight      |
-| Knee bend          | Knees too bent         | Knees too straight      |
-| Back posture       | Leaning too far back   | Leaning too far forward |
-| Hips over knees    | Hips too far back      | Hips too far forward    |
+| Check              | Below band             | Above band                          |
+| ------------------ | ---------------------- | ----------------------------------- |
+| Hand height        | Hands too low          | Hands too high                      |
+| Ball close to body | Ball too close to body | Ball too far from body              |
+| Ball path          | Ball too close to body | Ball too far out from body (pulled) |
+| Wrist hinge        | Wrist too bent         | Wrist too flat                      |
+| Hold at set point  | Hold too short         | Hold too long                       |
+| Elbow bend         | Elbow too bent         | Elbow too straight                  |
+| Knee bend          | Knees too bent         | Knees too straight                  |
+| Back posture       | Leaning too far back   | Leaning too far forward             |
+| Hips over knees    | Hips too far back      | Hips too far forward                |
 
 - Screen: "Knees too bent by 5" (the phase is shown by the selected icon).
 - Voice: the same words with a phase lead-in, no coaching cue: "At release:

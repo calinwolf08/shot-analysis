@@ -19,6 +19,7 @@ export type Keyframe = (typeof KEYFRAMES)[number];
 export const CHECKS = [
   "hand_height",
   "ball_close",
+  "ball_path",
   "wrist_hinge",
   "hold",
   "elbow_bend",
@@ -78,6 +79,16 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     help: "How far the ball is in front of your hips while you start the shot.",
     low: "Ball too close to body",
     high: "Ball too far from body",
+  },
+  ball_path: {
+    id: "ball_path",
+    name: "Ball path",
+    part: "hands",
+    unit: "torso",
+    keyframes: ["rise"],
+    help: "How far in front of your body the ball is as it passes chest height on the way up. Push up through the ball; don't pull it out and back in.",
+    low: "Ball too close to body",
+    high: "Ball too far out from body (pulled)",
   },
   wrist_hinge: {
     id: "wrist_hinge",

@@ -62,6 +62,7 @@ export const KEYFRAME_ANGLE_LIMITS: Readonly<Record<CheckId, number>> = {
   hips_over_knees: 25,
   hold: 25,
   ball_close: 15,
+  ball_path: 25,
   elbow_bend: 15,
   wrist_hinge: 15,
 };

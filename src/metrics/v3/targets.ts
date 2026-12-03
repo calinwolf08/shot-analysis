@@ -20,6 +20,8 @@ export interface TargetOverride {
   readonly passMin?: number;
   readonly passMax?: number;
   readonly scored?: boolean;
+  /** Spread per score point outside the band (a coach-set target). */
+  readonly rampSd?: number;
 }
 
 export interface TargetV3 {
@@ -95,7 +97,7 @@ export function scoreValue(
     direction = "high";
     magnitude = value - band.passMax;
   }
-  const score = magnitude / t.rampSd;
+  const score = magnitude / (t.override?.rampSd ?? t.rampSd);
   return score < NEGLIGIBLE_SCORE
     ? { score: 0, direction: null, magnitude: 0 }
     : { score, direction, magnitude };

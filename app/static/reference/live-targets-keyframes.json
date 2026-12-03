@@ -10,7 +10,8 @@
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
     "Checks measured as on a user's shot, at reviewer-confirmed keyframes (corrected where the app's detection was wrong), with the camera angle corrected; values flagged in review or beyond the check's camera-angle limit are left out.",
     "style = pros disagree far more than any one varies; unscored.",
-    "Set `override` ({ passMin, passMax, scored }) to hand-tune a check; rebuilds keep it."
+    "Set `override` ({ passMin, passMax, scored }) to hand-tune a check; rebuilds keep it.",
+    "rise.ball_path (push vs pull) is a coach-set target (override), not a pro band: pushers (Hield, Robinson, Redick: 0.53–0.68) pass; slight pullers (Lillard 0.73–0.75, Klay 0.84) and pullers (Edwards 0.83, Durant 0.86) score outside. Not corrected for camera angle (no angle effect in the pro study; the 1/cos correction over-corrects)."
   ],
   "checks": {
     "setup.hand_height": {
@@ -237,6 +238,27 @@
       "players": 5,
       "style": false,
       "styleRatio": 1.6472297589125953
+    },
+    "rise.ball_path": {
+      "keyframe": "rise",
+      "check": "ball_path",
+      "unit": "torso",
+      "scored": true,
+      "ideal": 0.61,
+      "sd": 0.103,
+      "passMin": 0.525,
+      "passMax": 0.858,
+      "rampSd": 0.04,
+      "n": 21,
+      "players": 7,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0,
+        "passMax": 0.72,
+        "scored": true,
+        "rampSd": 0.04
+      }
     },
     "rise.wrist_hinge": {
       "keyframe": "rise",

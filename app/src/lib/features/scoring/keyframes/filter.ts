@@ -72,9 +72,9 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
     id: "set-point",
     name: "Set point",
     description:
-      "Hands, wrist and elbow as the ball arrives at set point, and how long you hold it.",
+      "Hands, wrist and elbow as the ball arrives at set point, the ball's path on the way up, and how long you hold it.",
     checks: pick(
-      ["hand_height", "wrist_hinge", "elbow_bend", "hold"],
+      ["hand_height", "ball_path", "wrist_hinge", "elbow_bend", "hold"],
       ["rise", "setPoint"],
     ),
   },

@@ -59,9 +59,9 @@ import {
  * past a hitch on the way up (a deep re-bend of the elbow), not at it.
  * 5: measured on an even time grid (dropped frames / sampling phase no longer
  * move the keyframes); Rise from the hand's height, Load past one-sample
- * stalls.
+ * stalls. 6: Ball path (push vs pull) at Rise.
  */
-export const KEYFRAME_SCHEMA_VERSION = 5 as const;
+export const KEYFRAME_SCHEMA_VERSION = 6 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -82,6 +82,12 @@ export type KeyframeJoint = (typeof KEYFRAME_JOINTS)[number];
 export type KeyframePoints = Readonly<
   Record<KeyframeJoint, { readonly x: number; readonly y: number } | null>
 >;
+
+/**
+ * Ball path is read where the wrist passes this height on the way up, as a
+ * share of the hip → shoulder height (0.5 = chest).
+ */
+export const BALL_PATH_HEIGHT = 0.5;
 
 /**
  * The ball has "reached" set point once the hand has covered this share of
@@ -278,6 +284,43 @@ export function keyframesFromSignals(
     return A && B && C ? angleAt(A, B, C) : null;
   };
 
+  /**
+   * Ball path (push vs pull): how far the wrist is in front of the torso line
+   * (hip centre → shoulder centre, at the wrist's height) when it first passes
+   * BALL_PATH_HEIGHT between ball low and set point, in torso lengths. A push
+   * keeps the hands close as they climb; a pull takes the ball out in front
+   * and brings it back in. Horizontal offsets in the shooter's own plane barely
+   * change with the camera angle (5–36° in the pro study).
+   */
+  const ballPath = (): { value: number; at: number } | null => {
+    const from = ev.ballLowest ?? ev.ballRiseStart;
+    const to = ev.setPoint;
+    if (from === null || to === null || to <= from) return null;
+    if (seg.torso === null || seg.torso <= 0) return null;
+    let prev: { h: number; d: number; i: number } | null = null;
+    for (let i = Math.ceil(from); i <= Math.floor(to); i++) {
+      const w = joint("wrist", i);
+      const hc = joint("hipCentre", i);
+      const sc = joint("shoulderCentre", i);
+      if (!w || !hc || !sc || sc.y >= hc.y) continue;
+      const h = (hc.y - w.y) / (hc.y - sc.y);
+      const line = hc.x + h * (sc.x - hc.x);
+      const d = (f * (w.x - line)) / seg.torso;
+      // Already at chest height when the rise starts: read it there.
+      if (prev === null && h >= BALL_PATH_HEIGHT) return { value: d, at: i };
+      if (prev !== null && prev.h < BALL_PATH_HEIGHT && h >= BALL_PATH_HEIGHT) {
+        const u = (BALL_PATH_HEIGHT - prev.h) / (h - prev.h);
+        return {
+          value: prev.d + u * (d - prev.d),
+          at: prev.i + u * (i - prev.i),
+        };
+      }
+      prev = { h, d, i };
+    }
+    return null;
+  };
+  const bp = ballPath();
+
   const measureAt = (k: Keyframe, c: CheckId, x: number): number | null => {
     switch (c) {
       case "hand_height":
@@ -286,6 +329,8 @@ export function keyframesFromSignals(
           : norm(above("wrist", "head", x), seg.torso);
       case "ball_close":
         return norm(fwd("wrist", "hipCentre", x), seg.torso);
+      case "ball_path":
+        return bp?.value ?? null;
       case "wrist_hinge":
         return ang("elbow", "wrist", "index", x);
       case "hold": {
@@ -330,7 +375,10 @@ export function keyframesFromSignals(
         continue;
       }
       const v = measureAt(k, def.id, x);
-      const frame = Math.round(frameAt(sig, x));
+      // Ball path is read where the wrist passes chest height, not at Rise.
+      const frame = Math.round(
+        frameAt(sig, def.id === "ball_path" && bp ? bp.at : x),
+      );
       checks[checkKey(k, def.id)] =
         v === null || !Number.isFinite(v)
           ? {

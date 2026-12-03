@@ -71,7 +71,7 @@ function shot(values: Record<string, number> = {}): ShotKeyframes {
     };
   }
   return {
-    schemaVersion: 5,
+    schemaVersion: 6,
     keyframes: { setup: 1, load: 2, rise: 3, setPoint: 4, release: 5 },
     checks,
     facing: 1,
@@ -100,7 +100,7 @@ describe("keyframe scorecard", () => {
       }),
       targets(),
     );
-    expect(card.checks).toHaveLength(33);
+    expect(card.checks).toHaveLength(34);
     expect(card.worst.map((r) => [r.id, r.score])).toEqual([
       ["rise.knee_bend", 5],
       ["load.back", 2],
@@ -276,7 +276,7 @@ describe("stored shots", () => {
     const first = ensureKeyframes({} as never, poses, "right")!;
     expect(first.recomputed).toBe(true);
     expect(hasKeyframes(first.analysis)).toBe(true);
-    expect(Object.keys(first.analysis.keyframes!.checks)).toHaveLength(33);
+    expect(Object.keys(first.analysis.keyframes!.checks)).toHaveLength(34);
     const again = ensureKeyframes(first.analysis, poses, "right")!;
     expect(again.recomputed).toBe(false);
     expect(ensureKeyframes({} as never, null, "right")).toBeNull();
