@@ -8,12 +8,7 @@
       "shotNumber": 1,
       "startFrame": 42,
       "endFrame": 70,
-      "keyframes": {
-        "setup": 41.0,
-        "load": 50.0,
-        "setPoint": 59.0,
-        "release": 62.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 35.2,
         "autoDetail": {
@@ -50,18 +45,13 @@
         "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
         "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
       },
-      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+      "notes": "found by the app detector"
     },
     {
       "shotNumber": 2,
       "startFrame": 161,
       "endFrame": 184,
-      "keyframes": {
-        "setup": 160.0,
-        "load": 167.0,
-        "setPoint": 176.0,
-        "release": 179.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 32.3,
         "autoDetail": {
@@ -98,18 +88,13 @@
         "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
         "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
       },
-      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+      "notes": "found by the app detector"
     },
     {
       "shotNumber": 3,
       "startFrame": 271,
       "endFrame": 300,
-      "keyframes": {
-        "setup": 272.0,
-        "load": 280.0,
-        "setPoint": 290.0,
-        "release": 293.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 31.4,
         "autoDetail": {
@@ -146,18 +131,13 @@
         "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
         "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
       },
-      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+      "notes": "found by the app detector"
     },
     {
       "shotNumber": 4,
       "startFrame": 382,
       "endFrame": 411,
-      "keyframes": {
-        "setup": 382.0,
-        "load": 389.0,
-        "setPoint": 400.0,
-        "release": 403.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 38.7,
         "autoDetail": {
@@ -194,7 +174,7 @@
         "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
         "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
       },
-      "notes": "found by the app detector; keyframes labelled by hand: the app's keyframes collapse into the dip"
+      "notes": "found by the app detector"
     }
   ]
 }

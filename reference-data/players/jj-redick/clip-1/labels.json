@@ -7,13 +7,8 @@
     {
       "shotNumber": 1,
       "startFrame": 35,
-      "endFrame": 60,
-      "keyframes": {
-        "setup": 25.0,
-        "load": 39.0,
-        "setPoint": 50.0,
-        "release": 53.0
-      },
+      "endFrame": 105,
+      "keyframes": {},
       "camera": {
         "autoAngle": 20.7,
         "autoDetail": {
@@ -39,18 +34,13 @@
         "setPoint.wrist_hinge": "arm landmarks cross over (elbow reads 0 at f48)",
         "setPoint.elbow_bend": "arm landmarks cross over (elbow reads 0 at f48)"
       },
-      "notes": "found by the app detector; keyframes labelled by hand; camera pans and zooms in from f54 (pose lost)"
+      "notes": "found by the app detector; camera pans and zooms in from f54 (pose lost)"
     },
     {
       "shotNumber": 2,
       "startFrame": 147,
       "endFrame": 165,
-      "keyframes": {
-        "setup": 140.0,
-        "load": 147.0,
-        "setPoint": 156.0,
-        "release": 158.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 21.8,
         "autoDetail": {
@@ -74,18 +64,13 @@
         "setup.wrist_hinge": "elbow reads 15-40 deg holding the ball (arm landmarks off)",
         "setup.elbow_bend": "elbow reads 15-40 deg holding the ball (arm landmarks off)"
       },
-      "notes": "found by the app detector; keyframes labelled by hand"
+      "notes": "found by the app detector"
     },
     {
       "shotNumber": 3,
       "startFrame": 253,
       "endFrame": 275,
-      "keyframes": {
-        "setup": 350.0,
-        "load": 358.0,
-        "setPoint": 367.0,
-        "release": 369.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 18.4,
         "autoDetail": {
@@ -103,26 +88,14 @@
       },
       "status": "approved",
       "excludeReason": null,
-      "metricFlags": {
-        "release.hand_height": "no pose f369-375 (camera zooming)",
-        "release.wrist_hinge": "no pose f369-375 (camera zooming)",
-        "release.elbow_bend": "no pose f369-375 (camera zooming)",
-        "release.knee_bend": "no pose f369-375 (camera zooming)",
-        "release.back": "no pose f369-375 (camera zooming)",
-        "release.hips_over_knees": "no pose f369-375 (camera zooming)"
-      },
-      "notes": "added by hand (missed by the app detector); keyframes labelled by hand"
+      "metricFlags": {},
+      "notes": "added by hand (missed by the app detector)"
     },
     {
       "shotNumber": 4,
       "startFrame": 350,
       "endFrame": 382,
-      "keyframes": {
-        "setup": 242.0,
-        "load": 250.0,
-        "setPoint": 261.0,
-        "release": 263.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 27.7,
         "autoDetail": {
@@ -140,8 +113,15 @@
       },
       "status": "approved",
       "excludeReason": null,
-      "metricFlags": {},
-      "notes": "found by the app detector; keyframes labelled by hand"
+      "metricFlags": {
+        "release.hand_height": "no pose f369-375 (camera zooming)",
+        "release.wrist_hinge": "no pose f369-375 (camera zooming)",
+        "release.elbow_bend": "no pose f369-375 (camera zooming)",
+        "release.knee_bend": "no pose f369-375 (camera zooming)",
+        "release.back": "no pose f369-375 (camera zooming)",
+        "release.hips_over_knees": "no pose f369-375 (camera zooming)"
+      },
+      "notes": "found by the app detector"
     }
   ]
 }

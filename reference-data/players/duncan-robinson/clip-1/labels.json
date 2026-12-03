@@ -33,9 +33,7 @@
       "shotNumber": 2,
       "startFrame": 186,
       "endFrame": 210,
-      "keyframes": {
-        "setup": 182.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 23.3,
         "autoDetail": {
@@ -54,15 +52,13 @@
       "status": "approved",
       "excludeReason": null,
       "metricFlags": {},
-      "notes": "found by the app detector; Setup moved past the catch hop (app put it mid-hop)"
+      "notes": "found by the app detector"
     },
     {
       "shotNumber": 3,
       "startFrame": 293,
       "endFrame": 318,
-      "keyframes": {
-        "setup": 293.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 4.8,
         "autoDetail": {
@@ -81,7 +77,7 @@
       "status": "approved",
       "excludeReason": null,
       "metricFlags": {},
-      "notes": "found by the app detector; Setup moved past the catch on the move (app put it mid-stride)"
+      "notes": "found by the app detector"
     }
   ]
 }

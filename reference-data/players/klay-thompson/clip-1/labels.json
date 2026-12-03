@@ -8,12 +8,7 @@
       "shotNumber": 1,
       "startFrame": 25,
       "endFrame": 51,
-      "keyframes": {
-        "setup": 22.0,
-        "load": 30.0,
-        "setPoint": 39.0,
-        "release": 43.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 30.4,
         "autoDetail": {
@@ -32,7 +27,7 @@
       "status": "approved",
       "excludeReason": null,
       "metricFlags": {},
-      "notes": "found by the app detector; keyframes labelled by hand (app Release 6 frames late)"
+      "notes": "found by the app detector (app Release 6 frames late)"
     },
     {
       "shotNumber": 2,
@@ -63,12 +58,7 @@
       "shotNumber": 3,
       "startFrame": 279,
       "endFrame": 302,
-      "keyframes": {
-        "setup": 273.0,
-        "load": 280.0,
-        "setPoint": 287.0,
-        "release": 290.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 13.5,
         "autoDetail": {
@@ -87,7 +77,7 @@
       "status": "approved",
       "excludeReason": null,
       "metricFlags": {},
-      "notes": "found by the app detector; keyframes labelled by hand (app Load at the set point)"
+      "notes": "found by the app detector (app Load at the set point)"
     },
     {
       "shotNumber": 4,
@@ -122,12 +112,7 @@
       "shotNumber": 5,
       "startFrame": 493,
       "endFrame": 512,
-      "keyframes": {
-        "setup": 486.0,
-        "load": 493.0,
-        "setPoint": 502.0,
-        "release": 506.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 6.8,
         "autoDetail": {
@@ -150,7 +135,7 @@
         "setPoint.wrist_hinge": "elbow reads 33-46 deg at set point (arm landmarks off)",
         "setPoint.elbow_bend": "elbow reads 33-46 deg at set point (arm landmarks off)"
       },
-      "notes": "found by the app detector; keyframes labelled by hand (app Load at the set point)"
+      "notes": "found by the app detector (app Load at the set point)"
     }
   ]
 }

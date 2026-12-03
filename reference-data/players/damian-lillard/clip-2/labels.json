@@ -39,12 +39,9 @@
     },
     {
       "shotNumber": 2,
-      "startFrame": 125,
+      "startFrame": 112,
       "endFrame": 147,
-      "keyframes": {
-        "setPoint": 198.0,
-        "release": 202.0
-      },
+      "keyframes": {},
       "camera": {
         "autoAngle": 13.8,
         "autoDetail": {
@@ -56,42 +53,6 @@
           ]
         },
         "angle": 13.8,
-        "source": "auto",
-        "confirmed": true,
-        "standingOpen": false
-      },
-      "status": "approved",
-      "excludeReason": null,
-      "metricFlags": {
-        "setPoint.hand_height": "shooting arm lost behind the head",
-        "setPoint.wrist_hinge": "shooting arm lost behind the head",
-        "setPoint.elbow_bend": "shooting arm lost behind the head",
-        "release.hand_height": "shooting arm lost behind the head",
-        "release.wrist_hinge": "shooting arm lost behind the head",
-        "release.elbow_bend": "shooting arm lost behind the head"
-      },
-      "notes": "added by hand (missed by the app detector)"
-    },
-    {
-      "shotNumber": 3,
-      "startFrame": 112,
-      "endFrame": 210,
-      "keyframes": {
-        "load": 121.0,
-        "setPoint": 131.0,
-        "release": 136.0
-      },
-      "camera": {
-        "autoAngle": 22.3,
-        "autoDetail": {
-          "shoulders": 26.1,
-          "hips": 18.6,
-          "frames": [
-            174,
-            197
-          ]
-        },
-        "angle": 22.3,
         "source": "auto",
         "confirmed": true,
         "standingOpen": false
@@ -112,6 +73,38 @@
         "rise.knee_bend": "track on the coach f123-126",
         "rise.back": "track on the coach f123-126",
         "rise.hips_over_knees": "track on the coach f123-126"
+      },
+      "notes": "added by hand (missed by the app detector)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 188,
+      "endFrame": 210,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 22.3,
+        "autoDetail": {
+          "shoulders": 26.1,
+          "hips": 18.6,
+          "frames": [
+            174,
+            197
+          ]
+        },
+        "angle": 22.3,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "setPoint.hand_height": "shooting arm lost behind the head",
+        "setPoint.wrist_hinge": "shooting arm lost behind the head",
+        "setPoint.elbow_bend": "shooting arm lost behind the head",
+        "release.hand_height": "shooting arm lost behind the head",
+        "release.wrist_hinge": "shooting arm lost behind the head",
+        "release.elbow_bend": "shooting arm lost behind the head"
       },
       "notes": "found by the app detector"
     }

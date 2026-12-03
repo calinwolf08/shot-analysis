@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalog": "keyframes",
-  "builtAt": "2026-12-02T23:26:25.842Z",
+  "builtAt": "2026-12-03T01:26:04.959Z",
   "pros": [
     {
       "id": "anthony-edwards",
@@ -11,66 +11,66 @@
       "angles": [31.4, 38.7],
       "checks": {
         "setup.back": {
-          "value": 14.3681,
-          "spread": 2.3335,
+          "value": 14.8415,
+          "spread": 2.0818,
           "n": 4
         },
         "setup.hips_over_knees": {
-          "value": -0.4725,
-          "spread": 0.022,
+          "value": -0.4465,
+          "spread": 0.014,
           "n": 4
         },
         "load.back": {
-          "value": 12.6061,
-          "spread": 4.1799,
+          "value": 12.0147,
+          "spread": 0.6832,
           "n": 4
         },
         "load.hips_over_knees": {
-          "value": -0.7863,
-          "spread": 0.0797,
+          "value": -0.745,
+          "spread": 0.0473,
           "n": 4
         },
         "rise.back": {
-          "value": -10.365,
-          "spread": 0.9489,
+          "value": -2.1066,
+          "spread": 10.4227,
           "n": 4
         },
         "rise.hips_over_knees": {
-          "value": -0.2307,
-          "spread": 0.0158,
+          "value": -0.425,
+          "spread": 0.3358,
           "n": 4
         },
         "setPoint.hold": {
-          "value": 0.0821,
-          "spread": 0.0057,
+          "value": 0.0817,
+          "spread": 0.0618,
           "n": 4
         },
         "setPoint.back": {
-          "value": -10.6986,
-          "spread": 0.8645,
+          "value": -2.423,
+          "spread": 9.0591,
           "n": 4
         },
         "setPoint.hips_over_knees": {
-          "value": -0.0627,
-          "spread": 0.0314,
+          "value": -0.3345,
+          "spread": 0.4325,
           "n": 4
         },
         "release.back": {
-          "value": -9.5006,
-          "spread": 0.6274,
+          "value": -8.0923,
+          "spread": 2.5178,
           "n": 4
         },
         "release.hips_over_knees": {
-          "value": -0.0419,
-          "spread": 0.0364,
+          "value": -0.2978,
+          "spread": 0.3604,
           "n": 4
         }
       },
       "score": {
-        "overall": 0.23,
-        "overallRange": [0, 0.34],
-        "leaveOneOut": 0.82,
-        "checksAtZero": 0.583
+        "overall": 1.1,
+        "overallRange": [0.77, 1.59],
+        "leaveOneOut": 1.15,
+        "checksAtZero": 0.333
       }
     },
     {
@@ -163,9 +163,9 @@
       },
       "score": {
         "overall": 0.08,
-        "overallRange": [0, 0.43],
-        "leaveOneOut": 0.28,
-        "checksAtZero": 0.833
+        "overallRange": [0, 0.28],
+        "leaveOneOut": 0.2,
+        "checksAtZero": 0.762
       }
     },
     {
@@ -176,156 +176,156 @@
       "angles": [13.8, 25.6],
       "checks": {
         "setup.back": {
-          "value": 8.5447,
-          "spread": 5.3396,
+          "value": 8.4421,
+          "spread": 4.852,
           "n": 3
         },
         "setup.hips_over_knees": {
-          "value": -0.269,
-          "spread": 0.2198,
+          "value": -0.2223,
+          "spread": 0.0595,
           "n": 3
         },
         "load.back": {
-          "value": 22.1361,
-          "spread": 8.7394,
+          "value": 22.4348,
+          "spread": 7.8461,
           "n": 6
         },
         "load.hips_over_knees": {
-          "value": -0.6914,
-          "spread": 0.0295,
+          "value": -0.6869,
+          "spread": 0.0269,
           "n": 6
         },
         "rise.back": {
-          "value": 14.5491,
-          "spread": 1.2231,
+          "value": 13.9359,
+          "spread": 4.7998,
           "n": 5
         },
         "rise.hips_over_knees": {
-          "value": -0.5647,
-          "spread": 0.0865,
+          "value": -0.5642,
+          "spread": 0.0818,
           "n": 5
         },
         "setPoint.hold": {
-          "value": 0.2843,
-          "spread": 0.0388,
+          "value": 0.1093,
+          "spread": 0.064,
           "n": 6
         },
         "setPoint.back": {
-          "value": 8.7541,
-          "spread": 4.6347,
+          "value": 10.5421,
+          "spread": 3.0361,
           "n": 6
         },
         "setPoint.hips_over_knees": {
-          "value": -0.2395,
-          "spread": 0.101,
+          "value": -0.2508,
+          "spread": 0.1435,
           "n": 6
         },
         "release.back": {
-          "value": 2.6654,
-          "spread": 2.8925,
+          "value": 4.2124,
+          "spread": 5.2181,
           "n": 6
         },
         "release.hips_over_knees": {
-          "value": -0.135,
-          "spread": 0.0429,
+          "value": -0.1777,
+          "spread": 0.034,
           "n": 5
         },
         "load.hand_height": {
-          "value": 0.105,
-          "spread": 0.0101,
+          "value": 0.1108,
+          "spread": 0.0249,
           "n": 6
         },
         "load.ball_close": {
-          "value": 0.8301,
-          "spread": 0.0798,
+          "value": 0.7957,
+          "spread": 0.1325,
           "n": 5
         },
         "load.wrist_hinge": {
-          "value": 150.1641,
-          "spread": 28.3506,
+          "value": 150.3465,
+          "spread": 29.3401,
           "n": 5
         },
         "load.elbow_bend": {
-          "value": 139.2543,
-          "spread": 1.7797,
+          "value": 140.8327,
+          "spread": 3.0432,
           "n": 5
         },
         "load.knee_bend": {
-          "value": 110.8039,
-          "spread": 11.4695,
+          "value": 109.8562,
+          "spread": 11.5768,
           "n": 5
         },
         "rise.hand_height": {
-          "value": -0.3056,
-          "spread": 0.0523,
+          "value": -0.0957,
+          "spread": 0.0468,
           "n": 5
         },
         "rise.wrist_hinge": {
-          "value": 146.2616,
-          "spread": 22.4039,
+          "value": 146.239,
+          "spread": 20.6393,
           "n": 4
         },
         "rise.elbow_bend": {
-          "value": 108.6341,
-          "spread": 28.5343,
+          "value": 101.3002,
+          "spread": 9.2738,
           "n": 4
         },
         "rise.knee_bend": {
-          "value": 127.7027,
-          "spread": 7.4849,
+          "value": 123.7814,
+          "spread": 5.9233,
           "n": 4
         },
         "setPoint.hand_height": {
-          "value": -0.0679,
-          "spread": 0.0393,
+          "value": -0.1282,
+          "spread": 0.068,
           "n": 5
         },
         "setPoint.wrist_hinge": {
-          "value": 142.176,
-          "spread": 11.627,
+          "value": 118.7893,
+          "spread": 14.2921,
           "n": 4
         },
         "setPoint.elbow_bend": {
-          "value": 95.8804,
-          "spread": 18.2697,
+          "value": 101.1693,
+          "spread": 21.816,
           "n": 4
         },
         "setPoint.knee_bend": {
-          "value": 151.571,
-          "spread": 10.3169,
+          "value": 152.3526,
+          "spread": 15.6321,
           "n": 5
         },
         "release.hand_height": {
-          "value": 0.3176,
-          "spread": 0.0958,
+          "value": 0.278,
+          "spread": 0.107,
           "n": 5
         },
         "release.wrist_hinge": {
-          "value": 152.3635,
-          "spread": 4.4052,
+          "value": 149.2016,
+          "spread": 4.8702,
           "n": 4
         },
         "release.elbow_bend": {
-          "value": 151.3672,
-          "spread": 4.855,
+          "value": 151.1615,
+          "spread": 4.629,
           "n": 4
         },
         "release.knee_bend": {
-          "value": 165.0739,
-          "spread": 5.7628,
+          "value": 161.6897,
+          "spread": 5.0272,
           "n": 4
         },
         "setup.hand_height": {
-          "value": 0.6432,
-          "spread": 0.0828,
+          "value": 0.6819,
+          "spread": 0.079,
           "n": 3
         }
       },
       "score": {
-        "overall": 0.28,
-        "overallRange": [0, 0.75],
-        "leaveOneOut": 0.64,
-        "checksAtZero": 0.701
+        "overall": 0.58,
+        "overallRange": [0.06, 1.76],
+        "leaveOneOut": 0.78,
+        "checksAtZero": 0.644
       }
     },
     {
@@ -336,13 +336,13 @@
       "angles": [4.8, 23.3],
       "checks": {
         "setup.back": {
-          "value": 12.4897,
-          "spread": 0.8104,
+          "value": 12.099,
+          "spread": 0.9127,
           "n": 3
         },
         "setup.hips_over_knees": {
-          "value": -0.4944,
-          "spread": 0.1715,
+          "value": -0.3341,
+          "spread": 0.4239,
           "n": 3
         },
         "load.back": {
@@ -391,8 +391,8 @@
           "n": 3
         },
         "setup.knee_bend": {
-          "value": 122.7787,
-          "spread": 2.5244,
+          "value": 144.6084,
+          "spread": 4.1057,
           "n": 3
         },
         "load.hand_height": {
@@ -481,31 +481,31 @@
           "n": 3
         },
         "setup.hand_height": {
-          "value": 0.3781,
-          "spread": 0.1271,
+          "value": 0.5912,
+          "spread": 0.3331,
           "n": 3
         },
         "setup.ball_close": {
-          "value": 0.4666,
-          "spread": 0.3619,
+          "value": 0.581,
+          "spread": 0.2452,
           "n": 3
         },
         "setup.wrist_hinge": {
-          "value": 149.5972,
-          "spread": 2.5796,
+          "value": 159.632,
+          "spread": 9.0036,
           "n": 3
         },
         "setup.elbow_bend": {
-          "value": 72.7489,
-          "spread": 13.722,
+          "value": 59.8523,
+          "spread": 19.4538,
           "n": 3
         }
       },
       "score": {
         "overall": 0.09,
-        "overallRange": [0.05, 0.16],
-        "leaveOneOut": 0.77,
-        "checksAtZero": 0.686
+        "overallRange": [0.05, 0.13],
+        "leaveOneOut": 0.39,
+        "checksAtZero": 0.742
       }
     },
     {
@@ -516,96 +516,141 @@
       "angles": [18.4, 27.7],
       "checks": {
         "setup.back": {
-          "value": 11.9021,
-          "spread": 8.7428,
-          "n": 3
+          "value": 15.0819,
+          "spread": 1.3607,
+          "n": 4
         },
         "setup.hips_over_knees": {
-          "value": -0.0183,
-          "spread": 0.0267,
-          "n": 3
+          "value": 0.0686,
+          "spread": 0.0034,
+          "n": 4
         },
         "load.back": {
-          "value": 20.2624,
-          "spread": 9.0661,
-          "n": 3
+          "value": 30.0208,
+          "spread": 0.7379,
+          "n": 4
         },
         "load.hips_over_knees": {
-          "value": -0.4002,
-          "spread": 0.0233,
-          "n": 3
+          "value": -0.5429,
+          "spread": 0.0484,
+          "n": 4
         },
         "rise.back": {
-          "value": 11.6669,
-          "spread": 1.962,
-          "n": 3
+          "value": 19.2123,
+          "spread": 3.3671,
+          "n": 4
         },
         "rise.hips_over_knees": {
-          "value": -0.2569,
-          "spread": 0.0524,
-          "n": 3
+          "value": -0.4091,
+          "spread": 0.0788,
+          "n": 4
         },
         "setPoint.hold": {
-          "value": 0.0244,
-          "spread": 0.0192,
+          "value": 0.0548,
+          "spread": 0.0155,
           "n": 4
         },
         "setPoint.back": {
-          "value": 9.3932,
-          "spread": 6.6604,
-          "n": 3
+          "value": 16.3677,
+          "spread": 3.1603,
+          "n": 4
         },
         "setPoint.hips_over_knees": {
-          "value": -0.0985,
-          "spread": 0.0506,
+          "value": -0.1662,
+          "spread": 0.1572,
+          "n": 4
+        },
+        "release.back": {
+          "value": 9.9581,
+          "spread": 5.9641,
+          "n": 3
+        },
+        "release.hips_over_knees": {
+          "value": -0.0159,
+          "spread": 0.0874,
           "n": 3
         },
         "setup.knee_bend": {
-          "value": 167.2914,
-          "spread": 0.6387,
+          "value": 171.9446,
+          "spread": 4.5162,
           "n": 3
         },
         "load.hand_height": {
-          "value": 0.2463,
-          "spread": 0.0149,
-          "n": 3
+          "value": 0.2062,
+          "spread": 0.0221,
+          "n": 4
         },
         "load.ball_close": {
-          "value": 0.7135,
-          "spread": 0.0537,
+          "value": 0.7619,
+          "spread": 0.0114,
           "n": 3
         },
         "load.wrist_hinge": {
-          "value": 173.6478,
-          "spread": 6.4785,
+          "value": 170.3073,
+          "spread": 10.0029,
           "n": 3
         },
         "load.elbow_bend": {
-          "value": 157.2955,
-          "spread": 9.4505,
+          "value": 162.6394,
+          "spread": 15.2804,
           "n": 3
         },
         "load.knee_bend": {
-          "value": 138.1371,
-          "spread": 21.9045,
+          "value": 118.2698,
+          "spread": 1.0228,
+          "n": 3
+        },
+        "rise.hand_height": {
+          "value": 0.0046,
+          "spread": 0.0666,
           "n": 3
         },
         "rise.knee_bend": {
-          "value": 142.1049,
-          "spread": 3.0213,
+          "value": 121.2473,
+          "spread": 2.0679,
+          "n": 3
+        },
+        "setPoint.hand_height": {
+          "value": 0.0107,
+          "spread": 0.0792,
           "n": 3
         },
         "setPoint.knee_bend": {
-          "value": 157.0427,
-          "spread": 5.1749,
+          "value": 146.1096,
+          "spread": 31.6652,
+          "n": 3
+        },
+        "release.hand_height": {
+          "value": 0.3043,
+          "spread": 0.0102,
+          "n": 3
+        },
+        "release.wrist_hinge": {
+          "value": 160.1737,
+          "spread": 9.7075,
+          "n": 3
+        },
+        "release.elbow_bend": {
+          "value": 146.0398,
+          "spread": 1.1681,
+          "n": 3
+        },
+        "release.knee_bend": {
+          "value": 160.0712,
+          "spread": 3.6031,
+          "n": 3
+        },
+        "setup.hand_height": {
+          "value": 0.5217,
+          "spread": 0.0341,
           "n": 3
         }
       },
       "score": {
-        "overall": 0.9,
-        "overallRange": [0.52, 1.6],
-        "leaveOneOut": 0.95,
-        "checksAtZero": 0.41
+        "overall": 0.37,
+        "overallRange": [0.2, 0.7],
+        "leaveOneOut": 0.83,
+        "checksAtZero": 0.625
       }
     },
     {
@@ -616,76 +661,86 @@
       "angles": [5.8, 33.1],
       "checks": {
         "load.back": {
-          "value": 32.2548,
-          "spread": 5.6538,
+          "value": 11.6319,
+          "spread": 17.0943,
           "n": 4
         },
         "load.hips_over_knees": {
-          "value": -0.4422,
-          "spread": 0.0468,
+          "value": -0.3176,
+          "spread": 0.3169,
           "n": 4
         },
         "rise.back": {
-          "value": 2.6181,
-          "spread": 1.4487,
+          "value": 2.4357,
+          "spread": 2.1352,
           "n": 4
         },
         "rise.hips_over_knees": {
-          "value": -0.2852,
-          "spread": 0.2395,
+          "value": -0.2437,
+          "spread": 0.208,
           "n": 4
         },
         "setPoint.hold": {
-          "value": 0.0568,
-          "spread": 0.048,
+          "value": 0.0679,
+          "spread": 0.0355,
           "n": 4
         },
         "setPoint.back": {
-          "value": -0.9207,
-          "spread": 0.4609,
+          "value": -0.9407,
+          "spread": 1.2872,
           "n": 4
         },
         "setPoint.hips_over_knees": {
-          "value": -0.1323,
-          "spread": 0.0886,
+          "value": -0.1536,
+          "spread": 0.0652,
           "n": 4
         },
         "release.back": {
-          "value": -2.5488,
-          "spread": 1.2345,
+          "value": -0.1236,
+          "spread": 2.5888,
           "n": 4
         },
         "release.hips_over_knees": {
-          "value": -0.0507,
-          "spread": 0.0731,
+          "value": -0.1398,
+          "spread": 0.1509,
           "n": 4
         },
+        "load.hand_height": {
+          "value": 0.2376,
+          "spread": 0.1223,
+          "n": 4
+        },
+        "load.ball_close": {
+          "value": 0.4168,
+          "spread": 0.3329,
+          "n": 3
+        },
         "load.knee_bend": {
-          "value": 131.4289,
-          "spread": 3.7859,
+          "value": 143.2667,
+          "spread": 18.9632,
           "n": 3
         },
         "rise.knee_bend": {
-          "value": 134.4433,
-          "spread": 16.2747,
+          "value": 123.7401,
+          "spread": 37.7948,
           "n": 3
         },
         "setPoint.knee_bend": {
-          "value": 147.6252,
-          "spread": 5.4285,
+          "value": 149.6843,
+          "spread": 15.0242,
           "n": 3
         },
         "release.knee_bend": {
-          "value": 159.6222,
-          "spread": 6.5545,
+          "value": 144.2509,
+          "spread": 27.1236,
           "n": 3
         }
       },
       "score": {
-        "overall": 0.29,
-        "overallRange": [0.04, 0.75],
+        "overall": 0.43,
+        "overallRange": [0.21, 0.61],
         "leaveOneOut": 0.74,
-        "checksAtZero": 0.593
+        "checksAtZero": 0.533
       }
     },
     {
@@ -696,166 +751,166 @@
       "angles": [5.5, 30.4],
       "checks": {
         "setup.back": {
-          "value": 15.5641,
-          "spread": 0.8843,
+          "value": 15.053,
+          "spread": 2.1746,
           "n": 5
         },
         "setup.hips_over_knees": {
-          "value": -0.0676,
-          "spread": 0.0857,
+          "value": -0.1626,
+          "spread": 0.165,
           "n": 5
         },
         "load.back": {
-          "value": 17.0044,
-          "spread": 1.8946,
+          "value": 9.7896,
+          "spread": 7.0041,
           "n": 5
         },
         "load.hips_over_knees": {
-          "value": -0.2812,
-          "spread": 0.0252,
+          "value": -0.2484,
+          "spread": 0.1152,
           "n": 5
         },
         "rise.back": {
-          "value": 5.6689,
-          "spread": 1.9056,
+          "value": 4.4069,
+          "spread": 2.2904,
           "n": 5
         },
         "rise.hips_over_knees": {
-          "value": -0.3156,
-          "spread": 0.0347,
+          "value": -0.2428,
+          "spread": 0.1316,
           "n": 5
         },
         "setPoint.hold": {
-          "value": 0.0813,
-          "spread": 0.0123,
+          "value": 0.0533,
+          "spread": 0.0439,
           "n": 5
         },
         "setPoint.back": {
-          "value": 3.6281,
-          "spread": 2.005,
+          "value": 3.3447,
+          "spread": 2.0089,
           "n": 5
         },
         "setPoint.hips_over_knees": {
-          "value": -0.1598,
-          "spread": 0.0372,
+          "value": -0.1278,
+          "spread": 0.0269,
           "n": 5
         },
         "release.back": {
-          "value": 1.2459,
-          "spread": 2.3547,
+          "value": -0.1723,
+          "spread": 0.8367,
           "n": 5
         },
         "release.hips_over_knees": {
-          "value": -0.1072,
-          "spread": 0.0834,
+          "value": -0.1548,
+          "spread": 0.0345,
           "n": 5
         },
         "setup.knee_bend": {
-          "value": 162.1312,
-          "spread": 11.1013,
+          "value": 164.3196,
+          "spread": 5.5901,
           "n": 4
         },
         "load.hand_height": {
-          "value": 0.1413,
-          "spread": 0.0551,
+          "value": 0.6287,
+          "spread": 0.6602,
           "n": 5
         },
         "load.ball_close": {
-          "value": 0.6991,
-          "spread": 0.1551,
+          "value": 0.4423,
+          "spread": 0.4005,
           "n": 4
         },
         "load.wrist_hinge": {
-          "value": 171.2091,
-          "spread": 2.2866,
+          "value": 162.8358,
+          "spread": 6.2502,
           "n": 4
         },
         "load.elbow_bend": {
-          "value": 114.0534,
-          "spread": 3.9818,
+          "value": 85.6711,
+          "spread": 33.1338,
           "n": 4
         },
         "load.knee_bend": {
-          "value": 157.4352,
-          "spread": 1.3445,
+          "value": 159.1607,
+          "spread": 2.7263,
           "n": 4
         },
         "rise.hand_height": {
-          "value": 0.0875,
-          "spread": 0.1034,
+          "value": -0.0217,
+          "spread": 0.2275,
           "n": 5
         },
         "rise.wrist_hinge": {
-          "value": 145.267,
-          "spread": 5.7339,
+          "value": 150.0752,
+          "spread": 1.5692,
           "n": 4
         },
         "rise.elbow_bend": {
-          "value": 90.6168,
-          "spread": 2.0264,
+          "value": 73.7611,
+          "spread": 7.9174,
           "n": 4
         },
         "rise.knee_bend": {
-          "value": 144.3657,
-          "spread": 6.32,
+          "value": 156.049,
+          "spread": 3.0925,
           "n": 4
         },
         "setPoint.hand_height": {
-          "value": 0.105,
-          "spread": 0.1399,
+          "value": 0.0688,
+          "spread": 0.1673,
           "n": 3
         },
         "setPoint.knee_bend": {
-          "value": 160.4267,
-          "spread": 1.8744,
+          "value": 165.1616,
+          "spread": 3.1239,
           "n": 4
         },
         "release.hand_height": {
-          "value": 0.4286,
-          "spread": 0.1715,
+          "value": 0.544,
+          "spread": 0.0496,
           "n": 5
         },
         "release.wrist_hinge": {
-          "value": 157.5942,
-          "spread": 14.3272,
+          "value": 163.7854,
+          "spread": 7.7067,
           "n": 4
         },
         "release.elbow_bend": {
-          "value": 137.3461,
-          "spread": 13.4819,
+          "value": 154.5251,
+          "spread": 2.9291,
           "n": 4
         },
         "release.knee_bend": {
-          "value": 169.3205,
-          "spread": 3.2186,
+          "value": 169.2081,
+          "spread": 0.9214,
           "n": 4
         },
         "setup.hand_height": {
-          "value": 0.8052,
-          "spread": 0.2946,
+          "value": 0.7529,
+          "spread": 0.276,
           "n": 5
         },
         "setup.ball_close": {
-          "value": 1.1136,
-          "spread": 0.0182,
+          "value": 1.0122,
+          "spread": 0.12,
           "n": 4
         },
         "setup.wrist_hinge": {
-          "value": 158.5188,
-          "spread": 11.2088,
+          "value": 161.6247,
+          "spread": 5.6702,
           "n": 4
         },
         "setup.elbow_bend": {
-          "value": 114.1291,
-          "spread": 6.8488,
+          "value": 105.4734,
+          "spread": 8.9029,
           "n": 4
         }
       },
       "score": {
-        "overall": 0.24,
-        "overallRange": [0.17, 0.31],
-        "leaveOneOut": 0.28,
-        "checksAtZero": 0.647
+        "overall": 0.16,
+        "overallRange": [0.03, 0.3],
+        "leaveOneOut": 0.62,
+        "checksAtZero": 0.659
       }
     }
   ],
@@ -865,19 +920,19 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 35.2,
-      "overall": 0.26,
+      "overall": 1.16,
       "values": {
-        "setup.back": 12.2201,
-        "setup.hips_over_knees": -0.473,
-        "load.back": 9.4576,
-        "load.hips_over_knees": -0.7616,
-        "rise.back": -10.3856,
-        "rise.hips_over_knees": -0.2979,
-        "setPoint.hold": 0.0816,
-        "setPoint.back": -10.8662,
-        "setPoint.hips_over_knees": -0.1459,
-        "release.back": -8.7154,
-        "release.hips_over_knees": -0.0738
+        "setup.back": 12.2319,
+        "setup.hips_over_knees": -0.4673,
+        "load.back": 10.1454,
+        "load.hips_over_knees": -0.7676,
+        "rise.back": 3.4117,
+        "rise.hips_over_knees": -0.6526,
+        "setPoint.hold": 0.0059,
+        "setPoint.back": 2.6428,
+        "setPoint.hips_over_knees": -0.638,
+        "release.back": -6.9202,
+        "release.hips_over_knees": -0.4937
       }
     },
     {
@@ -885,19 +940,19 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 32.3,
-      "overall": 0.33,
+      "overall": 0.77,
       "values": {
-        "setup.back": 12.9605,
-        "setup.hips_over_knees": -0.4391,
-        "load.back": 10.1855,
-        "load.hips_over_knees": -0.6786,
-        "rise.back": -8.9151,
-        "rise.hips_over_knees": -0.2195,
-        "setPoint.hold": 0.0923,
-        "setPoint.back": -10.2935,
-        "setPoint.hips_over_knees": -0.0165,
-        "release.back": -9.603,
-        "release.hips_over_knees": -0.0318
+        "setup.back": 14.0751,
+        "setup.hips_over_knees": -0.4733,
+        "load.back": 10.8794,
+        "load.hips_over_knees": -0.6905,
+        "rise.back": -8.9273,
+        "rise.hips_over_knees": -0.215,
+        "setPoint.hold": 0.0772,
+        "setPoint.back": -9.9775,
+        "setPoint.hips_over_knees": -0.0363,
+        "release.back": -10.0946,
+        "release.hips_over_knees": 0.0045
       }
     },
     {
@@ -905,19 +960,19 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 31.4,
-      "overall": 0.34,
+      "overall": 0.88,
       "values": {
-        "setup.back": 16.9909,
-        "setup.hips_over_knees": -0.48,
-        "load.back": 15.9173,
-        "load.hips_over_knees": -0.7934,
-        "rise.back": -10.6926,
-        "rise.hips_over_knees": -0.2082,
-        "setPoint.hold": 0.0747,
-        "setPoint.back": -9.6429,
-        "setPoint.hips_over_knees": -0.0349,
-        "release.back": -8.9724,
-        "release.hips_over_knees": 0.0026
+        "setup.back": 16.8304,
+        "setup.hips_over_knees": -0.454,
+        "load.back": 15.7199,
+        "load.hips_over_knees": -0.7904,
+        "rise.back": -10.7835,
+        "rise.hips_over_knees": -0.1873,
+        "setPoint.hold": 0.2175,
+        "setPoint.back": -9.541,
+        "setPoint.hips_over_knees": -0.0603,
+        "release.back": -10.3874,
+        "release.hips_over_knees": -0.1488
       }
     },
     {
@@ -925,19 +980,19 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 38.7,
-      "overall": 0,
+      "overall": 1.59,
       "values": {
-        "setup.back": 15.2369,
-        "setup.hips_over_knees": -0.5023,
-        "load.back": 14.9367,
-        "load.hips_over_knees": -0.9312,
-        "rise.back": -11.6513,
-        "rise.hips_over_knees": -0.1972,
-        "setPoint.hold": 0.0796,
-        "setPoint.back": -12.2528,
-        "setPoint.hips_over_knees": -0.059,
-        "release.back": -10.8732,
-        "release.hips_over_knees": -0.072
+        "setup.back": 16.2222,
+        "setup.hips_over_knees": -0.3834,
+        "load.back": 10.9639,
+        "load.hips_over_knees": -0.7297,
+        "rise.back": 10.2237,
+        "rise.hips_over_knees": -0.706,
+        "setPoint.hold": 0.0078,
+        "setPoint.back": 9.3994,
+        "setPoint.hips_over_knees": -0.6794,
+        "release.back": -4.2832,
+        "release.hips_over_knees": -0.6159
       }
     },
     {
@@ -945,7 +1000,7 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 20.5,
-      "overall": 0.43,
+      "overall": 0.28,
       "values": {
         "setup.knee_bend": 166.6803,
         "setup.back": 11.7555,
@@ -983,7 +1038,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 31.5,
-      "overall": 0.06,
+      "overall": 0.01,
       "values": {
         "setup.hand_height": 0.8934,
         "setup.back": 13.2757,
@@ -1033,7 +1088,7 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 26.3,
-      "overall": 0.03,
+      "overall": 0.13,
       "values": {
         "setup.hand_height": 0.7381,
         "setup.back": 9.0255,
@@ -1058,7 +1113,7 @@
       "clip": "clip-1",
       "shot": 5,
       "angle": 30.4,
-      "overall": 0.02,
+      "overall": 0.03,
       "values": {
         "setup.hand_height": 0.7244,
         "setup.back": 13.2115,
@@ -1083,7 +1138,7 @@
       "clip": "clip-1",
       "shot": 6,
       "angle": 35.6,
-      "overall": 0,
+      "overall": 0.08,
       "values": {
         "setup.back": 10.3203,
         "setup.hips_over_knees": -0.5522,
@@ -1107,7 +1162,7 @@
       "clip": "clip-1",
       "shot": 7,
       "angle": 36.3,
-      "overall": 0.08,
+      "overall": 0.09,
       "values": {
         "setup.hand_height": 0.737,
         "setup.back": 7.7161,
@@ -1132,7 +1187,7 @@
       "clip": "clip-1",
       "shot": 8,
       "angle": 32.1,
-      "overall": 0,
+      "overall": 0.01,
       "values": {
         "setup.hand_height": 0.7926,
         "setup.back": 12.4387,
@@ -1157,7 +1212,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 17.4,
-      "overall": 0.14,
+      "overall": 0.41,
       "values": {
         "load.hand_height": 0.1942,
         "load.ball_close": 0.9233,
@@ -1192,7 +1247,7 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 24.3,
-      "overall": 0.26,
+      "overall": 0.29,
       "values": {
         "setup.hand_height": 0.5729,
         "setup.ball_close": 0.5686,
@@ -1231,7 +1286,7 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 25.6,
-      "overall": 0,
+      "overall": 0.06,
       "values": {
         "setup.hand_height": 0.6182,
         "setup.back": 12.748,
@@ -1256,7 +1311,7 @@
       "clip": "clip-2",
       "shot": 1,
       "angle": 21.9,
-      "overall": 0.22,
+      "overall": 0.17,
       "values": {
         "load.hand_height": 0.0968,
         "load.ball_close": 0.6878,
@@ -1290,65 +1345,65 @@
       "player": "damian-lillard",
       "clip": "clip-2",
       "shot": 2,
-      "angle": 22.3,
-      "overall": 0.75,
+      "angle": 13.8,
+      "overall": 1.76,
       "values": {
-        "load.hand_height": 0.0916,
-        "load.ball_close": 0.8965,
-        "load.wrist_hinge": 175.2734,
-        "load.elbow_bend": 139.9922,
-        "load.knee_bend": 124.1376,
-        "load.back": 14.8561,
-        "load.hips_over_knees": -0.6602,
-        "setPoint.hand_height": 0.0109,
-        "setPoint.wrist_hinge": 127.5431,
-        "setPoint.hold": 0.0723,
-        "setPoint.elbow_bend": 118.6324,
-        "setPoint.knee_bend": 142.9501,
-        "setPoint.back": 9.3835,
-        "setPoint.hips_over_knees": -0.3381,
-        "release.hand_height": 0.2548,
-        "release.wrist_hinge": 89.2735,
-        "release.elbow_bend": 145.6128,
-        "release.knee_bend": 169.3394,
-        "release.back": 7.7644,
-        "release.hips_over_knees": -0.1568
+        "load.hand_height": 0.0926,
+        "load.ball_close": 0.8494,
+        "load.wrist_hinge": 175.4969,
+        "load.elbow_bend": 140.6478,
+        "load.knee_bend": 125.9837,
+        "load.back": 14.2082,
+        "load.hips_over_knees": -0.6246,
+        "setPoint.hand_height": -0.2747,
+        "setPoint.wrist_hinge": 40.9815,
+        "setPoint.hold": 0.2009,
+        "setPoint.elbow_bend": 136.4131,
+        "setPoint.knee_bend": 167.8503,
+        "setPoint.back": 11.076,
+        "setPoint.hips_over_knees": -0.1385,
+        "release.hand_height": 0.0776,
+        "release.wrist_hinge": 83.2136,
+        "release.elbow_bend": 145.3711,
+        "release.knee_bend": 169.6939,
+        "release.back": 8.7197,
+        "release.hips_over_knees": -0.1406
       }
     },
     {
       "player": "damian-lillard",
       "clip": "clip-2",
       "shot": 3,
-      "angle": 13.8,
-      "overall": 0.34,
+      "angle": 22.3,
+      "overall": 0.79,
       "values": {
-        "setup.hand_height": 0.7267,
-        "setup.ball_close": 0.6239,
-        "setup.wrist_hinge": 148.6305,
-        "setup.elbow_bend": 107.1728,
-        "setup.knee_bend": 128.5309,
-        "setup.back": 3.9118,
-        "setup.hips_over_knees": -0.4157,
-        "load.hand_height": 0.0916,
-        "load.ball_close": 0.8403,
-        "load.wrist_hinge": 175.4969,
-        "load.elbow_bend": 140.6478,
-        "load.knee_bend": 125.9837,
-        "load.back": 14.2082,
-        "load.hips_over_knees": -0.6316,
-        "rise.hand_height": -1.137,
-        "rise.wrist_hinge": 175.4969,
-        "rise.elbow_bend": 140.6478,
-        "rise.knee_bend": 125.9837,
-        "rise.back": 14.2082,
-        "rise.hips_over_knees": -0.6316,
-        "setPoint.hold": 1.201,
-        "setPoint.knee_bend": 150.5017,
-        "setPoint.back": -0.185,
-        "setPoint.hips_over_knees": -0.1896,
-        "release.knee_bend": 150.5017,
-        "release.back": -0.185,
-        "release.hips_over_knees": -0.1896
+        "setup.hand_height": 0.8483,
+        "setup.ball_close": 0.9537,
+        "setup.wrist_hinge": 173.3525,
+        "setup.elbow_bend": 128.1799,
+        "setup.knee_bend": 135.9572,
+        "setup.back": 3.1408,
+        "setup.hips_over_knees": -0.2942,
+        "load.hand_height": 0.1257,
+        "load.ball_close": 0.7099,
+        "load.wrist_hinge": 176.2117,
+        "load.elbow_bend": 148.1076,
+        "load.knee_bend": 119.2649,
+        "load.back": 16.6755,
+        "load.hips_over_knees": -0.6401,
+        "rise.hand_height": -0.174,
+        "rise.wrist_hinge": 178.3798,
+        "rise.elbow_bend": 114.2775,
+        "rise.knee_bend": 109.9673,
+        "rise.back": 11.1141,
+        "rise.hips_over_knees": -0.6359,
+        "setPoint.hold": 0.1079,
+        "setPoint.knee_bend": 127.8552,
+        "setPoint.back": 7.8683,
+        "setPoint.hips_over_knees": -0.4631,
+        "release.knee_bend": 134.0786,
+        "release.back": 7.3775,
+        "release.hips_over_knees": -0.4295
       }
     },
     {
@@ -1356,7 +1411,7 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 11.9,
-      "overall": 0.06,
+      "overall": 0.05,
       "values": {
         "setup.hand_height": 0.2843,
         "setup.ball_close": 0.4871,
@@ -1398,15 +1453,15 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 23.3,
-      "overall": 0.05,
+      "overall": 0.09,
       "values": {
-        "setup.hand_height": 0.4795,
-        "setup.ball_close": 0.7479,
-        "setup.wrist_hinge": 147.1591,
-        "setup.elbow_bend": 73.8283,
-        "setup.knee_bend": 105.5497,
-        "setup.back": 15.1977,
-        "setup.hips_over_knees": -0.539,
+        "setup.hand_height": 0.8631,
+        "setup.ball_close": 1.0209,
+        "setup.wrist_hinge": 177.0992,
+        "setup.elbow_bend": 54.6649,
+        "setup.knee_bend": 179.2918,
+        "setup.back": 12.3583,
+        "setup.hips_over_knees": -0.0348,
         "load.hand_height": 0.1844,
         "load.ball_close": 0.6506,
         "load.wrist_hinge": 152.173,
@@ -1440,15 +1495,15 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 4.8,
-      "overall": 0.16,
+      "overall": 0.13,
       "values": {
-        "setup.hand_height": 0.3825,
-        "setup.ball_close": 0.2077,
-        "setup.wrist_hinge": 152.6878,
-        "setup.elbow_bend": 62.2506,
-        "setup.knee_bend": 129.2734,
-        "setup.back": 11.6256,
-        "setup.hips_over_knees": -0.6487,
+        "setup.hand_height": 0.6562,
+        "setup.ball_close": 0.2979,
+        "setup.wrist_hinge": 155.489,
+        "setup.elbow_bend": 42.2425,
+        "setup.knee_bend": 128.0529,
+        "setup.back": 12.9384,
+        "setup.hips_over_knees": -0.626,
         "load.hand_height": 0.2139,
         "load.ball_close": 0.5594,
         "load.wrist_hinge": 158.2935,
@@ -1482,35 +1537,35 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 20.7,
-      "overall": 0.59,
+      "overall": 0.33,
       "values": {
-        "setup.hand_height": -0.0068,
-        "setup.ball_close": 0.305,
-        "setup.wrist_hinge": 160.5782,
-        "setup.elbow_bend": 175.124,
-        "setup.knee_bend": 170.4251,
-        "setup.back": 16.4206,
-        "setup.hips_over_knees": 0.2758,
-        "load.hand_height": 0.1983,
-        "load.ball_close": 0.6582,
-        "load.wrist_hinge": 174.5405,
-        "load.elbow_bend": 167.0908,
-        "load.knee_bend": 128.3304,
-        "load.back": 34.302,
-        "load.hips_over_knees": -0.5169,
-        "rise.knee_bend": 127.3754,
-        "rise.back": 19.0142,
-        "rise.hips_over_knees": -0.2852,
-        "setPoint.hold": 0.0256,
-        "setPoint.knee_bend": 134.258,
-        "setPoint.back": 17.2621,
-        "setPoint.hips_over_knees": -0.2068,
-        "release.hand_height": 0.3391,
-        "release.wrist_hinge": 172.5871,
-        "release.elbow_bend": 104.5433,
-        "release.knee_bend": 159.7732,
-        "release.back": 9.3163,
-        "release.hips_over_knees": 0.0546
+        "setup.hand_height": 0.3995,
+        "setup.ball_close": 0.4727,
+        "setup.wrist_hinge": 155.9283,
+        "setup.elbow_bend": 111.8178,
+        "setup.knee_bend": 176.694,
+        "setup.back": 13.19,
+        "setup.hips_over_knees": 0.1164,
+        "load.hand_height": 0.2593,
+        "load.ball_close": 0.7037,
+        "load.wrist_hinge": 170.0071,
+        "load.elbow_bend": 176.9108,
+        "load.knee_bend": 114.0767,
+        "load.back": 33.8465,
+        "load.hips_over_knees": -0.5996,
+        "rise.knee_bend": 118.0162,
+        "rise.back": 23.0129,
+        "rise.hips_over_knees": -0.4091,
+        "setPoint.hold": 0.0251,
+        "setPoint.knee_bend": 123.1415,
+        "setPoint.back": 20.6018,
+        "setPoint.hips_over_knees": -0.3383,
+        "release.hand_height": 0.2539,
+        "release.wrist_hinge": 145.801,
+        "release.elbow_bend": 106.1582,
+        "release.knee_bend": 147.3364,
+        "release.back": 14.2031,
+        "release.hips_over_knees": -0.0872
       }
     },
     {
@@ -1518,37 +1573,37 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 21.8,
-      "overall": 0.52,
+      "overall": 0.2,
       "values": {
-        "setup.knee_bend": 161.3007,
-        "setup.back": 21.7467,
-        "setup.hips_over_knees": -0.1566,
-        "load.hand_height": 0.2652,
-        "load.ball_close": 0.8662,
-        "load.wrist_hinge": 178.7363,
-        "load.elbow_bend": 143.9757,
-        "load.knee_bend": 114.8326,
-        "load.back": 29.174,
-        "load.hips_over_knees": -0.5205,
-        "rise.hand_height": 0.094,
-        "rise.wrist_hinge": 146.8579,
-        "rise.elbow_bend": 68.8588,
-        "rise.knee_bend": 127.9414,
-        "rise.back": 18.3944,
-        "rise.hips_over_knees": -0.317,
-        "setPoint.hand_height": 0.1375,
-        "setPoint.wrist_hinge": 173.5969,
-        "setPoint.hold": 0.0708,
-        "setPoint.elbow_bend": 87.0243,
-        "setPoint.knee_bend": 166.6566,
-        "setPoint.back": 13.2167,
-        "setPoint.hips_over_knees": 0.0878,
-        "release.hand_height": 0.1858,
-        "release.wrist_hinge": 148.0391,
-        "release.elbow_bend": 132.7804,
-        "release.knee_bend": 161.2075,
-        "release.back": 8.3069,
-        "release.hips_over_knees": 0.0383
+        "setup.knee_bend": 173.8843,
+        "setup.back": 15.1254,
+        "setup.hips_over_knees": 0.0521,
+        "load.hand_height": 0.0687,
+        "load.ball_close": 0.7056,
+        "load.wrist_hinge": 178.179,
+        "load.elbow_bend": 160.8731,
+        "load.knee_bend": 126.1637,
+        "load.back": 28.9533,
+        "load.hips_over_knees": -0.4557,
+        "rise.hand_height": 0.0015,
+        "rise.wrist_hinge": 150.7301,
+        "rise.elbow_bend": 72.7916,
+        "rise.knee_bend": 116.9758,
+        "rise.back": 18.7169,
+        "rise.hips_over_knees": -0.4186,
+        "setPoint.hand_height": 0.1079,
+        "setPoint.wrist_hinge": 154.0154,
+        "setPoint.hold": 0.0591,
+        "setPoint.elbow_bend": 67.8966,
+        "setPoint.knee_bend": 144.0168,
+        "setPoint.back": 17.0399,
+        "setPoint.hips_over_knees": -0.1422,
+        "release.hand_height": 0.326,
+        "release.wrist_hinge": 163.9608,
+        "release.elbow_bend": 165.6565,
+        "release.knee_bend": 167.5857,
+        "release.back": 10.2621,
+        "release.hips_over_knees": 0.0675
       }
     },
     {
@@ -1556,35 +1611,41 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 18.4,
-      "overall": 1.6,
+      "overall": 0.7,
       "values": {
-        "setup.hand_height": 0.275,
-        "setup.ball_close": 0.6209,
-        "setup.wrist_hinge": 167.9081,
-        "setup.elbow_bend": 160.5292,
-        "setup.knee_bend": 169.9817,
-        "setup.back": -1.9153,
-        "setup.hips_over_knees": -0.1717,
-        "load.hand_height": 0.275,
-        "load.ball_close": 0.6209,
-        "load.wrist_hinge": 167.9081,
-        "load.elbow_bend": 160.5292,
-        "load.knee_bend": 169.9817,
-        "load.back": -1.9153,
-        "load.hips_over_knees": -0.1717,
-        "rise.hand_height": -1.0677,
-        "rise.wrist_hinge": 167.9081,
-        "rise.elbow_bend": 160.5292,
-        "rise.knee_bend": 169.9817,
-        "rise.back": -1.9153,
-        "rise.hips_over_knees": -0.1717,
-        "setPoint.hand_height": -1.0677,
-        "setPoint.wrist_hinge": 167.9081,
-        "setPoint.hold": 0,
-        "setPoint.elbow_bend": 160.5292,
-        "setPoint.knee_bend": 169.9817,
-        "setPoint.back": -1.9153,
-        "setPoint.hips_over_knees": -0.1717
+        "setup.hand_height": 0.4253,
+        "setup.ball_close": 0.7828,
+        "setup.wrist_hinge": 11.9605,
+        "setup.elbow_bend": 119.8273,
+        "setup.knee_bend": 165.4714,
+        "setup.back": 14.1061,
+        "setup.hips_over_knees": 0.0503,
+        "load.hand_height": 0.2629,
+        "load.ball_close": 0.8724,
+        "load.wrist_hinge": 163.062,
+        "load.elbow_bend": 150.4604,
+        "load.knee_bend": 114.7868,
+        "load.back": 28.1477,
+        "load.hips_over_knees": -0.5787,
+        "rise.hand_height": 0.0517,
+        "rise.wrist_hinge": 174.4499,
+        "rise.elbow_bend": 72.474,
+        "rise.knee_bend": 128.4774,
+        "rise.back": 15.5005,
+        "rise.hips_over_knees": -0.307,
+        "setPoint.hand_height": -0.063,
+        "setPoint.wrist_hinge": 157.8391,
+        "setPoint.hold": 0.0771,
+        "setPoint.elbow_bend": 95.2546,
+        "setPoint.knee_bend": 170.4359,
+        "setPoint.back": 12.9694,
+        "setPoint.hips_over_knees": 0.1056,
+        "release.hand_height": 0.3325,
+        "release.wrist_hinge": 170.5164,
+        "release.elbow_bend": 166.0175,
+        "release.knee_bend": 165.2528,
+        "release.back": 5.5413,
+        "release.hips_over_knees": -0.0265
       }
     },
     {
@@ -1592,9 +1653,21 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 27.7,
-      "overall": null,
+      "overall": 0.26,
       "values": {
-        "setPoint.hold": 0
+        "setup.hand_height": 0.7689,
+        "setup.back": 18.2665,
+        "setup.hips_over_knees": 0.0547,
+        "load.hand_height": 0.2331,
+        "load.back": 29.0758,
+        "load.hips_over_knees": -0.5345,
+        "rise.hand_height": -0.0461,
+        "rise.back": 19.7778,
+        "rise.hips_over_knees": -0.5157,
+        "setPoint.hand_height": -0.0115,
+        "setPoint.hold": 0.0577,
+        "setPoint.back": 14.8054,
+        "setPoint.hips_over_knees": -0.3128
       }
     },
     {
@@ -1602,29 +1675,37 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 7.8,
-      "overall": 0.13,
+      "overall": 0.61,
       "values": {
-        "setup.hand_height": 0.7753,
-        "setup.ball_close": 0.9239,
-        "setup.knee_bend": 149.2751,
-        "setup.back": 19.5073,
-        "setup.hips_over_knees": -0.1155,
-        "load.knee_bend": 122.3471,
-        "load.back": 29.6666,
-        "load.hips_over_knees": -0.4655,
-        "rise.hand_height": 0.159,
-        "rise.knee_bend": 153.8256,
-        "rise.back": -0.5297,
-        "rise.hips_over_knees": -0.0188,
-        "setPoint.hand_height": 0.159,
-        "setPoint.hold": 0,
-        "setPoint.knee_bend": 153.8256,
-        "setPoint.back": -0.5297,
-        "setPoint.hips_over_knees": -0.0188,
-        "release.hand_height": 0.417,
-        "release.knee_bend": 160.6981,
-        "release.back": -3.084,
-        "release.hips_over_knees": -0.0122
+        "setup.hand_height": 0.4764,
+        "setup.ball_close": 0.8113,
+        "setup.knee_bend": 152.8033,
+        "setup.back": 12.0296,
+        "setup.hips_over_knees": -0.1188,
+        "load.hand_height": 0.2062,
+        "load.ball_close": 0.9799,
+        "load.knee_bend": 111.624,
+        "load.back": 23.6018,
+        "load.hips_over_knees": -0.5267,
+        "rise.hand_height": 0.0896,
+        "rise.wrist_hinge": 173.2107,
+        "rise.elbow_bend": 124.7649,
+        "rise.knee_bend": 115.0807,
+        "rise.back": 10.2414,
+        "rise.hips_over_knees": -0.3629,
+        "setPoint.hand_height": 0.102,
+        "setPoint.wrist_hinge": 174.5153,
+        "setPoint.hold": 0.0867,
+        "setPoint.elbow_bend": 106.2964,
+        "setPoint.knee_bend": 128.2788,
+        "setPoint.back": 2.7847,
+        "setPoint.hips_over_knees": -0.2244,
+        "release.hand_height": 0.2655,
+        "release.wrist_hinge": 173.2931,
+        "release.elbow_bend": 107.5407,
+        "release.knee_bend": 119.8397,
+        "release.back": 6.3037,
+        "release.hips_over_knees": -0.2994
       }
     },
     {
@@ -1632,21 +1713,25 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 5.8,
-      "overall": 0.04,
+      "overall": 0.34,
       "values": {
-        "load.knee_bend": 134.7244,
-        "load.back": 28.0554,
-        "load.hips_over_knees": -0.4905,
-        "rise.knee_bend": 142.7099,
-        "rise.back": -0.8051,
-        "rise.hips_over_knees": -0.2338,
+        "load.hand_height": 0.1968,
+        "load.ball_close": 0.0246,
+        "load.wrist_hinge": 171.5294,
+        "load.elbow_bend": 157.7486,
+        "load.knee_bend": 165.3974,
+        "load.back": -1.3969,
+        "load.hips_over_knees": -0.0742,
+        "rise.knee_bend": 165.3974,
+        "rise.back": -1.3969,
+        "rise.hips_over_knees": -0.0742,
         "setPoint.hold": 0,
-        "setPoint.knee_bend": 142.7099,
-        "setPoint.back": -0.8051,
-        "setPoint.hips_over_knees": -0.2338,
-        "release.knee_bend": 165.1749,
-        "release.back": -1.8741,
-        "release.hips_over_knees": -0.0806
+        "setPoint.knee_bend": 165.3974,
+        "setPoint.back": -1.3969,
+        "setPoint.hips_over_knees": -0.0742,
+        "release.knee_bend": 165.5463,
+        "release.back": -1.0664,
+        "release.hips_over_knees": -0.07
       }
     },
     {
@@ -1654,25 +1739,23 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 9.4,
-      "overall": 0.23,
+      "overall": 0.21,
       "values": {
-        "load.hand_height": 0.0394,
-        "load.ball_close": 0.7777,
-        "load.wrist_hinge": 154.3954,
-        "load.elbow_bend": 107.4252,
-        "load.knee_bend": 137.2366,
-        "load.back": 35.7424,
-        "load.hips_over_knees": -0.3072,
-        "rise.knee_bend": 106.4902,
-        "rise.back": 10.3279,
-        "rise.hips_over_knees": -0.5097,
-        "setPoint.hold": 0.1644,
-        "setPoint.knee_bend": 146.3707,
-        "setPoint.back": -0.0704,
-        "setPoint.hips_over_knees": -0.1321,
-        "release.knee_bend": 152.8905,
-        "release.back": -1.3687,
-        "release.hips_over_knees": -0.1155
+        "load.hand_height": 0.4747,
+        "load.ball_close": 0.2479,
+        "load.knee_bend": 152.6728,
+        "load.back": -1.1427,
+        "load.hips_over_knees": -0.1065,
+        "rise.knee_bend": 90.111,
+        "rise.back": -0.8294,
+        "rise.hips_over_knees": -0.1625,
+        "setPoint.hold": 0.1152,
+        "setPoint.knee_bend": 155.2926,
+        "setPoint.back": -2.8692,
+        "setPoint.hips_over_knees": -0.1681,
+        "release.knee_bend": 147.2136,
+        "release.back": -2.5117,
+        "release.hips_over_knees": -0.1773
       }
     },
     {
@@ -1680,24 +1763,24 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 33.1,
-      "overall": 0.75,
+      "overall": 0.55,
       "values": {
-        "setup.hand_height": 0.4977,
-        "setup.back": 21.0891,
-        "setup.hips_over_knees": -0.417,
-        "load.hand_height": -0.0508,
-        "load.back": 36.9605,
-        "load.hips_over_knees": -0.5288,
-        "rise.hand_height": 0.154,
-        "rise.back": 1.156,
-        "rise.hips_over_knees": -0.4187,
-        "setPoint.hand_height": 0.1158,
-        "setPoint.hold": 0.0669,
-        "setPoint.back": -2.8101,
-        "setPoint.hips_over_knees": -0.1483,
-        "release.hand_height": 0.6065,
-        "release.back": -4.3884,
-        "release.hips_over_knees": 0.0273
+        "setup.hand_height": 0.512,
+        "setup.back": 20.9341,
+        "setup.hips_over_knees": -0.401,
+        "load.hand_height": 0.01,
+        "load.back": 30.9831,
+        "load.hips_over_knees": -0.6613,
+        "rise.hand_height": 0.1423,
+        "rise.back": 1.452,
+        "rise.hips_over_knees": -0.4285,
+        "setPoint.hand_height": 0.1175,
+        "setPoint.hold": 0.0717,
+        "setPoint.back": -2.8334,
+        "setPoint.hips_over_knees": -0.1463,
+        "release.hand_height": 0.6075,
+        "release.back": -4.4714,
+        "release.hips_over_knees": 0.0372
       }
     },
     {
@@ -1705,24 +1788,24 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 30.4,
-      "overall": 0.31,
+      "overall": 0.1,
       "values": {
-        "setup.hand_height": 1.1909,
-        "setup.back": 16.3873,
-        "setup.hips_over_knees": -0.1817,
-        "load.hand_height": 0.3363,
-        "load.back": 13.5551,
-        "load.hips_over_knees": -0.3036,
-        "rise.hand_height": 0.1529,
-        "rise.back": 3.4176,
-        "rise.hips_over_knees": -0.3499,
-        "setPoint.hand_height": 0.1985,
-        "setPoint.hold": 0.0405,
-        "setPoint.back": 1.663,
-        "setPoint.hips_over_knees": -0.1459,
-        "release.hand_height": 0.34,
-        "release.back": -1.6514,
-        "release.hips_over_knees": -0.0194
+        "setup.hand_height": 1.0328,
+        "setup.back": 13.5034,
+        "setup.hips_over_knees": -0.345,
+        "load.hand_height": 0.4434,
+        "load.back": 10.3379,
+        "load.hips_over_knees": -0.4385,
+        "rise.hand_height": 0.1466,
+        "rise.back": 3.4576,
+        "rise.hips_over_knees": -0.3672,
+        "setPoint.hand_height": 0.1938,
+        "setPoint.hold": 0.0461,
+        "setPoint.back": 1.5318,
+        "setPoint.hips_over_knees": -0.1378,
+        "release.hand_height": 0.5959,
+        "release.back": -5.3377,
+        "release.hips_over_knees": -0.0821
       }
     },
     {
@@ -1730,7 +1813,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 23.6,
-      "overall": 0.17,
+      "overall": 0.11,
       "values": {
         "setup.hand_height": 0.9299,
         "setup.ball_close": 1.1101,
@@ -1772,41 +1855,41 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 13.5,
-      "overall": 0.25,
+      "overall": 0.26,
       "values": {
-        "setup.hand_height": 0.4561,
-        "setup.ball_close": 1.1362,
-        "setup.wrist_hinge": 153.7768,
-        "setup.elbow_bend": 107.363,
-        "setup.knee_bend": 152.5123,
-        "setup.back": 23.7252,
-        "setup.hips_over_knees": 0.0015,
-        "load.hand_height": 0.063,
-        "load.ball_close": 0.8213,
-        "load.wrist_hinge": 173.0697,
-        "load.elbow_bend": 120.3197,
-        "load.knee_bend": 161.5868,
-        "load.back": 26.1572,
-        "load.hips_over_knees": -0.274,
-        "rise.hand_height": 0.0167,
-        "rise.wrist_hinge": 162.7088,
-        "rise.elbow_bend": 87.6619,
-        "rise.knee_bend": 142.9277,
-        "rise.back": 7.5322,
-        "rise.hips_over_knees": -0.2802,
-        "setPoint.hand_height": -0.0981,
-        "setPoint.wrist_hinge": 133.3292,
-        "setPoint.hold": 0.0898,
-        "setPoint.elbow_bend": 80.1241,
-        "setPoint.knee_bend": 157.4103,
-        "setPoint.back": 6.2807,
-        "setPoint.hips_over_knees": -0.2053,
-        "release.hand_height": 0.2514,
-        "release.wrist_hinge": 172.0844,
-        "release.elbow_bend": 101.5125,
-        "release.knee_bend": 169.59,
-        "release.back": 4.1939,
-        "release.hips_over_knees": -0.0642
+        "setup.hand_height": 0.6166,
+        "setup.ball_close": 0.9629,
+        "setup.wrist_hinge": 153.1483,
+        "setup.elbow_bend": 94.6965,
+        "setup.knee_bend": 152.2851,
+        "setup.back": 20.8143,
+        "setup.hips_over_knees": -0.0064,
+        "load.hand_height": 1.1303,
+        "load.ball_close": 0.136,
+        "load.wrist_hinge": 143.1899,
+        "load.elbow_bend": 75.9689,
+        "load.knee_bend": 159.2793,
+        "load.back": 5.4821,
+        "load.hips_over_knees": -0.1909,
+        "rise.hand_height": -0.3038,
+        "rise.wrist_hinge": 143.1899,
+        "rise.elbow_bend": 75.9689,
+        "rise.knee_bend": 159.2793,
+        "rise.back": 5.4821,
+        "rise.hips_over_knees": -0.1909,
+        "setPoint.hand_height": -0.1914,
+        "setPoint.wrist_hinge": 171.4976,
+        "setPoint.hold": 0.0461,
+        "setPoint.elbow_bend": 67.7939,
+        "setPoint.knee_bend": 165.5125,
+        "setPoint.back": 5.0361,
+        "setPoint.hips_over_knees": -0.1151,
+        "release.hand_height": 0.5663,
+        "release.wrist_hinge": 169.8971,
+        "release.elbow_bend": 154.2513,
+        "release.knee_bend": 172.1672,
+        "release.back": 0.2095,
+        "release.hips_over_knees": -0.1771
       }
     },
     {
@@ -1814,7 +1897,7 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 5.5,
-      "overall": 0.24,
+      "overall": 0.03,
       "values": {
         "setup.hand_height": 0.9006,
         "setup.ball_close": 1.1161,
@@ -1853,38 +1936,38 @@
       "clip": "clip-1",
       "shot": 5,
       "angle": 6.8,
-      "overall": 0.24,
+      "overall": 0.3,
       "values": {
-        "setup.hand_height": 0.6468,
-        "setup.ball_close": 1.0923,
-        "setup.wrist_hinge": 148.5613,
-        "setup.elbow_bend": 134.57,
-        "setup.knee_bend": 156.4027,
-        "setup.back": 12.7766,
-        "setup.hips_over_knees": 0.0028,
-        "load.hand_height": 0.1013,
-        "load.ball_close": 0.456,
-        "load.wrist_hinge": 175.2872,
-        "load.elbow_bend": 115.4124,
-        "load.knee_bend": 155.2455,
-        "load.back": 12.8342,
-        "load.hips_over_knees": -0.2639,
-        "rise.hand_height": 0.0098,
-        "rise.wrist_hinge": 134.9285,
-        "rise.elbow_bend": 102.7497,
-        "rise.knee_bend": 135.1442,
-        "rise.back": 5.9474,
-        "rise.hips_over_knees": -0.3521,
-        "setPoint.hold": 0.1047,
-        "setPoint.knee_bend": 158.0298,
-        "setPoint.back": 2.1176,
-        "setPoint.hips_over_knees": -0.1226,
-        "release.hand_height": 0.4514,
-        "release.wrist_hinge": 134.5759,
-        "release.elbow_bend": 140.924,
-        "release.knee_bend": 174.087,
-        "release.back": -0.4036,
-        "release.hips_over_knees": -0.0711
+        "setup.hand_height": 0.373,
+        "setup.ball_close": 0.8717,
+        "setup.wrist_hinge": 161.0148,
+        "setup.elbow_bend": 113.6907,
+        "setup.knee_bend": 164.9707,
+        "setup.back": 15.4087,
+        "setup.hips_over_knees": -0.3007,
+        "load.hand_height": 1.2245,
+        "load.ball_close": 0.1333,
+        "load.wrist_hinge": 171.9918,
+        "load.elbow_bend": 49.6497,
+        "load.knee_bend": 164.0416,
+        "load.back": 2.116,
+        "load.hips_over_knees": -0.0919,
+        "rise.hand_height": -0.177,
+        "rise.wrist_hinge": 171.9918,
+        "rise.elbow_bend": 49.6497,
+        "rise.knee_bend": 164.0416,
+        "rise.back": 2.116,
+        "rise.hips_over_knees": -0.0919,
+        "setPoint.hold": 0.0142,
+        "setPoint.knee_bend": 168.3262,
+        "setPoint.back": 2.1147,
+        "setPoint.hips_over_knees": -0.069,
+        "release.hand_height": 0.4837,
+        "release.wrist_hinge": 160.2959,
+        "release.elbow_bend": 155.8972,
+        "release.knee_bend": 171.1865,
+        "release.back": -0.2824,
+        "release.hips_over_knees": -0.133
       }
     }
   ]
