@@ -8,7 +8,8 @@
  *
  * Rules:
  *  - 100 inside the band, smoothstep falloff to 0 at ~2 band-widths outside.
- *  - Sequencing gaps whose sign violates the expected order are penalized hard.
+ *  - Sequencing gaps outside the band whose sign violates the expected order
+ *    are penalized hard (inside the band never counts as a violation).
  *  - Unreliable / missing / reported-only metrics don't score; the fraction of
  *    metrics actually measured is reported so the UI can be honest about gaps.
  *
@@ -84,9 +85,14 @@ function bandScore(value: number, band: readonly [number, number]): number {
   return 100 * smoothstep(s);
 }
 
-/** Does a sequencing value violate the order the band expects? */
+/**
+ * Does a sequencing value violate the order the band expects? A value inside
+ * the band never does: the band is what the reference shooters do, and pro
+ * bands can straddle zero (events that sometimes coincide).
+ */
 function violatesOrder(id: string, value: number, band: readonly [number, number]): boolean {
   if (!id.startsWith("seq.")) return false;
+  if (value >= band[0] && value <= band[1]) return false;
   const mid = (band[0] + band[1]) / 2;
   if (mid > 0) return value <= 0; // expected later-after-earlier but it wasn't
   if (mid < 0) return value >= 0;

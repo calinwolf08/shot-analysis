@@ -875,35 +875,35 @@
     },
     "seq.ball_low__ball_rise": {
       "band": [
-        -0.012709813321226365,
-        0.04842409903551209
+        0,
+        0.03402298850574709
       ],
-      "weight": 0.4158023863108912,
-      "tightness": 0.4158023863108912,
+      "weight": 0,
+      "tightness": 0,
       "coverage": 1,
       "category": "sequencing",
       "label": "Ball low → Ball rise",
-      "reportedOnly": false
+      "reportedOnly": true
     },
     "seq.ball_rise__leg_low": {
       "band": [
-        0.043775607202717184,
-        0.3621383712919064
+        0,
+        0.25852631578947366
       ],
-      "weight": 0,
-      "tightness": 0.24850724137785205,
+      "weight": 1,
+      "tightness": 1,
       "coverage": 1,
       "category": "sequencing",
       "label": "Ball rise → Leg low",
-      "reportedOnly": true
+      "reportedOnly": false
     },
     "seq.leg_low__legs_rise": {
       "band": [
-        -0.013832521645021634,
-        0.08049918831168829
+        0.03958518518518512,
+        0.09603864734299515
       ],
-      "weight": 0.29327405707729803,
-      "tightness": 0.29327405707729803,
+      "weight": 1,
+      "tightness": 1,
       "coverage": 1,
       "category": "sequencing",
       "label": "Leg low → Legs rise",
@@ -911,11 +911,11 @@
     },
     "seq.legs_extend__release": {
       "band": [
-        -0.12471678187403988,
-        0.07652837607693845
+        -0.2819548872180451,
+        -0.03928571428571426
       ],
-      "weight": 0.32845625250197574,
-      "tightness": 0.32845625250197574,
+      "weight": 1,
+      "tightness": 1,
       "coverage": 1,
       "category": "sequencing",
       "label": "Legs extend → Release",
@@ -923,11 +923,11 @@
     },
     "seq.legs_rise__set_point": {
       "band": [
-        0.029763943057286732,
-        0.33738973659639293
+        -0.03518518518518519,
+        0.1560064935064935
       ],
-      "weight": 0.33596305620281547,
-      "tightness": 0.33596305620281547,
+      "weight": 1,
+      "tightness": 1,
       "coverage": 1,
       "category": "sequencing",
       "label": "Legs rise → Set point",
@@ -935,11 +935,11 @@
     },
     "seq.release__arm_extension": {
       "band": [
-        0.02491605616605612,
-        0.18270299145299146
+        0.10057142857142856,
+        0.2936507936507937
       ],
-      "weight": 0.2877676965042268,
-      "tightness": 0.2877676965042268,
+      "weight": 1,
+      "tightness": 1,
       "coverage": 1,
       "category": "sequencing",
       "label": "Release → Arm extension",
@@ -947,11 +947,11 @@
     },
     "seq.set_point__legs_extend": {
       "band": [
-        0.05091497075192733,
-        0.2569826007326007
+        0.19907407407407404,
+        0.42142857142857143
       ],
-      "weight": 0.26996898123730395,
-      "tightness": 0.26996898123730395,
+      "weight": 1,
+      "tightness": 1,
       "coverage": 1,
       "category": "sequencing",
       "label": "Set point → Legs extend",

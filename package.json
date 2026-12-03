@@ -32,7 +32,8 @@
     "targets:build:v3": "tsx src/testing/build-live-targets-v3.ts",
     "targets:build:keyframes": "tsx src/testing/build-live-targets-keyframes.ts",
     "targets:build:pros": "tsx src/testing/build-pro-targets.ts",
-    "targets:build:pros:keyframes": "tsx src/testing/build-pro-keyframe-targets.ts"
+    "targets:build:pros:keyframes": "tsx src/testing/build-pro-keyframe-targets.ts",
+    "targets:build:pros:sequencing": "tsx src/testing/build-pro-sequencing-thresholds.ts"
   },
   "keywords": [
     "basketball",

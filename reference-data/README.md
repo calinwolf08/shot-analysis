@@ -114,6 +114,7 @@ from this library by:
 
     npm run targets:build:pros:keyframes            # targets + profiles + report
     npm run targets:build:pros:keyframes -- --dry-run   # report only
+    npm run targets:build:pros:sequencing           # v2 Sequencing bands (thresholds.json) + pro-sequencing-report.md
 
 Same approach as above (approved attempts, labelled key frames, camera angle
 corrected, each pro weighted equally, 20th–80th percentile band, style checks

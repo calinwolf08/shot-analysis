@@ -89,6 +89,26 @@ describe("scoreShot", () => {
     expect(s.sequencing.orderScore).toBe(0); // the one ordered pair was violated
   });
 
+  it("never calls a value inside the band an order violation", () => {
+    const straddling: Thresholds = {
+      ...thresholds,
+      metrics: {
+        ...thresholds.metrics,
+        "seq.ball_low__ball_rise": {
+          ...thresholds.metrics["seq.ball_low__ball_rise"]!,
+          band: [-0.04, 0.16],
+        },
+      },
+    };
+    const s = scoreShot(
+      shot({ seq: [{ from: "ball_low", to: "ball_rise", m: measure(-0.02, [4]) }] }),
+      straddling,
+    );
+    const gap = s.sequencing.metrics.find((m) => m.id === "seq.ball_low__ball_rise")!;
+    expect(gap.score).toBe(100);
+    expect(s.sequencing.orderScore).toBe(100);
+  });
+
   it("excludes unmeasured metrics and reports the measured fraction", () => {
     const s = scoreShot(
       shot({

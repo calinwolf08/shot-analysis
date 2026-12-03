@@ -256,6 +256,20 @@ Outputs: the targets file, `reference-data/pro-keyframe-profiles.json` (each
 pro's values and scores) and `reference-data/pro-keyframe-report.md`
 (statistics, per-pro scores, leave-one-pro-out scores, what review changed).
 
+### Sequencing thresholds
+
+`npm run targets:build:pros:sequencing` (`src/testing/build-pro-sequencing-thresholds.ts`,
+pure logic in `src/pro-reference/sequencing-build.ts`) replaces the `seq.*`
+entries of `thresholds.json` (the v2 scorecard's Sequencing) with pro bands.
+Every approved shot is measured as the app's replay pipeline does it (the
+app's own event detection, no reviewer keyframes). Per gap: band = 20th–80th
+percentile, every pro weighted equally; gaps involving "legs extend" or "arm
+extension" use only shots ≤ 25° off side-on (the slope study showed those
+shift with angle); a gap whose two events land on the same frame in most pro
+shots (ball low → ball rise) is reported only; ≥ 3 pros needed to be scored.
+The scoring rule no longer calls a value inside the band an order violation
+(`src/scoring/v2/index.ts`). Report: `reference-data/pro-sequencing-report.md`.
+
 ## Open risks
 
 - 7 pros, 34 shots: some checks (Setup and Set point arm checks) rest on 2
