@@ -1,0 +1,318 @@
+# Shot feedback v2: implementation plan
+
+Splits shot feedback into **Sequencing** (order and timing of movements) and
+**Form** (positions at keyframes), each scored out of 100, and redesigns shot
+review, the feedback focus sheet, the progress screen and the spoken readback
+around them.
+
+Approved mockups (real clip, real pose; zones and scores are placeholders):
+https://claude.ai/artifact/Wji3APkogeKcfcD8i1eVrV
+
+## Decisions
+
+### Sequencing checks
+
+Each check measures the time from a **hand event** to its **leg event**. A zone
+(placeholder until Curry-based targets, Phase 2) defines where the hand event
+should be relative to the leg event, for a one-motion shot. All shots are graded
+against one-motion; the detected style is shown for information only.
+
+| Check (id)                  | Hand event                                                  | Leg event                                                    | Chip      |
+| --------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------ | --------- |
+| Dip (`seq.dip`)             | hands start dropping (`ballDropStart`)                      | knees start bending (**new** `kneesStartBending`)            | Dip       |
+| Rise (`seq.rise`)           | hands start rising (`ballRiseStart`)                        | knees bottom out (`kneesDeepest`)                            | Rise      |
+| Set point (`seq.set_point`) | ball reaches set point (`setPointReached`, = Rise keyframe) | leg drive: knees start extending (`kneesStartStraightening`) | Set point |
+| Release (`seq.release`)     | release starts (`setPoint`, elbow starts extending)         | legs straight (`kneesStraight`)                              | Release   |
+
+- **Score per check:** 0 inside the zone, +1 per ramp step outside (the same rule
+  and colors as form: **0 green**, **1–3 yellow**, **4+ red**).
+- **In / out of sequence:** each check has an ideal order (from its zone: hand
+  event before or after the leg event). If the actual order is reversed **and**
+  the offset is outside the zone, the check is **out of sequence**: always red.
+  A zone that allows either order never reports "out of sequence".
+- **Style** (information only): one-motion, two-motion set at bottom (set point
+  ≈ knees bottom, release starts as legs extend), two-motion set & hold (release
+  starts after legs straight). Classified from the same events.
+- **No new position metrics or keyframes** for sequencing.
+
+### Form changes
+
+- The five keyframes and their checks stay.
+- **Release "Hands" window depends on set point height** (lower set point ⇒ lower
+  target), fitted from pro data to give a good arc. A grey hint under the row,
+  on screen only: "For your set point, release a bit higher for a good arc."
+  There is no separate arc or elbow-rise check.
+- **Faults** (pass/fail): shoulder shrug (load), elbow hitch (rise → set point),
+  head drift (load → release), lean at release. Shown only when failing, as a
+  row on the keyframe where they happen, with a red mark on that keyframe chip
+  and on the scrubber. They count toward the Form score as red (4) when failing.
+  Foot rotation waits for a front camera.
+
+### Scores (out of 100)
+
+- Per check: `10 − min(distance, 10)`; tab score = mean × 10, one decimal.
+- **Sequencing** = mean over the 4 checks. **Form** = mean over enabled form
+  checks plus failing faults.
+- Tab color: green ≥ 80, yellow 60–80, red < 60.
+- Known risk: averaging ~30 form checks keeps scores high even with a red item.
+  Revisit after Phase 3 with real shots (options: weight by distance; cap the
+  color by the worst item).
+
+### Spoken feedback
+
+- Up to **3 items**. **Auto** fills them in priority order: sequencing, then
+  faults, then form; one per check / body part. A chosen focus limits them to
+  that area.
+- Form: "Hands, at set point, too low by 3."
+- Sequencing, in sequence: "Hands dip vs knee bend, early by 3."
+- Sequencing, out of sequence (no number): "Hands dip out of sequence, starts after
+  knee bend."
+- Fault: "Shoulders, at load, shrugged."
+- Nothing failing: "All in zone."
+
+### Screens
+
+- **Shot review:** no Overview. Tabs **Sequencing 90.0 | Form 94.4**, colored.
+  Opens on the focus tab; with Auto focus, the tab with the worst item (Sequencing
+  on ties). Both tabs: clip on top (play, scrub) and a style chip with (i).
+  - **Sequencing tab:** a timeline under the clip with rows Legs, Hands and
+    Target (green zone bars placed by each leg event). Below it, the chips Dip ·
+    Rise · Set point · Release; tapping one moves the clip to its hand event and
+    shows its sentence and explanation.
+  - **Form tab:** keyframe chips (Setup · Load · Rise · Set point · Release)
+    under the clip and scrubber; the selected keyframe's checks (and failing
+    faults) with dots and target boxes on the frame.
+- **Feedback focus sheet:**
+  - **Lead with** Auto / Sequencing / Form.
+  - Then tabs **Sequencing | Form**, each with **Focus areas** (presets) and
+    **Pick checks** (toggles).
+  - Sequencing has 4 checks. Form keeps today's presets and per-keyframe
+    toggles, plus a Faults switch.
+  - Unchecked checks still count toward scores. No "style to learn".
+- **Progress:**
+  - Range **Today · 7 days · Last 20 · All time**; everything recalculates.
+  - Averages for both scores with the change, and a trend chart (per shot for
+    Today and Last 20, per day otherwise).
+  - Least consistent, most improved, recurring faults, and style mix
+    (information only).
+
+## Validation approach (applies to every phase)
+
+Every phase is validated through the UI, the way a player uses the app, not
+only through function or API calls.
+
+1. **Unit tests** for pure logic (library and app), as today.
+2. **UI flows (Playwright, mobile project, 390×844):** drive the app with taps,
+   drags and real navigation:
+   - Onboard.
+   - Practice with replayed reps (`?e2e=replay`, and `mobile-fakecam` for the
+     camera paths).
+   - Read what was **spoken** from the audio log (`__scAudioLog`).
+   - Open the shot from the Shots tab.
+   - Tap tabs, chips and keyframes, drag the scrubber, press play.
+   - Open the focus sheet, toggle checks, then reload and practice again.
+   - Assert what the player sees: text, colors (via test ids and computed
+     styles), the selected frame (clip time), the opening tab.
+   - No API shortcuts for the behavior under test: API or DB hooks are only
+     used for setup that the UI can't do quickly (for example back-dating
+     shots for Progress ranges).
+3. **Real-pose runs (manual specs):** the user's clip via `?liveVideo=` with
+   real MediaPipe (`shot-latency.spec.ts`, `full-rate.spec.ts`).
+   - Check: readbacks in the new format, keyframes and events on the expected
+     frames, latency not regressed (shot start → spoken).
+4. **Screenshots of every screen and state:**
+   - Saved to `test-results/screens/feedback-v2/<phase>/<screen>.png` at
+     390×844 (device scale 1), and reviewed side by side with the approved
+     mockup artboard by opening both images.
+   - Each phase lists its screens; a phase isn't done until every listed
+     screenshot matches the mock's layout, content and states (differences
+     noted and either fixed or agreed).
+   - After the final phase, the approved screenshots become Playwright visual
+     baselines (`toHaveScreenshot`) to catch regressions.
+5. **Accessibility:** the existing axe spec (`a11y.spec.ts`) extended to every
+   new screen; touch targets ≥ 44 px; keyboard focus order on the sheet.
+6. **Gates per phase:** library and app unit tests, svelte-check, eslint, the
+   e2e suite and the phase's new UI specs all pass; the screenshots are reviewed;
+   then commit and push.
+
+### Test data
+
+- **Sequencing fixtures:** a small generator (`scripts/make-sequencing-fixtures.ts`)
+  builds replay pose fixtures from an existing side-on fixture by time-shifting
+  the hand landmarks relative to the legs. It gives deterministic shots that are
+  in zone, early, late, out of sequence (dip after knee bend; release after legs
+  straight), and one of each style. Each fixture's expected checks are stored
+  next to it.
+- **Fault fixtures:** the same generator adds a shoulder rise during the load,
+  an elbow re-bend before release, a head drift, and a lean at release.
+- **Real clip:** the user's side-on clip (not committed; `LIVE_VIDEO=`) for the
+  real-pose runs.
+
+## Phases
+
+### Phase 0: validation harness
+
+- **Helpers:**
+  - Extend `src-tests/e2e/helpers.ts`:
+    - `practiceShots(page, fixture, n)`: replay reps through the practice loop
+      UI;
+    - `heard(page)`: spoken lines, from the audio log;
+    - `openShot(page, n)`: open a shot from the Shots tab;
+    - `screen(page, phase, name)`: screenshot at 390×844.
+  - A Progress back-dating hook (e2e build only) to place shots on past days.
+- **Fixtures:** the sequencing and fault fixture generator, and the generated
+  fixtures.
+- **Screenshot review checklist:** `docs/feedback-v2-screens.md`, one row per
+  screen and state, mock artboard ↔ screenshot path, status.
+- **Validation:** the helpers drive the current app end to end (practice → hear →
+  open shot) in a smoke spec; the fixtures replay and produce shots; baseline
+  screenshots of today's screens for comparison.
+
+### Phase 1: library: sequencing events and style
+
+- **New event:** `kneesStartBending`, the onset of knee flexion (the same sustained
+  onset rule as Load), on the even time grid.
+- **`computeShotSequencing(frames, opts)`:** the four offsets (ms), each check's
+  order, and the style. It's deterministic and stable to dropped frames (same
+  tests as keyframes).
+- Stored with the shot analysis (schema bump: keyframes 5 → 6 with sequencing);
+  existing shots are recomputed from their stored pose track on read.
+- **Validation:**
+  - Unit tests: synthetic sequences for each order and style; dropped-frame and
+    sampling-phase stability; determinism.
+  - On the user's clip and the target-angle test shots: an event sheet
+    (frames at each hand and leg event, as in the keyframe validation), reviewed
+    by eye.
+  - The sequencing fixtures from Phase 0 yield their expected orders and styles.
+
+### Phase 2: targets: sequencing zones and the arc-aware release window
+
+- `npm run targets:build:sequencing`: zone and ramp per check from the Curry
+  reference shots (timing doesn't depend on camera side), with hand-set overrides
+  kept across rebuilds (as for keyframe targets).
+- **Release hands window as a function of set point height:** fit from the
+  reference shots; stored as a slope and intercept on the release hand-height
+  target.
+- **Validation:**
+  - Unit tests on the build (zones contain the reference shots; overrides
+    survive).
+  - A report table of reference offsets vs zones, reviewed.
+  - The user's clip and the fixtures land in the expected bands.
+
+### Phase 3: app scoring, faults and the readback
+
+- **Scoring module:**
+  - Sequencing scorecard (per check distance, in or out of sequence).
+  - Release hands with the set-point-based window and hint.
+  - Scores /100 with color bands.
+- **Fault detectors** (library, pass/fail): shoulder shrug, elbow hitch, head
+  drift, lean at release, each with a threshold from reference shots.
+- **Readback composer:** worst 3 by focus priority; the phrases above.
+- **Feedback setting:** `lead` (auto / sequencing / form) plus per-area enabled
+  checks; migration from today's `feedbackChecks` setting.
+- **Validation:**
+  - Unit tests for scores, out-of-sequence rules, fault detectors (fixtures),
+    readback order and wording, and the migration.
+  - **UI:** practice each fixture through the replay practice loop and assert
+    the spoken lines exactly (for example the dip-after-knee-bend fixture says
+    "Hands dip out of sequence, starts after knee bend."), the color of each item
+    on the live card, and that a shot with nothing failing says "All in zone."
+  - **Real pose:** the user's clip readbacks in the new format; the latency
+    benchmark shows no regression.
+  - **Screenshots:** the practice screen's post-shot card, for an in-zone shot,
+    a sequencing issue, and a fault.
+
+### Phase 4: shot review screens
+
+- **Rebuild `ShotReviewScreen`** as two tabs with their scores:
+  - Shared header, clip, scrubber and style chip.
+  - Sequencing tab: timeline rows, chips, detail card.
+  - Form tab: keyframe chips, checks, fault rows, arc hint.
+  - Opening tab by focus.
+  - `KeyframeScoreCard` and any Overview pieces removed.
+- **Validation (UI flows):**
+  - From the Shots tab, open a shot that is worst in sequencing: it opens on
+    Sequencing; with Form focus it opens on Form.
+  - Tap each sequencing chip: the clip's time moves to that hand event (the
+    video's `currentTime` and the highlighted markers); the sentence matches the
+    readback.
+  - Drag the scrubber and press play: the frame and playhead move; keyframe
+    chips follow.
+  - Form: tap each keyframe; the dots and checks change. On a fault fixture, the
+    fault row appears on its keyframe, with the red chip mark and scrubber tick.
+  - Tab scores match the scores spoken and stored; the colors follow the bands.
+  - Axe passes; everything is keyboard reachable.
+- **Screenshots** (compare to the mock):
+  - Sequencing tab with each chip selected;
+  - an out-of-sequence shot;
+  - Form tab at each keyframe;
+  - Load with a fault;
+  - Release with the arc hint;
+  - the style (i) info open.
+
+### Phase 5: feedback focus sheet
+
+- **Rebuild `FeedbackSheet`:**
+  - Lead with; Sequencing | Form tabs; Focus areas and Pick checks in each;
+    Faults switch.
+  - Opened from review and from practice.
+- **Validation (UI flows):**
+  - Choose Form → Release: the next practiced shot speaks only release items,
+    and review opens on Form at Release.
+  - Uncheck a sequencing check: it's no longer spoken or highlighted, but the
+    Sequencing score is unchanged.
+  - Pick checks toggles survive a reload and are the same in practice and
+    review.
+  - Switching presets shows "Custom" when edited.
+  - Back to Auto restores the priority order.
+- **Screenshots:** the sheet in every tab, sub-tab and state shown in the mock,
+  and the practice screen with the sheet open.
+
+### Phase 6: progress screen
+
+- **Data:** per-shot Sequencing and Form scores, check results, faults and style
+  stored with the shot (and backfilled for old shots on read). Aggregations by
+  range: averages and change, trend (per shot or per day), consistency (share in
+  zone), most improved, fault rates, style mix.
+- **UI:** range filter, average cards, trend chart, lists, style mix.
+- **Validation (UI flows):**
+  - Seed shots across days with the back-dating hook, then tap each range: the
+    numbers, list contents and trend points recalculate. Asserted against the
+    seeded data.
+  - An empty range shows the empty state.
+  - The chart has an accessible description.
+- **Screenshots:** each range, the empty state, and a player with one style only.
+
+### Phase 7: live practice and cleanup
+
+- **Live practice:** the post-shot card uses the new items, colors and
+  sequencing or form badges; the Focus button opens the new sheet.
+- **Remove:** the old filter presets and wording, the Overview remnants, unused
+  scoring code. Update help text.
+- **Final validation:** one long **user journey spec**:
+  1. Onboard.
+  2. Practice 4 fixture shots (in zone, sequencing issue, fault, two-motion),
+     hearing each readback.
+  3. Open the Shots tab, review each shot (default tab, chips, keyframes,
+     scrubber).
+  4. Change focus and practice again, hearing the focused readback.
+  5. Open Progress and step through the ranges.
+
+  Then:
+  - The full screenshot set is reviewed against the mock, and the
+    approved screenshots become `toHaveScreenshot` baselines.
+  - Real-pose runs on the user's clip: readbacks, review screens screenshotted
+    from the real shot, latency.
+
+## Open risks
+
+- **Score dilution:** the Form average of ~30 checks reads high with a red item.
+  Decide after Phase 3 data (weighting or worst-item color cap).
+- **Curry is guide-arm-side footage:** timing zones should transfer; the release
+  hands slope needs checking against target-angle shots.
+- **Fault detectors are new:** thresholds from a few reference shots may cause
+  false positives. They're only shown when failing, so check rates on the test
+  shots before enabling them by default.
+- **`kneesStartBending` from the side camera:** knee flexion onset is subtle;
+  compare it with the hip drop onset on test data and fall back to that if it's
+  noisier.
