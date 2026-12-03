@@ -24,8 +24,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setup.hand_height": "clip starts mid-shot",
         "setup.ball_close": "clip starts mid-shot",
@@ -57,8 +57,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "missed by the app's shot detector (window added by hand; left out for an apples-to-apples comparison)",
       "metricFlags": {
         "setup.hand_height": "track on the coach f123-126",
         "setup.ball_close": "track on the coach f123-126",
@@ -96,8 +96,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setPoint.hand_height": "shooting arm lost behind the head",
         "setPoint.wrist_hinge": "shooting arm lost behind the head",

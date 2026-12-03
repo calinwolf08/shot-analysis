@@ -51,7 +51,15 @@
       },
       "status": "approved",
       "excludeReason": null,
-      "metricFlags": {},
+      "metricFlags": {
+        "setup.hand_height": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.ball_close": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.wrist_hinge": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.elbow_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.knee_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.back": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.hips_over_knees": "the app's Setup keyframe lands in the catch (confirmed in review)"
+      },
       "notes": "found by the app detector"
     },
     {
@@ -76,7 +84,15 @@
       },
       "status": "approved",
       "excludeReason": null,
-      "metricFlags": {},
+      "metricFlags": {
+        "setup.hand_height": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.ball_close": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.wrist_hinge": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.elbow_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.knee_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.back": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.hips_over_knees": "the app's Setup keyframe lands in the catch (confirmed in review)"
+      },
       "notes": "found by the app detector"
     }
   ]

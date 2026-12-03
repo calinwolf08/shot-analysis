@@ -24,8 +24,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {},
       "notes": "found by the app detector (app put Setup at f0 and Release before Set Point)"
     },
@@ -49,8 +49,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setup.hand_height": "track on a man in the foreground until f107 (camera cut)",
         "setup.ball_close": "track on a man in the foreground until f107 (camera cut)",
@@ -91,8 +91,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setup.hand_height": "camera cut at f156, mid-dip; f156-157 pose garbage",
         "setup.ball_close": "camera cut at f156, mid-dip; f156-157 pose garbage",

@@ -59,10 +59,13 @@
       "status": "approved",
       "excludeReason": null,
       "metricFlags": {
-        "setup.hand_height": "elbow reads 15-40 deg holding the ball (arm landmarks off)",
-        "setup.ball_close": "elbow reads 15-40 deg holding the ball (arm landmarks off)",
-        "setup.wrist_hinge": "elbow reads 15-40 deg holding the ball (arm landmarks off)",
-        "setup.elbow_bend": "elbow reads 15-40 deg holding the ball (arm landmarks off)"
+        "setup.hand_height": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.ball_close": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.wrist_hinge": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.elbow_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.knee_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.back": "the app's Setup keyframe lands in the catch (confirmed in review)",
+        "setup.hips_over_knees": "the app's Setup keyframe lands in the catch (confirmed in review)"
       },
       "notes": "found by the app detector"
     },
@@ -86,8 +89,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "missed by the app's shot detector (window added by hand; left out for an apples-to-apples comparison)",
       "metricFlags": {},
       "notes": "added by hand (missed by the app detector)"
     },

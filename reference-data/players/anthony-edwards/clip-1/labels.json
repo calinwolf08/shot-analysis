@@ -24,8 +24,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
         "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
@@ -110,8 +110,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
         "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
@@ -153,8 +153,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
         "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",

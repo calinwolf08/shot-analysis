@@ -24,8 +24,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {},
       "notes": "found by the app detector (app Release 6 frames late)"
     },
@@ -74,8 +74,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {},
       "notes": "found by the app detector (app Load at the set point)"
     },
@@ -128,8 +128,8 @@
         "confirmed": true,
         "standingOpen": false
       },
-      "status": "approved",
-      "excludeReason": null,
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong (confirmed in review)",
       "metricFlags": {
         "setPoint.hand_height": "elbow reads 33-46 deg at set point (arm landmarks off)",
         "setPoint.wrist_hinge": "elbow reads 33-46 deg at set point (arm landmarks off)",
