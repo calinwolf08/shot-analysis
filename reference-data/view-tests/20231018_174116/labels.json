@@ -1,0 +1,278 @@
+{
+  "version": 2,
+  "video": "20231018_174116.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-03T23:36:57.644Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 12,
+      "endFrame": 37,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 11.4,
+        "autoDetail": {
+          "shoulders": 11.1,
+          "hips": 11.7,
+          "frames": [
+            7,
+            26
+          ]
+        },
+        "angle": 11.4,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector",
+      "view": {
+        "facing": "side",
+        "nearSide": "shooting",
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 164,
+      "endFrame": 191,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 31.7,
+        "autoDetail": {
+          "shoulders": 33.4,
+          "hips": 30.1,
+          "frames": [
+            157,
+            181
+          ]
+        },
+        "angle": 31.7,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector",
+      "view": {
+        "facing": "three-quarter-front",
+        "nearSide": "shooting",
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 533,
+      "endFrame": 558,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 35.2,
+        "autoDetail": {
+          "shoulders": 35.6,
+          "hips": 34.9,
+          "frames": [
+            535,
+            547
+          ]
+        },
+        "angle": 35.2,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector",
+      "view": {
+        "facing": "three-quarter-front",
+        "nearSide": "guide",
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 709,
+      "endFrame": 727,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 45.9,
+        "autoDetail": {
+          "shoulders": 49.4,
+          "hips": 42.4,
+          "frames": [
+            701,
+            717
+          ]
+        },
+        "angle": 45.9,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector",
+      "view": {
+        "facing": "three-quarter-front",
+        "nearSide": "guide",
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 898,
+      "endFrame": 924,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 20.3,
+        "autoDetail": {
+          "shoulders": 17.1,
+          "hips": 23.5,
+          "frames": [
+            890,
+            916
+          ]
+        },
+        "angle": 20.3,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector",
+      "view": {
+        "facing": "three-quarter-front",
+        "nearSide": "guide",
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 6,
+      "startFrame": 1193,
+      "endFrame": 1215,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 34.1,
+        "autoDetail": {
+          "shoulders": 33.4,
+          "hips": 34.8,
+          "frames": [
+            1193,
+            1215
+          ]
+        },
+        "angle": 34.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "added by hand (missed by the app detector)",
+      "view": {
+        "facing": "three-quarter-behind",
+        "nearSide": null,
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 7,
+      "startFrame": 1519,
+      "endFrame": 1541,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 34.5,
+        "autoDetail": {
+          "shoulders": 33.8,
+          "hips": 35.3,
+          "frames": [
+            1532,
+            1550
+          ]
+        },
+        "angle": 34.5,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "added by hand (missed by the app detector)",
+      "view": {
+        "facing": "behind",
+        "nearSide": null,
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 8,
+      "startFrame": 1931,
+      "endFrame": 1949,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 9.1,
+        "autoDetail": {
+          "shoulders": 8.3,
+          "hips": 9.8,
+          "frames": [
+            1921,
+            1938
+          ]
+        },
+        "angle": 9.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector",
+      "view": {
+        "facing": "side",
+        "nearSide": "shooting",
+        "judgedBy": "eye, from screenshots"
+      }
+    },
+    {
+      "shotNumber": 9,
+      "startFrame": 2182,
+      "endFrame": 2208,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 50.4,
+        "autoDetail": {
+          "shoulders": 56.2,
+          "hips": 44.6,
+          "frames": [
+            2175,
+            2199
+          ]
+        },
+        "angle": 50.4,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "unreviewed",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector",
+      "view": {
+        "facing": "front",
+        "nearSide": null,
+        "judgedBy": "eye, from screenshots"
+      }
+    }
+  ]
+}
