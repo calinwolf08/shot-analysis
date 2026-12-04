@@ -23,6 +23,8 @@ import {
   KEYFRAMES,
   KEYFRAME_NAME,
   parseCheckKey,
+  applyCoachTargets,
+  type CoachTargets,
   type KeyframeTargets,
 } from "../metrics/keyframes";
 import { frontalFor, upgradeLabels } from "../pro-reference";
@@ -47,6 +49,7 @@ const root = path.resolve(
 );
 const dataDir = path.resolve(root, "..");
 const configPath = path.join(dataDir, "keyframe-targets-config.json");
+const coachPath = path.join(dataDir, "coach-targets.json");
 const targetsPath = path.resolve(
   "app/static/reference/live-targets-keyframes.json",
 );
@@ -178,7 +181,12 @@ async function main(): Promise<void> {
     previous:
       previous && /reference-data/.test(previous.builtFrom) ? previous : null,
   });
-  const { targets, profiles, report } = result;
+  // Coach-set targets (reference-data/coach-targets.json): standards get
+  // their hand-set band, every other check is style (unscored).
+  const coach = readJson(coachPath) as CoachTargets | null;
+  if (!coach) throw new Error(`missing ${coachPath}`);
+  const targets = applyCoachTargets(result.targets, coach);
+  const { profiles, report } = result;
 
   // ---- scoring pros against the targets -------------------------------------------
   const scored = attempts.map((a) => ({
@@ -193,11 +201,12 @@ async function main(): Promise<void> {
       players,
       config: cfg,
     }).targets;
+    const withoutCoached = applyCoachTargets(without, coach);
     lopo.set(
       p.id,
       attempts
         .filter((a) => a.player === p.id)
-        .map((a) => scoreAttempt(a.values, without).overall)
+        .map((a) => scoreAttempt(a.values, withoutCoached).overall)
         .filter((x): x is number => x !== null),
     );
   }
@@ -299,7 +308,9 @@ async function main(): Promise<void> {
     fs.writeFileSync(targetsPath, JSON.stringify(targets, null, 2) + "\n");
     fs.writeFileSync(profilesPath, JSON.stringify(profileOut, null, 2) + "\n");
   }
-  const nScored = Object.values(targets.checks).filter((c) => c.scored).length;
+  const nScored = Object.values(targets.checks).filter(
+    (c) => c.override?.scored ?? c.scored,
+  ).length;
   console.log(
     `${profiles.length} pros, ${attempts.length} approved shots → ${Object.keys(targets.checks).length} checks (${nScored} scored)` +
       (dryRun ? " [dry run: report only]" : ""),
@@ -424,10 +435,10 @@ function reportMd(r: {
     "",
     "## Targets per check",
     "",
-    "Values in the check's unit (° for angles; torso / thigh lengths; seconds). Pro median = per-pro weighted mean.",
+    "Values in the check's unit (° for angles; torso / thigh lengths; seconds). Pro median = per-pro weighted mean. Scored = a coach-set standard (reference-data/coach-targets.json, docs/coach-targets.md); every other check is style, shown with the pro band. Pro shots at 0 and mean pro score are against the pro band.",
     "",
-    "| Check | Scored | Band | Ideal | rampSd | Shots | Pros | Pro medians (min–max) | Style ratio | Pro shots at 0 | Mean pro score |",
-    "|---|---|---|---|---|---|---|---|---|---|---|",
+    "| Check | Scored | Coach target | Pro band | Ideal | rampSd (pro) | Shots | Pros | Pro medians (min–max) | Style ratio | Pro shots at 0 | Mean pro score |",
+    "|---|---|---|---|---|---|---|---|---|---|---|---|",
   );
   for (const m of r.report) {
     const c = t.checks[m.id]!;
@@ -437,7 +448,7 @@ function reportMd(r: {
       .map((p) => p.checks[m.id]?.value)
       .filter((x): x is number => x !== undefined);
     L.push(
-      `| ${m.id} | ${m.scored ? "yes" : m.style ? "no (style)" : "no"} | ${f(c.passMin, d)}–${f(c.passMax, d)}${u} | ${f(c.ideal, d)} | ${f(c.rampSd, d === 0 ? 1 : 3)} | ${m.shots} | ${m.players} | ${pv.length ? `${f(Math.min(...pv), d)}–${f(Math.max(...pv), d)}` : "–"} | ${m.styleRatio === null ? "–" : f(m.styleRatio, 1)} | ${f(m.zeroShare * 100, 0)}% | ${f(m.meanScore, 1)} |`,
+      `| ${m.id} | ${c.override?.scored ? "yes" : "no"} | ${c.override?.scored ? `${f(c.override.passMin!, d)}–${f(c.override.passMax!, d)}${u}, ramp ${f(c.override.rampSd!, d === 0 ? 0 : 2)}` : "–"} | ${f(c.passMin, d)}–${f(c.passMax, d)}${u} | ${f(c.ideal, d)} | ${f(c.rampSd, d === 0 ? 1 : 3)} | ${m.shots} | ${m.players} | ${pv.length ? `${f(Math.min(...pv), d)}–${f(Math.max(...pv), d)}` : "–"} | ${m.styleRatio === null ? "–" : f(m.styleRatio, 1)} | ${f(m.zeroShare * 100, 0)}% | ${f(m.meanScore, 1)} |`,
     );
   }
   // Per-pro values, scored checks only, compact.

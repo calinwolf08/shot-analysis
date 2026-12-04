@@ -1,0 +1,1 @@
+{"title":"Release · No lean back (back angle; + = forward). Target ≥ −5°","value":"checks.release.back","frame":"checkFrames.release.back","joints":[[11,23],[12,24]],"min":-5,"max":null,"fmt":"{:.1f}°"}

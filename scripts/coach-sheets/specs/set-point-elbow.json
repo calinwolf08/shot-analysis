@@ -1,0 +1,1 @@
+{"title":"Set point · Elbow bent (°). Target ≤ 100°","value":"checks.setPoint.elbow_bend","frame":"checkFrames.setPoint.elbow_bend","joints":[[12,14,16]],"min":null,"max":100,"fmt":"{:.0f}°"}

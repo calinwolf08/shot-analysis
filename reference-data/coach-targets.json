@@ -1,0 +1,68 @@
+{
+  "note": "Coach-set targets for the scored form standards (docs/feedback-v2-plan.md, Phase 2). Set by judgment and checked against screenshot sheets of the reference shots (reference-data/coach-reference.json, `npm run targets:measure`); reasons in docs/coach-targets.md. `npm run targets:build:pros:keyframes` applies them as overrides; every other check is style (unscored, display only). A one-sided target uses a bound no real value reaches.",
+  "checks": {
+    "load.load_depth": {
+      "passMin": 0.62,
+      "passMax": 0.88,
+      "rampSd": 0.03,
+      "reason": "Read at the deepest knee bend. Every pro but Klay and every youth / test shot bends to 0.64–0.87; Klay's 0.92–0.96 is a visibly shallow dip. Below 0.62 is deeper than any reference shot.",
+      "sheet": "review-to-confirm/coach-load-depth.png"
+    },
+    "load.hips_over_knees": {
+      "passMin": -1.0,
+      "passMax": -0.2,
+      "rampSd": 0.08,
+      "reason": "No reference shot shows the fault (knees far ahead with an upright back, or sitting far back). The plan's −0.85 to −0.35 failed Robinson #1's fine deep sit (−0.93) and Klay (−0.30, −0.25), whose straight legs Load depth already flags. Edges set just outside the good range.",
+      "sheet": "review-to-confirm/coach-hips-over-knees.png"
+    },
+    "rise.ball_path": {
+      "passMin": -3,
+      "passMax": 0.72,
+      "rampSd": 0.04,
+      "reason": "Unchanged. Lillard (0.73–0.75), JJ #2 (0.74) and Klay (0.83–0.84) visibly push the ball out from the body; every other reference shot keeps it close.",
+      "sheet": "review-to-confirm/coach-ball-path.png"
+    },
+    "setPoint.hand_height": {
+      "passMin": -0.45,
+      "passMax": 3,
+      "rampSd": 0.1,
+      "reason": "The set point keyframe is where the elbow starts to extend. In a one-motion shot that happens while the ball is still rising past the chin (Buddy, the youth player: −0.41 to −0.18, poses checked against the video), so the plan's ≥ −0.10 would fail the one-motion shot everyone is graded against. −0.45 passes it and fails a release that starts from the chest (about −0.8).",
+      "sheet": "review-to-confirm/coach-set-point-hands.png"
+    },
+    "setPoint.elbow_bend": {
+      "passMin": 0,
+      "passMax": 100,
+      "rampSd": 8,
+      "reason": "Unchanged (≤ 100°). Every reference shot folds the elbow to 33–99°; a straighter arm at set point is a push.",
+      "sheet": "review-to-confirm/coach-set-point-elbow.png"
+    },
+    "release.elbow_bend": {
+      "passMin": 140,
+      "passMax": 180,
+      "rampSd": 8,
+      "reason": "The shots reading 145–150° (Lillard #3, Buddy #2 and #4, Klay #2) all show a fully extended arm: an arm angled toward the camera reads short in 2D. 140° passes those and fails an arm that stops short (~120–130°).",
+      "sheet": "review-to-confirm/coach-release-elbow.png"
+    },
+    "release.hand_height": {
+      "passMin": 0.3,
+      "passMax": 3,
+      "rampSd": 0.05,
+      "reason": "Every reference release reads 0.33–0.67 and looks good. The minimum depends on set point height (releaseHands below); passMin here is its value for a set point at the head (0). Release height barely follows set point height in the reference shots (r = 0.15), so the slope is small.",
+      "sheet": "review-to-confirm/coach-release-hands.png"
+    },
+    "release.back": {
+      "passMin": -5,
+      "passMax": 90,
+      "rampSd": 3,
+      "reason": "Unchanged (≥ −5°). Every reference shot is between −3° and +13°: upright or leaning slightly into the shot.",
+      "sheet": "review-to-confirm/coach-release-back.png"
+    }
+  },
+  "releaseHands": {
+    "intercept": 0.3,
+    "slope": 0.1,
+    "setPointMin": -0.45,
+    "setPointMax": 0.3,
+    "reason": "release.hand_height passMin = intercept + slope × set point hand height (clamped to setPointMin..setPointMax): a lower set point needs a slightly lower release for a good arc. Scored in Phase 3."
+  }
+}

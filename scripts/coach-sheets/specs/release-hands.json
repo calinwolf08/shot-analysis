@@ -1,0 +1,1 @@
+{"title": "Release · Hands (wrist above nose, torsos). Target ≥ 0.30 + 0.10 × set point hands (0.255–0.33)", "value": "checks.release.hand_height", "frame": "checkFrames.release.hand_height", "joints": [[12, 14, 16]], "min": 0.3, "max": null, "nose": true}

@@ -1,0 +1,1 @@
+{"title":"Release · Arm extension (elbow °). Target ≥ 140°","value":"checks.release.elbow_bend","frame":"checkFrames.release.elbow_bend","joints":[[12,14,16]],"min":140,"max":null,"fmt":"{:.0f}°"}

@@ -7,10 +7,12 @@ outside are framed red, inside green, unscored/rejected grey.
 
   python3 scripts/coach-sheets/sheet.py <spec.json> <out.png>
 
-spec: {"title", "value": "checks.release.back" | "loadDepthDeepest" |
- "sequencing.seq.release" | "faults.head_drift", "frame": "keyframes.release"
- | "kneesDeepestFrame" | "seq.release.hand" | "faults.head_drift.to",
- "joints": [[12,24], ...], "min": n|null, "max": n|null, "fmt": "{:.2f}"}
+spec: {"title", "value": "checks.release.back" |
+ "sequencing.seq.release" | "faults.head_drift", "frame": "checkFrames.release.back"
+ | "keyframes.release" | "kneesDeepestFrame" | "seq.release.hand" | "faults.head_drift.to",
+ "joints": [[12,24], ...], "min": n|null, "max": n|null, "fmt": "{:.2f}",
+ "nose": true (draw the nose, the hand height reference)}
+Specs for the coach targets: scripts/coach-sheets/specs/ (docs/coach-targets.md).
 Video paths in reference-data/coach-reference.json; the youth clip's video is
 local only (VIDEO_YOUTH env var).
 """
@@ -34,8 +36,8 @@ def get(s, path):
         return s["sequencing"]["checks"][cid][which + "Frame"]
     cur = s
     parts = path.split(".")
-    if parts[0] == "checks":
-        return s["checks"].get(".".join(parts[1:]))
+    if parts[0] in ("checks", "checkFrames"):
+        return s[parts[0]].get(".".join(parts[1:]))
     if parts[0] == "faults":
         f = s["faults"][parts[1]]
         return f["value"] if len(parts) == 2 else f[parts[2]]
@@ -66,7 +68,12 @@ def tile(s, frame, val, status):
             for p in pts: d.ellipse([p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5], fill=(255, 220, 0))
         vis = [l for l in lm[:29] if l["visibility"] > 0.3] + [lm[i] for i in (15, 16, 27, 28)]
         xs = [l["x"] * W for l in vis]; ys = [l["y"] * H for l in vis]
-        cx = (min(xs) + max(xs)) / 2; cy = (min(ys) + max(ys)) / 2; h = (max(ys) - min(ys)) * 1.15
+        if spec.get("nose"):
+            n = (lm[0]["x"] * W, lm[0]["y"] * H); r = max(5, W // 250)
+            d.ellipse([n[0] - r, n[1] - r, n[0] + r, n[1] + r], fill=(0, 220, 255))
+        # Headroom above the body for the ball and the raised arm.
+        span = max(ys) - min(ys)
+        cx = (min(xs) + max(xs)) / 2; cy = (min(ys) + max(ys)) / 2 - 0.12 * span; h = span * 1.4
         w = h * TW / TH
         im = im.crop((int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2)))
     im = im.resize((TW, TH)); d = ImageDraw.Draw(im)

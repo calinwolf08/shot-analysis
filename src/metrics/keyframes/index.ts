@@ -5,3 +5,4 @@
 export * from "./catalog";
 export * from "./measure";
 export * from "./targets";
+export * from "./coach-targets";

@@ -1,0 +1,1 @@
+{"title": "Set point · Hands at head (wrist above nose, torsos). Target ≥ −0.45", "value": "checks.setPoint.hand_height", "frame": "checkFrames.setPoint.hand_height", "joints": [[12, 14, 16]], "min": -0.45, "max": null, "nose": true}

@@ -324,6 +324,8 @@ export {
   scoreCheck,
   KEYFRAME_TARGETS_VERSION,
   MIN_RAMP,
+  applyCoachTargets,
+  releaseHandsMin,
 } from "./metrics/keyframes";
 export type {
   Keyframe,
@@ -340,6 +342,9 @@ export type {
   KeyframeTargets,
   CheckScore,
   CheckKind,
+  CoachTarget,
+  CoachTargets,
+  ReleaseHandsWindow,
 } from "./metrics/keyframes";
 
 // Sequencing checks (docs/feedback-v2-plan.md): hand events vs leg events.

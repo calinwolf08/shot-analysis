@@ -15,6 +15,7 @@
  *
  * Pure.
  */
+import type { ReleaseHandsWindow } from "./coach-targets";
 import {
   MIN_REFERENCE_VALUES,
   rampScale,
@@ -68,6 +69,8 @@ export interface KeyframeTargets {
   readonly notes: readonly string[];
   /** Targets by check id (`<keyframe>.<check>`). */
   readonly checks: Readonly<Record<string, KeyframeTarget>>;
+  /** Coach-set release hands minimum by set point height (feedback v2). */
+  readonly releaseHands?: ReleaseHandsWindow;
 }
 
 /** Notes every build writes; hand-added notes are kept after them. */

@@ -5,7 +5,7 @@
  * frames to screenshot.
  */
 import { computeSignals, type SignalFrame } from "../metrics/v3/signals";
-import { detectEvents, frameAt, valueAt } from "../metrics/v3/events";
+import { detectEvents, frameAt } from "../metrics/v3/events";
 import {
   keyframeSamples,
   keyframesFromSignals,
@@ -36,8 +36,8 @@ export interface CoachShot {
   readonly keyframes: Readonly<Record<Keyframe, number | null>>;
   /** Reliable keyframe check values by id. */
   readonly checks: Readonly<Record<string, number>>;
-  /** Load depth at the deepest knee bend (the alternative to Load). */
-  readonly loadDepthDeepest: number | null;
+  /** Source frame each reliable check is read at (Ball path, Load depth: not the keyframe). */
+  readonly checkFrames: Readonly<Record<string, number>>;
   readonly kneesDeepestFrame: number | null;
   readonly sequencing: ShotSequencing;
   readonly faults: Readonly<
@@ -75,29 +75,13 @@ export function measureCoachShot(
   const k = keyframesFromSignals(sig, ev);
   const view = checkSideOnView(viewWindow(frames, k.keyframes.setPoint), opts);
   const checks: Record<string, number> = {};
+  const checkFrames: Record<string, number> = {};
   for (const [id, c] of Object.entries(k.checks)) {
-    if (c.reliable && Number.isFinite(c.value)) checks[id] = round(c.value);
+    if (!c.reliable || !Number.isFinite(c.value)) continue;
+    checks[id] = round(c.value);
+    if (c.frame !== null) checkFrames[id] = c.frame;
   }
-  // Load depth at the deepest knee bend (same ratio as load.load_depth).
-  let loadDepthDeepest: number | null = null;
   const kd = ev.kneesDeepest;
-  if (kd !== null) {
-    const P = sig.pos;
-    const pt = (j: keyof typeof P) => {
-      const x = valueAt(P[j].x, kd);
-      const y = valueAt(P[j].y, kd);
-      return x === null || y === null ? null : { x, y };
-    };
-    const h = pt("hip");
-    const kn = pt("knee");
-    const an = pt("ankle");
-    if (h && kn && an) {
-      const leg =
-        Math.hypot(h.x - kn.x, h.y - kn.y) +
-        Math.hypot(kn.x - an.x, kn.y - an.y);
-      if (leg > 0) loadDepthDeepest = round((an.y - h.y) / leg);
-    }
-  }
   const fm = faultMeasures(sig, ev, keyframeSamples(sig, ev));
   const fr = (x: number | null) =>
     x === null ? null : round(frameAt(sig, x), 2);
@@ -125,7 +109,7 @@ export function measureCoachShot(
       ]),
     ) as Record<Keyframe, number | null>,
     checks,
-    loadDepthDeepest,
+    checkFrames,
     kneesDeepestFrame: fr(kd),
     sequencing: k.sequencing!,
     faults,

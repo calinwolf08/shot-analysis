@@ -44,6 +44,11 @@ const DOUBTFUL: Record<string, Record<string, string>> = {
     "release.hand_height": "same: release read before the arm extends",
     "release.back": "same: release read before the arm extends",
   },
+  "damian-lillard #3": {
+    "setPoint.hand_height":
+      "shooting arm lost in the rise (f318-322: the ball is above his head, the skeleton's arm at chest and shoulder level; dark sleeve on a dark arena)",
+    "setPoint.elbow_bend": "same: arm landmarks wrong at set point",
+  },
 };
 function clip(
   dir: string,

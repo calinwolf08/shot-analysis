@@ -1,5 +1,5 @@
 {
-  "note": "Camera-angle limits set from the within-pro angle study in pro-keyframe-report.md (Camera angle section). Most checks show no slope distinguishable from chance across 5-39 deg, so the in-plane checks and the arm checks use every shot up to 40 / 25 deg. Knee bend does change with angle (about -7 to -10 deg per 10 deg at Setup and Rise, |t| > 2), so it keeps the 25 deg limit; ball_close (a horizontal distance, t = 2.5 at Setup) too.",
+  "note": "Camera-angle limits set from the within-pro angle study in pro-keyframe-report.md (Camera angle section). Most checks show no slope distinguishable from chance across 5-39 deg, so the in-plane checks and the arm checks use every shot up to 40 / 25 deg. Knee bend does change with angle (about -7 to -10 deg per 10 deg at Setup and Rise, |t| > 2), so it keeps the 25 deg limit; ball_close (a horizontal distance, t = 2.5 at Setup) too. Load depth (feedback v2) is a same-frame ratio of hip height to leg length, so it gets the in-plane 40 deg limit; wrist hinge was removed.",
   "angleLimits": {
     "hand_height": 40,
     "back": 40,
@@ -9,6 +9,6 @@
     "ball_close": 25,
     "ball_path": 40,
     "elbow_bend": 25,
-    "wrist_hinge": 25
+    "load_depth": 40
   }
 }
