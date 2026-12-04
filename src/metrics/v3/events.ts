@@ -23,6 +23,7 @@ export type EventId =
   | "ballRiseStart"
   | "hipDropStart"
   | "hipLowest"
+  | "kneesStartBending"
   | "kneesDeepest"
   | "kneesStartStraightening"
   | "kneesStraight"
@@ -387,6 +388,7 @@ export function detectEvents(sig: ShotSignals): ShotEvents {
     ballRiseStart: null,
     hipDropStart: null,
     hipLowest: null,
+    kneesStartBending: null,
     kneesDeepest: null,
     kneesStartStraightening: null,
     kneesStraight: null,
@@ -501,6 +503,34 @@ export function detectEvents(sig: ShotSignals): ShotEvents {
     kneeMin !== null
       ? nextExtremum(sig.kneeAngle, kneeMin, "max", tolOf(sig.kneeAngle))
       : null;
+  // Knees start bending: walking back from the deepest bend, where the knee's
+  // bending speed drops below 20 % of its peak and stays there (the Load
+  // rule: a short stall in a noisy track is part of the bend, not its start).
+  // Searched only back to the knees' last straightest point before the bend,
+  // so the steps of a catch-and-shoot (each one a small knee bend) are not
+  // taken for the start of the dip.
+  const kneeTop =
+    kneeMin !== null
+      ? previousExtremum(sig.kneeAngle, kneeMin, "max", tolOf(sig.kneeAngle))
+      : null;
+  // The knees' angle must be seen just before that top: if the track only
+  // starts mid-bend (the legs hidden, or out of frame) the start is unknown.
+  const kneeTopSeen =
+    kneeTop !== null &&
+    kneeTop < (kneeMin ?? 0) - 1 &&
+    valueAt(sig.kneeAngle, Math.floor(kneeTop) - 1) !== null;
+  const kneesStartBending =
+    kneeMin !== null && kneeTopSeen
+      ? onsetBefore(
+          sig.kneeAngle,
+          kneeMin,
+          -1,
+          Math.floor(kneeTop!),
+          ONSET_FRACTION,
+          sig.t,
+          RISE_ONSET_HOLD_S,
+        )
+      : null;
   // Knees straight: 80 % of the way from deepest bend to full extension
   // (knees rarely lock fully; 80 % tracks the labels with ~0 bias).
   const kneesStraight =
@@ -524,6 +554,7 @@ export function detectEvents(sig: ShotSignals): ShotEvents {
     ballRiseStart,
     hipDropStart,
     hipLowest,
+    kneesStartBending,
     // Deepest knee bend (the knees stop bending).
     kneesDeepest: kneeMin,
     // Knees START straightening: onset of extension after the deepest bend.
