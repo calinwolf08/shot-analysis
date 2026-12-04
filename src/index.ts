@@ -339,6 +339,28 @@ export type {
   CheckScore,
 } from "./metrics/keyframes";
 
+// Sequencing checks (docs/feedback-v2-plan.md): hand events vs leg events.
+export {
+  SEQUENCING_CHECKS,
+  SEQUENCING_DEFS,
+  TOGETHER_MS,
+  HOLD_MS,
+  BOTTOM_MS,
+  DRIVE_MS,
+  computeShotSequencing,
+  sequencingFromSignals,
+} from "./metrics/sequencing";
+export type {
+  SequencingCheckId,
+  SequencingCheckDef,
+  SequencingCheck,
+  SequencingOrder,
+  ShotStyle,
+  ShotSequencing,
+  HandEvent,
+  LegEvent,
+} from "./metrics/sequencing";
+
 // Pro reference profiles (written by npm run targets:build:pros).
 export type {
   ProProfiles,

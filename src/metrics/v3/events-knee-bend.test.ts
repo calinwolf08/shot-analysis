@@ -133,4 +133,46 @@ describe("knees start bending", () => {
     expect(ev.kneesDeepest).not.toBeNull();
     expect(ev.kneesStartBending).toBeNull();
   });
+
+  it("a wobble at the bottom: the legs drive from the second bottom", () => {
+    // Down to 151° (40), up to 157° (43), down to 151° again (47), then the
+    // drive to 176° (54). Frames like a real shallow dip (Klay Thompson #4).
+    const knee = path(
+      [
+        [0, 170],
+        [34, 170],
+        [40, 151],
+        [43, 157],
+        [47, 151],
+        [54, 176],
+        [70, 176],
+      ],
+      N,
+    );
+    const ev = detectEvents(signals(knee));
+    expect(ev.kneesDeepest!).toBeGreaterThan(46);
+    expect(ev.kneesStraight!).toBeGreaterThan(50);
+    expect(ev.kneesStartBending!).toBeLessThan(36);
+  });
+
+  it("a plateau in the air is not a wobble: straight before it", () => {
+    // Down to 133° (44), up to 164° (49), a flat 161–164° (49–55: the
+    // jump), then 176° (58). The legs were straight at the plateau.
+    const knee = path(
+      [
+        [0, 172],
+        [34, 172],
+        [44, 133],
+        [49, 164],
+        [52, 161],
+        [55, 164],
+        [58, 176],
+        [70, 176],
+      ],
+      N,
+    );
+    const ev = detectEvents(signals(knee));
+    expect(ev.kneesDeepest!).toBeCloseTo(44, 0);
+    expect(ev.kneesStraight!).toBeLessThan(49);
+  });
 });

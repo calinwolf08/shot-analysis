@@ -59,6 +59,14 @@ export const COMPLETE_FRACTION = 0.9;
  * track (fast motion, small frames) is part of the rise, not its start.
  */
 export const RISE_ONSET_HOLD_S = 0.08;
+/**
+ * A wobble at the bottom of the knee dip: the knees recover less than
+ * `KNEE_WOBBLE_FRACTION` of the dip's depth, then bend back to within
+ * `KNEE_REDIP_FRACTION` of the deepest bend. The legs drive from the second
+ * bottom.
+ */
+export const KNEE_WOBBLE_FRACTION = 0.5;
+export const KNEE_REDIP_FRACTION = 0.25;
 
 // ---- sub-frame primitives ---------------------------------------------------
 
@@ -499,10 +507,6 @@ export function detectEvents(sig: ShotSignals): ShotEvents {
     legHi,
     "min",
   );
-  const kneeMax =
-    kneeMin !== null
-      ? nextExtremum(sig.kneeAngle, kneeMin, "max", tolOf(sig.kneeAngle))
-      : null;
   // Knees start bending: walking back from the deepest bend, where the knee's
   // bending speed drops below 20 % of its peak and stays there (the Load
   // rule: a short stall in a noisy track is part of the bend, not its start).
@@ -513,6 +517,42 @@ export function detectEvents(sig: ShotSignals): ShotEvents {
     kneeMin !== null
       ? previousExtremum(sig.kneeAngle, kneeMin, "max", tolOf(sig.kneeAngle))
       : null;
+  // The knees' full extension after the deepest bend. If the knees only
+  // recover a little (less than half the dip) and then bend back to about
+  // the same depth, that was a wobble at the bottom of one dip: the legs
+  // drive from the second bottom.
+  let driveFrom = kneeMin;
+  let kneeMax =
+    kneeMin !== null
+      ? nextExtremum(sig.kneeAngle, kneeMin, "max", tolOf(sig.kneeAngle))
+      : null;
+  const topV = kneeTop !== null ? valueAt(sig.kneeAngle, kneeTop) : null;
+  for (
+    let guard = 0;
+    guard < 4 && driveFrom !== null && kneeMax !== null;
+    guard++
+  ) {
+    const lowV = valueAt(sig.kneeAngle, driveFrom);
+    const upV = valueAt(sig.kneeAngle, kneeMax);
+    if (topV === null || lowV === null || upV === null) break;
+    const depth = topV - lowV;
+    if (!(depth > 0) || upV - lowV >= KNEE_WOBBLE_FRACTION * depth) break;
+    const again = nextExtremum(
+      sig.kneeAngle,
+      kneeMax,
+      "min",
+      tolOf(sig.kneeAngle),
+    );
+    const againV = again !== null ? valueAt(sig.kneeAngle, again) : null;
+    if (
+      again === null ||
+      againV === null ||
+      againV - lowV > KNEE_REDIP_FRACTION * depth
+    )
+      break;
+    driveFrom = again;
+    kneeMax = nextExtremum(sig.kneeAngle, again, "max", tolOf(sig.kneeAngle));
+  }
   // The knees' angle must be seen just before that top: if the track only
   // starts mid-bend (the legs hidden, or out of frame) the start is unknown.
   const kneeTopSeen =
@@ -534,8 +574,8 @@ export function detectEvents(sig: ShotSignals): ShotEvents {
   // Knees straight: 80 % of the way from deepest bend to full extension
   // (knees rarely lock fully; 80 % tracks the labels with ~0 bias).
   const kneesStraight =
-    kneeMin !== null && kneeMax !== null
-      ? reachFraction(sig.kneeAngle, kneeMin, kneeMax, 0.8)
+    driveFrom !== null && kneeMax !== null
+      ? reachFraction(sig.kneeAngle, driveFrom, kneeMax, 0.8)
       : null;
 
   // Elbow starts bending during the load (toward its load minimum).
@@ -556,19 +596,19 @@ export function detectEvents(sig: ShotSignals): ShotEvents {
     hipLowest,
     kneesStartBending,
     // Deepest knee bend (the knees stop bending).
-    kneesDeepest: kneeMin,
+    kneesDeepest: driveFrom,
     // Knees START straightening: onset of extension after the deepest bend.
     kneesStartStraightening:
-      kneeMin !== null && kneeMax !== null
+      driveFrom !== null && kneeMax !== null
         ? (onsetBefore(
             sig.kneeAngle,
             kneeMax,
             1,
-            kneeMin,
+            driveFrom,
             ONSET_FRACTION,
             sig.t,
-          ) ?? kneeMin)
-        : kneeMin,
+          ) ?? driveFrom)
+        : driveFrom,
     kneesStraight,
     elbowBendStart,
     setPoint,
