@@ -460,35 +460,5 @@ only through function or API calls.
 
 ## Open risks
 
-- **Score dilution:** the Form average of ~30 checks reads high with a red item.
-  Decide after Phase 3 data (weighting or worst-item color cap).
-- **Targets by judgment:** they come from screenshots of a small set of shots.
-  Recheck them once more side-on player footage exists.
-- **View check thresholds:** the near-arm rule was seen working on one
-  multi-angle clip; check it on every new clip before relying on it.
-- **Set point and release detection drift later as the camera turns** (about
-  +0.13 and +0.15 of the shot per 20°). Sequencing gaps that involve them keep
-  their 25° limit for building targets. In the app, 35° shots are still scored,
-  so watch for late-looking sequencing at large angles.
-- **Ball path** varied across views in the multi-angle clip; it's verified
-  side-on only.
-- **Set-and-hold shots can be missed by the shot detector:** in the generated
-  fixtures, a release 8 or more frames (≥ 0.27 s) after the legs are straight
-  isn't detected as a shot at all. Check real set-and-hold footage before
-  relying on the style classification.
-- **Fault detectors are new:** thresholds set from a few shots may cause
-  false positives. They're only shown when failing, so check rates on the test
-  shots before enabling them by default.
-- **Dip offset on catch-and-shoot and pick-up shots:** the hand event
-  (`ballDropStart`, the Setup keyframe) is the catch or the pick-up, up to
-  1.3 s before the knees bend (the kid's shot 8, Duncan Robinson #3). Dip is
-  style, so nothing is scored, but Phase 2 should decide how to show it (for
-  example "no dip" when the gap is over about 0.5 s).
-- **Load depth is read at Load (the ball starts rising):** a shooter who starts
-  the ball up before bending (Klay Thompson) reads nearly straight legs there.
-  Phase 2: decide between Load and the deepest knee bend before setting the
-  target.
-- **`kneesStartBending`:** the human labels can't check it (every
-  `legs_start_bending` label is the clip start). Checked by eye on pro and
-  youth footage only, and null when the legs aren't seen before the bend
-  (Lillard, Duncan Robinson #2).
+Tracked in `docs/feedback-v2-open-questions.md` (open questions, who decides,
+and the decisions made).
