@@ -19,6 +19,12 @@ Pro shot clips, reviewed by a person, that the app's targets are built from
             video.mp4           # local only (gitignored)
       view-tests/               # non-pro clips filmed from several views,
                                 #   for camera-view checks (not used by builds)
+      fault-clips/              # self-recorded form shots (no ball), one
+                                #   practiced fault per clip, for checking the
+                                #   feedback catches it; manifest.json lists
+                                #   each clip's fault and side-on reps.
+                                #   poses.json timestamps are ms: divide by
+                                #   1000 before analyzeAndScore (as replay does)
       out/                      # generated — do not edit (gitignored)
 
 Folders starting with `_` (like `_example`) are ignored.

@@ -1,0 +1,196 @@
+{
+ "note": "Self-recorded form shots (no ball), one practiced fault per clip; every side-on rep is meant to show the fault. Frames are video frame indexes (30 fps). Videos are local only.",
+ "clips": [
+  {
+   "clip": "clip-1",
+   "source": "20261204_102803",
+   "fault": "Set point reached early while still bending",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "side-on reps first, then one rep turned away and front-facing reps (rejected by the view check)",
+   "sideOnReps": [
+    {
+     "frames": [
+      253,
+      291
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      468,
+      497
+     ],
+     "view": "side-on"
+    }
+   ]
+  },
+  {
+   "clip": "clip-2",
+   "source": "20261204_102933",
+   "fault": "Release starts late after legs extend",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "side-on reps first, then one rep turned away and front-facing reps (rejected by the view check)",
+   "sideOnReps": [
+    {
+     "frames": [
+      353,
+      392
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      596,
+      647
+     ],
+     "view": "side-on"
+    }
+   ]
+  },
+  {
+   "clip": "clip-3",
+   "source": "20261204_103027",
+   "fault": "Hands flip on rise (wrist hinges late near set point)",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "side-on reps first, then one rep turned away and front-facing reps (rejected by the view check)",
+   "sideOnReps": [
+    {
+     "frames": [
+      274,
+      324
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      428,
+      468
+     ],
+     "view": "side-on"
+    }
+   ]
+  },
+  {
+   "clip": "clip-4",
+   "source": "20261204_103142",
+   "fault": "Pull on rise instead of push (ball far from body)",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "side-on reps first, then one rep turned away and front-facing reps (rejected by the view check)",
+   "sideOnReps": [
+    {
+     "frames": [
+      231,
+      265
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      338,
+      373
+     ],
+     "view": "side-on"
+    }
+   ]
+  },
+  {
+   "clip": "clip-5",
+   "source": "20261204_103236",
+   "fault": "Too deep load",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "side-on reps first, then one rep turned away and front-facing reps (rejected by the view check)",
+   "sideOnReps": [
+    {
+     "frames": [
+      172,
+      207
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      304,
+      350
+     ],
+     "view": "side-on"
+    }
+   ]
+  },
+  {
+   "clip": "clip-6",
+   "source": "20261204_103319",
+   "fault": "High arc",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "side-on reps first, then one rep turned away and front-facing reps (rejected by the view check)",
+   "sideOnReps": [
+    {
+     "frames": [
+      282,
+      313
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      361,
+      373
+     ],
+     "view": "side-on",
+     "phantom": true,
+     "note": "held follow-through of rep 1 detected as a second shot"
+    },
+    {
+     "frames": [
+      448,
+      483
+     ],
+     "view": "side-on"
+    }
+   ]
+  },
+  {
+   "clip": "clip-7",
+   "source": "20261204_103407",
+   "fault": "Low arc",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "side-on reps first, then one rep turned away and front-facing reps (rejected by the view check)",
+   "sideOnReps": [
+    {
+     "frames": [
+      206,
+      234
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      367,
+      399
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      687,
+      720
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      795,
+      823
+     ],
+     "view": "side-on"
+    }
+   ]
+  }
+ ]
+}
