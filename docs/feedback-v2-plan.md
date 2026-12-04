@@ -384,7 +384,11 @@ targets:build:pros:keyframes` applies them to the app's targets file (style
   scores; screenshots in `test-results/screens/feedback-v2/phase3/`. Through
   the practice loop the base fixture reads just outside Ball path (open
   question 17). The user's clip: side-on shots 1 and 8 "All in zone.", the other
-  views "Move the camera to your shooting-arm side.". Latency: see below.
+  views "Move the camera to your shooting-arm side.". Latency (real MediaPipe, a side-on shot of the
+  user's clip, 5 shots, same machine): "shot captured" to the readback, median
+  2070 ms vs 2050 ms at the end of Phase 2 (noise; the full-rate re-check is
+  about 2 s of it); analysis and scoring 25–55 ms per shot in both. Every
+  readback: "All in zone."
 
 - **Scoring module:**
   - Sequencing scorecard (per check distance, in or out of sequence).
