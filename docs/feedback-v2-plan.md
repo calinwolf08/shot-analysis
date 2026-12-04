@@ -415,6 +415,25 @@ targets:build:pros:keyframes` applies them to the app's targets file (style
 
 ### Phase 4: shot review screens
 
+**Status: done** (decision D10, open questions 12 and 21).
+
+- Review model: `app/src/lib/features/scoring/feedback/review.ts` (pure: the
+  opening tab, keyframe and chip; sequencing chips and their sentences; the
+  timeline; Form rows with faults first and the arc hint; keyframe marks).
+- Screen: `ShotReviewScreen.svelte` rebuilt as Sequencing and Form tabs with
+  their /100 scores. The callout, chooser, speaker and overall score are gone;
+  the Focus pill opens today's feedback sheet until Phase 5. `KeyframeScoreCard` is
+  no longer on the review; practice's "Full breakdown" sheet still uses it
+  (Phase 7).
+- New fixture `generated/form-release-low` (both arms rotated 20° down about
+  the shoulders from set point to release): the arc hint's case.
+- Validation: `feedback-v2-review.mobile.spec.ts` (opening tab by focus; chips
+  move the scrubber in event order and the sentence is the spoken item; fault
+  row, red chip mark and scrubber tick; arc hint; play; keyboard; axe);
+  `review.spec.ts` rewritten for the Form tab (keyframes, dots, rows, the
+  focus remembered and opening on Form). Screenshots in
+  `test-results/screens/feedback-v2/phase4/` (`docs/feedback-v2-screens.md`).
+
 - **Rebuild `ShotReviewScreen`** as two tabs with their scores:
   - Shared header, clip, scrubber and style chip.
   - Sequencing tab: timeline rows, chips, detail card.

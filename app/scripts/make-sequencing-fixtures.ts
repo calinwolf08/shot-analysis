@@ -496,6 +496,45 @@ export const VARIANTS: readonly Variant[] = [
       return out;
     },
   },
+  {
+    id: "form-release-low",
+    description:
+      "Both arms rotate 20° forward and down about the shoulders from set point to release: the hands release low.",
+    intended: {
+      kind: "form",
+      check: "release.hand_height",
+      keyframe: "release",
+      degrees: 20,
+    },
+    build: (fx, base) => {
+      const out = cloneFrames(fx);
+      const from = req(base.setPoint, "setPoint");
+      const to = req(base.armExtended, "armExtended");
+      const dir = facing(fx);
+      for (const f of out) {
+        const l = f.landmarks;
+        if (!l) continue;
+        const th = ((20 * Math.PI) / 180) * ramp(f.frameIndex, from, to);
+        if (th === 0) continue;
+        // Rotate in pixels toward the facing direction (the arm comes down
+        // in front of the body).
+        const a = dir * th;
+        const c = Math.cos(a);
+        const s = Math.sin(a);
+        for (const arm of ARMS) {
+          const sx = l[arm.shoulder]!.x * fx.width;
+          const sy = l[arm.shoulder]!.y * fx.height;
+          for (const j of arm.joints) {
+            const px = l[j]!.x * fx.width - sx;
+            const py = l[j]!.y * fx.height - sy;
+            l[j]!.x = (sx + px * c - py * s) / fx.width;
+            l[j]!.y = (sy + px * s + py * c) / fx.height;
+          }
+        }
+      }
+      return out;
+    },
+  },
 ];
 
 /** Rounds landmark numbers to keep fixture files small. */

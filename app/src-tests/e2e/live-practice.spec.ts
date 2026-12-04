@@ -37,10 +37,12 @@ test("live practice: replayed reps score and persist to the Shots tab", async ({
 
   await expect(page.getByTestId("shot-review")).toBeVisible();
   await expect(page.getByTestId("review-scrubber")).toBeVisible();
-  // The keyframe review: a phase icon per keyframe and the checks drawn.
+  // The review: Sequencing and Form, each scored; Form has a chip per keyframe.
+  await expect(page.getByTestId("review-score-sequencing")).toBeVisible();
+  await page.getByTestId("review-tab-form").click();
   await expect(page.getByTestId("review-icon-setup")).toBeVisible();
   await expect(page.getByTestId("review-icon-release")).toBeVisible();
-  await expect(page.getByTestId("review-callout")).toBeVisible();
+  await expect(page.getByTestId("review-rows")).toBeVisible();
 });
 
 test("the voice says the card's words", async ({ page }) => {

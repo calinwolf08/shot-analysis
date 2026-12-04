@@ -38,29 +38,40 @@ mock: these are the current app.
 
 ## Phase 3: practice post-shot card
 
-| Screen and state                 | Mock artboard            | Screenshot                  | Status |
-| -------------------------------- | ------------------------ | --------------------------- | ------ |
-| Post-shot card, in-zone shot     | Spoken feedback examples | `phase3/card-in-zone`       | todo   |
-| Post-shot card, sequencing issue | Spoken feedback examples | `phase3/card-sequencing`    | todo   |
-| Post-shot card, fault            | Spoken feedback examples | `phase3/card-fault`         | todo   |
-| Post-shot card, view rejected    | none (plan: camera view) | `phase3/card-view-rejected` | todo   |
+| Screen and state                 | Mock artboard            | Screenshot                        | Status |
+| -------------------------------- | ------------------------ | --------------------------------- | ------ |
+| Post-shot card, in-zone shot     | Spoken feedback examples | `phase3/practice-card-in-zone`    | taken  |
+| Post-shot card, sequencing issue | Spoken feedback examples | `phase3/practice-card-sequencing` | taken  |
+| Post-shot card, fault            | Spoken feedback examples | `phase3/practice-card-fault`      | taken  |
+| Post-shot card, form issue       | Spoken feedback examples | `phase3/practice-card-form`       | taken  |
+| Post-shot card, view rejected    | none (plan: camera view) | `phase3/practice-move-camera`     | taken  |
 
 ## Phase 4: shot review
 
 | Screen and state                       | Mock artboard                    | Screenshot                     | Status |
 | -------------------------------------- | -------------------------------- | ------------------------------ | ------ |
-| Sequencing tab, Dip chip               | Shot review · Sequencing tab     | `phase4/seq-dip`               | todo   |
-| Sequencing tab, Rise chip              | Shot review · Sequencing tab     | `phase4/seq-rise`              | todo   |
-| Sequencing tab, Set point chip         | Shot review · Sequencing tab     | `phase4/seq-set-point`         | todo   |
-| Sequencing tab, Release chip           | Shot review · Sequencing tab     | `phase4/seq-release`           | todo   |
-| Sequencing tab, out-of-sequence shot   | Shot review · Sequencing tab     | `phase4/seq-out-of-sequence`   | todo   |
-| Form tab at Setup                      | Shot review · Form tab (Release) | `phase4/form-setup`            | todo   |
-| Form tab at Load                       | Shot review · Form tab (Release) | `phase4/form-load`             | todo   |
-| Form tab at Rise                       | Shot review · Form tab (Release) | `phase4/form-rise`             | todo   |
-| Form tab at Set point                  | Shot review · Form tab (Release) | `phase4/form-set-point`        | todo   |
-| Form tab at Release, with the arc hint | Shot review · Form tab (Release) | `phase4/form-release-arc-hint` | todo   |
-| Form tab, Load with a fault            | Form tab · Load with a fault     | `phase4/form-load-fault`       | todo   |
-| Style (i) info open                    | Shot review · Sequencing tab     | `phase4/style-info`            | todo   |
+| Sequencing tab, Dip chip               | Shot review · Sequencing tab     | `phase4/seq-dip`               | taken  |
+| Sequencing tab, Rise chip              | Shot review · Sequencing tab     | `phase4/seq-rise`              | taken  |
+| Sequencing tab, Set point chip         | Shot review · Sequencing tab     | `phase4/seq-set-point`         | taken  |
+| Sequencing tab, Release chip           | Shot review · Sequencing tab     | `phase4/seq-release`           | taken  |
+| Sequencing tab, out-of-sequence shot   | Shot review · Sequencing tab     | `phase4/seq-out-of-sequence`   | taken  |
+| Form tab at Setup                      | Shot review · Form tab (Release) | `phase4/form-setup`            | taken  |
+| Form tab at Load                       | Shot review · Form tab (Release) | `phase4/form-load`             | taken  |
+| Form tab at Rise                       | Shot review · Form tab (Release) | `phase4/form-rise`             | taken  |
+| Form tab at Set point                  | Shot review · Form tab (Release) | `phase4/form-set-point`        | taken  |
+| Form tab at Release, with the arc hint | Shot review · Form tab (Release) | `phase4/form-release-arc-hint` | taken  |
+| Form tab, Load with a fault            | Form tab · Load with a fault     | `phase4/form-load-fault`       | taken  |
+| Style (i) info open                    | Shot review · Sequencing tab     | `phase4/style-info`            | taken  |
+
+Taken by `app/src-tests/e2e/feedback-v2-review.mobile.spec.ts` (fixtures:
+`seq-release-late` for the Sequencing tab, `fault-shoulder-shrug` for Load with
+a fault and the other keyframes, `form-release-low` for the arc hint, the real
+clip `20190103_180930` with the fake camera for Form at Load and Release and
+the style info). Each panel screenshot is scrolled to the panel; the stage and
+tabs are above it. Checked against the mock's Sequencing, Form (Release) and
+Form · Load with a fault artboards: same order (header, tabs with scores,
+stage with badge and play, scrubber with keyframe ticks, style chip, panel,
+legend).
 
 ## Phase 5: feedback focus sheet
 

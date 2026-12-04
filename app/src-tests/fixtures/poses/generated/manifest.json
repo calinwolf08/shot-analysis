@@ -112,6 +112,14 @@
       "fps": 30,
       "totalFrames": 162,
       "description": "The upper body leans back 15° about the hips from set point to release, and stays."
+    },
+    {
+      "id": "generated/form-release-low",
+      "file": "form-release-low.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Both arms rotate 20° forward and down about the shoulders from set point to release: the hands release low."
     }
   ]
 }

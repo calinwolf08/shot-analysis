@@ -142,7 +142,7 @@ test("an older shot saved without its size is framed undistorted and marked appr
   await page.screenshot({ path: screenPath("phase6", "4-legacy-approx") });
 });
 
-test("review on a phone: stage, controls and phase icons fit above the tab bar", async ({
+test("review on a phone: tabs, stage and scrubber fit above the tab bar", async ({
   page,
 }) => {
   test.setTimeout(120_000);
@@ -151,26 +151,19 @@ test("review on a phone: stage, controls and phase icons fit above the tab bar",
   const tabTop = (await page.locator("nav.tab-bar").boundingBox())!.y;
   const stage = (await page.getByTestId("review-stage").boundingBox())!;
   const scrub = (await page.getByTestId("review-scrubber").boundingBox())!;
-  const icon = (await page.getByTestId("review-icon-release").boundingBox())!;
-  expect(stage.height).toBeGreaterThan(400);
+  expect(stage.height).toBeGreaterThanOrEqual(300);
   expect(stage.y + stage.height).toBeLessThanOrEqual(tabTop + 1);
   expect(scrub.y + scrub.height).toBeLessThanOrEqual(tabTop);
-  expect(icon.y + icon.height).toBeLessThanOrEqual(tabTop);
-  // Phase label is written as-is (not title-cased).
-  await expect(page.getByTestId("review-phase")).toHaveCSS(
+  await expect(page.getByTestId("review-tab-form")).toBeInViewport();
+  // The badge is written as-is (not title-cased).
+  await expect(page.getByTestId("review-badge")).toHaveCSS(
     "text-transform",
     "none",
   );
-  // Each keyframe: the callout stays on the stage, above the controls.
+  await page.getByTestId("review-tab-form").click();
   for (const k of ["setup", "load", "rise", "setPoint", "release"]) {
     await page.getByTestId(`review-icon-${k}`).click();
-    const callout = page.getByTestId("review-callout");
-    if ((await callout.count()) === 0) continue;
-    await expect(callout).not.toHaveAttribute("style", /visibility:hidden/);
-    const c = (await callout.boundingBox())!;
-    expect(c.x).toBeGreaterThanOrEqual(stage.x);
-    expect(c.x + c.width).toBeLessThanOrEqual(stage.x + stage.width + 1);
-    expect(c.y + c.height).toBeLessThanOrEqual(scrub.y);
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: screenPath("keyframes", `phone-${k}`) });
   }
 });

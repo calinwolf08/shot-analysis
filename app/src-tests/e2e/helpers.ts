@@ -146,12 +146,19 @@ export async function practiceShots(
   page: Page,
   fixture: string,
   n = 1,
-  opts: { speed?: number; timeoutMs?: number; pause?: boolean } = {},
+  opts: {
+    speed?: number;
+    timeoutMs?: number;
+    pause?: boolean;
+    /** Use the fake camera, so a clip is recorded for each shot. */
+    fakecam?: boolean;
+  } = {},
 ): Promise<string[][]> {
   const q = new URLSearchParams({
     e2e: "replay",
     replayFixture: fixture,
     replaySpeed: String(opts.speed ?? 1),
+    ...(opts.fakecam ? { fakecam: "1" } : {}),
   });
   await page.goto(`/practice?${q}`);
   await startLiveLoop(page);

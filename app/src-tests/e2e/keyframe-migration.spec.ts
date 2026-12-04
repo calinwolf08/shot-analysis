@@ -88,9 +88,10 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   // Review draws the checks at each keyframe.
   await page.getByTestId(`shot-row-${id}`).click();
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
+  await page.getByTestId("review-tab-form").click();
   await page.getByTestId("review-icon-release").click();
-  await expect(page.getByTestId("review-phase")).toHaveText("Release");
-  await expect(page.getByTestId("review-callout")).toBeVisible();
+  await expect(page.getByTestId("review-badge")).toHaveText("Release");
+  await expect(page.getByTestId("review-rows")).toBeVisible();
   await page.screenshot({ path: screenPath("keyframes", "migrated-review") });
 
   // Insights ranks recurring issues by their check ids, named by keyframe.

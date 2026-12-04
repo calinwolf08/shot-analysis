@@ -98,9 +98,11 @@ test("each shot keeps a small, frame-synced, playable clip", async ({
   await expect
     .poll(async () => Number(await scrubber.inputValue()), { timeout: 10_000 })
     .toBeGreaterThan(min);
-  await expect(page.getByTestId("review-play")).toHaveText("▶", {
-    timeout: 15_000,
-  });
+  await expect(page.getByTestId("review-play")).toHaveAttribute(
+    "aria-label",
+    "Play video",
+    { timeout: 15_000 },
+  );
   expect(Number(await scrubber.inputValue())).toBeGreaterThanOrEqual(max - 1);
 
   // ?debug=video: the diagnostics panel, with the clip downloadable.

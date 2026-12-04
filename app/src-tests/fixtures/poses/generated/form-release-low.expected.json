@@ -1,0 +1,33 @@
+{
+  "id": "form-release-low",
+  "description": "Both arms rotate 20° forward and down about the shoulders from set point to release: the hands release low.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "form",
+    "check": "release.hand_height",
+    "keyframe": "release",
+    "degrees": 20
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.7,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}
