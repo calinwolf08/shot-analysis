@@ -352,13 +352,13 @@ export function checkGeometry(
       }
       case "load_depth": {
         // How low the hips may sit: a band of hip heights above the ankle,
-        // as shares of the standing height.
+        // as shares of the leg length at Load.
         let zone: Zone | null = null;
         const hp = J.hip;
-        const standing = shot.lengths.standing ?? null;
-        if (hp && an && standing && thigh) {
-          const y0 = an.y - c.passMax * standing;
-          const y1 = an.y - c.passMin * standing;
+        const leg = shot.lengths.leg ?? null;
+        if (hp && an && leg && thigh) {
+          const y0 = an.y - c.passMax * leg;
+          const y1 = an.y - c.passMin * leg;
           const half = 0.6 * thigh;
           zone = {
             kind: "band",

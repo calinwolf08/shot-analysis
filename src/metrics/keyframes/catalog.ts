@@ -127,7 +127,7 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     part: "hips",
     unit: "ratio",
     keyframes: ["load"],
-    help: "How low your hips drop in the load: their height above your ankles, as a share of that height standing tall.",
+    help: "How low your hips drop in the load: their height above your ankles, as a share of your leg length (1 = straight legs).",
     low: "Hips too low (dip too deep)",
     high: "Hips too high (dip too shallow)",
   },

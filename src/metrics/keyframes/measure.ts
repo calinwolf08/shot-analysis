@@ -131,8 +131,8 @@ export interface ShotKeyframes {
   readonly lengths: Readonly<{
     torso: number | null;
     thigh: number | null;
-    /** The hip's height above the ankle standing tall (Load depth's 1.0). */
-    standing?: number | null;
+    /** Hip → knee → ankle length at Load (Load depth's 1.0: straight legs). */
+    leg?: number | null;
   }>;
   readonly centreLine: boolean;
   /** The smoothed joints each keyframe's checks were measured from. */
@@ -338,13 +338,16 @@ export function keyframesFromSignals(
   };
   const bp = ballPath();
 
-  /** The hip's greatest height above the ankle in the window (standing tall). */
-  let standingHeight: number | null = null;
-  for (let i = 0; i < sig.t.length; i++) {
-    const h = above("hip", "ankle", i);
-    if (h !== null && (standingHeight === null || h > standingHeight))
-      standingHeight = h;
-  }
+  /** Hip → knee → ankle length at x: the hip's height with straight legs. */
+  const legLength = (x: number) => {
+    const h = joint("hip", x);
+    const k = joint("knee", x);
+    const a = joint("ankle", x);
+    return h && k && a
+      ? Math.hypot(h.x - k.x, h.y - k.y) + Math.hypot(k.x - a.x, k.y - a.y)
+      : null;
+  };
+  const legAtLoad = kf.load === null ? null : legLength(kf.load);
 
   const measureAt = (k: Keyframe, c: CheckId, x: number): number | null => {
     switch (c) {
@@ -357,10 +360,11 @@ export function keyframesFromSignals(
       case "ball_path":
         return bp?.value ?? null;
       case "load_depth": {
+        // Same-frame ratio, so a player moving toward or away from the
+        // camera (changing size) reads the same.
         const h = above("hip", "ankle", x);
-        return h === null || standingHeight === null || standingHeight <= 0
-          ? null
-          : h / standingHeight;
+        const leg = legLength(x);
+        return h === null || leg === null || leg <= 0 ? null : h / leg;
       }
       case "hold": {
         const r = kf.rise;
@@ -431,7 +435,7 @@ export function keyframesFromSignals(
     nearSide: sig.nearSide,
     shootingSide: sig.shootingSide,
     xScale: sig.aspect,
-    lengths: { torso: seg.torso, thigh: seg.thigh, standing: standingHeight },
+    lengths: { torso: seg.torso, thigh: seg.thigh, leg: legAtLoad },
     sequencing: sequencingFromSignals(sig, ev, kf.rise),
     centreLine: sig.centreLine,
     points: Object.fromEntries(

@@ -145,7 +145,7 @@ describe("keyframe detection (Curry reference shots)", () => {
       expect(bp.value).toBeGreaterThan(0);
       expect(bp.value).toBeLessThan(1.2);
       expect(bp.frame!).toBeLessThanOrEqual(Math.ceil(s.keyframes.setPoint!));
-      // Load depth: the hips below their standing height, not absurdly low.
+      // Load depth: hips below straight-leg height, not absurdly low.
       expect(v("load.load_depth")).toBeGreaterThan(0.6);
       expect(v("load.load_depth")).toBeLessThan(1);
     }

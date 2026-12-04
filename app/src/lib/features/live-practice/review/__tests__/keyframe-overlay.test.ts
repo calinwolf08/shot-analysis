@@ -134,8 +134,8 @@ describe("checkGeometry", () => {
   });
 
   it("load depth: dot on the hip, a band of hip heights above the ankle", () => {
-    // Hip 0.30 above the ankle; standing tall it was 0.36 → 0.83.
-    const tall = { ...shot, lengths: { ...shot.lengths, standing: 0.36 } };
+    // Hip 0.30 above the ankle; leg length 0.36 → 0.83.
+    const tall = { ...shot, lengths: { ...shot.lengths, leg: 0.36 } };
     const ok = checkGeometry(lm, tall, [check("load.load_depth", 0.78, 0.88)])[
       "load.load_depth"
     ]!;
@@ -147,7 +147,7 @@ describe("checkGeometry", () => {
     ])["load.load_depth"]!.zone!;
     expect(inside(deeper, lm[24]!)).toBe(false);
     if (deeper.kind === "band") expect(deeper.y).toBeGreaterThan(lm[24]!.y);
-    // Without the standing height (an older shot) there is no zone.
+    // Without the leg length (an older shot) there is no zone.
     expect(
       checkGeometry(lm, shot, [check("load.load_depth", 0.78, 0.88)])[
         "load.load_depth"

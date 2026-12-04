@@ -51,9 +51,10 @@ against one-motion; the detected style is shown for information only.
   shots at 5–36°: `reference-data/camera-angle-experiments.md`; a youth player
   filmed from 9 views: `reference-data/view-tests/20231018_174116/`).
 - **View check before scoring:** a shot is scored only if
-  - the estimated camera angle is at most 35°, **and**
+  - the estimated camera angle is at most 35° (the check allows 37°: the
+    estimate's ~2° noise, so the approved pro shots labeled 36° pass), **and**
   - the shooting arm is the near arm: its elbow and wrist are more visible than
-    the guide arm's over the shot.
+    the guide arm's (by at least 0.15) over the 0.75 s before the set point.
 
   The angle estimate alone can't do this: it can't tell front from back or which
   side the camera is on, and it read straight-behind shots as 34–35°. In the
@@ -250,6 +251,48 @@ only through function or API calls.
 
 ### Phase 1: library: sequencing events, side-on measures and the view check
 
+**Status: done.**
+
+- `kneesStartBending` (`src/metrics/v3/events.ts`): searched back only to the
+  knees' last straightest point, so a catch-and-shoot's steps aren't taken
+  for it; null when the legs weren't seen before the bend. Knee events also
+  treat a wobble at the bottom of the dip (a small recovery, then back to the
+  same depth) as one dip: Klay Thompson #4's "legs straight" was 11 frames
+  early before this fix.
+- `computeShotSequencing` (`src/metrics/sequencing/`): offsets in ms (hand −
+  leg), order (before / after / together within 15 ms) and style. Style
+  rules: set and hold when the release starts > 100 ms after the legs are
+  straight; set at the bottom when the ball reaches set point ≤ 100 ms after
+  the knees bottom out and the release starts no earlier than 50 ms before
+  the leg drive; otherwise one-motion.
+- Catalog: `load.load_depth` (hip height above the ankle ÷ the leg's length,
+  hip → knee → ankle, in the same frame; 1 = straight legs) at Load; wrist
+  hinge removed (34 → 30 checks); `STANDARD_CHECK_KEYS` / `checkKind`. Load
+  depth is unscored until Phase 2 sets its target. The set point elbow window
+  (≤ 100°) is a target shape, set in Phase 2.
+- `checkSideOnView` (`src/metrics/view/`).
+- Schema 7: `computeShotKeyframes` returns `sequencing` and `view` too;
+  stored shots are recomputed on read.
+- Sheets (in `review-to-confirm/`, reviewed by eye): `knees-start-bending.png`,
+  `sequencing-events.png`, `view-check.png`,
+  `load-depth-set-point-elbow.png`.
+- Results:
+  - View check: the multi-angle clip's shots 1, 2 and 8 are accepted, and 3–7
+    and 9 rejected (all as wrong side). 19 of 21 approved pro shots are
+    accepted. The 2 rejected, Edwards #2 and Durant #4, were filmed from the
+    guide side (confirmed on the sheet).
+  - Load depth on accepted shots: 0.64 (Duncan Robinson, deep sit) to 0.98
+    (Klay Thompson, nearly straight legs at Load).
+  - Set point elbow on accepted shots: 33° (Buddy Hield) to 99° (Lillard). All
+    pass ≤ 100°.
+  - Styles: Buddy Hield's shots mostly read "set at bottom" (the ball is at set
+    point as the knees bottom out, and the release starts with the leg drive).
+    Information only.
+- The keyframe targets file was edited (wrist hinge rows out, Load depth in
+  unscored), not rebuilt. A rebuild now uses the 21 approved pro shots instead
+  of the 34 it was built from and would change every target. Phase 2 replaces
+  the targets anyway.
+
 - **New event:** `kneesStartBending`, the onset of knee flexion (the same sustained
   onset rule as Load), on the even time grid.
 - **`computeShotSequencing(frames, opts)`:** the four offsets (ms), each check's
@@ -436,6 +479,16 @@ only through function or API calls.
 - **Fault detectors are new:** thresholds set from a few shots may cause
   false positives. They're only shown when failing, so check rates on the test
   shots before enabling them by default.
-- **`kneesStartBending` from the side camera:** knee flexion onset is subtle;
-  compare it with the hip drop onset on test data and fall back to that if it's
-  noisier.
+- **Dip offset on catch-and-shoot and pick-up shots:** the hand event
+  (`ballDropStart`, the Setup keyframe) is the catch or the pick-up, up to
+  1.3 s before the knees bend (the kid's shot 8, Duncan Robinson #3). Dip is
+  style, so nothing is scored, but Phase 2 should decide how to show it (for
+  example "no dip" when the gap is over about 0.5 s).
+- **Load depth is read at Load (the ball starts rising):** a shooter who starts
+  the ball up before bending (Klay Thompson) reads nearly straight legs there.
+  Phase 2: decide between Load and the deepest knee bend before setting the
+  target.
+- **`kneesStartBending`:** the human labels can't check it (every
+  `legs_start_bending` label is the clip start). Checked by eye on pro and
+  youth footage only, and null when the legs aren't seen before the bend
+  (Lillard, Duncan Robinson #2).
