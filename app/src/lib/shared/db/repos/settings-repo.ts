@@ -21,6 +21,22 @@ export const SETTINGS = {
   feedbackChecks: { schema: z.array(z.string()).nullable(), default: null },
   /** Legacy live-lesson focus-area ids (read once into `feedbackChecks`). */
   liveFocusAreas: { schema: z.array(z.string()), default: [] as string[] },
+  /**
+   * Feedback v2 focus (docs/feedback-v2-plan.md): what to lead with and which
+   * checks are spoken / highlighted in each area. null = never chosen: read
+   * from `feedbackChecks` (see `resolveFocus`). Scores ignore it.
+   */
+  feedbackFocus: {
+    schema: z
+      .object({
+        lead: z.enum(["auto", "sequencing", "form"]),
+        sequencing: z.array(z.string()).nullable(),
+        form: z.array(z.string()).nullable(),
+        faults: z.boolean(),
+      })
+      .nullable(),
+    default: null,
+  },
   /** Score against one pro (pro-profiles id) instead of all pros; null = all. */
   scoreAgainstPro: { schema: z.string().nullable(), default: null },
 } as const;
