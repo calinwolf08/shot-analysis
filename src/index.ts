@@ -310,6 +310,8 @@ export {
   BODY_PART_NAME,
   ALL_CHECK_KEYS,
   checkKey,
+  checkKind,
+  STANDARD_CHECK_KEYS,
   parseCheckKey,
   computeShotKeyframes,
   keyframesFromSignals,
@@ -337,6 +339,7 @@ export type {
   KeyframeTarget,
   KeyframeTargets,
   CheckScore,
+  CheckKind,
 } from "./metrics/keyframes";
 
 // Sequencing checks (docs/feedback-v2-plan.md): hand events vs leg events.
@@ -360,6 +363,20 @@ export type {
   HandEvent,
   LegEvent,
 } from "./metrics/sequencing";
+
+// Camera view check (docs/feedback-v2-plan.md, Camera view).
+export {
+  MAX_VIEW_ANGLE,
+  NEAR_ARM_MARGIN,
+  VIEW_WINDOW_S,
+  checkSideOnView,
+  viewWindow,
+} from "./metrics/view";
+export type {
+  SideOnView,
+  SideOnViewOptions,
+  ViewRejection,
+} from "./metrics/view";
 
 // Pro reference profiles (written by npm run targets:build:pros).
 export type {
