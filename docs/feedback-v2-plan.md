@@ -5,6 +5,11 @@ Splits shot feedback into **Sequencing** (order and timing of movements) and
 review, the feedback focus sheet, the progress screen and the spoken readback
 around them.
 
+**Side-on camera only.** Shots are filmed from the shooting-arm side, at most
+35° off side-on. Only measures that hold up across that range are scored, and
+coaching targets are set by judgment (checked against screenshots), not copied
+from pro data. There is no front or behind view.
+
 Approved mockups (real clip, real pose; zones and scores are placeholders):
 https://claude.ai/artifact/Wji3APkogeKcfcD8i1eVrV
 
@@ -13,8 +18,8 @@ https://claude.ai/artifact/Wji3APkogeKcfcD8i1eVrV
 ### Sequencing checks
 
 Each check measures the time from a **hand event** to its **leg event**. A zone
-(placeholder until Curry-based targets, Phase 2) defines where the hand event
-should be relative to the leg event, for a one-motion shot. All shots are graded
+(coach-set, Phase 2) defines where the hand event should be relative to the
+leg event, for a one-motion shot. All shots are graded
 against one-motion; the detected style is shown for information only.
 
 | Check (id)                  | Hand event                                                  | Leg event                                                    | Chip      |
@@ -24,6 +29,10 @@ against one-motion; the detected style is shown for information only.
 | Set point (`seq.set_point`) | ball reaches set point (`setPointReached`, = Rise keyframe) | leg drive: knees start extending (`kneesStartStraightening`) | Set point |
 | Release (`seq.release`)     | release starts (`setPoint`, elbow starts extending)         | legs straight (`kneesStraight`)                              | Release   |
 
+- **Standard or style:** **Set point** (leg drive starts by the time the ball
+  reaches set point) and **Release** (release starts before the legs are
+  straight) are **standards**: scored. **Dip** and **Rise** are **style**: shown
+  with their zone but not scored, because good shooters differ there.
 - **Score per check:** 0 inside the zone, +1 per ramp step outside (the same rule
   and colors as form: **0 green**, **1–3 yellow**, **4+ red**).
 - **In / out of sequence:** each check has an ideal order (from its zone: hand
@@ -35,28 +44,82 @@ against one-motion; the detected style is shown for information only.
   starts after legs straight). Classified from the same events.
 - **No new position metrics or keyframes** for sequencing.
 
+### Camera view
+
+- **Supported view:** side-on from the shooting-arm side, up to 35° toward the
+  front or back. Every scored measure below was checked over that range (21 pro
+  shots at 5–36°: `reference-data/camera-angle-experiments.md`; a youth player
+  filmed from 9 views: `reference-data/view-tests/20231018_174116/`).
+- **View check before scoring:** a shot is scored only if
+  - the estimated camera angle is at most 35°, **and**
+  - the shooting arm is the near arm: its elbow and wrist are more visible than
+    the guide arm's over the shot.
+
+  The angle estimate alone can't do this: it can't tell front from back or which
+  side the camera is on, and it read straight-behind shots as 34–35°. In the
+  multi-angle clip the near-arm rule rejects the behind and guide-side shots and
+  the angle limit rejects the front shot.
+
+- **Otherwise** the shot isn't scored, and the player hears and sees "Move the
+  camera to your shooting-arm side." It's stored with the reason, so review can
+  show it.
+- **Out of scope:** the front-view faults (set point side of the face, elbow
+  flare, guide elbow, ball across the body, guide hand timing, foot rotation).
+  They need a front camera, which the app won't support.
+
 ### Form changes
 
-- The five keyframes and their checks stay.
+- The five keyframes stay. Each check is a **standard** (scored against a
+  coach-set target) or **style** (shown with its value, not scored, no color).
+- **Scored standards** (only measures that hold up from 0 to 35° off side-on):
+
+  | Keyframe  | Standard        | Measure                                                                          | Starting target (Phase 2 checks it)                             |
+  | --------- | --------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+  | Load      | Load depth      | **new:** hip height above the ankles ÷ its max in the shot (replaces knee angle) | set in Phase 2 from screenshots                                 |
+  | Load      | Hips over knees | `hips_over_knees`                                                                | −0.85 to −0.35 thigh                                            |
+  | Rise      | Ball path       | `ball_path` (push vs pull)                                                       | ≤ 0.72 torso (already set; Lillard, Klay, Durant, Edwards fail) |
+  | Set point | Hands at head   | `hand_height`                                                                    | ≥ −0.10 torso                                                   |
+  | Set point | Elbow bent      | `elbow_bend` as a window ("acute enough"), not an exact angle                    | ≤ 100°                                                          |
+  | Release   | Arm extension   | `elbow_bend`                                                                     | ≥ 150°                                                          |
+  | Release   | Hands           | `hand_height`, window depends on set point height (below)                        | set in Phase 2                                                  |
+  | Release   | No lean back    | `back`                                                                           | ≥ −5°                                                           |
+
+- **Style** (shown, not scored): hand height at Setup, Load and Rise; ball close
+  (Setup, Load); hold; elbow at Setup, Load and Rise; knee angle at every
+  keyframe; back at Setup, Load, Rise and Set point; hips over knees except at
+  Load.
+- **Removed:** wrist hinge at every keyframe. The pose model doesn't see the
+  hand well enough to measure it.
 - **Release "Hands" window depends on set point height** (lower set point ⇒ lower
-  target), fitted from pro data to give a good arc. A grey hint under the row,
+  target), set by judgment (Phase 2) to give a good arc. A grey hint under the row,
   on screen only: "For your set point, release a bit higher for a good arc."
   There is no separate arc or elbow-rise check.
 - **Faults** (pass/fail): shoulder shrug (load), elbow hitch (rise → set point),
-  head drift (load → release), lean at release. Shown only when failing, as a
+  head drift (load → release). Lean at release is the "No lean back" standard
+  above instead of a fault. Faults are shown only when failing, as a
   row on the keyframe where they happen, with a red mark on that keyframe chip
   and on the scrubber. They count toward the Form score as red (4) when failing.
-  Foot rotation waits for a front camera.
+
+### Targets: coach-set
+
+- Targets for standards are **set by judgment**, not taken from pro percentiles.
+  Pros don't do everything right: for example Lillard and Durant pull the ball,
+  and the Ball path target fails them.
+- Pro data is used to calibrate measures (units, noise, camera-angle effects)
+  and as examples to check targets against.
+- Each target is checked against **screenshots** of real shots near its edges
+  (Phase 2) and recorded with its reason in `docs/coach-targets.md`.
 
 ### Scores (out of 100)
 
 - Per check: `10 − min(distance, 10)`; tab score = mean × 10, one decimal.
-- **Sequencing** = mean over the 4 checks. **Form** = mean over enabled form
-  checks plus failing faults.
+- **Sequencing** = mean over its scored standards (Set point, Release). **Form**
+  = mean over the scored form standards (8) plus failing faults. Style checks
+  never count.
 - Tab color: green ≥ 80, yellow 60–80, red < 60.
-- Known risk: averaging ~30 form checks keeps scores high even with a red item.
-  Revisit after Phase 3 with real shots (options: weight by distance; cap the
-  color by the worst item).
+- Known risk: averaging keeps scores high even with a red item. It's smaller
+  now that only 8 form standards count, but revisit after Phase 3 with real
+  shots (options: weight by distance; cap the color by the worst item).
 
 ### Spoken feedback
 
@@ -80,14 +143,16 @@ against one-motion; the detected style is shown for information only.
     Rise · Set point · Release; tapping one moves the clip to its hand event and
     shows its sentence and explanation.
   - **Form tab:** keyframe chips (Setup · Load · Rise · Set point · Release)
-    under the clip and scrubber; the selected keyframe's checks (and failing
-    faults) with dots and target boxes on the frame.
+    under the clip and scrubber; the selected keyframe's standards (and failing
+    faults) with dots and target boxes on the frame, then its style checks as
+    plain values (no color, no target).
 - **Feedback focus sheet:**
   - **Lead with** Auto / Sequencing / Form.
   - Then tabs **Sequencing | Form**, each with **Focus areas** (presets) and
     **Pick checks** (toggles).
-  - Sequencing has 4 checks. Form keeps today's presets and per-keyframe
-    toggles, plus a Faults switch.
+  - Sequencing has 2 scored checks (Dip and Rise are shown as style). Form
+    keeps today's presets and per-keyframe toggles over its standards, plus a
+    Faults switch.
   - Unchecked checks still count toward scores. No "style to learn".
 - **Progress:**
   - Range **Today · 7 days · Last 20 · All time**; everything recalculates.
@@ -144,7 +209,11 @@ only through function or API calls.
   straight), and one of each style. Each fixture's expected checks are stored
   next to it.
 - **Fault fixtures:** the same generator adds a shoulder rise during the load,
-  an elbow re-bend before release, a head drift, and a lean at release.
+  an elbow re-bend before release, a head drift, and a lean back at release
+  (the No lean back standard).
+- **Multi-angle clip:** `reference-data/view-tests/20231018_174116/` (poses
+  and labels committed, with each shot's view): accept and reject cases for the
+  view check.
 - **Real clip:** the user's side-on clip (not committed; `LIVE_VIDEO=`) for the
   real-pose runs.
 
@@ -168,15 +237,24 @@ only through function or API calls.
   open shot) in a smoke spec; the fixtures replay and produce shots; baseline
   screenshots of today's screens for comparison.
 
-### Phase 1: library: sequencing events and style
+### Phase 1: library: sequencing events, side-on measures and the view check
 
 - **New event:** `kneesStartBending`, the onset of knee flexion (the same sustained
   onset rule as Load), on the even time grid.
 - **`computeShotSequencing(frames, opts)`:** the four offsets (ms), each check's
   order, and the style. It's deterministic and stable to dropped frames (same
   tests as keyframes).
-- Stored with the shot analysis (schema bump: keyframes 5 → 6 with sequencing);
-  existing shots are recomputed from their stored pose track on read.
+- **Side-on measures:**
+  - Load depth (hip height ratio at Load).
+  - Set point elbow as a window.
+  - Remove wrist hinge from the catalog.
+  - Each check's kind (standard or style) in the catalog.
+- **View check:** `checkSideOnView(frames, shootingHand)` → accepted, or rejected
+  with a reason (`angle` or `wrong-side`), from the existing angle estimate plus
+  the near-arm visibility rule.
+- Stored with the shot analysis (schema bump: keyframes 6 → 7 with sequencing,
+  the new measures and the view result; 6 is the Ball path check); existing
+  shots are recomputed from their stored pose track on read.
 - **Validation:**
   - Unit tests: synthetic sequences for each order and style; dropped-frame and
     sampling-phase stability; determinism.
@@ -184,19 +262,39 @@ only through function or API calls.
     (frames at each hand and leg event, as in the keyframe validation), reviewed
     by eye.
   - The sequencing fixtures from Phase 0 yield their expected orders and styles.
+  - View check:
+    - The multi-angle clip: shots 1, 2 and 8 accepted; 3, 4 and 5 (guide side),
+      6 and 7 (behind) and 9 (front) rejected.
+    - Every approved pro shot filmed from the shooting side is accepted.
+    - A screenshot sheet of every accepted and rejected shot, reviewed by eye.
+  - Load depth and the set point window on the pro shots and the side-on
+    multi-angle shots, with screenshots of the extremes.
 
-### Phase 2: targets: sequencing zones and the arc-aware release window
+### Phase 2: coach-set targets
 
-- `npm run targets:build:sequencing`: zone and ramp per check from the Curry
-  reference shots (timing doesn't depend on camera side), with hand-set overrides
-  kept across rebuilds (as for keyframe targets).
-- **Release hands window as a function of set point height:** fit from the
-  reference shots; stored as a slope and intercept on the release hand-height
-  target.
+- **Measure first:** `npm run targets:build:sequencing` computes the four
+  sequencing offsets on all approved pro shots (the 25° limit on gaps that
+  involve set point or release, as today). The keyframe build gives the form
+  standards' values. These are reference values, not targets.
+- **Set each standard's target by judgment:** the form table's starting
+  targets, a zone for the Set point and Release sequencing checks, the release
+  hands window as a function of set point height (a slope and intercept), and
+  the fault thresholds. Stored as overrides (pass range and ramp), which survive
+  rebuilds. Style checks keep their computed bands for display only.
+- **Check every target with screenshots:**
+  - For each standard, a sheet of every approved pro shot, the side-on test
+    shots and the side-on multi-angle shots, sorted by value, with the target's
+    edges marked. The frames nearest each edge are shown large, with the
+    measure drawn on the frame (as the review overlay does).
+  - Pass if, by eye, shots inside the target look right for the coaching point
+    and shots outside show the fault. Otherwise move the edge and re-check.
+  - Known answers the targets must give: Lillard and Durant fail Ball path. Klay
+    and Lillard sit just outside it.
+  - Each target, its reason and its sheet are recorded in
+    `docs/coach-targets.md`. Sheets go in `review-to-confirm/` for the user to
+    spot-check.
 - **Validation:**
-  - Unit tests on the build (zones contain the reference shots; overrides
-    survive).
-  - A report table of reference offsets vs zones, reviewed.
+  - Unit tests on the build: overrides survive, and style checks have no score.
   - The user's clip and the fixtures land in the expected bands.
 
 ### Phase 3: app scoring, faults and the readback
@@ -205,8 +303,10 @@ only through function or API calls.
   - Sequencing scorecard (per check distance, in or out of sequence).
   - Release hands with the set-point-based window and hint.
   - Scores /100 with color bands.
-- **Fault detectors** (library, pass/fail): shoulder shrug, elbow hitch, head
-  drift, lean at release, each with a threshold from reference shots.
+- **Fault detectors** (library, pass/fail): shoulder shrug, elbow hitch and head
+  drift, each with its coach-set threshold from Phase 2.
+- **View check in the loop:** a rejected shot isn't scored; the readback is
+  "Move the camera to your shooting-arm side." and the live card says the same.
 - **Readback composer:** worst 3 by focus priority; the phrases above.
 - **Feedback setting:** `lead` (auto / sequencing / form) plus per-area enabled
   checks; migration from today's `feedbackChecks` setting.
@@ -308,9 +408,17 @@ only through function or API calls.
 
 - **Score dilution:** the Form average of ~30 checks reads high with a red item.
   Decide after Phase 3 data (weighting or worst-item color cap).
-- **Curry is guide-arm-side footage:** timing zones should transfer; the release
-  hands slope needs checking against target-angle shots.
-- **Fault detectors are new:** thresholds from a few reference shots may cause
+- **Targets by judgment:** they come from screenshots of a small set of shots.
+  Recheck them once more side-on player footage exists.
+- **View check thresholds:** the near-arm rule was seen working on one
+  multi-angle clip; check it on every new clip before relying on it.
+- **Set point and release detection drift later as the camera turns** (about
+  +0.13 and +0.15 of the shot per 20°). Sequencing gaps that involve them keep
+  their 25° limit for building targets. In the app, 35° shots are still scored,
+  so watch for late-looking sequencing at large angles.
+- **Ball path** varied across views in the multi-angle clip; it's verified
+  side-on only.
+- **Fault detectors are new:** thresholds set from a few shots may cause
   false positives. They're only shown when failing, so check rates on the test
   shots before enabling them by default.
 - **`kneesStartBending` from the side camera:** knee flexion onset is subtle;
