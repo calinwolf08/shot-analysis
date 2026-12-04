@@ -47,6 +47,25 @@ example Ball path −3 to 0.72).
 - **Pose failures left out** (open questions 13, 14): JJ Redick #1's release
   and Damian Lillard #3's set point arm.
 
-## Sequencing zones and fault thresholds
+## Sequencing zones
 
-See the sections added below as they're set (Phase 2, tasks 19–20).
+Offset = hand event − leg event (ms; + = the hand event later). Zones are
+stored in `coach-targets.json` (`sequencing`) and shipped in the targets file.
+Scoring (`scoreSequencingCheck`): 0 inside the zone, +1 per ramp outside. If the
+zone has an ideal order and the shot reverses it outside the zone, the check is
+**out of sequence**: always red.
+
+| Check              | Zone            | Ramp  | Order  | Reference values                   | Why                                                                                                                                                                                                                                                                                                                  |
+| ------------------ | --------------- | ----- | ------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Set point (scored) | −80 to +170 ms  | 50 ms | either | −67 to +143 ms; Lillard #2 +359 ms | At the leg drive start Buddy, JJ and Klay hold the ball near set point; Robinson #1 and the youth player still have it at the chest (a fluid one-motion rise). Lillard #2 is at the bottom of his dip with the ball at his waist: the hands are late. Fixtures: set point early (−104) and late (+197) land outside. |
+| Release (scored)   | −400 to +30 ms  | 40 ms | before | −335 to +21 ms                     | Every reference shot starts the release before or as the legs straighten (Buddy releases during his leg drive; Robinson and Lillard are effectively together). The release-late fixture (+44) and set and hold (+145) are out of sequence.                                                                           |
+| Dip (style)        | −300 to +100 ms | –     | –      | −620 to +296 ms                    | Display only. A catch or pick-up reads as hands dropping early (D6).                                                                                                                                                                                                                                                 |
+| Rise (style)       | −250 to +30 ms  | –     | –      | −350 to +47 ms                     | Display only.                                                                                                                                                                                                                                                                                                        |
+
+Sheets: `review-to-confirm/coach-seq-set-point.png` (frame = leg drive
+start: where is the ball?) and `coach-seq-release.png` (frame = release start:
+are the legs still bent?).
+
+## Fault thresholds
+
+Set in Phase 2, task 20 (below).

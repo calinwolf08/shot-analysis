@@ -64,5 +64,41 @@
     "setPointMin": -0.45,
     "setPointMax": 0.3,
     "reason": "release.hand_height passMin = intercept + slope × set point hand height (clamped to setPointMin..setPointMax): a lower set point needs a slightly lower release for a good arc. Scored in Phase 3."
+  },
+  "sequencing": {
+    "seq.set_point": {
+      "passMin": -80,
+      "passMax": 170,
+      "rampMs": 50,
+      "order": "either",
+      "scored": true,
+      "reason": "Ball reaches set point − leg drive starts. At the leg drive start Buddy, JJ and Klay hold the ball near set point (−67 to +86 ms); Robinson #1 and the youth player still have it at the chest (+103 to +143 ms), a fluid one-motion rise. Lillard #2 (+359 ms) has it at the waist: the legs drive well ahead of the hands. Fixtures: set point 6 frames early (−104) and 3 frames late (+197) land outside.",
+      "sheet": "review-to-confirm/coach-seq-set-point.png"
+    },
+    "seq.release": {
+      "passMin": -400,
+      "passMax": 30,
+      "rampMs": 40,
+      "order": "before",
+      "scored": true,
+      "reason": "Release starts − legs straight. Every reference shot starts the release before or as the legs straighten (Buddy up to −335 ms, his release starts during the leg drive; Robinson and Lillard +6 to +21 ms, effectively together). A release after the legs are straight, outside the zone, is out of sequence (always red): the release-late fixture (+44 ms) and set and hold (+145 ms).",
+      "sheet": "review-to-confirm/coach-seq-release.png"
+    },
+    "seq.dip": {
+      "passMin": -300,
+      "passMax": 100,
+      "rampMs": 100,
+      "order": "either",
+      "scored": false,
+      "reason": "Style (display only). Hands start dropping − knees start bending. On catch-and-shoot and pick-up shots the hands drop with the catch, up to 1.3 s before the knees bend (the base fixture: −934 ms); the timeline shows it as early, information only (open question 10, D6)."
+    },
+    "seq.rise": {
+      "passMin": -250,
+      "passMax": 30,
+      "rampMs": 50,
+      "order": "either",
+      "scored": false,
+      "reason": "Style (display only). Hands start rising − knees bottom out: the reference shots run −350 to +47 ms, most −60 to −240."
+    }
   }
 }

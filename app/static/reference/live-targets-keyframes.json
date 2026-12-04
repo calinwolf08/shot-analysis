@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 7 pros, 21 reviewed shots",
   "shootingHand": "right",
   "shots": 21,
-  "generatedAt": "2026-12-04T04:02:26.755Z",
+  "generatedAt": "2026-12-04T04:07:54.914Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -583,5 +583,35 @@
     "slope": 0.1,
     "setPointMin": -0.45,
     "setPointMax": 0.3
+  },
+  "sequencing": {
+    "seq.set_point": {
+      "passMin": -80,
+      "passMax": 170,
+      "rampMs": 50,
+      "order": "either",
+      "scored": true
+    },
+    "seq.release": {
+      "passMin": -400,
+      "passMax": 30,
+      "rampMs": 40,
+      "order": "before",
+      "scored": true
+    },
+    "seq.dip": {
+      "passMin": -300,
+      "passMax": 100,
+      "rampMs": 100,
+      "order": "either",
+      "scored": false
+    },
+    "seq.rise": {
+      "passMin": -250,
+      "passMax": 30,
+      "rampMs": 50,
+      "order": "either",
+      "scored": false
+    }
   }
 }

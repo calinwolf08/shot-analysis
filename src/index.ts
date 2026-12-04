@@ -344,6 +344,7 @@ export type {
   CheckKind,
   CoachTarget,
   CoachTargets,
+  CoachSequencingZone,
   ReleaseHandsWindow,
 } from "./metrics/keyframes";
 
@@ -357,6 +358,9 @@ export {
   DRIVE_MS,
   computeShotSequencing,
   sequencingFromSignals,
+  scoreSequencingCheck,
+  checkSequencingZones,
+  RED_SCORE,
 } from "./metrics/sequencing";
 export type {
   SequencingCheckId,
@@ -367,6 +371,9 @@ export type {
   ShotSequencing,
   HandEvent,
   LegEvent,
+  SequencingZone,
+  SequencingScore,
+  ZoneOrder,
 } from "./metrics/sequencing";
 
 // Camera view check (docs/feedback-v2-plan.md, Camera view).

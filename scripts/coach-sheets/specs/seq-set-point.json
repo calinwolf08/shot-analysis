@@ -1,0 +1,1 @@
+{"title": "Sequencing · Set point: ball reaches set point − leg drive starts (ms; + = ball later). Zone −80 to +170 ms. Frame = leg drive start", "value": "sequencing.seq.set_point", "frame": "seq.set_point.leg", "joints": [[12, 14, 16], [24, 26, 28]], "min": -80, "max": 170, "fmt": "{:+.0f} ms", "nose": true}

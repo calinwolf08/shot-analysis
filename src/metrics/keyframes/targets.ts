@@ -15,6 +15,7 @@
  *
  * Pure.
  */
+import type { SequencingZone } from "../sequencing/zones";
 import type { ReleaseHandsWindow } from "./coach-targets";
 import {
   MIN_REFERENCE_VALUES,
@@ -71,6 +72,8 @@ export interface KeyframeTargets {
   readonly checks: Readonly<Record<string, KeyframeTarget>>;
   /** Coach-set release hands minimum by set point height (feedback v2). */
   readonly releaseHands?: ReleaseHandsWindow;
+  /** Coach-set sequencing zones by check id (feedback v2). */
+  readonly sequencing?: Readonly<Record<string, SequencingZone>>;
 }
 
 /** Notes every build writes; hand-added notes are kept after them. */

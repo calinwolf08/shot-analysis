@@ -1,0 +1,1 @@
+{"title": "Sequencing · Release: release starts − legs straight (ms; − = release first). Zone −400 to +30 ms (after = out of sequence). Frame = release start", "value": "sequencing.seq.release", "frame": "seq.release.hand", "joints": [[12, 14, 16], [24, 26, 28]], "min": -400, "max": 30, "fmt": "{:+.0f} ms"}

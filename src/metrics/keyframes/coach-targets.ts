@@ -6,6 +6,7 @@
  *
  * Pure.
  */
+import { checkSequencingZones, type SequencingZone } from "../sequencing/zones";
 import { STANDARD_CHECK_KEYS } from "./catalog";
 import type { KeyframeTargets } from "./targets";
 
@@ -29,9 +30,15 @@ export interface ReleaseHandsWindow {
   readonly reason?: string;
 }
 
+export interface CoachSequencingZone extends SequencingZone {
+  readonly reason: string;
+  readonly sheet?: string;
+}
+
 export interface CoachTargets {
   readonly checks: Readonly<Record<string, CoachTarget>>;
   readonly releaseHands: ReleaseHandsWindow;
+  readonly sequencing: Readonly<Record<string, CoachSequencingZone>>;
 }
 
 /** The release hands minimum for a set point hand height (null: unknown). */
@@ -46,13 +53,18 @@ export function releaseHandsMin(
 
 /**
  * Applies coach targets: standards get their band as a scored override,
- * every other check an unscored one. Throws if a standard has no target or
- * a target names a check that isn't a standard.
+ * every other check an unscored one; the release hands window and the
+ * sequencing zones are copied in. Throws if a standard has no target, a
+ * target names a check that isn't a standard, or the zones are incomplete.
  */
 export function applyCoachTargets<T extends KeyframeTargets>(
   targets: T,
   coach: CoachTargets,
-): T & { readonly releaseHands: ReleaseHandsWindow } {
+): T & {
+  readonly releaseHands: ReleaseHandsWindow;
+  readonly sequencing: Readonly<Record<string, SequencingZone>>;
+} {
+  checkSequencingZones(coach.sequencing);
   for (const id of STANDARD_CHECK_KEYS) {
     if (!coach.checks[id]) throw new Error(`no coach target for ${id}`);
   }
@@ -81,5 +93,17 @@ export function applyCoachTargets<T extends KeyframeTargets>(
   );
   const { reason: _r, ...releaseHands } = coach.releaseHands;
   void _r;
-  return { ...targets, checks, releaseHands };
+  const sequencing = Object.fromEntries(
+    Object.entries(coach.sequencing).map(([id, z]) => [
+      id,
+      {
+        passMin: z.passMin,
+        passMax: z.passMax,
+        rampMs: z.rampMs,
+        order: z.order,
+        scored: z.scored,
+      },
+    ]),
+  );
+  return { ...targets, checks, releaseHands, sequencing };
 }

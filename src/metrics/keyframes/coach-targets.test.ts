@@ -55,6 +55,15 @@ describe("coach targets", () => {
     });
   });
 
+  it("ships the sequencing zones without their reasons", () => {
+    for (const [id, z] of Object.entries(coach.sequencing)) {
+      const { reason: _r, sheet: _s, ...zone } = z;
+      void _r;
+      void _s;
+      expect(shipped.sequencing?.[id]).toEqual(zone);
+    }
+  });
+
   it("applying again (a rebuild) gives the same overrides", () => {
     const again = applyCoachTargets(shipped, coach);
     expect(again.checks).toEqual(shipped.checks);
