@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { PoseData } from "basketball-shot-analysis";
+import {
+  KEYFRAME_SCHEMA_VERSION,
+  type PoseData,
+} from "basketball-shot-analysis";
 import { profileForLevel } from "$lib/features/assessment";
 import type { AnalyzeOptions } from "$lib/features/analysis";
 import type { KeyframeTargets } from "basketball-shot-analysis";
@@ -118,7 +121,23 @@ describe("analyzeAndScore (isomorphic core)", () => {
     } as unknown as typeof analysis;
     const refreshed = ensureKeyframes(outdated, stored, "right")!;
     expect(refreshed.recomputed).toBe(true);
-    expect(refreshed.analysis.keyframes!.schemaVersion).toBe(6);
+    expect(refreshed.analysis.keyframes!.schemaVersion).toBe(
+      KEYFRAME_SCHEMA_VERSION,
+    );
+    // A shot stored at schema 6 gains sequencing and the view check.
+    const v6 = {
+      ...analysis,
+      keyframes: {
+        ...analysis.keyframes!,
+        schemaVersion: 6,
+        sequencing: undefined,
+        view: undefined,
+      },
+    } as unknown as typeof analysis;
+    const up = ensureKeyframes(v6, stored, "right")!.analysis.keyframes!;
+    expect(up.sequencing?.checks["seq.release"].offsetMs).not.toBeNull();
+    expect(up.view).toEqual(analysis.keyframes!.view);
+    expect(up.sequencing).toEqual(analysis.keyframes!.sequencing);
     // …but without a track it keeps what it has.
     expect(ensureKeyframes(outdated, null, "right")!.recomputed).toBe(false);
     // Already current → untouched; no pose track → can't migrate.

@@ -6,9 +6,10 @@ import type { SignalFrame } from "../v3/signals";
 import {
   SEQUENCING_CHECKS,
   SEQUENCING_DEFS,
-  computeShotSequencing,
   type ShotSequencing,
-} from "./measure";
+} from "./core";
+import { computeShotSequencing } from "./measure";
+import { computeShotKeyframes } from "../keyframes/measure";
 
 type Pose = {
   width: number;
@@ -151,5 +152,16 @@ describe("sequencing stability (same motion, sampled differently)", () => {
     const within = shifts.filter((x) => x <= FRAME_MS).length / shifts.length;
     expect(within).toBeGreaterThanOrEqual(0.95);
     expect(styleChanges / runs).toBeLessThanOrEqual(0.05);
+  });
+});
+
+describe("stored with the keyframes (schema 7)", () => {
+  it("computeShotKeyframes carries the same sequencing, and the view check", () => {
+    const p = read<Pose>(path.join(GEN, "seq-base.json"));
+    const opts = { aspect: p.width / p.height, shootingHand: "right" as const };
+    const k = computeShotKeyframes(p.frames, opts);
+    expect(k.schemaVersion).toBe(7);
+    expect(k.sequencing).toEqual(computeShotSequencing(p.frames, opts));
+    expect(k.view?.accepted).toBe(true);
   });
 });

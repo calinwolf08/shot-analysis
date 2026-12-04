@@ -41,6 +41,8 @@ import {
   type Side,
 } from "../v3/signals";
 import { overrideEvents } from "../v3/metrics";
+import { sequencingFromSignals, type ShotSequencing } from "../sequencing/core";
+import { checkSideOnView, viewWindow, type SideOnView } from "../view/side-on";
 import {
   CHECK_DEFS,
   KEYFRAMES,
@@ -59,9 +61,11 @@ import {
  * past a hitch on the way up (a deep re-bend of the elbow), not at it.
  * 5: measured on an even time grid (dropped frames / sampling phase no longer
  * move the keyframes); Rise from the hand's height, Load past one-sample
- * stalls. 6: Ball path (push vs pull) at Rise.
+ * stalls. 6: Ball path (push vs pull) at Rise. 7 (feedback v2): sequencing
+ * and the camera view check stored with the checks; Load depth in, wrist
+ * hinge out; knee events past a wobble at the bottom of the dip.
  */
-export const KEYFRAME_SCHEMA_VERSION = 6 as const;
+export const KEYFRAME_SCHEMA_VERSION = 7 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -133,6 +137,10 @@ export interface ShotKeyframes {
   readonly centreLine: boolean;
   /** The smoothed joints each keyframe's checks were measured from. */
   readonly points: Readonly<Record<Keyframe, KeyframePoints | null>>;
+  /** Hand vs leg events and the style (schema 7+). */
+  readonly sequencing?: ShotSequencing;
+  /** The camera view check (schema 7+; computeShotKeyframes only). */
+  readonly view?: SideOnView;
 }
 
 export interface KeyframeOptions {
@@ -211,7 +219,11 @@ export function computeShotKeyframes(
   const ev = opts.events
     ? overrideEvents(sig, detected, opts.events)
     : detected;
-  return keyframesFromSignals(sig, ev);
+  const k = keyframesFromSignals(sig, ev);
+  return {
+    ...k,
+    view: checkSideOnView(viewWindow(frames, k.keyframes.setPoint), opts),
+  };
 }
 
 /**
@@ -420,6 +432,7 @@ export function keyframesFromSignals(
     shootingSide: sig.shootingSide,
     xScale: sig.aspect,
     lengths: { torso: seg.torso, thigh: seg.thigh, standing: standingHeight },
+    sequencing: sequencingFromSignals(sig, ev, kf.rise),
     centreLine: sig.centreLine,
     points: Object.fromEntries(
       KEYFRAMES.map((k) => {
