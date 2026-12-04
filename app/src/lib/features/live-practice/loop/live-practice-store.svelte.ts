@@ -10,9 +10,9 @@
  *
  *   captured  — "captured" earcon + "Shot captured"
  *   analyzing — "Analyzing" (the pipeline scores in parallel)
- *   readback  — the 3 worst enabled checks (one per body part), in shot
- *               order, in the same words as the card ("At release: hands too
- *               low by 1.") — or "On target"
+ *   readback  — up to 3 items in focus priority (sequencing, faults, form;
+ *               one per check / body part), in the same words as the card
+ *               ("Hands, at set point, too low by 3.") — or "All in zone."
  *   tracking  — "ready" earcon, then shot detection resumes
  *
  * Each step waits for the previous sound to FINISH, and the coordinator stays
@@ -30,13 +30,22 @@ import { landmarkFramesToPoseData } from "$lib/features/analysis/replay/replay-p
 import type { AudioFeedbackService } from "$lib/shared/audio";
 import type { KeyframeTargets } from "basketball-shot-analysis";
 import {
-  FEEDBACK_COUNT,
-  feedbackChecks,
   scoreShotKeyframes,
-  spokenReadback,
   type CheckResult,
   type KeyframeScorecard,
 } from "$lib/features/scoring/keyframes";
+import {
+  ALL_IN_ZONE,
+  DEFAULT_FOCUS,
+  MOVE_CAMERA,
+  READBACK_COUNT,
+  readbackItems,
+  readbackText,
+  resolveFocus,
+  scoreShot,
+  type FeedbackFocus,
+  type ReadbackItem,
+} from "$lib/features/scoring/feedback";
 import type { StoredShotAnalysis } from "$lib/features/analysis/replay/replay-pipeline";
 import type {
   CoordinatorEvents,
@@ -45,12 +54,12 @@ import type {
 import type { LiveShotPipeline } from "../pipeline";
 import type { ShotStore } from "../pipeline";
 
-/** Spoken when a detected shot is rejected for the camera angle. */
-export const WRONG_ANGLE_TEXT = "Wrong angle, shot not counted";
+/** Spoken (and shown) when a detected shot is rejected for the camera view. */
+export const WRONG_ANGLE_TEXT = MOVE_CAMERA;
 export const CAPTURED_TEXT = "Shot captured";
 export const ANALYZING_TEXT = "Analyzing";
 /** Spoken when nothing (in focus) is off target. */
-export const ON_TARGET_TEXT = "On target";
+export const ON_TARGET_TEXT = ALL_IN_ZONE;
 /** Spoken when the pipeline couldn't score a captured shot. */
 export const NOT_SCORED_TEXT = "Shot not scored";
 
@@ -71,6 +80,9 @@ export interface ShotEntry {
   shotId: string;
   /** Overall score (0 = on target … 10+), or null when not enough measured. */
   overall: number | null;
+  /** Feedback v2 scores /100 (null: nothing measured). */
+  sequencingScore?: number | null;
+  formScore?: number | null;
   /** Off-target enabled checks, worst first. */
   worst: readonly CheckResult[];
   /** Scored with the player's feedback filter (turned-off checks left out). */
@@ -92,9 +104,15 @@ export interface ShotEntry {
 export interface ShotFeedback {
   index: number;
   overall: number | null;
-  /** The items fed back: the worst N (one per body part), in shot order. */
+  /** The form checks among the items (older screens). */
   worst: readonly CheckResult[];
-  /** The text spoken for this shot (empty when nothing was off-target). */
+  /** Feedback v2: the items spoken, in the order spoken, with their colors. */
+  items: readonly ReadbackItem[];
+  sequencingScore: number | null;
+  formScore: number | null;
+  /** Release hands low: the arc hint (screen only). */
+  arcHint: string | null;
+  /** The text spoken for this shot. */
   spoken: string;
 }
 
@@ -117,6 +135,8 @@ export interface LivePracticeStoreDeps {
   targets: KeyframeTargets;
   /** Feedback filter: enabled check ids; null = every check (the default). */
   enabled?: ReadonlySet<string> | null;
+  /** Feedback v2 focus (default: from `enabled`, see `resolveFocus`). */
+  focus?: FeedbackFocus;
   /** Shots already recorded today (continues the counter/average). */
   initialShots?: ShotEntry[];
 }
@@ -138,6 +158,8 @@ export class LivePracticeStore {
   error = $state<string | null>(null);
   /** Feedback filter (enabled check ids; null = all). Changeable mid-session. */
   enabled = $state.raw<ReadonlySet<string> | null>(null);
+  /** Feedback v2 focus: what the readback speaks. Scores ignore it. */
+  focus = $state.raw<FeedbackFocus>(DEFAULT_FOCUS);
 
   private started = false;
   private unsubscribes: (() => void)[] = [];
@@ -154,9 +176,11 @@ export class LivePracticeStore {
   private earlyAnnounce: { gen: number; done: Promise<void> } | null = null;
 
   constructor(private readonly deps: LivePracticeStoreDeps) {
-    this.maxWorstSpoken = deps.maxWorstSpoken ?? FEEDBACK_COUNT;
+    this.maxWorstSpoken = deps.maxWorstSpoken ?? READBACK_COUNT;
     this.muted = deps.audio.isMuted();
     this.enabled = deps.enabled ?? null;
+    this.focus =
+      deps.focus ?? resolveFocus(null, this.enabled ? [...this.enabled] : null);
     this.shots = deps.initialShots ?? [];
   }
 
@@ -171,6 +195,13 @@ export class LivePracticeStore {
   /** Change the feedback filter (applies to the next scored shot). */
   setEnabled(enabled: ReadonlySet<string> | null): void {
     this.enabled = enabled;
+    // Until the focus sheet (feedback v2 Phase 5), the focus follows the
+    // old filter.
+    this.focus = resolveFocus(null, enabled ? [...enabled] : null);
+  }
+
+  setFocus(focus: FeedbackFocus): void {
+    this.focus = focus;
   }
 
   /** Mean overall score across included shots (0 = on target), or null. */
@@ -326,18 +357,23 @@ export class LivePracticeStore {
     }
 
     const first = result.shots[0]!;
-    // The feedback filter applies to everything: turned-off checks are left
-    // out of the score, the card and the voice.
     const checks = (first.shot.analysis as StoredShotAnalysis).keyframes;
+    // The old scorecard (breakdown sheet, history average) keeps the filter.
     const card = checks
       ? scoreShotKeyframes(checks, this.deps.targets, this.enabled)
       : first.scorecard;
+    // Feedback v2: every check counts toward the scores; the focus only
+    // chooses what's spoken.
+    const v2 = checks ? scoreShot(checks, this.deps.targets) : null;
+    const items = v2 ? readbackItems(v2, this.focus, this.maxWorstSpoken) : [];
 
     const last = event.window.frames.at(-1);
     const entry: ShotEntry = {
       index: this.shots.length + 1,
       shotId: first.shot.id,
       overall: card.overall,
+      sequencingScore: v2?.sequencing.score ?? null,
+      formScore: v2?.form.score ?? null,
       worst: card.worst,
       scorecard: card,
       excluded: false,
@@ -350,17 +386,17 @@ export class LivePracticeStore {
     };
     this.shots = [...this.shots, entry];
 
-    const items = feedbackChecks(card, this.maxWorstSpoken);
-    let spoken = spokenReadback(items);
     // Audio-first: never fall silent after "Analyzing".
-    if (!spoken) {
-      spoken = this.enabled ? "Focus on target" : ON_TARGET_TEXT;
-    }
+    const spoken = v2 ? readbackText(items) : NOT_SCORED_TEXT;
+    const formIds = items.filter((i) => i.area === "form").map((i) => i.id);
     this.feedback = {
       index: entry.index,
       overall: entry.overall,
-      // The same items that were spoken: worst N, in shot order.
-      worst: items,
+      worst: card.checks.filter((c) => formIds.includes(c.id)),
+      items,
+      sequencingScore: entry.sequencingScore ?? null,
+      formScore: entry.formScore ?? null,
+      arcHint: v2?.form.arcHint ?? null,
       spoken,
     };
     this.cycle = "readback";

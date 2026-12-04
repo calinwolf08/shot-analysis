@@ -292,3 +292,30 @@ describe("a rep whose start wasn't tracked (missedStartMs)", () => {
     expect(setupChecks(r).some((c) => c.reliable)).toBe(true);
   });
 });
+
+describe("side-on view check", () => {
+  it("rejects a shot whose guide arm is nearest the camera (not scored, not stored)", () => {
+    // The side-right fixture with the arms' visibility swapped: the pose now
+    // sees the guide (left) arm best, as from the guide-arm side.
+    const swapped: PoseData = {
+      ...pose,
+      frames: pose.frames.map((f) => {
+        if (!f.landmarks?.length) return f;
+        const lm = f.landmarks.map((l) => ({ ...l }));
+        for (const [r, l] of [
+          [14, 13],
+          [16, 15],
+        ] as const) {
+          const v = lm[r]!.visibility;
+          lm[r]!.visibility = lm[l]!.visibility;
+          lm[l]!.visibility = v;
+        }
+        return { ...f, landmarks: lm };
+      }),
+    };
+    const { shots, rejected } = analyzeAndScore(swapped, opts, targets);
+    expect(shots).toEqual([]);
+    expect(rejected.length).toBeGreaterThanOrEqual(1);
+    expect(rejected.some((r) => r.reason === "view")).toBe(true);
+  });
+});

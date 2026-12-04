@@ -32,15 +32,17 @@
     drawSkeleton,
     type SkeletonLandmark,
   } from "$lib/shared/ui/pose-skeleton";
-  import { KEYFRAME_NAME } from "basketball-shot-analysis";
   import {
     FeedbackSheet,
     displayScore,
     KeyframeScoreCard,
-    checkText,
     filterLabel,
-    severity,
   } from "$lib/features/scoring/keyframes";
+  import {
+    MOVE_CAMERA,
+    ALL_IN_ZONE,
+    scoreBand,
+  } from "$lib/features/scoring/feedback";
   import type { SideOrientation } from "../setup/angle-gate";
   import { createPresenceTracker, type PresenceState } from "./presence";
   import {
@@ -374,6 +376,8 @@
   });
 
   const fmt = displayScore;
+  /** A /100 score with one decimal ("–": nothing measured). */
+  const fmt100 = (s: number | null) => (s === null ? "–" : s.toFixed(1));
 
   /**
    * One glanceable line mirroring what the player hears — for a spotter
@@ -398,7 +402,7 @@
       if (store.cycle === "readback")
         return {
           state: "readback",
-          text: `Shot ${store.feedback?.index ?? ""} · ${fmt(store.feedback?.overall ?? null)}`,
+          text: `Shot ${store.feedback?.index ?? ""} · Seq ${fmt100(store.feedback?.sequencingScore ?? null)} · Form ${fmt100(store.feedback?.formScore ?? null)}`,
         };
       if (gateActive && !positioned)
         return { state: "notready", text: "Get in position" };
@@ -562,7 +566,7 @@
     </div>
     {#if store.wrongAngleFlash}
       <p class="flash" data-testid="practice-wrong-angle">
-        Wrong angle — shot not counted
+        {MOVE_CAMERA}
       </p>
     {:else if store.noShotFlash}
       <p class="flash" data-testid="practice-no-shot">
@@ -572,25 +576,45 @@
     {#if store.feedback}
       {@const fb = store.feedback}
       <div class="feedback" data-testid="rep-feedback">
-        <p
-          class="score sc-numeral"
-          data-band={severity(fb.overall) ?? "none"}
-          data-testid="rep-feedback-score"
-        >
-          {fmt(fb.overall)}
-        </p>
+        <div class="scores">
+          <p
+            class="score sc-numeral"
+            data-band={scoreBand(fb.sequencingScore) ?? "none"}
+            data-testid="rep-score-sequencing"
+          >
+            <span class="score-label">Sequencing</span>
+            {fmt100(fb.sequencingScore)}
+          </p>
+          <p
+            class="score sc-numeral"
+            data-band={scoreBand(fb.formScore) ?? "none"}
+            data-testid="rep-score-form"
+          >
+            <span class="score-label">Form</span>
+            {fmt100(fb.formScore)}
+          </p>
+        </div>
         <div class="fb-body">
-          {#if fb.worst.length > 0}
-            <div class="chips">
-              {#each fb.worst as m (m.id)}
-                <span class="chip" data-testid="feedback-item"
-                  ><b class="chip-phase">{KEYFRAME_NAME[m.keyframe]}</b>
-                  {checkText(m)}</span
+          {#if fb.items.length > 0}
+            <ul class="items">
+              {#each fb.items as item (item.id)}
+                <li
+                  class="item"
+                  data-testid="feedback-item"
+                  data-band={item.band}
+                  data-area={item.area}
                 >
+                  {item.text}
+                </li>
               {/each}
-            </div>
+            </ul>
+            {#if fb.arcHint}
+              <p class="hint" data-testid="feedback-arc-hint">{fb.arcHint}</p>
+            {/if}
           {:else}
-            <p class="on-target">On target</p>
+            <p class="on-target" data-testid="feedback-all-in-zone">
+              {ALL_IN_ZONE}
+            </p>
           {/if}
           <div class="feedback-actions">
             <button
@@ -947,19 +971,33 @@
     border-radius: var(--sc-radius);
     background: var(--sc-card);
   }
+  .scores {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
   .score {
     margin: 0;
-    font-size: 40px;
+    font-size: 24px;
     font-weight: 800;
     line-height: 1;
+    display: flex;
+    flex-direction: column;
   }
-  .score[data-band="good"] {
+  .score-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sc-text-dim);
+  }
+  .score[data-band="green"] {
     color: #34d399;
   }
-  .score[data-band="warn"] {
+  .score[data-band="yellow"] {
     color: #fde047;
   }
-  .score[data-band="bad"] {
+  .score[data-band="red"] {
     color: #f87171;
   }
   .fb-body {
@@ -969,22 +1007,42 @@
     flex-direction: column;
     gap: 4px;
   }
-  .chips {
+  .items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
     display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 2px;
   }
-  .chip {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--sc-card-raised);
-    border: 1px solid var(--sc-border);
-    font-size: 12px;
+  .item {
+    padding-left: 14px;
+    position: relative;
+    font-size: 13px;
     font-weight: 600;
   }
-  .chip-phase {
-    color: var(--sc-primary);
-    margin-right: 4px;
+  .item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .item[data-band="yellow"]::before {
+    background: #fde047;
+  }
+  .item[data-band="red"]::before {
+    background: #f87171;
+  }
+  .item[data-band="green"]::before {
+    background: #34d399;
+  }
+  .hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--sc-text-dim);
   }
   .on-target {
     margin: 0;

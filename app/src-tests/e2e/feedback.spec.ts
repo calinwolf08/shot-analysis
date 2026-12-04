@@ -50,7 +50,7 @@ test("the Feedback pill picks a focus area, and it persists", async ({
   await expect(page.getByTestId("practice-feedback")).toContainText("Custom");
 });
 
-test("Leg drive: the card and the voice only cover knees and hips", async ({
+test("Leg drive: the card and the voice only cover the legs' standards", async ({
   page,
 }) => {
   test.setTimeout(90_000);
@@ -66,14 +66,12 @@ test("Leg drive: the card and the voice only cover knees and hips", async ({
   await expect(page.getByTestId("rep-feedback")).toBeVisible({
     timeout: 60_000,
   });
+  // Leg drive's standards are Load depth and Hips over knees (feedback v2:
+  // the old filter becomes a Form focus on its standards).
   for (const t of await page.getByTestId("feedback-item").allTextContents()) {
-    expect(t.trim()).toMatch(
-      /^(Load|Rise|Set point|Release)\s+(Knees|Hips) too /,
-    );
+    expect(t.trim()).toMatch(/^Hips, at load, too /);
   }
   await expect
     .poll(() => lastReadback(page))
-    .toMatch(
-      /^((In the load|When the ball reaches set point|At set point|At release): ((knees|hips) too [^,.]+ by (\d|10\+)(, )?)+\.( |$))+$|^Focus on target$/,
-    );
+    .toMatch(/^Hips, at load, too [^.]+ by \d+\.$|^All in zone\.$/);
 });

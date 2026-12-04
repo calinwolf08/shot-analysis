@@ -370,6 +370,22 @@ targets:build:pros:keyframes` applies them to the app's targets file (style
 
 ### Phase 3: app scoring, faults and the readback
 
+**Status: done** (decisions D7–D9, open questions 17–20).
+
+- Scoring: `app/src/lib/features/scoring/feedback/` (`score.ts`: Sequencing
+  and Form /100, release hands window and arc hint, faults; `readback.ts`;
+  `focus.ts`: the `feedbackFocus` setting, read from `feedbackChecks` until
+  the Phase 5 sheet). Faults are stored with the keyframes (schema 9).
+- Practice loop: the view check rejects a shot before it's scored or stored;
+  the readback and the post-shot card use the new items, colors and scores.
+- Validation: unit tests (scores, out of sequence, faults, wording, focus,
+  migration); `feedback-v2-readback.mobile.spec.ts` practices every fixture and
+  checks the spoken line word for word, the card's items and colors, and the
+  scores; screenshots in `test-results/screens/feedback-v2/phase3/`. Through
+  the practice loop the base fixture reads just outside Ball path (open
+  question 17). The user's clip: side-on shots 1 and 8 "All in zone.", the other
+  views "Move the camera to your shooting-arm side.". Latency: see below.
+
 - **Scoring module:**
   - Sequencing scorecard (per check distance, in or out of sequence).
   - Release hands with the set-point-based window and hint.

@@ -187,7 +187,7 @@ function processed(
   id: string,
   overall: number,
   offs: string[],
-  stored = false,
+  stored = true,
 ): ProcessedShot {
   const w = offs.map((o) => worst(o));
   const shot = shotRecord(id);
@@ -270,63 +270,73 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "earcon:captured",
       `speak:${CAPTURED_TEXT}`,
       `speak:${ANALYZING_TEXT}`,
-      "speak:At set point: hands too low by 3, elbow too bent by 3.",
+      "speak:Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
       "earcon:ready",
     ]);
     expect(store.shots).toHaveLength(1);
-    expect(store.feedback?.overall).toBe(3.4);
-    expect(store.average).toBe(3.4);
+    // Form: 6 standards at 10 points, 2 at 7 → 92.5. No sequencing zones in
+    // these targets: nothing to score.
+    expect(store.feedback?.formScore).toBe(92.5);
+    expect(store.feedback?.sequencingScore).toBeNull();
+    expect(store.feedback?.items.map((i) => i.band)).toEqual([
+      "yellow",
+      "yellow",
+    ]);
     // Tracking resumed exactly once, at the end.
     expect(coordinator.dismissFeedback).toHaveBeenCalledTimes(1);
   });
 
-  it("speaks the 3 worst (one per body part) in shot order, in the screen's words", async () => {
+  it("speaks up to 3 standards (one per body part), in the screen's words", async () => {
     const shot = processed("s1", 4, [
-      "release.hand_height",
-      "rise.knee_bend",
-      "load.knee_bend", // knees again: one per body part
-      "load.back",
-      "setPoint.elbow_bend", // 4th body part: past the 3
+      "load.load_depth",
+      "load.hips_over_knees", // hips again: one per body part
+      "setPoint.hand_height",
+      "release.hand_height", // hands again
+      "setPoint.elbow_bend",
+      "release.back", // 4th body part: past the 3
+      "rise.knee_bend", // style: never spoken
     ]);
     const { store, emit, audio } = makeStore([[shot]]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
     expect(audio.sequence).toContain(
-      "speak:In the load: leaning too far back by 3. When the ball reaches set point: knees too bent by 3. At release: hands too low by 3.",
+      "speak:Hips, at load, too low by 3. Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
     );
-    expect(store.feedback?.worst.map((m) => m.id)).toEqual([
-      "load.back",
-      "rise.knee_bend",
-      "release.hand_height",
+    expect(store.feedback?.items.map((m) => m.id)).toEqual([
+      "load.load_depth",
+      "setPoint.hand_height",
+      "setPoint.elbow_bend",
     ]);
   });
 
-  it("applies the feedback filter to the score, the card and the voice", async () => {
-    const offs = ["load.back", "setPoint.hand_height", "release.elbow_bend"];
+  it("the feedback filter limits the voice and the card, not the scores", async () => {
+    const offs = [
+      "load.load_depth",
+      "setPoint.hand_height",
+      "release.elbow_bend",
+    ];
     const focused = makeStore([[processed("s1", 4, offs, true)]]);
     focused.store.setEnabled(
       new Set(ALL_CHECK_KEYS.filter((id) => id.startsWith("setPoint."))),
     );
+    expect(focused.store.focus.lead).toBe("form");
     focused.emit("repResult", repEvent());
     await vi.waitFor(() => expect(focused.store.cycle).toBe("tracking"));
     // Only set-point checks: the hands issue is coached, the others aren't.
     expect(focused.audio.sequence).toContain(
-      "speak:At set point: hands too low by 3.",
+      "speak:Hands, at set point, too low by 3.",
     );
-    expect(focused.store.feedback?.worst.map((m) => m.id)).toEqual([
+    expect(focused.store.feedback?.items.map((m) => m.id)).toEqual([
       "setPoint.hand_height",
     ]);
-    const entry = focused.store.shots[0]!;
-    expect(entry.scorecard.checks.every((c) => c.keyframe === "setPoint")).toBe(
-      true,
-    );
-    // One of 6 set-point checks at 3 → the set-point (and overall) score is 3/6.
-    expect(entry.overall).toBeCloseTo(3 / 6, 6);
 
     const unfiltered = makeStore([[processed("s1", 4, offs, true)]]);
     unfiltered.emit("repResult", repEvent());
     await vi.waitFor(() => expect(unfiltered.store.cycle).toBe("tracking"));
-    expect(unfiltered.store.feedback?.worst).toHaveLength(3);
+    expect(unfiltered.store.feedback?.items).toHaveLength(3);
+    // Unchecked checks still count: the same Form score either way.
+    expect(focused.store.feedback?.formScore).toBe(88.8);
+    expect(unfiltered.store.feedback?.formScore).toBe(88.8);
   });
 
   it("holds shot detection until the readback has FINISHED", async () => {
@@ -358,7 +368,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     expect(store.feedback?.index).toBe(1);
   });
 
-  it("says 'On target' instead of falling silent", async () => {
+  it("says 'All in zone.' instead of falling silent", async () => {
     const { store, emit, audio } = makeStore([[processed("s1", 1, [])]]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
@@ -537,7 +547,7 @@ describe("LivePracticeStore — full-rate refinement", () => {
       "earcon:captured",
       `speak:${CAPTURED_TEXT}`,
       `speak:${ANALYZING_TEXT}`,
-      "speak:At set point: hands too low by 3.",
+      "speak:Hands, at set point, too low by 3.",
       "earcon:ready",
     ]);
     expect(pipeline.process).toHaveBeenCalledTimes(1);

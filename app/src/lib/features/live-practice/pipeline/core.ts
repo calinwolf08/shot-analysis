@@ -54,10 +54,16 @@ export function allowedOrientations(hand: "left" | "right"): readonly string[] {
 
 /** A detected shot that was not scored or stored. */
 export interface RejectedShot {
-  readonly reason: "orientation";
+  /**
+   * "orientation": the live orientation gate; "view": the side-on view check
+   * (camera angle over 35°, or the guide arm nearest the camera).
+   */
+  readonly reason: "orientation" | "view";
   /** What the shot read as (e.g. "front", "side-left"). */
   readonly orientation: string;
   readonly allowed: readonly string[];
+  /** The view check's reading ("view" rejections). */
+  readonly view?: NonNullable<ShotKeyframes["view"]>;
 }
 
 export interface AnalyzeAndScoreResult {
@@ -162,7 +168,8 @@ export function analyzeAndScore(
     rejected.push({ reason: "orientation", orientation: o, allowed });
     return false;
   });
-  const shots = kept.map((a) => {
+  const shots: ScoredShot[] = [];
+  for (const a of kept) {
     // Real dims only (1×1 is the "unknown" placeholder from PoseData).
     const dims =
       pose.width > 1 && pose.height > 1
@@ -185,9 +192,21 @@ export function analyzeAndScore(
         missedStartMs,
       ),
     };
+    // The side-on view check (feedback v2): a shot filmed from elsewhere
+    // isn't scored or stored.
+    const view = analysis.keyframes?.view;
+    if (view && !view.accepted) {
+      rejected.push({
+        reason: "view",
+        orientation: a.orientation ?? "unknown",
+        allowed,
+        view,
+      });
+      continue;
+    }
     const scorecard = scoreShotKeyframes(analysis.keyframes!, targets);
-    return { analysis, scorecard, worst: scorecard.worst, reviewPoses };
-  });
+    shots.push({ analysis, scorecard, worst: scorecard.worst, reviewPoses });
+  }
   return { shots, rejected };
 }
 
