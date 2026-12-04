@@ -496,6 +496,22 @@ targets:build:pros:keyframes` applies them to the app's targets file (style
 
 ### Phase 6: progress screen
 
+**Status: done** (decision D12; open question 19 half done).
+
+- Aggregations: `app/src/lib/features/scoring/feedback/progress.ts` (pure:
+  ranges, averages and change, trend per shot or per day with its text
+  description, least consistent, most improved, recurring faults, style mix).
+- Data: each shot's v2 score is computed from its stored keyframes (schema 9:
+  checks, sequencing, faults, style), backfilled for older shots on read and
+  saved; nothing new is stored.
+- Screen: the Progress tab (route `/insights`, renamed from Insights) rebuilt
+  to the mock; the old Insights aggregation (`features/insights`) is gone.
+- Validation: unit tests (`progress.test.ts`); `feedback-v2-progress.mobile.spec.ts`
+  seeds shots across days with the back-dating hook and checks every range's
+  count, averages (against each shot's review scores), trend points, chart
+  description, lists and style mix, the empty state, and axe. Screenshots in
+  `test-results/screens/feedback-v2/phase6/`.
+
 - **Data:** per-shot Sequencing and Form scores, check results, faults and style
   stored with the shot (and backfilled for old shots on read). Aggregations by
   range: averages and change, trend (per shot or per day), consistency (share in

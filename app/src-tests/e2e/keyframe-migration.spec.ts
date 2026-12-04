@@ -36,7 +36,7 @@ function apiPatch(page: Page, path: string, body: unknown): Promise<void> {
   );
 }
 
-test("an older shot gets its keyframe checks on read, saved, and shows them in review + Insights", async ({
+test("an older shot gets its keyframe checks on read, saved, and shows them in review + Progress", async ({
   page,
 }) => {
   test.setTimeout(120_000);
@@ -94,21 +94,14 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await expect(page.getByTestId("review-rows")).toBeVisible();
   await page.screenshot({ path: screenPath("keyframes", "migrated-review") });
 
-  // Insights ranks recurring issues by their check ids, named by keyframe.
+  // Progress scores the migrated shot (backfilled on read).
   await page.getByTestId("tab-insights").click();
-  await page.getByTestId("window-all").click();
-  await expect(page.getByTestId("insights-issues")).toBeVisible();
-  const issues = page.locator('[data-testid^="issue-"]');
-  if ((await issues.count()) > 0) {
-    const ids = await issues.evaluateAll((els) =>
-      els.map((e) => e.getAttribute("data-testid")!.replace("issue-", "")),
-    );
-    for (const i of ids) {
-      expect(i).toMatch(/^(setup|load|rise|setPoint|release)\./);
-    }
-    await expect(issues.first()).toContainText(
-      /(Setup|Load|Rise|Set point|Release):/,
-    );
-  }
+  await page.getByTestId("range-all").click();
+  await expect(page.getByTestId("progress-count")).toHaveText(
+    /^\d+ shots? over /,
+  );
+  await expect(page.getByTestId("progress-avg-sequencing")).toHaveText(
+    /^\d+\.\d$/,
+  );
   await page.screenshot({ path: screenPath("keyframes", "insights") });
 });

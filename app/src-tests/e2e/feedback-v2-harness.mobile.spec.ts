@@ -94,18 +94,15 @@ test("back-dated shots move to past days for Insights", async ({ page }) => {
     newest!.createdAt,
   );
 
-  // Insights shows the back-dated shot in 7 days but not in Today.
-  const insights = page.getByTestId("insights");
-  const shown = async (window: string, count: number, name: string) => {
-    await page.getByTestId(`window-${window}`).click();
-    await expect(insights).not.toContainText("Loading");
-    await expect(insights).toContainText(
-      new RegExp(`avg score · ${count} shots? `),
+  // Progress shows the back-dated shot in 7 days but not in Today.
+  const shown = async (range: string, count: number, name: string) => {
+    await page.getByTestId(`range-${range}`).click();
+    await expect(page.getByTestId("progress-count")).toHaveText(
+      new RegExp(`^${count} shots? over `),
     );
     await screen(page, "baseline", name);
   };
-  await page.getByTestId("tab-insights").click();
-  await expect(insights).toBeVisible();
+  await page.goto("/insights");
   await shown("7d", 2, "insights-7-days");
   await shown("today", 1, "insights-today");
 });

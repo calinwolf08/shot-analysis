@@ -95,14 +95,24 @@ presets so it's visible without scrolling.
 
 ## Phase 6: progress
 
-| Screen and state | Mock artboard | Screenshot             | Status |
-| ---------------- | ------------- | ---------------------- | ------ |
-| Today            | Progress      | `phase6/range-today`   | todo   |
-| 7 days           | Progress      | `phase6/range-7d`      | todo   |
-| Last 20          | Progress      | `phase6/range-last-20` | todo   |
-| All time         | Progress      | `phase6/range-all`     | todo   |
-| Empty range      | Progress      | `phase6/empty`         | todo   |
-| One style only   | Progress      | `phase6/one-style`     | todo   |
+| Screen and state | Mock artboard | Screenshot               | Status |
+| ---------------- | ------------- | ------------------------ | ------ |
+| Today            | Progress      | `phase6/range-today`     | taken  |
+| 7 days           | Progress      | `phase6/range-7d`        | taken  |
+| Last 20          | Progress      | `phase6/range-last-20`   | taken  |
+| All time         | Progress      | `phase6/range-all`       | taken  |
+| Empty range      | Progress      | `phase6/empty`           | taken  |
+| One style only   | Progress      | `phase6/one-style`       | taken  |
+| All time, lists  | Progress      | `phase6/range-all-lists` | taken  |
+
+Taken by `app/src-tests/e2e/feedback-v2-progress.mobile.spec.ts` (6 shots:
+2 `seq-release-late` and 1 `style-two-motion-bottom` 8 days ago, 1
+`fault-shoulder-shrug` 2 days ago, 2 `seq-base` today). Checked against the
+mock's Progress artboard: title, range chips, shot count line, the two
+average cards with change, trend chart with legend, Least consistent,
+Most improved, Recurring faults, Style mix. Differences: the change note
+says what it compares ("since Nov 26", "second half vs first"); the
+fault rows have no "mostly late in sessions" line (no session data).
 
 ## Phase 7: final
 
