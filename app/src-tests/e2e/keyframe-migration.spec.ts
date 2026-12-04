@@ -72,14 +72,14 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await expect(page.getByTestId(`shot-row-${id}`)).not.toContainText(
     "Re-analysis unavailable",
   );
-  const row = page.getByTestId(`shot-row-${id}`);
-  await expect(row.getByTestId("shot-note")).toHaveText(
+  const listed = page.getByTestId(`shot-row-${id}`);
+  await expect(listed.getByTestId("shot-note")).toHaveText(
     /^(.+, (at .+, .+ by \d+|.+ by \d+|out of sequence, .+)\.|.+, at .+, .+\.|All in zone\.)$/,
   );
-  await expect(row.getByTestId("shot-score-sequencing")).toHaveText(
+  await expect(listed.getByTestId("shot-score-sequencing")).toHaveText(
     /^Seq(\d{1,3}|–)$/,
   );
-  await expect(row.getByTestId("shot-score-form")).toHaveText(/^Form\d{1,3}$/);
+  await expect(listed.getByTestId("shot-score-form")).toHaveText(/^Form\d{1,3}$/);
   // …and saves the result.
   await expect
     .poll(
