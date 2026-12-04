@@ -120,10 +120,11 @@ test("the Focus pill opens the feedback sheet; the focus is remembered", async (
   await expect(pill).toHaveText("Focus: Auto");
   await pill.click();
   await expect(page.getByTestId("feedback-sheet")).toBeVisible();
+  await page.getByTestId("focus-lead-form").click();
+  await page.getByTestId("focus-tab-form").click();
   await page.getByTestId("feedback-preset-legs").click();
   await page.screenshot({ path: screenPath("keyframes", "sheet-focus") });
   await page.getByTestId("feedback-done").click();
-  // Picking form checks makes Form the lead.
   await expect(pill).toHaveText("Focus: Form");
 
   // Remembered (shared with practice); the review then opens on Form.
@@ -135,7 +136,7 @@ test("the Focus pill opens the feedback sheet; the focus is remembered", async (
   );
 
   await page.getByTestId("review-filter").click();
-  await page.getByTestId("feedback-preset-all").click();
+  await page.getByTestId("focus-lead-auto").click();
   await page.getByTestId("feedback-done").click();
   await expect(page.getByTestId("review-filter")).toHaveText("Focus: Auto");
   await page.screenshot({ path: screenPath("keyframes", "review-desktop") });

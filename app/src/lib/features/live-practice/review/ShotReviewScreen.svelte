@@ -30,10 +30,8 @@
     type ShotKeyframes,
   } from "basketball-shot-analysis";
   import {
-    FeedbackSheet,
     loadEnabledChecks,
     loadKeyframeTargets,
-    saveEnabledChecks,
     type CheckResult,
   } from "$lib/features/scoring/keyframes";
   import {
@@ -47,7 +45,11 @@
     openingSequencingCheck,
     openingTab,
     DEFAULT_FOCUS,
+    FocusSheet,
+    LEAD_LABEL,
+    inFocus,
     loadFocus,
+    saveFocus,
     type FeedbackFocus,
     scoreBand,
     scoreShot,
@@ -92,8 +94,6 @@
   let poses = $state<ShotReviewPoses | null>(null);
   let checks = $state.raw<ShotKeyframes | null>(null);
   let targets = $state.raw<KeyframeTargets | null>(null);
-  /** Feedback filter (enabled check ids; null = every check). */
-  let enabled = $state.raw<ReadonlySet<string> | null>(null);
   /** Older shot without a pose track: can't be scored on the keyframe checks. */
   let unavailable = $state(false);
   let current = $state(0);
@@ -186,7 +186,6 @@
   const score = $derived(checks && targets ? scoreShot(checks, targets) : null);
   /** The feedback focus (from the filter until the Phase 5 sheet). */
   let focus = $state.raw<FeedbackFocus>(DEFAULT_FOCUS);
-  const FOCUS_LABEL = { auto: "Auto", sequencing: "Sequencing", form: "Form" };
   const chips = $derived(
     score ? score.sequencing.items.map((s) => sequencingChip(s)) : [],
   );
@@ -307,7 +306,6 @@
     shot = scored.record;
     poses = p;
     targets = t;
-    enabled = en;
     focus = fo;
     checks = (scored.record.analysis as StoredShotAnalysis).keyframes ?? null;
     unavailable = checks === null;
@@ -316,8 +314,8 @@
     // Open on the focus's tab (Auto: the worst item's), at its worst item.
     const sc = checks ? scoreShot(checks, t) : null;
     if (sc) {
-      chosenKf = openingKeyframe(sc);
-      seqSel = openingSequencingCheck(sc);
+      chosenKf = openingKeyframe(sc, fo);
+      seqSel = openingSequencingCheck(sc, fo);
       tab = openingTab(sc, fo);
     } else {
       chosenKf = "setup";
@@ -394,10 +392,10 @@
     }
   }
 
-  function changeFilter(next: ReadonlySet<string>) {
-    enabled = next;
-    void saveEnabledChecks(services.repos.settings, next);
-    void loadFocus(services.repos.settings).then((f) => (focus = f));
+  /** The focus sheet's change: saved at once (shared with practice). */
+  function changeFocus(next: FeedbackFocus) {
+    focus = next;
+    void saveFocus(services.repos.settings, next);
   }
 
   function openSheet() {
@@ -1065,7 +1063,7 @@
         >{/if}
     </div>
     <button class="pill" data-testid="review-filter" onclick={openSheet}>
-      Focus: {FOCUS_LABEL[focus.lead]}
+      Focus: {LEAD_LABEL[focus.lead]}
     </button>
   </header>
 
@@ -1321,15 +1319,21 @@
           {/if}
           <div class="chips" role="group" aria-label="Sequencing checks">
             {#each chips as c (c.id)}
+              {@const off =
+                c.kind === "standard" && !inFocus(focus, "sequencing", c.id)}
               <button
                 class="chip"
                 class:on={c.id === seqSel}
+                class:off
                 data-testid="review-seq-chip-{c.id}"
                 data-band={c.band}
+                data-focus={off ? "off" : "on"}
                 aria-pressed={c.id === seqSel}
                 onclick={() => selectSeq(c.id)}
               >
-                <span class="dot" style="background:{BAND_COLOR[c.band]}"
+                <span
+                  class="dot"
+                  style="background:{BAND_COLOR[off ? 'none' : c.band]}"
                 ></span>
                 <span class="cn">{c.name}</span>
                 <small>{c.label}</small>
@@ -1381,7 +1385,10 @@
             {@const rows = formRows(score, atKeyframe)}
             <div class="card rows" data-testid="review-rows">
               {#each rows as r (r.id)}
-                <div class="item">
+                {@const off =
+                  (r.kind === "standard" && !inFocus(focus, "form", r.id)) ||
+                  (r.kind === "fault" && !focus.faults)}
+                <div class="item" class:off data-focus={off ? "off" : "on"}>
                   {#if r.kind === "standard"}
                     <button
                       class="row"
@@ -1394,7 +1401,9 @@
                     >
                       <span
                         class="dot"
-                        style="background:{BAND_COLOR[r.band ?? 'none']}"
+                        style="background:{BAND_COLOR[
+                          off ? 'none' : (r.band ?? 'none')
+                        ]}"
                       ></span>
                       <span class="rl">{r.label}</span>
                       <span class="rv">{r.value}</span>
@@ -1482,7 +1491,7 @@
       {/if}
     </div>
 
-    <FeedbackSheet bind:open={sheetOpen} {enabled} onchange={changeFilter} />
+    <FocusSheet bind:open={sheetOpen} {focus} onchange={changeFocus} />
   {:else}
     <p class="dim">Loading…</p>
   {/if}
@@ -1822,6 +1831,10 @@
   .chip.on {
     border-color: var(--sc-text);
     background: #232936;
+  }
+  .chip.off,
+  .item.off {
+    opacity: 0.55;
   }
   .chip .cn {
     font-size: 13px;

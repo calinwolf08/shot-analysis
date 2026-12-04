@@ -22,7 +22,7 @@ import {
   type ShotStyle,
 } from "basketball-shot-analysis";
 import { wholeScore, type CheckResult } from "../keyframes/score";
-import type { FeedbackFocus } from "./focus";
+import { DEFAULT_FOCUS, inFocus, type FeedbackFocus } from "./focus";
 import { itemBand, sequencingText, type ItemBand } from "./readback";
 import {
   FAULT_WORDS,
@@ -34,50 +34,87 @@ import {
 
 export type ReviewTab = "sequencing" | "form";
 
-/** Worst shown score among a tab's items (faults count as red); 0 = none. */
-function worstSequencing(score: ShotScore): number {
+/**
+ * Worst shown score among a tab's items in the focus (faults count as red);
+ * 0 = none.
+ */
+function worstSequencing(score: ShotScore, focus: FeedbackFocus): number {
   return Math.max(
     0,
     ...score.sequencing.items
-      .filter((s) => s.score !== null)
+      .filter((s) => s.score !== null && inFocus(focus, "sequencing", s.id))
       .map((s) => wholeScore(s.score!)),
   );
 }
-function worstForm(score: ShotScore): number {
+function worstForm(score: ShotScore, focus: FeedbackFocus): number {
   return Math.max(
     0,
     ...score.form.standards
-      .filter((r) => r.score !== null)
+      .filter((r) => r.score !== null && inFocus(focus, "form", r.id))
       .map((r) => wholeScore(r.score!)),
-    ...score.form.faults.filter((f) => f.fails).map(() => RED_SCORE),
+    ...score.form.faults
+      .filter((f) => f.fails && inFocus(focus, "faults", f.id))
+      .map(() => RED_SCORE),
   );
 }
 
 /** The tab review opens on. */
 export function openingTab(score: ShotScore, focus: FeedbackFocus): ReviewTab {
   if (focus.lead !== "auto") return focus.lead;
-  return worstForm(score) > worstSequencing(score) ? "form" : "sequencing";
+  return worstForm(score, focus) > worstSequencing(score, focus)
+    ? "form"
+    : "sequencing";
 }
 
-/** The keyframe the Form tab opens on: its worst item's (faults first), else Setup. */
-export function openingKeyframe(score: ShotScore): Keyframe {
-  const fault = score.form.faults.find((f) => f.fails);
+/**
+ * The keyframe the Form tab opens on: its worst item in the focus (faults
+ * first), else the focus's first keyframe, else Setup.
+ */
+export function openingKeyframe(
+  score: ShotScore,
+  focus: FeedbackFocus = DEFAULT_FOCUS,
+): Keyframe {
+  const fault = score.form.faults.find(
+    (f) => f.fails && inFocus(focus, "faults", f.id),
+  );
   let best: CheckResult | null = null;
   for (const r of score.form.standards)
-    if (r.score !== null && r.score > 0 && (!best || r.score > best.score!))
+    if (
+      r.score !== null &&
+      r.score > 0 &&
+      inFocus(focus, "form", r.id) &&
+      (!best || r.score > best.score!)
+    )
       best = r;
   if (fault && (!best || wholeScore(best.score!) <= RED_SCORE))
     return fault.keyframe;
-  return best?.keyframe ?? "setup";
+  if (best) return best.keyframe;
+  const first = focus.form?.[0];
+  return first ? (first.split(".")[0] as Keyframe) : "setup";
 }
 
-/** The chip the Sequencing tab opens on: the worst scored check, else Set point. */
-export function openingSequencingCheck(score: ShotScore): SequencingCheckId {
+/**
+ * The chip the Sequencing tab opens on: the worst scored check in the focus,
+ * else the focus's first check, else Set point.
+ */
+export function openingSequencingCheck(
+  score: ShotScore,
+  focus: FeedbackFocus = DEFAULT_FOCUS,
+): SequencingCheckId {
   let best: SequencingResult | null = null;
   for (const s of score.sequencing.items)
-    if (s.score !== null && s.score > 0 && (!best || s.score > best.score!))
+    if (
+      s.score !== null &&
+      s.score > 0 &&
+      inFocus(focus, "sequencing", s.id) &&
+      (!best || s.score > best.score!)
+    )
       best = s;
-  return best?.id ?? "seq.set_point";
+  return (
+    best?.id ??
+    (focus.sequencing?.[0] as SequencingCheckId | undefined) ??
+    "seq.set_point"
+  );
 }
 
 // ---- sequencing ---------------------------------------------------------------

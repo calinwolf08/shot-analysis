@@ -309,17 +309,20 @@ describe("LivePracticeStore — per-shot cycle", () => {
     ]);
   });
 
-  it("the feedback filter limits the voice and the card, not the scores", async () => {
+  it("the feedback focus limits the voice and the card, not the scores", async () => {
     const offs = [
       "load.load_depth",
       "setPoint.hand_height",
       "release.elbow_bend",
     ];
     const focused = makeStore([[processed("s1", 4, offs, true)]]);
-    focused.store.setEnabled(
-      new Set(ALL_CHECK_KEYS.filter((id) => id.startsWith("setPoint."))),
-    );
-    expect(focused.store.focus.lead).toBe("form");
+    // Form → Set point area (the focus sheet's preset).
+    focused.store.setFocus({
+      lead: "form",
+      sequencing: null,
+      form: ["rise.ball_path", "setPoint.hand_height", "setPoint.elbow_bend"],
+      faults: true,
+    });
     focused.emit("repResult", repEvent());
     await vi.waitFor(() => expect(focused.store.cycle).toBe("tracking"));
     // Only set-point checks: the hands issue is coached, the others aren't.

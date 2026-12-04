@@ -33,12 +33,13 @@
     type SkeletonLandmark,
   } from "$lib/shared/ui/pose-skeleton";
   import {
-    FeedbackSheet,
     displayScore,
     KeyframeScoreCard,
-    filterLabel,
   } from "$lib/features/scoring/keyframes";
   import {
+    FocusSheet,
+    LEAD_LABEL,
+    type FeedbackFocus,
     MOVE_CAMERA,
     ALL_IN_ZONE,
     scoreBand,
@@ -87,7 +88,7 @@
     /** Full-rate re-detection from the clip (takes the clip itself). */
     refiner?: FullRateRefiner | null;
     /** Persist a feedback-filter change made from the in-loop sheet. */
-    onfeedbackchange?: ((next: ReadonlySet<string>) => void) | null;
+    onfeedbackchange?: ((next: FeedbackFocus) => void) | null;
     /** Cue pacing + readiness thresholds (static/config/live-tuning.json). */
     tuning?: LiveTuning;
     /** Show the readiness/cue debug panel (dev/E2E only). */
@@ -101,9 +102,10 @@
 
   let feedbackOpen = $state(false);
 
-  /** The filter applies from the next shot on (same sheet as shot review). */
-  function changeFeedback(next: ReadonlySet<string>) {
-    store.setEnabled(next);
+  /** The focus applies from the next shot on (same sheet as shot review). */
+  function changeFeedback(next: FeedbackFocus) {
+    store.setEnabled(null);
+    store.setFocus(next);
     onfeedbackchange?.(next);
   }
 
@@ -506,7 +508,7 @@
             r="2"
           /><circle cx="7" cy="10" r="2" /><circle cx="15" cy="15" r="2" /></svg
         >
-        <span class="feedback-text">{filterLabel(store.enabled)}</span>
+        <span class="feedback-text">Focus: {LEAD_LABEL[store.focus.lead]}</span>
       </button>
       <div class="controls">
         <button
@@ -686,9 +688,9 @@
     {/if}
   </Sheet>
 
-  <FeedbackSheet
+  <FocusSheet
     bind:open={feedbackOpen}
-    enabled={store.enabled}
+    focus={store.focus}
     onchange={changeFeedback}
   />
 </main>

@@ -77,13 +77,21 @@ legend).
 
 | Screen and state                           | Mock artboard             | Screenshot                   | Status |
 | ------------------------------------------ | ------------------------- | ---------------------------- | ------ |
-| Lead with Auto                             | Focus · Sequencing checks | `phase5/lead-auto`           | todo   |
-| Sequencing tab, Focus areas                | Focus · Sequencing checks | `phase5/seq-focus-areas`     | todo   |
-| Sequencing tab, Pick checks                | Focus · Sequencing checks | `phase5/seq-pick-checks`     | todo   |
-| Form tab, Focus areas                      | Focus · Form areas        | `phase5/form-focus-areas`    | todo   |
-| Form tab, Pick checks (with Faults switch) | Focus · Form areas        | `phase5/form-pick-checks`    | todo   |
-| Edited preset shows Custom                 | Focus · Form areas        | `phase5/custom`              | todo   |
-| Practice screen with the sheet open        | Focus · Sequencing checks | `phase5/practice-sheet-open` | todo   |
+| Lead with Auto                             | Focus · Sequencing checks | `phase5/lead-auto`           | taken  |
+| Sequencing tab, Focus areas                | Focus · Sequencing checks | `phase5/seq-focus-areas`     | taken  |
+| Sequencing tab, Pick checks                | Focus · Sequencing checks | `phase5/seq-pick-checks`     | taken  |
+| Form tab, Focus areas                      | Focus · Form areas        | `phase5/form-focus-areas`    | taken  |
+| Form tab, Pick checks (with Faults switch) | Focus · Form areas        | `phase5/form-pick-checks`    | taken  |
+| Edited preset shows Custom                 | Focus · Form areas        | `phase5/custom`              | taken  |
+| Practice screen with the sheet open        | Focus · Sequencing checks | `phase5/practice-sheet-open` | taken  |
+
+Taken by `app/src-tests/e2e/feedback-v2-focus.mobile.spec.ts`, from the
+practice screen (the sheet is the same component in review). Checked against
+the mock's Focus · Sequencing checks and Focus · Form areas artboards: Lead
+with, the Sequencing | Form tabs, Focus areas | Pick checks, the Faults
+switch, the note on scores. Differences: Dip and Rise are listed as Style
+rows without a toggle (plan: 2 scored checks); "Custom" sits above the
+presets so it's visible without scrolling.
 
 ## Phase 6: progress
 

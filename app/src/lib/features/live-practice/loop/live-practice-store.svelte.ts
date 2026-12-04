@@ -195,9 +195,6 @@ export class LivePracticeStore {
   /** Change the feedback filter (applies to the next scored shot). */
   setEnabled(enabled: ReadonlySet<string> | null): void {
     this.enabled = enabled;
-    // Until the focus sheet (feedback v2 Phase 5), the focus follows the
-    // old filter.
-    this.focus = resolveFocus(null, enabled ? [...enabled] : null);
   }
 
   setFocus(focus: FeedbackFocus): void {

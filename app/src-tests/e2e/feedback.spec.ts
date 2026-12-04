@@ -7,8 +7,8 @@ interface Heard {
 }
 
 /**
- * The Feedback filter in live practice (docs/keyframe-review-plan.md): the
- * Feedback pill on the camera view opens the same sheet as shot review; the
+ * The feedback focus in live practice (docs/feedback-v2-plan.md, Phase 5): the
+ * Focus pill on the camera view opens the same sheet as shot review; the
  * choice is saved (shared with review) and applies to the card and the voice
  * from the next shot.
  */
@@ -21,53 +21,62 @@ async function lastReadback(page: Page): Promise<string | null> {
   return i >= 0 ? (said[i + 1] ?? null) : null;
 }
 
-test("the Feedback pill picks a focus area, and it persists", async ({
+/** Opens the focus sheet from practice and picks Form + a Form area. */
+async function formArea(page: Page, preset: string) {
+  await page.getByTestId("practice-feedback").click();
+  await expect(page.getByTestId("feedback-sheet")).toBeVisible();
+  await page.getByTestId("focus-lead-form").click();
+  await page.getByTestId("focus-tab-form").click();
+  await page.getByTestId(`feedback-preset-${preset}`).click();
+  await page.getByTestId("feedback-done").click();
+}
+
+test("the Focus pill picks a lead and an area, and it persists", async ({
   page,
 }) => {
   await onboard(page, "?e2e=replay", "Feedback");
   await startLiveLoop(page);
   const pill = page.getByTestId("practice-feedback");
-  await expect(pill).toContainText("All feedback");
+  await expect(pill).toContainText("Focus: Auto");
 
-  await pill.click();
-  await expect(page.getByTestId("feedback-sheet")).toBeVisible();
-  await page.getByTestId("feedback-preset-set-point").click();
-  await page.getByTestId("feedback-done").click();
-  await expect(pill).toContainText("Set point");
+  await formArea(page, "set-point");
+  await expect(pill).toContainText("Focus: Form");
 
   // Survives a reload (stored in settings, shared with shot review).
   await page.reload();
   await startLiveLoop(page);
   await expect(page.getByTestId("practice-feedback")).toContainText(
-    "Set point",
+    "Focus: Form",
   );
+  await page.getByTestId("practice-feedback").click();
+  await expect(page.getByTestId("focus-tab-form")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(
+    page.getByTestId("feedback-preset-set-point").locator("input"),
+  ).toBeChecked();
 
   // Pick checks: turning one check off makes it a custom set.
-  await page.getByTestId("practice-feedback").click();
   await page.getByTestId("feedback-tab-pick").click();
-  await page.getByTestId("feedback-chip-rise.hand_height").click();
+  await page.getByTestId("feedback-chip-setPoint.elbow_bend").click();
+  await page.getByTestId("feedback-tab-focus").click();
+  await expect(page.getByTestId("focus-custom")).toBeVisible();
   await page.getByTestId("feedback-done").click();
-  await expect(page.getByTestId("practice-feedback")).toContainText("Custom");
 });
 
-test("Leg drive: the card and the voice only cover the legs' standards", async ({
+test("Form → Leg drive: the card and the voice only cover the legs' standards", async ({
   page,
 }) => {
   test.setTimeout(90_000);
   await onboard(page, "?e2e=replay", "Legs");
   await startLiveLoop(page);
-  await page.getByTestId("practice-feedback").click();
-  await page.getByTestId("feedback-preset-legs").click();
-  await page.getByTestId("feedback-done").click();
-  await expect(page.getByTestId("practice-feedback")).toContainText(
-    "Leg drive",
-  );
+  await formArea(page, "legs");
 
   await expect(page.getByTestId("rep-feedback")).toBeVisible({
     timeout: 60_000,
   });
-  // Leg drive's standards are Load depth and Hips over knees (feedback v2:
-  // the old filter becomes a Form focus on its standards).
+  // Leg drive's standards are Load depth and Hips over knees.
   for (const t of await page.getByTestId("feedback-item").allTextContents()) {
     expect(t.trim()).toMatch(/^Hips, at load, too /);
   }

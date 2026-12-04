@@ -462,6 +462,22 @@ targets:build:pros:keyframes` applies them to the app's targets file (style
 
 ### Phase 5: feedback focus sheet
 
+**Status: done** (decision D11).
+
+- Sheet: `app/src/lib/features/scoring/feedback/FocusSheet.svelte` (the old
+  `FeedbackSheet` is gone), opened from review's Focus pill and practice's.
+  Presets and toggles: `focus.ts` (`SEQUENCING_PRESETS`, `FORM_PRESETS` =
+  today's presets over the 8 standards, `activeFocusPreset`, `toggleCheck`).
+- The focus drives the readback, the post-shot card, the review's opening tab,
+  keyframe and chip, and dims out-of-focus chips and rows in review. Scores
+  ignore it.
+- Validation: unit tests (`focus-sheet.test.ts`: presets, Custom, Form →
+  Release readback and opening keyframe, an unchecked check, faults off, back
+  to Auto); `feedback-v2-focus.mobile.spec.ts` (every flow below, from
+  practice and review, with reloads); `feedback.spec.ts`,
+  `user-settings.spec.ts` and `review.spec.ts` updated. Screenshots in
+  `test-results/screens/feedback-v2/phase5/`.
+
 - **Rebuild `FeedbackSheet`:**
   - Lead with; Sequencing | Form tabs; Focus areas and Pick checks in each;
     Faults switch.

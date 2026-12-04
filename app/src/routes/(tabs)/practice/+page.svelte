@@ -44,8 +44,13 @@
   import {
     loadEnabledChecks,
     loadKeyframeTargets,
-    saveEnabledChecks,
   } from "$lib/features/scoring/keyframes";
+  import {
+    DEFAULT_FOCUS,
+    loadFocus,
+    saveFocus,
+    type FeedbackFocus,
+  } from "$lib/features/scoring/feedback";
   import { scoreStoredShots } from "$lib/features/live-practice/review/scored-shots";
   import { useAppServices } from "$lib/shared/config/services-context";
   import { createApiClient } from "$lib/shared/api/client";
@@ -133,6 +138,8 @@
   let targets: KeyframeTargets | null = null;
   /** Feedback filter (enabled check ids; null = every check). */
   let enabled: ReadonlySet<string> | null = null;
+  /** Feedback focus (what the readback speaks), shared with shot review. */
+  let focus: FeedbackFocus = DEFAULT_FOCUS;
   let captureHandle: CaptureHandle | null = null;
   let tuning = $state<LiveTuning>(DEFAULT_LIVE_TUNING);
   /** Shot detection + audio started (after the one-time tap). */
@@ -142,10 +149,11 @@
   let wakeLock: { release(): Promise<void> } | null = null;
   let initialShots: ShotEntry[] = [];
 
-  /** The Feedback sheet's selection, shared with shot review. */
-  function persistFeedback(next: ReadonlySet<string>) {
-    enabled = next;
-    void saveEnabledChecks(services.repos.settings, next);
+  /** The focus sheet's choice, shared with shot review (saving it retires the old filter). */
+  function persistFeedback(next: FeedbackFocus) {
+    focus = next;
+    enabled = null;
+    void saveFocus(services.repos.settings, next);
   }
 
   $effect(() => {
@@ -163,9 +171,10 @@
     playerId = player.id;
     shootingHand = player.shootingHand;
     requiredSide = requiredOrientation(shootingHand);
-    [targets, enabled] = await Promise.all([
+    [targets, enabled, focus] = await Promise.all([
       loadKeyframeTargets(),
       loadEnabledChecks(services.repos.settings),
+      loadFocus(services.repos.settings),
     ]);
     const loaded = await loadLiveTuning();
     tuning = loaded.tuning;
@@ -451,6 +460,7 @@
       fps: session.fps,
       targets,
       enabled,
+      focus,
       frameSize: () => session?.frameSize?.() ?? null,
       initialShots,
     });
