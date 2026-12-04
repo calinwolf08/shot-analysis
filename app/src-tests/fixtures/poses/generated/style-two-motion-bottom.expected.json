@@ -1,0 +1,31 @@
+{
+  "id": "style-two-motion-bottom",
+  "description": "Ball set at the bottom: set point as the knees bottom out, release as the legs extend.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "style",
+    "style": "two-motion-set-at-bottom"
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 46.9,
+    "ballRiseStart": 86.1,
+    "setPointReached": 88.8,
+    "setPoint": 90.1,
+    "armExtended": 94.2,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

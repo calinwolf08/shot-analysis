@@ -1,0 +1,34 @@
+{
+  "id": "fault-head-drift",
+  "description": "The head drifts 0.25 torso forward between load and release.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "fault",
+    "fault": "head_drift",
+    "from": "load",
+    "to": "release",
+    "torso": 0.25
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

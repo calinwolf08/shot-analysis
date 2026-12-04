@@ -53,4 +53,6 @@ export { scoreShot } from "./scoring/v2";
 export { flattenMetrics, categoryOf, labelFor, categoryLabel, } from "./metrics/v2";
 // v3 (in progress): aspect-correct signals + sub-frame events / phase windows.
 export { computeSignals, detectEvents, phaseWindows, frameAt, timeAt, LABEL_FOR_EVENT, EVENT_PAD_BEFORE, EVENT_PAD_AFTER, isClippedStartLabel, computeShotMetricsV3, metricsFromSignals, flattenMetricsV3, METRICS_V3_SCHEMA_VERSION, DEFAULT_WORDING, wordingFor, buildTargetsV3, effectiveBand, scoreValue, NEGLIGIBLE_SCORE, LIVE_TARGETS_V3_VERSION, labeledEventFrames, sampleAt, overrideEvents, estimateCameraAngle, widthRatios, DEFAULT_FRONTAL, OPEN_DISAGREEMENT, estimateProportions, } from "./metrics/v3";
+// Keyframe checks (docs/keyframe-review-plan.md): positions at five keyframes.
+export { KEYFRAMES, CHECKS, BODY_PARTS, CHECK_DEFS, KEYFRAME_NAME, KEYFRAME_LEAD_IN, BODY_PART_NAME, ALL_CHECK_KEYS, checkKey, parseCheckKey, computeShotKeyframes, keyframesFromSignals, keyframeSamples, setPointReached, KEYFRAME_SCHEMA_VERSION, KEYFRAME_JOINTS, ARRIVAL_HEIGHT_FRACTION, buildKeyframeTargets, scoreCheck, KEYFRAME_TARGETS_VERSION, MIN_RAMP, } from "./metrics/keyframes";
 //# sourceMappingURL=index.js.map

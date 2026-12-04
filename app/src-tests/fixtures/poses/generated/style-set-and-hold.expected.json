@@ -1,0 +1,31 @@
+{
+  "id": "style-set-and-hold",
+  "description": "Set and hold: release starts 6 frames late, well after the legs are straight. (8+ frames late and the app's shot detector no longer finds the shot in this clip.)",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "style",
+    "style": "two-motion-set-and-hold"
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 96.5,
+    "setPoint": 101.1,
+    "armExtended": 104.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

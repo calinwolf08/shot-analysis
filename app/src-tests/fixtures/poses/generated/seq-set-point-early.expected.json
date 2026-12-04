@@ -1,0 +1,35 @@
+{
+  "id": "seq-set-point-early",
+  "description": "Ball reaches set point about 6 frames earlier (release moves with it).",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "sequencing",
+    "shiftFrames": {
+      "setPointReached": -6,
+      "setPoint": -6,
+      "armExtended": -6
+    }
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 82.9,
+    "setPointReached": 87.1,
+    "setPoint": 89,
+    "armExtended": 92.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

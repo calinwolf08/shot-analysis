@@ -1,0 +1,33 @@
+{
+  "id": "fault-lean-back",
+  "description": "The upper body leans back 15° about the hips from set point to release, and stays.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "fault",
+    "fault": "lean_back",
+    "keyframe": "release",
+    "degrees": 15
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.7,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

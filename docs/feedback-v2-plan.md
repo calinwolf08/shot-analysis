@@ -221,6 +221,17 @@ only through function or API calls.
 
 ### Phase 0: validation harness
 
+**Status: done.**
+
+- Fixtures: `app/scripts/make-sequencing-fixtures.ts` writes 14 fixtures to
+  `app/src-tests/fixtures/poses/generated/` (replay ids `generated/<id>`).
+  The arms are re-timed while staying attached to the shoulders, so the hand
+  events land where the shift asks and the leg events don't move.
+- Helpers: in `app/src-tests/e2e/helpers.ts`.
+- Back-dating route: `POST /api/e2e/backdate`, which requires `AUTH_E2E`.
+- Smoke spec: `feedback-v2-harness.mobile.spec.ts`.
+- Screenshot checklist: `docs/feedback-v2-screens.md`.
+
 - **Helpers:**
   - Extend `src-tests/e2e/helpers.ts`:
     - `practiceShots(page, fixture, n)`: replay reps through the practice loop
@@ -418,6 +429,10 @@ only through function or API calls.
   so watch for late-looking sequencing at large angles.
 - **Ball path** varied across views in the multi-angle clip; it's verified
   side-on only.
+- **Set-and-hold shots can be missed by the shot detector:** in the generated
+  fixtures, a release 8 or more frames (≥ 0.27 s) after the legs are straight
+  isn't detected as a shot at all. Check real set-and-hold footage before
+  relying on the style classification.
 - **Fault detectors are new:** thresholds set from a few shots may cause
   false positives. They're only shown when failing, so check rates on the test
   shots before enabling them by default.

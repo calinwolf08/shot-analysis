@@ -51,7 +51,7 @@ test("replayed shot: keyframe scorecard in shot order, 0–10+ scale, readback i
   const rows = await card
     .locator('[data-testid^="kf-row-"]')
     .evaluateAll((els) => els.map((e) => e.textContent ?? ""));
-  expect(rows).toHaveLength(33);
+  expect(rows).toHaveLength(34);
   for (const t of rows) expect(t).not.toMatch(/°|%|length/);
 
   // Spoken feedback: keyframe lead-ins in shot order, at most 3 checks.

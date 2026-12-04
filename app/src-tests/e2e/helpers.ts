@@ -105,3 +105,143 @@ export async function apiPost<T>(
     { p: path, b: body },
   ) as Promise<T>;
 }
+
+// ---------------------------------------------------------------------------
+// Feedback v2 validation harness (docs/feedback-v2-plan.md, Phase 0)
+// ---------------------------------------------------------------------------
+
+/** One entry of the e2e audio log (`window.__scAudioLog`). */
+export interface HeardEntry {
+  t: number;
+  kind: string;
+  text?: string;
+}
+
+/** Everything the audio layer played since the page loaded, in order. */
+export async function audioLog(page: Page): Promise<HeardEntry[]> {
+  return page.evaluate(
+    () =>
+      (window as unknown as { __scAudioLog?: HeardEntry[] }).__scAudioLog ?? [],
+  );
+}
+
+/** The spoken lines since the page loaded, in order. */
+export async function heard(page: Page): Promise<string[]> {
+  return (await audioLog(page))
+    .filter((e) => e.kind === "speak")
+    .map((e) => e.text ?? "");
+}
+
+/**
+ * Practices `n` shots of a replay fixture through the real practice loop:
+ * loads Practice with the fixture (ids from src-tests/fixtures/poses, e.g.
+ * "20201212_134104" or "generated/seq-base"), taps start, waits until `n`
+ * shots have finished their feedback (the "ready" tone), then pauses
+ * (unless `pause: false`, which leaves the post-shot card on screen).
+ * Returns the lines spoken for each of those shots, in order.
+ *
+ * The page must already be signed in and onboarded (see `onboard`).
+ */
+export async function practiceShots(
+  page: Page,
+  fixture: string,
+  n = 1,
+  opts: { speed?: number; timeoutMs?: number; pause?: boolean } = {},
+): Promise<string[][]> {
+  const q = new URLSearchParams({
+    e2e: "replay",
+    replayFixture: fixture,
+    replaySpeed: String(opts.speed ?? 1),
+  });
+  await page.goto(`/practice?${q}`);
+  await startLiveLoop(page);
+  const timeout = opts.timeoutMs ?? 30_000 + n * 15_000;
+  // A shot is done when its "ready" tone follows its "captured" tone (the
+  // positioning pacer also plays "ready" before any shot).
+  await page.waitForFunction(
+    (count) => {
+      const log =
+        (window as unknown as { __scAudioLog?: HeardEntry[] }).__scAudioLog ??
+        [];
+      let done = 0;
+      let inShot = false;
+      for (const e of log) {
+        if (e.kind !== "earcon") continue;
+        if (e.text === "captured") inShot = true;
+        else if (e.text === "ready" && inShot) {
+          done++;
+          inShot = false;
+        }
+      }
+      return done >= count;
+    },
+    n,
+    { timeout },
+  );
+  if (opts.pause ?? true) await page.getByTestId("practice-pause").click();
+  // Split the spoken lines per shot: each shot starts with the "captured"
+  // tone and ends with the "ready" tone.
+  const perShot: string[][] = [];
+  let current: string[] | null = null;
+  for (const e of await audioLog(page)) {
+    if (e.kind === "earcon" && e.text === "captured") current = [];
+    else if (e.kind === "earcon" && e.text === "ready" && current) {
+      perShot.push(current);
+      current = null;
+      if (perShot.length === n) break;
+    } else if (e.kind === "speak" && current) current.push(e.text ?? "");
+  }
+  return perShot;
+}
+
+/**
+ * Opens shot `n` from the Shots tab (1 = the top row, the most recent) and
+ * waits for its review screen.
+ */
+export async function openShot(page: Page, n = 1): Promise<void> {
+  await page.getByTestId("tab-shots").click();
+  const row = page.locator('[data-testid^="shot-row-"]').nth(n - 1);
+  await row.waitFor({ timeout: 15_000 });
+  await row.click();
+  await page.getByTestId("shot-review").waitFor();
+}
+
+/**
+ * Screenshot for the feedback v2 screen review:
+ * test-results/screens/feedback-v2/<phase>/<name>.png, at CSS pixel size
+ * (390×844 on the mobile project), device scale 1.
+ */
+export async function screen(
+  page: Page,
+  phase: string,
+  name: string,
+): Promise<string> {
+  const path = screenPath(`feedback-v2/${phase}`, name);
+  await page.screenshot({ path, scale: "css", animations: "disabled" });
+  return path;
+}
+
+/** The signed-in user's shots, newest first. */
+export async function listShots(
+  page: Page,
+): Promise<{ id: string; createdAt: number }[]> {
+  const player = await apiGet<{ id: string } | null>(
+    page,
+    "/api/players/current",
+  );
+  if (!player) throw new Error("no player: onboard first");
+  const shots = await apiGet<{ id: string; createdAt: number }[]>(
+    page,
+    `/api/shots?playerId=${player.id}`,
+  );
+  return [...shots].sort((a, b) => b.createdAt - a.createdAt);
+}
+
+/** Moves shots `daysAgo` days into the past (e2e builds only). */
+export async function backdateShots(
+  page: Page,
+  shotIds: string[],
+  daysAgo: number,
+): Promise<void> {
+  await apiPost(page, "/api/e2e/backdate", { shotIds, daysAgo });
+}

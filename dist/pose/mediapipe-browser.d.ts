@@ -95,11 +95,6 @@ export interface MediaPipeBrowserConfig {
      */
     webglFallback?: WebGLFallbackBehavior;
 }
-/**
- * Detects WebGL support in the browser.
- *
- * @returns true if WebGL is available, false otherwise
- */
 export declare function detectWebGLSupport(): boolean;
 /**
  * MediaPipe-based pose detector for browser environments.
@@ -130,6 +125,8 @@ export declare function detectWebGLSupport(): boolean;
 export declare class MediaPipeBrowserDetector implements PoseDetector {
     private readonly landmarker;
     private readonly runningMode;
+    /** Where detection actually runs (after any fallback). */
+    readonly delegate: "GPU" | "CPU";
     private closed;
     /**
      * Private constructor. Use createMediaPipeBrowserDetector() factory function.

@@ -1,0 +1,33 @@
+{
+  "id": "seq-rise-early",
+  "description": "Hands start rising about 5 frames earlier: well before the knees bottom out.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "sequencing",
+    "shiftFrames": {
+      "ballRiseStart": -6
+    }
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47,
+    "ballRiseStart": 78.3,
+    "setPointReached": 93.2,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

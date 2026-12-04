@@ -1,0 +1,34 @@
+{
+  "id": "seq-release-late",
+  "description": "Release starts 3 frames later: just after the legs are straight.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "sequencing",
+    "shiftFrames": {
+      "setPoint": 3,
+      "armExtended": 3
+    }
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 95.2,
+    "setPoint": 98.1,
+    "armExtended": 101.6,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

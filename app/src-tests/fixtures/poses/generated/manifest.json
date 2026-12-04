@@ -1,0 +1,117 @@
+{
+  "base": "20201212_134104",
+  "fixtures": [
+    {
+      "id": "generated/seq-base",
+      "file": "seq-base.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "The recorded shot, unchanged (one-motion)."
+    },
+    {
+      "id": "generated/seq-dip-early",
+      "file": "seq-dip-early.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Hands start dropping 10 frames earlier."
+    },
+    {
+      "id": "generated/seq-dip-late",
+      "file": "seq-dip-late.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Hands start dropping 20 frames later: well after the legs start to bend."
+    },
+    {
+      "id": "generated/seq-rise-early",
+      "file": "seq-rise-early.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Hands start rising about 5 frames earlier: well before the knees bottom out."
+    },
+    {
+      "id": "generated/seq-rise-late",
+      "file": "seq-rise-late.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Hands start rising about 4 frames later: after the knees bottom out."
+    },
+    {
+      "id": "generated/seq-set-point-early",
+      "file": "seq-set-point-early.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Ball reaches set point about 6 frames earlier (release moves with it)."
+    },
+    {
+      "id": "generated/seq-set-point-late",
+      "file": "seq-set-point-late.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Ball reaches set point about 3 frames later (release moves with it)."
+    },
+    {
+      "id": "generated/seq-release-late",
+      "file": "seq-release-late.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Release starts 3 frames later: just after the legs are straight."
+    },
+    {
+      "id": "generated/style-two-motion-bottom",
+      "file": "style-two-motion-bottom.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Ball set at the bottom: set point as the knees bottom out, release as the legs extend."
+    },
+    {
+      "id": "generated/style-set-and-hold",
+      "file": "style-set-and-hold.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Set and hold: release starts 6 frames late, well after the legs are straight. (8+ frames late and the app's shot detector no longer finds the shot in this clip.)"
+    },
+    {
+      "id": "generated/fault-shoulder-shrug",
+      "file": "fault-shoulder-shrug.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "Shoulders (and arms) rise 0.12 torso during the load and stay up."
+    },
+    {
+      "id": "generated/fault-elbow-hitch",
+      "file": "fault-elbow-hitch.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "After set point the elbow starts to extend, bends back to set point, then extends: release keeps its time."
+    },
+    {
+      "id": "generated/fault-head-drift",
+      "file": "fault-head-drift.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "The head drifts 0.25 torso forward between load and release."
+    },
+    {
+      "id": "generated/fault-lean-back",
+      "file": "fault-lean-back.json",
+      "expectedShots": 1,
+      "fps": 30,
+      "totalFrames": 162,
+      "description": "The upper body leans back 15° about the hips from set point to release, and stays."
+    }
+  ]
+}

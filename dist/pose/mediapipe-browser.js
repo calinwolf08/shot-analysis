@@ -50,16 +50,37 @@ const DEFAULT_WASM_BASE_PATH = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vi
  *
  * @returns true if WebGL is available, false otherwise
  */
-export function detectWebGLSupport() {
-    if (typeof document === "undefined") {
+/** Software WebGL (no real GPU): slower than MediaPipe's CPU path. */
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+/** A real (hardware) WebGL context: present, and not a software renderer. */
+function isHardware(gl) {
+    if (!gl)
         return false;
-    }
     try {
+        const info = gl.getExtension("WEBGL_debug_renderer_info");
+        const renderer = info
+            ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
+            : String(gl.getParameter(gl.RENDERER));
+        return !SOFTWARE_RENDERER.test(renderer);
+    }
+    catch {
+        return true;
+    }
+}
+export function detectWebGLSupport() {
+    // Web workers have no document; WebGL there goes through OffscreenCanvas
+    // (where MediaPipe's GPU delegate runs too). A software renderer (a
+    // blocklisted GPU, a headless browser) counts as no WebGL: MediaPipe's
+    // GPU delegate on it is several times slower than its CPU path.
+    try {
+        if (typeof document === "undefined") {
+            if (typeof OffscreenCanvas === "undefined")
+                return false;
+            const c = new OffscreenCanvas(1, 1);
+            return isHardware((c.getContext("webgl2") ?? c.getContext("webgl")));
+        }
         const canvas = document.createElement("canvas");
-        const gl = canvas.getContext("webgl2") ||
-            canvas.getContext("webgl") ||
-            canvas.getContext("experimental-webgl");
-        return gl !== null;
+        return isHardware((canvas.getContext("webgl2") ?? canvas.getContext("webgl")));
     }
     catch {
         return false;
@@ -94,13 +115,16 @@ export function detectWebGLSupport() {
 export class MediaPipeBrowserDetector {
     landmarker;
     runningMode;
+    /** Where detection actually runs (after any fallback). */
+    delegate;
     closed = false;
     /**
      * Private constructor. Use createMediaPipeBrowserDetector() factory function.
      */
-    constructor(landmarker, runningMode) {
+    constructor(landmarker, runningMode, delegate) {
         this.landmarker = landmarker;
         this.runningMode = runningMode;
+        this.delegate = delegate;
     }
     /**
      * Creates a new MediaPipeBrowserDetector instance.
@@ -137,18 +161,30 @@ export class MediaPipeBrowserDetector {
             throw new WasmInitializationError(`Failed to initialize MediaPipe WASM runtime: ${error instanceof Error ? error.message : String(error)}`, error instanceof Error ? error : undefined);
         }
         let landmarker;
+        const createWith = (d) => PoseLandmarker.createFromOptions(vision, {
+            baseOptions: {
+                modelAssetPath: modelPath,
+                delegate: d,
+            },
+            runningMode: runningMode,
+            numPoses: 1,
+            minPoseDetectionConfidence: minDetectionConfidence,
+            minTrackingConfidence: minTrackingConfidence,
+            minPosePresenceConfidence: minPresenceConfidence,
+        });
         try {
-            landmarker = await PoseLandmarker.createFromOptions(vision, {
-                baseOptions: {
-                    modelAssetPath: modelPath,
-                    delegate: actualDelegate,
-                },
-                runningMode: runningMode,
-                numPoses: 1,
-                minPoseDetectionConfidence: minDetectionConfidence,
-                minTrackingConfidence: minTrackingConfidence,
-                minPosePresenceConfidence: minPresenceConfidence,
-            });
+            try {
+                landmarker = await createWith(actualDelegate);
+            }
+            catch (gpuError) {
+                // WebGL present but the GPU delegate still failed (driver, context
+                // limits): fall back to CPU, as for missing WebGL.
+                if (actualDelegate !== RuntimeDelegate.GPU ||
+                    webglFallback !== WebGLFallbackBehavior.AUTO)
+                    throw gpuError;
+                actualDelegate = RuntimeDelegate.CPU;
+                landmarker = await createWith(actualDelegate);
+            }
         }
         catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
@@ -164,7 +200,7 @@ export class MediaPipeBrowserDetector {
             // For other errors (invalid config, WASM issues, etc.)
             throw new ModelCreationError(`Failed to create pose landmarker: ${errorMessage}`, error instanceof Error ? error : undefined);
         }
-        return new MediaPipeBrowserDetector(landmarker, runningMode);
+        return new MediaPipeBrowserDetector(landmarker, runningMode, actualDelegate === RuntimeDelegate.GPU ? "GPU" : "CPU");
     }
     /**
      * Detects body pose landmarks in a video frame.

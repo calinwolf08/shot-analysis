@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { KEYFRAME_SCHEMA_VERSION } from "basketball-shot-analysis";
 import { expect, test } from "./fixtures";
 import { apiGet, onboard, screenPath, startLiveLoop } from "./helpers";
 
@@ -52,7 +53,7 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
 
   // Live stored the keyframe checks with the shot.
   const live = await apiGet<ShotJson>(page, `/api/shots/${id}`);
-  expect(live.analysis.keyframes?.schemaVersion).toBe(4);
+  expect(live.analysis.keyframes?.schemaVersion).toBe(KEYFRAME_SCHEMA_VERSION);
 
   // Turn it into a shot saved before the keyframe checks (and before v3).
   const { keyframes: _k, v3Metrics: _v3, ...old } = live.analysis;
@@ -82,7 +83,7 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
         (await apiGet<ShotJson>(page, `/api/shots/${id}`)).analysis.keyframes
           ?.schemaVersion ?? null,
     )
-    .toBe(4);
+    .toBe(KEYFRAME_SCHEMA_VERSION);
 
   // Review draws the checks at each keyframe.
   await page.getByTestId(`shot-row-${id}`).click();

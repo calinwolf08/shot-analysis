@@ -1,0 +1,32 @@
+{
+  "id": "fault-elbow-hitch",
+  "description": "After set point the elbow starts to extend, bends back to set point, then extends: release keeps its time.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "fault",
+    "fault": "elbow_hitch",
+    "keyframe": "setPoint"
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83,
+    "setPointReached": 91.1,
+    "setPoint": 95.3,
+    "armExtended": 98.8,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "seq-rise-late",
+  "description": "Hands start rising about 4 frames later: after the knees bottom out.",
+  "base": "20201212_134104",
+  "intended": {
+    "kind": "sequencing",
+    "shiftFrames": {
+      "ballRiseStart": 6
+    }
+  },
+  "baseEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 83.6,
+    "setPointReached": 92.8,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  },
+  "detectedEvents": {
+    "ballDropStart": 47.1,
+    "ballRiseStart": 88,
+    "setPointReached": 92.7,
+    "setPoint": 95,
+    "armExtended": 98.7,
+    "hipDropStart": 31.9,
+    "kneesDeepest": 86.5,
+    "kneesStartStraightening": 90.2,
+    "kneesStraight": 96.7
+  }
+}

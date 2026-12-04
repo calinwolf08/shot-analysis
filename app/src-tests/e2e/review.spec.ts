@@ -115,7 +115,7 @@ test("the Feedback filter hides other checks, is remembered, and Pick checks edi
   await page.getByTestId("feedback-preset-legs").click();
   await page.screenshot({ path: screenPath("keyframes", "sheet-focus") });
   await expect(page.getByTestId("feedback-count")).toHaveText(
-    "8 of 33 checks on",
+    "8 of 34 checks on",
   );
   await page.getByTestId("feedback-done").click();
   await expect(pill).toContainText("Leg drive");
@@ -143,7 +143,7 @@ test("the Feedback filter hides other checks, is remembered, and Pick checks edi
   await expect(chip).toHaveAttribute("aria-pressed", "false");
   await page.screenshot({ path: screenPath("keyframes", "sheet-pick") });
   await expect(page.getByTestId("feedback-count")).toHaveText(
-    "7 of 33 checks on",
+    "7 of 34 checks on",
   );
   await page.getByTestId("feedback-tab-focus").click();
   await page.getByTestId("feedback-preset-all").click();
