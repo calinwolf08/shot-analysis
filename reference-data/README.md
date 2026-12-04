@@ -11,7 +11,14 @@ Pro shot clips, reviewed by a person, that the app's targets are built from
             poses.json          # pose data per video (committed)
             labels.json         # attempts, key frames, camera angle,
                                 #   approve / flag / exclude, metric flags (v2)
+            candidates.json     # every detected person per frame (the
+                                #   extractor picks the shooter from these)
+            world-landmarks.json  # MediaPipe 3D world landmarks, clip-1 of
+                                #   the 7 approved pros only
+                                #   (scripts/world-landmarks/run.ts)
             video.mp4           # local only (gitignored)
+      view-tests/               # non-pro clips filmed from several views,
+                                #   for camera-view checks (not used by builds)
       out/                      # generated — do not edit (gitignored)
 
 Folders starting with `_` (like `_example`) are ignored.

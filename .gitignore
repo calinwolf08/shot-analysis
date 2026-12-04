@@ -22,8 +22,6 @@ reference-data/**/*.mp4
 reference-data/**/*.mov
 reference-data/**/*.webm
 
-# Pose extraction candidates (every detected person; local only).
-reference-data/**/candidates.json
 
 # Review screenshots awaiting confirmation (local only).
 review-to-confirm/
