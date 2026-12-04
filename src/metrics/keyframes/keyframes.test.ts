@@ -148,6 +148,10 @@ describe("keyframe detection (Curry reference shots)", () => {
       // Load depth: hips below straight-leg height, not absurdly low.
       expect(v("load.load_depth")).toBeGreaterThan(0.6);
       expect(v("load.load_depth")).toBeLessThan(1);
+      // ... read at the deepest knee bend: no deeper than at Load.
+      const ld = s.checks["load.load_depth"]!;
+      expect(ld.frame).not.toBeNull();
+      expect(ld.frame!).toBeLessThanOrEqual(Math.ceil(s.keyframes.release!));
     }
   });
 

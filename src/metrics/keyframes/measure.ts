@@ -64,8 +64,9 @@ import {
  * stalls. 6: Ball path (push vs pull) at Rise. 7 (feedback v2): sequencing
  * and the camera view check stored with the checks; Load depth in, wrist
  * hinge out; knee events past a wobble at the bottom of the dip.
+ * 8: Load depth read at the deepest knee bend, not at Load.
  */
-export const KEYFRAME_SCHEMA_VERSION = 7 as const;
+export const KEYFRAME_SCHEMA_VERSION = 8 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -347,7 +348,11 @@ export function keyframesFromSignals(
       ? Math.hypot(h.x - k.x, h.y - k.y) + Math.hypot(k.x - a.x, k.y - a.y)
       : null;
   };
-  const legAtLoad = kf.load === null ? null : legLength(kf.load);
+  // Load depth is read at the deepest knee bend (the second bottom past a
+  // wobble), not at Load: some players start the ball up before they bend.
+  const deepest =
+    ev.kneesDeepest !== null && kf.load !== null ? ev.kneesDeepest : kf.load;
+  const legAtLoad = deepest === null ? null : legLength(deepest);
 
   const measureAt = (k: Keyframe, c: CheckId, x: number): number | null => {
     switch (c) {
@@ -362,8 +367,9 @@ export function keyframesFromSignals(
       case "load_depth": {
         // Same-frame ratio, so a player moving toward or away from the
         // camera (changing size) reads the same.
-        const h = above("hip", "ankle", x);
-        const leg = legLength(x);
+        const d = deepest ?? x;
+        const h = above("hip", "ankle", d);
+        const leg = legLength(d);
         return h === null || leg === null || leg <= 0 ? null : h / leg;
       }
       case "hold": {
@@ -408,9 +414,17 @@ export function keyframesFromSignals(
         continue;
       }
       const v = measureAt(k, def.id, x);
-      // Ball path is read where the wrist passes chest height, not at Rise.
+      // Ball path is read where the wrist passes chest height, not at Rise;
+      // Load depth at the deepest knee bend, not at Load.
       const frame = Math.round(
-        frameAt(sig, def.id === "ball_path" && bp ? bp.at : x),
+        frameAt(
+          sig,
+          def.id === "ball_path" && bp
+            ? bp.at
+            : def.id === "load_depth" && deepest !== null
+              ? deepest
+              : x,
+        ),
       );
       checks[checkKey(k, def.id)] =
         v === null || !Number.isFinite(v)

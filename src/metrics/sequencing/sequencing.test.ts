@@ -9,7 +9,10 @@ import {
   type ShotSequencing,
 } from "./core";
 import { computeShotSequencing } from "./measure";
-import { computeShotKeyframes } from "../keyframes/measure";
+import {
+  computeShotKeyframes,
+  KEYFRAME_SCHEMA_VERSION,
+} from "../keyframes/measure";
 
 type Pose = {
   width: number;
@@ -160,7 +163,7 @@ describe("stored with the keyframes (schema 7)", () => {
     const p = read<Pose>(path.join(GEN, "seq-base.json"));
     const opts = { aspect: p.width / p.height, shootingHand: "right" as const };
     const k = computeShotKeyframes(p.frames, opts);
-    expect(k.schemaVersion).toBe(7);
+    expect(k.schemaVersion).toBe(KEYFRAME_SCHEMA_VERSION);
     expect(k.sequencing).toEqual(computeShotSequencing(p.frames, opts));
     expect(k.view?.accepted).toBe(true);
   });

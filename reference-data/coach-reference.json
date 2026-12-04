@@ -1,0 +1,6257 @@
+{
+ "note": "Reference values for the coach targets (npm run targets:measure). Measured as the app measures a user's shot. Not targets: see reference-data/coach-targets.json.",
+ "shots": [
+  {
+   "id": "anthony-edwards #2",
+   "source": "pro",
+   "clip": "reference-data/players/anthony-edwards/clip-1",
+   "shot": 2,
+   "video": "reference-data/players/anthony-edwards/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 34.9
+   },
+   "keyframes": {
+    "setup": 161.17,
+    "load": 166.76,
+    "rise": 173.28,
+    "setPoint": 175.65,
+    "release": 177.65
+   },
+   "checks": {
+    "setup.knee_bend": 150.2666,
+    "setup.back": 11.9653,
+    "setup.hips_over_knees": -0.4135,
+    "load.knee_bend": 103.8607,
+    "load.load_depth": 0.7877,
+    "load.back": 9.2275,
+    "load.hips_over_knees": -0.6032,
+    "rise.ball_path": 0.834,
+    "rise.knee_bend": 130.4477,
+    "rise.back": -7.5624,
+    "rise.hips_over_knees": -0.1882,
+    "setPoint.hold": 0.0792,
+    "setPoint.knee_bend": 155.0875,
+    "setPoint.back": -8.4947,
+    "setPoint.hips_over_knees": -0.0293,
+    "release.knee_bend": 163.6124,
+    "release.back": -8.5529,
+    "release.hips_over_knees": 0.004
+   },
+   "loadDepthDeepest": 0.7877,
+   "kneesDeepestFrame": 166.88,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 161.1725546771181,
+      "legFrame": 160.186124752999,
+      "offsetMs": 32.88099747063552,
+      "order": "after"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 166.76496734525466,
+      "legFrame": 166.882526680507,
+      "offsetMs": -3.9186445084114894,
+      "order": "together"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 173.27586070346914,
+      "legFrame": 169.19438448732092,
+      "offsetMs": 136.049207204941,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 175.65245213178474,
+      "legFrame": 177.69370399320772,
+      "offsetMs": -68.04172871409992,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0413,
+     "from": 161.17,
+     "to": 166.76
+    },
+    "elbow_hitch": {
+     "value": 14.8481,
+     "from": 166.64,
+     "to": 175.65
+    },
+    "head_drift": {
+     "value": -0.3489,
+     "from": 166.76,
+     "to": 177.65
+    }
+   },
+   "excluded": {
+    "setup.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "load.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "rise.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "setPoint.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "release.hand_height": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "setup.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "load.ball_close": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "setup.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "load.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "rise.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "setPoint.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "release.wrist_hinge": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "setup.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "load.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "rise.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "setPoint.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)",
+    "release.elbow_bend": "far-side shooting arm poorly tracked (elbow jumps 30-60 deg frame to frame)"
+   }
+  },
+  {
+   "id": "buddy-hield #1",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 1,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 23.7
+   },
+   "keyframes": {
+    "setup": 6.76,
+    "load": 26.73,
+    "rise": 31.42,
+    "setPoint": 32.22,
+    "release": 40.59
+   },
+   "checks": {
+    "setup.knee_bend": 167.4844,
+    "setup.back": 11.0299,
+    "setup.hips_over_knees": 0.0296,
+    "load.hand_height": 0.325,
+    "load.ball_close": 0.7207,
+    "load.elbow_bend": 91.0348,
+    "load.knee_bend": 132.1166,
+    "load.load_depth": 0.8394,
+    "load.back": 15.3262,
+    "load.hips_over_knees": -0.4158,
+    "rise.hand_height": -0.4442,
+    "rise.ball_path": 0.6132,
+    "rise.elbow_bend": 41.383,
+    "rise.knee_bend": 115.1573,
+    "rise.back": 7.9331,
+    "rise.hips_over_knees": -0.4587,
+    "setPoint.hand_height": -0.318,
+    "setPoint.hold": 0.0268,
+    "setPoint.elbow_bend": 42.8107,
+    "setPoint.knee_bend": 115.535,
+    "setPoint.back": 6.9355,
+    "setPoint.hips_over_knees": -0.4449,
+    "release.hand_height": 0.4955,
+    "release.elbow_bend": 161.6374,
+    "release.knee_bend": 151.5736,
+    "release.back": -2.3343,
+    "release.hips_over_knees": -0.1116
+   },
+   "loadDepthDeepest": 0.8394,
+   "kneesDeepestFrame": 31.38,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 6.756546758855647,
+      "legFrame": 24.499999999999993,
+      "offsetMs": -591.4484413714782,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 26.733738829591584,
+      "legFrame": 31.381361397549245,
+      "offsetMs": -154.92075226525526,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 31.416606893459914,
+      "legFrame": 33.43854761328257,
+      "offsetMs": -67.39802399408882,
+      "order": "before"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 32.22136728859315,
+      "legFrame": 42.27783680785147,
+      "offsetMs": -335.2156506419442,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0314,
+     "from": 6.76,
+     "to": 26.73
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 19.64,
+     "to": 32.22
+    },
+    "head_drift": {
+     "value": -0.4693,
+     "from": 26.73,
+     "to": 40.59
+    }
+   },
+   "excluded": {
+    "setup.hand_height": "ball still in the air at Setup (catch)",
+    "setup.ball_close": "ball still in the air at Setup (catch)",
+    "setup.elbow_bend": "arms reaching for the catch at Setup",
+    "setup.wrist_hinge": "arms reaching for the catch at Setup"
+   }
+  },
+  {
+   "id": "buddy-hield #2",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 2,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 31.5
+   },
+   "keyframes": {
+    "setup": 160.73,
+    "load": 178.46,
+    "rise": 183.22,
+    "setPoint": 183.96,
+    "release": 190.04
+   },
+   "checks": {
+    "setup.hand_height": 0.9055,
+    "setup.ball_close": 1.095,
+    "setup.elbow_bend": 103.8034,
+    "setup.knee_bend": 154.1881,
+    "setup.back": 11.3746,
+    "setup.hips_over_knees": -0.0381,
+    "load.hand_height": 0.3852,
+    "load.ball_close": 0.6987,
+    "load.elbow_bend": 90.9246,
+    "load.knee_bend": 131.7234,
+    "load.load_depth": 0.8607,
+    "load.back": 11.6745,
+    "load.hips_over_knees": -0.3879,
+    "rise.hand_height": -0.3223,
+    "rise.ball_path": 0.6151,
+    "rise.elbow_bend": 39.5083,
+    "rise.knee_bend": 120.3708,
+    "rise.back": 6.0266,
+    "rise.hips_over_knees": -0.3967,
+    "setPoint.hand_height": -0.1817,
+    "setPoint.hold": 0.0248,
+    "setPoint.elbow_bend": 45.9012,
+    "setPoint.knee_bend": 120.8888,
+    "setPoint.back": 5.4138,
+    "setPoint.hips_over_knees": -0.382,
+    "release.hand_height": 0.4261,
+    "release.elbow_bend": 149.9172,
+    "release.knee_bend": 149.8774,
+    "release.back": -0.5457,
+    "release.hips_over_knees": -0.1093
+   },
+   "loadDepthDeepest": 0.8607,
+   "kneesDeepestFrame": 183.11,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 160.73377647606094,
+      "legFrame": 174.61168311693206,
+      "offsetMs": -462.5968880290393,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 178.4601397368811,
+      "legFrame": 183.1064238174783,
+      "offsetMs": -154.87613601990597,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 183.21959702247815,
+      "legFrame": 183.77104785265357,
+      "offsetMs": -18.381694339180285,
+      "order": "before"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 183.96495864434482,
+      "legFrame": 193.5294137423058,
+      "offsetMs": -318.8151699320315,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0255,
+     "from": 160.73,
+     "to": 178.46
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 175.13,
+     "to": 183.96
+    },
+    "head_drift": {
+     "value": -0.364,
+     "from": 178.46,
+     "to": 190.04
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "buddy-hield #3",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 3,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 32.2
+   },
+   "keyframes": {
+    "setup": 343,
+    "load": 356.43,
+    "rise": 365.96,
+    "setPoint": 367.31,
+    "release": 371.35
+   },
+   "checks": {
+    "setup.hand_height": 0.736,
+    "setup.ball_close": 1.0601,
+    "setup.elbow_bend": 126.7005,
+    "setup.knee_bend": 157.5145,
+    "setup.back": 10.9256,
+    "setup.hips_over_knees": -0.0427,
+    "load.hand_height": 0.1905,
+    "load.ball_close": 0.6845,
+    "load.elbow_bend": 113.7293,
+    "load.knee_bend": 145.7348,
+    "load.load_depth": 0.8704,
+    "load.back": 13.4808,
+    "load.hips_over_knees": -0.3574,
+    "rise.hand_height": -0.0737,
+    "rise.ball_path": 0.6286,
+    "rise.elbow_bend": 56.2157,
+    "rise.knee_bend": 127.5591,
+    "rise.back": 4.3127,
+    "rise.hips_over_knees": -0.3583,
+    "setPoint.hand_height": 0.0342,
+    "setPoint.hold": 0.0449,
+    "setPoint.elbow_bend": 61.4124,
+    "setPoint.knee_bend": 137.8527,
+    "setPoint.back": 2.9898,
+    "setPoint.hips_over_knees": -0.2584,
+    "release.hand_height": 0.4734,
+    "release.elbow_bend": 154.7888,
+    "release.knee_bend": 153.3883,
+    "release.back": -1.3147,
+    "release.hips_over_knees": -0.1045
+   },
+   "loadDepthDeepest": 0.8704,
+   "kneesDeepestFrame": 363.5,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 342.9956285703383,
+      "legFrame": 356.50000000000045,
+      "offsetMs": -450.1457143220705,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 356.4272479569128,
+      "legFrame": 363.50473391658795,
+      "offsetMs": -235.91619865583561,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 365.96124000269185,
+      "legFrame": 364.6149868382182,
+      "offsetMs": 44.87510548245518,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 367.3085118994785,
+      "legFrame": 373.5986497209963,
+      "offsetMs": -209.67126071726307,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0383,
+     "from": 343,
+     "to": 356.43
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 351.89,
+     "to": 367.31
+    },
+    "head_drift": {
+     "value": -0.41,
+     "from": 356.43,
+     "to": 371.35
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "buddy-hield #4",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 4,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 28
+   },
+   "keyframes": {
+    "setup": 465.16,
+    "load": 485.56,
+    "rise": 489.92,
+    "setPoint": 490.9,
+    "release": 497.89
+   },
+   "checks": {
+    "setup.hand_height": 0.7402,
+    "setup.ball_close": 0.9049,
+    "setup.elbow_bend": 104.982,
+    "setup.knee_bend": 169.23,
+    "setup.back": 8.1043,
+    "setup.hips_over_knees": 0.0154,
+    "load.hand_height": 0.3496,
+    "load.ball_close": 0.6893,
+    "load.elbow_bend": 86.8413,
+    "load.knee_bend": 134.5615,
+    "load.load_depth": 0.8527,
+    "load.back": 13.3378,
+    "load.hips_over_knees": -0.385,
+    "rise.hand_height": -0.4306,
+    "rise.ball_path": 0.6059,
+    "rise.elbow_bend": 36.6614,
+    "rise.knee_bend": 118.7868,
+    "rise.back": 6.3257,
+    "rise.hips_over_knees": -0.4332,
+    "setPoint.hand_height": -0.2999,
+    "setPoint.hold": 0.0325,
+    "setPoint.elbow_bend": 40.7761,
+    "setPoint.knee_bend": 118.282,
+    "setPoint.back": 5.0273,
+    "setPoint.hips_over_knees": -0.4264,
+    "release.hand_height": 0.453,
+    "release.elbow_bend": 146.5682,
+    "release.knee_bend": 150.6629,
+    "release.back": -1.4004,
+    "release.hips_over_knees": -0.1203
+   },
+   "loadDepthDeepest": 0.8527,
+   "kneesDeepestFrame": 491,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 465.16171707730416,
+      "legFrame": 481.7939146751724,
+      "offsetMs": -554.406586595609,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 485.56108286440787,
+      "legFrame": 490.99999999999875,
+      "offsetMs": -181.2972378530303,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 489.9208607246505,
+      "legFrame": 491.49999999999875,
+      "offsetMs": -52.63797584494205,
+      "order": "before"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 490.8950275860439,
+      "legFrame": 499.6694950589871,
+      "offsetMs": -292.48224909810233,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0262,
+     "from": 465.16,
+     "to": 485.56
+    },
+    "elbow_hitch": {
+     "value": 2.4864,
+     "from": 475.61,
+     "to": 490.9
+    },
+    "head_drift": {
+     "value": -0.393,
+     "from": 485.56,
+     "to": 497.89
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "buddy-hield #5",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 5,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 29.2
+   },
+   "keyframes": {
+    "setup": 630.63,
+    "load": 646.48,
+    "rise": 649.96,
+    "setPoint": 650.48,
+    "release": 658.23
+   },
+   "checks": {
+    "setup.hand_height": 0.7308,
+    "setup.ball_close": 0.9855,
+    "setup.elbow_bend": 112.3294,
+    "setup.knee_bend": 154.2543,
+    "setup.back": 11.4467,
+    "setup.hips_over_knees": -0.1504,
+    "load.hand_height": 0.4197,
+    "load.ball_close": 0.7297,
+    "load.elbow_bend": 88.631,
+    "load.knee_bend": 126.0336,
+    "load.load_depth": 0.8501,
+    "load.back": 12.9451,
+    "load.hips_over_knees": -0.4091,
+    "rise.hand_height": -0.5063,
+    "rise.ball_path": 0.6185,
+    "rise.elbow_bend": 30.8733,
+    "rise.knee_bend": 117.8874,
+    "rise.back": 7.5142,
+    "rise.hips_over_knees": -0.4087,
+    "setPoint.hand_height": -0.4062,
+    "setPoint.hold": 0.0172,
+    "setPoint.elbow_bend": 32.7369,
+    "setPoint.knee_bend": 119.2119,
+    "setPoint.back": 6.7524,
+    "setPoint.hips_over_knees": -0.3884,
+    "release.hand_height": 0.4945,
+    "release.elbow_bend": 158.5248,
+    "release.knee_bend": 152.9314,
+    "release.back": -1.2091,
+    "release.hips_over_knees": -0.1173
+   },
+   "loadDepthDeepest": 0.8501,
+   "kneesDeepestFrame": 649.31,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 630.6276371178647,
+      "legFrame": 642.928752573362,
+      "offsetMs": -410.0371818499116,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 646.4756900334995,
+      "legFrame": 649.313691682978,
+      "offsetMs": -94.60005498261671,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 649.9637461276361,
+      "legFrame": 649.888516569025,
+      "offsetMs": 2.5076519536996784,
+      "order": "together"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 650.480741464414,
+      "legFrame": 659.7098027575712,
+      "offsetMs": -307.63537643857126,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0372,
+     "from": 630.63,
+     "to": 646.48
+    },
+    "elbow_hitch": {
+     "value": 1.4007,
+     "from": 636.67,
+     "to": 650.48
+    },
+    "head_drift": {
+     "value": -0.4007,
+     "from": 646.48,
+     "to": 658.23
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "buddy-hield #6",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 6,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 35.5
+   },
+   "keyframes": {
+    "setup": 816.51,
+    "load": 835.66,
+    "rise": 842.54,
+    "setPoint": 843.71,
+    "release": 848.38
+   },
+   "checks": {
+    "setup.knee_bend": 138.8715,
+    "setup.back": 8.4222,
+    "setup.hips_over_knees": -0.4641,
+    "load.hand_height": 0.3551,
+    "load.ball_close": 0.7007,
+    "load.elbow_bend": 100.2772,
+    "load.knee_bend": 128.9588,
+    "load.load_depth": 0.8607,
+    "load.back": 13.6227,
+    "load.hips_over_knees": -0.4459,
+    "rise.hand_height": -0.1096,
+    "rise.ball_path": 0.6038,
+    "rise.elbow_bend": 52.8999,
+    "rise.knee_bend": 123.8622,
+    "rise.back": 5.7487,
+    "rise.hips_over_knees": -0.3814,
+    "setPoint.hand_height": 0.0068,
+    "setPoint.hold": 0.039,
+    "setPoint.elbow_bend": 59.3137,
+    "setPoint.knee_bend": 131.2304,
+    "setPoint.back": 4.6821,
+    "setPoint.hips_over_knees": -0.3065,
+    "release.hand_height": 0.5081,
+    "release.elbow_bend": 159.4023,
+    "release.knee_bend": 157.5458,
+    "release.back": 0.3503,
+    "release.hips_over_knees": -0.0688
+   },
+   "loadDepthDeepest": 0.8607,
+   "kneesDeepestFrame": 839.4,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 816.5083201469535,
+      "legFrame": 828.879903484607,
+      "offsetMs": -412.38611125512034,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 835.6562759656019,
+      "legFrame": 839.4041828278403,
+      "offsetMs": -124.93022874127928,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 842.5403806916894,
+      "legFrame": 841.3827420150558,
+      "offsetMs": 38.587955887789576,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 843.7102424214772,
+      "legFrame": 848.1374115390746,
+      "offsetMs": -147.5723039199038,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.027,
+     "from": 816.51,
+     "to": 835.66
+    },
+    "elbow_hitch": {
+     "value": 3.3565,
+     "from": 826.87,
+     "to": 843.71
+    },
+    "head_drift": {
+     "value": -0.4073,
+     "from": 835.66,
+     "to": 848.38
+    }
+   },
+   "excluded": {
+    "setup.hand_height": "ball still in the air at Setup (catch)",
+    "setup.ball_close": "ball still in the air at Setup (catch)",
+    "setup.elbow_bend": "arms reaching for the catch at Setup",
+    "setup.wrist_hinge": "arms reaching for the catch at Setup"
+   }
+  },
+  {
+   "id": "buddy-hield #7",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 7,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 36.2
+   },
+   "keyframes": {
+    "setup": 1021.5,
+    "load": 1036.86,
+    "rise": 1043.97,
+    "setPoint": 1045.05,
+    "release": 1049.88
+   },
+   "checks": {
+    "setup.hand_height": 0.7491,
+    "setup.ball_close": 0.8862,
+    "setup.elbow_bend": 83.5171,
+    "setup.knee_bend": 141.1028,
+    "setup.back": 6.2318,
+    "setup.hips_over_knees": -0.3626,
+    "load.hand_height": 0.3638,
+    "load.ball_close": 0.7101,
+    "load.elbow_bend": 92.7577,
+    "load.knee_bend": 130.5482,
+    "load.load_depth": 0.869,
+    "load.back": 13.9232,
+    "load.hips_over_knees": -0.3934,
+    "rise.hand_height": -0.1004,
+    "rise.ball_path": 0.6066,
+    "rise.elbow_bend": 53.5907,
+    "rise.knee_bend": 130.6509,
+    "rise.back": 4.9085,
+    "rise.hips_over_knees": -0.2797,
+    "setPoint.hand_height": -0.0003,
+    "setPoint.hold": 0.0358,
+    "setPoint.elbow_bend": 57.2228,
+    "setPoint.knee_bend": 137.0184,
+    "setPoint.back": 3.8747,
+    "setPoint.hips_over_knees": -0.2094,
+    "release.hand_height": 0.4817,
+    "release.elbow_bend": 163.6668,
+    "release.knee_bend": 156.6393,
+    "release.back": -1.4485,
+    "release.hips_over_knees": -0.0737
+   },
+   "loadDepthDeepest": 0.869,
+   "kneesDeepestFrame": 1040.44,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 1021.5,
+      "legFrame": 1029.0459003235526,
+      "offsetMs": -251.5300107850926,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 1036.8631693811003,
+      "legFrame": 1040.4415885870476,
+      "offsetMs": -119.28064019825251,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 1043.9705317436305,
+      "legFrame": 1041.6291165049468,
+      "offsetMs": 78.04717462278495,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 1045.0450658559075,
+      "legFrame": 1050.2315304793613,
+      "offsetMs": -172.8821541151192,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0278,
+     "from": 1021.5,
+     "to": 1036.86
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 1035.55,
+     "to": 1045.05
+    },
+    "head_drift": {
+     "value": -0.3974,
+     "from": 1036.86,
+     "to": 1049.88
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "buddy-hield #8",
+   "source": "pro",
+   "clip": "reference-data/players/buddy-hield/clip-1",
+   "shot": 8,
+   "video": "reference-data/players/buddy-hield/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 32.1
+   },
+   "keyframes": {
+    "setup": 1169.5,
+    "load": 1184.48,
+    "rise": 1191.59,
+    "setPoint": 1192.63,
+    "release": 1197.65
+   },
+   "checks": {
+    "setup.hand_height": 0.7955,
+    "setup.ball_close": 1.144,
+    "setup.elbow_bend": 111.6713,
+    "setup.knee_bend": 135.7628,
+    "setup.back": 10.5838,
+    "setup.hips_over_knees": -0.2885,
+    "load.hand_height": 0.3654,
+    "load.ball_close": 0.6935,
+    "load.elbow_bend": 94.3123,
+    "load.knee_bend": 123.9739,
+    "load.load_depth": 0.8499,
+    "load.back": 14.7368,
+    "load.hips_over_knees": -0.5141,
+    "rise.hand_height": -0.1583,
+    "rise.ball_path": 0.5869,
+    "rise.elbow_bend": 50.06,
+    "rise.knee_bend": 123.4637,
+    "rise.back": 4.4172,
+    "rise.hips_over_knees": -0.3696,
+    "setPoint.hand_height": -0.0575,
+    "setPoint.hold": 0.0346,
+    "setPoint.elbow_bend": 56.3441,
+    "setPoint.knee_bend": 129.5573,
+    "setPoint.back": 4.0246,
+    "setPoint.hips_over_knees": -0.3103,
+    "release.hand_height": 0.4834,
+    "release.elbow_bend": 157.6596,
+    "release.knee_bend": 154.2955,
+    "release.back": -1.2164,
+    "release.hips_over_knees": -0.1174
+   },
+   "loadDepthDeepest": 0.8499,
+   "kneesDeepestFrame": 1189,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 1169.5,
+      "legFrame": 1184.5000000000014,
+      "offsetMs": -500.0000000000364,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 1184.4763604101288,
+      "legFrame": 1188.9970495152736,
+      "offsetMs": -150.68963683815673,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 1191.5912126349483,
+      "legFrame": 1189.6719618818329,
+      "offsetMs": 63.975025103849475,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 1192.629599977466,
+      "legFrame": 1199.930306682097,
+      "offsetMs": -243.3568901543622,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0203,
+     "from": 1169.5,
+     "to": 1184.48
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 1183.52,
+     "to": 1192.63
+    },
+    "head_drift": {
+     "value": -0.4061,
+     "from": 1184.48,
+     "to": 1197.65
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "damian-lillard #2",
+   "source": "pro",
+   "clip": "reference-data/players/damian-lillard/clip-1",
+   "shot": 2,
+   "video": "reference-data/players/damian-lillard/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 18.3
+   },
+   "keyframes": {
+    "setup": 130.01,
+    "load": 141.07,
+    "rise": 150.82,
+    "setPoint": 152.05,
+    "release": 158.83
+   },
+   "checks": {
+    "load.hand_height": 0.196,
+    "load.ball_close": 0.889,
+    "load.elbow_bend": 135.1785,
+    "load.knee_bend": 84.5919,
+    "load.load_depth": 0.6351,
+    "load.back": 30.9697,
+    "load.hips_over_knees": -0.7749,
+    "rise.hand_height": -0.1304,
+    "rise.ball_path": 0.7293,
+    "rise.elbow_bend": 100.434,
+    "rise.knee_bend": 150.2904,
+    "rise.back": 13.9522,
+    "rise.hips_over_knees": -0.311,
+    "setPoint.hand_height": 0.0674,
+    "setPoint.hold": 0.0411,
+    "setPoint.elbow_bend": 98.9366,
+    "setPoint.knee_bend": 158.0446,
+    "setPoint.back": 12.4137,
+    "setPoint.hips_over_knees": -0.1934,
+    "release.hand_height": 0.4033,
+    "release.elbow_bend": 163.9085,
+    "release.knee_bend": 174.314,
+    "release.back": 3.63,
+    "release.hips_over_knees": -0.1235
+   },
+   "loadDepthDeepest": 0.6351,
+   "kneesDeepestFrame": 139.65,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 130.0061008284755,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 141.0675933914368,
+      "legFrame": 139.64823614405302,
+      "offsetMs": 47.31190824612622,
+      "order": "after"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 150.816279727772,
+      "legFrame": 140.0549352807587,
+      "offsetMs": 358.71148156710933,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 152.04785812096972,
+      "legFrame": 151.86036681632686,
+      "offsetMs": 6.249710154762397,
+      "order": "together"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0603,
+     "from": 130.01,
+     "to": 141.07
+    },
+    "elbow_hitch": {
+     "value": 12.0826,
+     "from": 138.73,
+     "to": 152.05
+    },
+    "head_drift": {
+     "value": -0.5047,
+     "from": 141.07,
+     "to": 158.83
+    }
+   },
+   "excluded": {
+    "setup.hand_height": "legs out of frame, camera zooming",
+    "setup.ball_close": "legs out of frame, camera zooming",
+    "setup.wrist_hinge": "legs out of frame, camera zooming",
+    "setup.elbow_bend": "legs out of frame, camera zooming",
+    "setup.knee_bend": "legs out of frame, camera zooming",
+    "setup.back": "legs out of frame, camera zooming",
+    "setup.hips_over_knees": "legs out of frame, camera zooming"
+   }
+  },
+  {
+   "id": "damian-lillard #3",
+   "source": "pro",
+   "clip": "reference-data/players/damian-lillard/clip-1",
+   "shot": 3,
+   "video": "reference-data/players/damian-lillard/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 24.3
+   },
+   "keyframes": {
+    "setup": 299.25,
+    "load": 309.65,
+    "rise": 317.84,
+    "setPoint": 322.32,
+    "release": 327.19
+   },
+   "checks": {
+    "setup.hand_height": 0.5762,
+    "setup.ball_close": 0.5213,
+    "setup.elbow_bend": 108.8773,
+    "setup.back": 8.845,
+    "setup.hips_over_knees": -0.1103,
+    "load.hand_height": 0.0439,
+    "load.ball_close": 0.7289,
+    "load.elbow_bend": 141.8009,
+    "load.knee_bend": 122.6888,
+    "load.load_depth": 0.8116,
+    "load.back": 28.3585,
+    "load.hips_over_knees": -0.6171,
+    "rise.hand_height": -0.0697,
+    "rise.ball_path": 0.7476,
+    "rise.elbow_bend": 73.4416,
+    "rise.knee_bend": 120.5708,
+    "rise.back": 14.5349,
+    "rise.hips_over_knees": -0.6114,
+    "setPoint.hand_height": -0.5322,
+    "setPoint.hold": 0.1494,
+    "setPoint.elbow_bend": 69.7604,
+    "setPoint.knee_bend": 165.0221,
+    "setPoint.back": 12.4526,
+    "setPoint.hips_over_knees": -0.0979,
+    "release.hand_height": 0.3745,
+    "release.elbow_bend": 145.2987,
+    "release.back": -0.1224
+   },
+   "loadDepthDeepest": 0.8116,
+   "kneesDeepestFrame": 313.22,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 299.2484812533698,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 309.6544246653883,
+      "legFrame": 313.2203062110321,
+      "offsetMs": -118.86271818812747,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 317.8431022041085,
+      "legFrame": 316.61424629176884,
+      "offsetMs": 40.96186374465651,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 322.3241104914952,
+      "legFrame": 321.92407712813343,
+      "offsetMs": 13.334445445392703,
+      "order": "together"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0658,
+     "from": 299.25,
+     "to": 309.65
+    },
+    "elbow_hitch": {
+     "value": 7.9398,
+     "from": 307.59,
+     "to": 322.32
+    },
+    "head_drift": {
+     "value": -0.4558,
+     "from": 309.65,
+     "to": 327.19
+    }
+   },
+   "excluded": {
+    "release.knee_bend": "feet out of frame",
+    "release.hips_over_knees": "feet out of frame"
+   }
+  },
+  {
+   "id": "damian-lillard #4",
+   "source": "pro",
+   "clip": "reference-data/players/damian-lillard/clip-1",
+   "shot": 4,
+   "video": "reference-data/players/damian-lillard/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 25.9
+   },
+   "keyframes": {
+    "setup": 473.58,
+    "load": 481.5,
+    "rise": 491.72,
+    "setPoint": 493.73,
+    "release": 499.98
+   },
+   "checks": {
+    "setup.hand_height": 0.6384,
+    "setup.ball_close": 0.7203,
+    "setup.elbow_bend": 75.9471,
+    "setup.back": 11.5318,
+    "setup.hips_over_knees": -0.2348,
+    "load.hand_height": 0.1096,
+    "load.ball_close": 0.625,
+    "load.elbow_bend": 152.0681,
+    "load.load_depth": 0.8547,
+    "load.back": 22.4278,
+    "load.hips_over_knees": -0.5947,
+    "rise.hand_height": -0.0927,
+    "rise.ball_path": 0.726,
+    "rise.elbow_bend": 76.3387,
+    "rise.back": 18.0005,
+    "rise.hips_over_knees": -0.6829,
+    "setPoint.hand_height": 0.0061,
+    "setPoint.hold": 0.0671,
+    "setPoint.elbow_bend": 83.4174,
+    "setPoint.knee_bend": 141.8534,
+    "setPoint.back": 11.4597,
+    "setPoint.hips_over_knees": -0.391,
+    "release.hand_height": 0.3466,
+    "release.elbow_bend": 154.7541,
+    "release.knee_bend": 169.9578,
+    "release.back": 4.8019,
+    "release.hips_over_knees": -0.092
+   },
+   "loadDepthDeepest": 0.8547,
+   "kneesDeepestFrame": 492,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 473.58126534897656,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 481.50000000000045,
+      "legFrame": 492.0000000000007,
+      "offsetMs": -350.0000000000109,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 491.7194385367071,
+      "legFrame": 492.5000000000007,
+      "offsetMs": -26.018715443118708,
+      "order": "before"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 493.73125016878816,
+      "legFrame": 496.47205626532104,
+      "offsetMs": -91.3602032177696,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0818,
+     "from": 473.58,
+     "to": 481.5
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 481.06,
+     "to": 493.73
+    },
+    "head_drift": {
+     "value": -0.4842,
+     "from": 481.5,
+     "to": 499.98
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "duncan-robinson #1",
+   "source": "pro",
+   "clip": "reference-data/players/duncan-robinson/clip-1",
+   "shot": 1,
+   "video": "reference-data/players/duncan-robinson/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 13.5
+   },
+   "keyframes": {
+    "setup": 16.88,
+    "load": 25.86,
+    "rise": 31.2,
+    "setPoint": 34.95,
+    "release": 39.26
+   },
+   "checks": {
+    "setup.hand_height": 0.2846,
+    "setup.ball_close": 0.477,
+    "setup.elbow_bend": 83.5025,
+    "setup.knee_bend": 132.1502,
+    "setup.back": 10.7693,
+    "setup.hips_over_knees": -0.2918,
+    "load.hand_height": 0.2209,
+    "load.ball_close": 0.6455,
+    "load.elbow_bend": 108.4046,
+    "load.knee_bend": 82.7796,
+    "load.load_depth": 0.6421,
+    "load.back": 14.085,
+    "load.hips_over_knees": -0.9344,
+    "rise.hand_height": 0.1312,
+    "rise.ball_path": 0.6428,
+    "rise.elbow_bend": 74.936,
+    "rise.knee_bend": 111.74,
+    "rise.back": 7.3998,
+    "rise.hips_over_knees": -0.6168,
+    "setPoint.hand_height": 0.2125,
+    "setPoint.hold": 0.1248,
+    "setPoint.elbow_bend": 76.5617,
+    "setPoint.knee_bend": 152.2624,
+    "setPoint.back": 2.941,
+    "setPoint.hips_over_knees": -0.2392,
+    "release.hand_height": 0.5337,
+    "release.elbow_bend": 160.4247,
+    "release.knee_bend": 158.0381,
+    "release.back": 4.5784,
+    "release.hips_over_knees": -0.2212
+   },
+   "loadDepthDeepest": 0.6421,
+   "kneesDeepestFrame": 25.6,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 16.88458430746839,
+      "legFrame": 14.797690764656894,
+      "offsetMs": 69.56311809371653,
+      "order": "after"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 25.86482582705606,
+      "legFrame": 25.596634570292778,
+      "offsetMs": 8.939708558776033,
+      "order": "together"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 31.20239022428137,
+      "legFrame": 27.50105533131794,
+      "offsetMs": 123.37782976544759,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 34.94639116621068,
+      "legFrame": 34.473935190213744,
+      "offsetMs": 15.748532533231355,
+      "order": "after"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0347,
+     "from": 16.88,
+     "to": 25.86
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 25.66,
+     "to": 34.95
+    },
+    "head_drift": {
+     "value": -0.2203,
+     "from": 25.86,
+     "to": 39.26
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "duncan-robinson #2",
+   "source": "pro",
+   "clip": "reference-data/players/duncan-robinson/clip-1",
+   "shot": 2,
+   "video": "reference-data/players/duncan-robinson/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 21.8
+   },
+   "keyframes": {
+    "setup": 174.73,
+    "load": 193.5,
+    "rise": 198.42,
+    "setPoint": 203.3,
+    "release": 207.66
+   },
+   "checks": {
+    "load.hand_height": 0.1852,
+    "load.ball_close": 0.6003,
+    "load.elbow_bend": 105.1069,
+    "load.knee_bend": 94.8534,
+    "load.load_depth": 0.8384,
+    "load.back": 18.8597,
+    "load.hips_over_knees": -0.6832,
+    "rise.hand_height": -0.03,
+    "rise.ball_path": 0.6745,
+    "rise.elbow_bend": 76.8711,
+    "rise.knee_bend": 110.3166,
+    "rise.back": 9.654,
+    "rise.hips_over_knees": -0.5909,
+    "setPoint.hand_height": 0.2069,
+    "setPoint.hold": 0.1627,
+    "setPoint.elbow_bend": 71.3278,
+    "setPoint.knee_bend": 157.4862,
+    "setPoint.back": 4.2252,
+    "setPoint.hips_over_knees": -0.1598,
+    "release.hand_height": 0.5139,
+    "release.elbow_bend": 159.6524,
+    "release.knee_bend": 158.3318,
+    "release.back": 4.6088,
+    "release.hips_over_knees": -0.182
+   },
+   "loadDepthDeepest": 0.8384,
+   "kneesDeepestFrame": 199,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 174.73036434154375,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 193.49999999999977,
+      "legFrame": 198.99999999999974,
+      "offsetMs": -183.33333333333212,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 198.42006645502155,
+      "legFrame": 199.49999999999972,
+      "offsetMs": -35.99778483260707,
+      "order": "before"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 203.30051119051186,
+      "legFrame": 202.66259981951436,
+      "offsetMs": 21.263712366583604,
+      "order": "after"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0792,
+     "from": 174.73,
+     "to": 193.5
+    },
+    "elbow_hitch": {
+     "value": 3.6057,
+     "from": 193.1,
+     "to": 203.3
+    },
+    "head_drift": {
+     "value": -0.2504,
+     "from": 193.5,
+     "to": 207.66
+    }
+   },
+   "excluded": {
+    "setup.hand_height": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.ball_close": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.wrist_hinge": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.elbow_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.knee_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.back": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.hips_over_knees": "the app's Setup keyframe lands in the catch (confirmed in review)"
+   }
+  },
+  {
+   "id": "duncan-robinson #3",
+   "source": "pro",
+   "clip": "reference-data/players/duncan-robinson/clip-1",
+   "shot": 3,
+   "video": "reference-data/players/duncan-robinson/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 4.6
+   },
+   "keyframes": {
+    "setup": 286.11,
+    "load": 304.69,
+    "rise": 310.57,
+    "setPoint": 313.58,
+    "release": 317.9
+   },
+   "checks": {
+    "load.hand_height": 0.2139,
+    "load.ball_close": 0.5574,
+    "load.elbow_bend": 94.7818,
+    "load.knee_bend": 99.9201,
+    "load.load_depth": 0.6999,
+    "load.back": 14.3089,
+    "load.hips_over_knees": -0.8207,
+    "rise.hand_height": 0.1519,
+    "rise.ball_path": 0.5665,
+    "rise.elbow_bend": 83.0104,
+    "rise.knee_bend": 108.4489,
+    "rise.back": 3.2637,
+    "rise.hips_over_knees": -0.6513,
+    "setPoint.hand_height": 0.2578,
+    "setPoint.hold": 0.1003,
+    "setPoint.elbow_bend": 85.2344,
+    "setPoint.knee_bend": 149.7993,
+    "setPoint.back": 1.6624,
+    "setPoint.hips_over_knees": -0.3077,
+    "release.hand_height": 0.5513,
+    "release.elbow_bend": 168.301,
+    "release.knee_bend": 158.4262,
+    "release.back": 5.002,
+    "release.hips_over_knees": -0.2299
+   },
+   "loadDepthDeepest": 0.6999,
+   "kneesDeepestFrame": 307.52,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 286.10531704227014,
+      "legFrame": 289.99430438796776,
+      "offsetMs": -129.6329115232511,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 304.6897975963277,
+      "legFrame": 307.5163297994212,
+      "offsetMs": -94.21774010311674,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 310.57285800033367,
+      "legFrame": 308.59474128458663,
+      "offsetMs": 65.9372238582364,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 313.581189364933,
+      "legFrame": 313.3772269036809,
+      "offsetMs": 6.798748708401035,
+      "order": "together"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0343,
+     "from": 286.11,
+     "to": 304.69
+    },
+    "elbow_hitch": {
+     "value": 4.1562,
+     "from": 304.43,
+     "to": 313.58
+    },
+    "head_drift": {
+     "value": -0.2641,
+     "from": 304.69,
+     "to": 317.9
+    }
+   },
+   "excluded": {
+    "setup.hand_height": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.ball_close": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.wrist_hinge": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.elbow_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.knee_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.back": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.hips_over_knees": "the app's Setup keyframe lands in the catch (confirmed in review)"
+   }
+  },
+  {
+   "id": "jj-redick #1",
+   "source": "pro",
+   "clip": "reference-data/players/jj-redick/clip-1",
+   "shot": 1,
+   "video": "reference-data/players/jj-redick/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 22.6
+   },
+   "keyframes": {
+    "setup": 22.6,
+    "load": 40.39,
+    "rise": 47.88,
+    "setPoint": 48.65,
+    "release": 51.47
+   },
+   "checks": {
+    "setup.hand_height": 0.4025,
+    "setup.ball_close": 0.4455,
+    "setup.elbow_bend": 113.3198,
+    "setup.knee_bend": 176.899,
+    "setup.back": 12.3656,
+    "setup.hips_over_knees": 0.1093,
+    "load.hand_height": 0.2612,
+    "load.ball_close": 0.6633,
+    "load.elbow_bend": 177.0824,
+    "load.knee_bend": 117.4303,
+    "load.load_depth": 0.8289,
+    "load.back": 32.1011,
+    "load.hips_over_knees": -0.5633,
+    "rise.ball_path": 0.5511,
+    "rise.knee_bend": 120.8702,
+    "rise.back": 21.7538,
+    "rise.hips_over_knees": -0.3881,
+    "setPoint.hold": 0.0257,
+    "setPoint.knee_bend": 125.9425,
+    "setPoint.back": 19.4621,
+    "setPoint.hips_over_knees": -0.3203,
+    "release.knee_bend": 148.8956,
+    "release.hips_over_knees": -0.0842
+   },
+   "loadDepthDeepest": 0.8289,
+   "kneesDeepestFrame": 45.99,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 22.59609773066655,
+      "legFrame": 34.500000000000014,
+      "offsetMs": -396.79674231111585,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 40.38691528938321,
+      "legFrame": 45.99096380365634,
+      "offsetMs": -186.80161714243764,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 47.877826669849185,
+      "legFrame": 46.38877270710893,
+      "offsetMs": 49.63513209134203,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 48.649878048072225,
+      "legFrame": 51.74257038787974,
+      "offsetMs": -103.08974466025074,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0276,
+     "from": 22.6,
+     "to": 40.39
+    },
+    "elbow_hitch": {
+     "value": 5.688,
+     "from": 39.8,
+     "to": 48.65
+    },
+    "head_drift": {
+     "value": -0.3416,
+     "from": 40.39,
+     "to": 51.47
+    }
+   },
+   "excluded": {
+    "rise.hand_height": "arm landmarks cross over (elbow reads 0 at f48)",
+    "rise.wrist_hinge": "arm landmarks cross over (elbow reads 0 at f48)",
+    "rise.elbow_bend": "arm landmarks cross over (elbow reads 0 at f48)",
+    "setPoint.hand_height": "arm landmarks cross over (elbow reads 0 at f48)",
+    "setPoint.wrist_hinge": "arm landmarks cross over (elbow reads 0 at f48)",
+    "setPoint.elbow_bend": "arm landmarks cross over (elbow reads 0 at f48)",
+    "release.elbow_bend": "pose lost from f54 (camera pans), 3 frames after the detected release: the arm isn't extended yet",
+    "release.hand_height": "same: release read before the arm extends",
+    "release.back": "same: release read before the arm extends"
+   }
+  },
+  {
+   "id": "jj-redick #2",
+   "source": "pro",
+   "clip": "reference-data/players/jj-redick/clip-1",
+   "shot": 2,
+   "video": "reference-data/players/jj-redick/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 21.6
+   },
+   "keyframes": {
+    "setup": 132.5,
+    "load": 145.73,
+    "rise": 152.92,
+    "setPoint": 154.68,
+    "release": 160.87
+   },
+   "checks": {
+    "load.hand_height": 0.0694,
+    "load.ball_close": 0.662,
+    "load.elbow_bend": 162.1911,
+    "load.knee_bend": 129.4642,
+    "load.load_depth": 0.8411,
+    "load.back": 27.1886,
+    "load.hips_over_knees": -0.4241,
+    "rise.hand_height": 0.0012,
+    "rise.ball_path": 0.745,
+    "rise.elbow_bend": 74.5808,
+    "rise.knee_bend": 120.678,
+    "rise.back": 17.4654,
+    "rise.hips_over_knees": -0.3896,
+    "setPoint.hand_height": 0.109,
+    "setPoint.hold": 0.0589,
+    "setPoint.elbow_bend": 70.9576,
+    "setPoint.knee_bend": 146.177,
+    "setPoint.back": 15.8985,
+    "setPoint.hips_over_knees": -0.1339,
+    "release.hand_height": 0.3276,
+    "release.elbow_bend": 165.8937,
+    "release.knee_bend": 168.3437,
+    "release.back": 9.5277,
+    "release.hips_over_knees": 0.0607
+   },
+   "loadDepthDeepest": 0.8411,
+   "kneesDeepestFrame": 148.22,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 132.5,
+      "legFrame": 142.4185606383608,
+      "offsetMs": -330.61868794536076,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 145.73017881668562,
+      "legFrame": 148.21566474687825,
+      "offsetMs": -82.84953100642088,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 152.91670514341325,
+      "legFrame": 152.86652045428988,
+      "offsetMs": 1.6728229707796345,
+      "order": "together"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 154.68393718170626,
+      "legFrame": 155.28998847902383,
+      "offsetMs": -20.201709910586942,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0116,
+     "from": 132.5,
+     "to": 145.73
+    },
+    "elbow_hitch": {
+     "value": 6.4295,
+     "from": 145.56,
+     "to": 154.68
+    },
+    "head_drift": {
+     "value": -0.4148,
+     "from": 145.73,
+     "to": 160.87
+    }
+   },
+   "excluded": {
+    "setup.hand_height": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.ball_close": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.wrist_hinge": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.elbow_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.knee_bend": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.back": "the app's Setup keyframe lands in the catch (confirmed in review)",
+    "setup.hips_over_knees": "the app's Setup keyframe lands in the catch (confirmed in review)"
+   }
+  },
+  {
+   "id": "jj-redick #4",
+   "source": "pro",
+   "clip": "reference-data/players/jj-redick/clip-1",
+   "shot": 4,
+   "video": "reference-data/players/jj-redick/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 27.4
+   },
+   "keyframes": {
+    "setup": 346.62,
+    "load": 357.45,
+    "rise": 363.85,
+    "setPoint": 365.55,
+    "release": 366.94
+   },
+   "checks": {
+    "setup.hand_height": 0.7829,
+    "setup.ball_close": 0.6115,
+    "setup.elbow_bend": 43.3008,
+    "setup.knee_bend": 163.3235,
+    "setup.back": 16.2906,
+    "setup.hips_over_knees": 0.0486,
+    "load.hand_height": 0.2374,
+    "load.ball_close": 0.6274,
+    "load.elbow_bend": 159.9446,
+    "load.knee_bend": 124.8859,
+    "load.load_depth": 0.8278,
+    "load.back": 26.2117,
+    "load.hips_over_knees": -0.4744,
+    "rise.hand_height": -0.0586,
+    "rise.ball_path": 0.525,
+    "rise.elbow_bend": 70.2192,
+    "rise.knee_bend": 111.5946,
+    "rise.back": 17.7473,
+    "rise.hips_over_knees": -0.4576,
+    "setPoint.hand_height": -0.0135,
+    "setPoint.hold": 0.0566,
+    "setPoint.elbow_bend": 71.2259,
+    "setPoint.knee_bend": 124.9453,
+    "setPoint.back": 13.4532,
+    "setPoint.hips_over_knees": -0.2926
+   },
+   "loadDepthDeepest": 0.8278,
+   "kneesDeepestFrame": 363.72,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 346.6174754967908,
+      "legFrame": 352.3861938935216,
+      "offsetMs": -192.290613224357,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 357.45321741981365,
+      "legFrame": 363.72397858553376,
+      "offsetMs": -209.02537219067017,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 363.8533196720307,
+      "legFrame": 364.18907684802974,
+      "offsetMs": -11.191905866635352,
+      "order": "together"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 365.5512994460552,
+      "legFrame": 366.64660607923867,
+      "offsetMs": -36.51022110611484,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0212,
+     "from": 346.62,
+     "to": 357.45
+    },
+    "elbow_hitch": {
+     "value": 4.2709,
+     "from": 357,
+     "to": 365.55
+    },
+    "head_drift": {
+     "value": -0.3272,
+     "from": 357.45,
+     "to": 366.94
+    }
+   },
+   "excluded": {
+    "release.hand_height": "no pose f369-375 (camera zooming)",
+    "release.wrist_hinge": "no pose f369-375 (camera zooming)",
+    "release.elbow_bend": "no pose f369-375 (camera zooming)",
+    "release.knee_bend": "no pose f369-375 (camera zooming)",
+    "release.back": "no pose f369-375 (camera zooming)",
+    "release.hips_over_knees": "no pose f369-375 (camera zooming)"
+   }
+  },
+  {
+   "id": "kevin-durant #4",
+   "source": "pro",
+   "clip": "reference-data/players/kevin-durant/clip-1",
+   "shot": 4,
+   "video": "reference-data/players/kevin-durant/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 31.1
+   },
+   "keyframes": {
+    "setup": 255.5,
+    "load": 267.25,
+    "rise": 273.82,
+    "setPoint": 275.93,
+    "release": 280.71
+   },
+   "checks": {
+    "setup.hand_height": 0.516,
+    "setup.ball_close": 0.9073,
+    "setup.knee_bend": 136.1263,
+    "setup.back": 17.7688,
+    "setup.hips_over_knees": -0.343,
+    "load.hand_height": 0.0101,
+    "load.ball_close": 0.8987,
+    "load.knee_bend": 111.4777,
+    "load.load_depth": 0.7729,
+    "load.back": 26.7031,
+    "load.hips_over_knees": -0.5655,
+    "rise.hand_height": 0.1392,
+    "rise.ball_path": 0.8576,
+    "rise.elbow_bend": 75.3723,
+    "rise.knee_bend": 114.2602,
+    "rise.back": 1.3059,
+    "rise.hips_over_knees": -0.3694,
+    "setPoint.hand_height": 0.1182,
+    "setPoint.hold": 0.0703,
+    "setPoint.elbow_bend": 69.3232,
+    "setPoint.knee_bend": 135.9439,
+    "setPoint.back": -2.2451,
+    "setPoint.hips_over_knees": -0.1356,
+    "release.hand_height": 0.6122,
+    "release.elbow_bend": 153.6172,
+    "release.knee_bend": 164.9288,
+    "release.back": -3.7436,
+    "release.hips_over_knees": 0.0313
+   },
+   "loadDepthDeepest": 0.7729,
+   "kneesDeepestFrame": 270.68,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 255.50000000000023,
+      "legFrame": 262.83938334325575,
+      "offsetMs": -244.64611144184892,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 267.2500570099984,
+      "legFrame": 270.67896462697985,
+      "offsetMs": -114.29692056605018,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 273.8221412956468,
+      "legFrame": 271.31120219243064,
+      "offsetMs": 83.69797010720322,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 275.93001448885815,
+      "legFrame": 279.27719485808313,
+      "offsetMs": -111.57267897416568,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0298,
+     "from": 255.5,
+     "to": 267.25
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 266.81,
+     "to": 275.93
+    },
+    "head_drift": {
+     "value": -0.618,
+     "from": 267.25,
+     "to": 280.71
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "klay-thompson #2",
+   "source": "pro",
+   "clip": "reference-data/players/klay-thompson/clip-1",
+   "shot": 2,
+   "video": "reference-data/players/klay-thompson/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 23.3
+   },
+   "keyframes": {
+    "setup": 143.31,
+    "load": 154.6,
+    "rise": 161.01,
+    "setPoint": 163.3,
+    "release": 168.07
+   },
+   "checks": {
+    "setup.hand_height": 0.9348,
+    "setup.ball_close": 1.0226,
+    "setup.elbow_bend": 96.9805,
+    "setup.knee_bend": 173.415,
+    "setup.back": 11.8224,
+    "setup.hips_over_knees": -0.0571,
+    "load.hand_height": 0.0644,
+    "load.ball_close": 0.8,
+    "load.elbow_bend": 120.0223,
+    "load.knee_bend": 157.7659,
+    "load.load_depth": 0.9166,
+    "load.back": 16.8812,
+    "load.hips_over_knees": -0.2976,
+    "rise.hand_height": 0.192,
+    "rise.ball_path": 0.8379,
+    "rise.elbow_bend": 87.0564,
+    "rise.knee_bend": 141.7013,
+    "rise.back": 3.5033,
+    "rise.hips_over_knees": -0.3184,
+    "setPoint.hand_height": 0.2508,
+    "setPoint.hold": 0.0764,
+    "setPoint.elbow_bend": 77.6552,
+    "setPoint.knee_bend": 157.3079,
+    "setPoint.back": 3.9473,
+    "setPoint.hips_over_knees": -0.1968,
+    "release.hand_height": 0.5011,
+    "release.elbow_bend": 149.9208,
+    "release.knee_bend": 161.3834,
+    "release.back": 0.7866,
+    "release.hips_over_knees": -0.1855
+   },
+   "loadDepthDeepest": 0.9166,
+   "kneesDeepestFrame": 159.32,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 143.30726058447135,
+      "legFrame": 154.10315079203008,
+      "offsetMs": -359.8630069186247,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 154.59503202410158,
+      "legFrame": 159.32398621048642,
+      "offsetMs": -157.63180621282754,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 161.00811021665973,
+      "legFrame": 159.55667667735406,
+      "offsetMs": 48.38111797685451,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 163.29944565327904,
+      "legFrame": 163.3754857495164,
+      "offsetMs": -2.5346698745797767,
+      "order": "together"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0337,
+     "from": 143.31,
+     "to": 154.6
+    },
+    "elbow_hitch": {
+     "value": 3.2891,
+     "from": 154.13,
+     "to": 163.3
+    },
+    "head_drift": {
+     "value": -0.4468,
+     "from": 154.6,
+     "to": 168.07
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "klay-thompson #4",
+   "source": "pro",
+   "clip": "reference-data/players/klay-thompson/clip-1",
+   "shot": 4,
+   "video": "reference-data/players/klay-thompson/clip-1/video.mp4",
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 6.3
+   },
+   "keyframes": {
+    "setup": 386.55,
+    "load": 394.83,
+    "rise": 401.47,
+    "setPoint": 404.01,
+    "release": 409.07
+   },
+   "checks": {
+    "setup.hand_height": 0.9008,
+    "setup.ball_close": 1.1111,
+    "setup.elbow_bend": 110.5007,
+    "setup.knee_bend": 168.0107,
+    "setup.back": 12.1631,
+    "setup.hips_over_knees": -0.1221,
+    "load.hand_height": 0.1747,
+    "load.ball_close": 0.6777,
+    "load.elbow_bend": 103.7723,
+    "load.knee_bend": 157.099,
+    "load.load_depth": 0.9625,
+    "load.back": 13.8309,
+    "load.hips_over_knees": -0.252,
+    "rise.hand_height": 0.0952,
+    "rise.ball_path": 0.8349,
+    "rise.elbow_bend": 86.1153,
+    "rise.knee_bend": 159.7005,
+    "rise.back": 6.8328,
+    "rise.hips_over_knees": -0.2631,
+    "setPoint.hold": 0.0846,
+    "setPoint.knee_bend": 169.8635,
+    "setPoint.back": 3.4837,
+    "setPoint.hips_over_knees": -0.1194,
+    "release.hand_height": 0.5918,
+    "release.elbow_bend": 158.5274,
+    "release.knee_bend": 172.4738,
+    "release.back": 2.6052,
+    "release.hips_over_knees": -0.1719
+   },
+   "loadDepthDeepest": 0.9625,
+   "kneesDeepestFrame": 398.63,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 386.5533432695195,
+      "legFrame": 387.26385707199034,
+      "offsetMs": -23.6837934156938,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 394.82744283320994,
+      "legFrame": 398.63332700788504,
+      "offsetMs": -126.8628058225022,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 401.46937434473654,
+      "legFrame": 398.9018412418931,
+      "offsetMs": 85.58443676144998,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 404.00632530461655,
+      "legFrame": 404.40077935700674,
+      "offsetMs": -13.148468413008231,
+      "order": "together"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.04,
+     "from": 386.55,
+     "to": 394.83
+    },
+    "elbow_hitch": {
+     "value": 20.6164,
+     "from": 394.48,
+     "to": 404.01
+    },
+    "head_drift": {
+     "value": -0.3769,
+     "from": 394.83,
+     "to": 409.07
+    }
+   },
+   "excluded": {
+    "setPoint.hand_height": "shooting arm drawn through the head at set point",
+    "setPoint.wrist_hinge": "shooting arm drawn through the head at set point",
+    "setPoint.elbow_bend": "shooting arm drawn through the head at set point"
+   }
+  },
+  {
+   "id": "youth #1",
+   "source": "youth",
+   "clip": "reference-data/view-tests/20231018_174116",
+   "shot": 1,
+   "video": "(local only) 20231018_174116.mp4",
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 12.8
+   },
+   "keyframes": {
+    "setup": 6.6,
+    "load": 21.82,
+    "rise": 25.67,
+    "setPoint": 26.2,
+    "release": 31.42
+   },
+   "checks": {
+    "setup.hand_height": 0.4742,
+    "setup.ball_close": 0.4645,
+    "setup.elbow_bend": 83.0951,
+    "setup.knee_bend": 157.4105,
+    "setup.back": 4.8005,
+    "setup.hips_over_knees": -0.2324,
+    "load.hand_height": 0.4625,
+    "load.ball_close": 0.2725,
+    "load.elbow_bend": 61.1627,
+    "load.knee_bend": 96.0159,
+    "load.load_depth": 0.7425,
+    "load.back": 1.0668,
+    "load.hips_over_knees": -0.5452,
+    "rise.hand_height": -0.4395,
+    "rise.ball_path": 0.237,
+    "rise.elbow_bend": 56.3431,
+    "rise.knee_bend": 121.3582,
+    "rise.back": -2.9944,
+    "rise.hips_over_knees": -0.3079,
+    "setPoint.hand_height": -0.3533,
+    "setPoint.hold": 0.0176,
+    "setPoint.elbow_bend": 58.5916,
+    "setPoint.knee_bend": 128.2678,
+    "setPoint.back": -2.8334,
+    "setPoint.hips_over_knees": -0.261,
+    "release.hand_height": 0.5384,
+    "release.elbow_bend": 161.6897,
+    "release.knee_bend": 170.2392,
+    "release.back": -1.4367,
+    "release.hips_over_knees": 0.0104
+   },
+   "loadDepthDeepest": 0.7425,
+   "kneesDeepestFrame": 21.85,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 6.595059114016483,
+      "legFrame": 8.874190619965818,
+      "offsetMs": -75.97105019831113,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 21.817606141482415,
+      "legFrame": 21.849127415202016,
+      "offsetMs": -1.050709123986735,
+      "order": "together"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 25.67040620490203,
+      "legFrame": 22.57077736441912,
+      "offsetMs": 103.32096134943049,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 26.197766024561094,
+      "legFrame": 28.998661437719203,
+      "offsetMs": -93.36318043860354,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0262,
+     "from": 6.6,
+     "to": 21.82
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 20.38,
+     "to": 26.2
+    },
+    "head_drift": {
+     "value": -0.2295,
+     "from": 21.82,
+     "to": 31.42
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "youth #2",
+   "source": "youth",
+   "clip": "reference-data/view-tests/20231018_174116",
+   "shot": 2,
+   "video": "(local only) 20231018_174116.mp4",
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 31.5
+   },
+   "keyframes": {
+    "setup": 156.21,
+    "load": 176.55,
+    "rise": 180.95,
+    "setPoint": 181.53,
+    "release": 184.99
+   },
+   "checks": {
+    "setup.hand_height": 0.9571,
+    "setup.ball_close": 0.1551,
+    "setup.elbow_bend": 46.6889,
+    "setup.knee_bend": 174.676,
+    "setup.back": 2.2422,
+    "setup.hips_over_knees": 0.0408,
+    "load.hand_height": 0.4487,
+    "load.ball_close": 0.0063,
+    "load.elbow_bend": 57.4043,
+    "load.knee_bend": 103.7192,
+    "load.load_depth": 0.7751,
+    "load.back": -5.3957,
+    "load.hips_over_knees": -0.3689,
+    "rise.hand_height": -0.4141,
+    "rise.ball_path": 0.0391,
+    "rise.elbow_bend": 42.8155,
+    "rise.knee_bend": 151.1019,
+    "rise.back": -7.3763,
+    "rise.hips_over_knees": 0.0069,
+    "setPoint.hand_height": -0.2858,
+    "setPoint.hold": 0.0194,
+    "setPoint.elbow_bend": 44.3545,
+    "setPoint.knee_bend": 160.5955,
+    "setPoint.back": -6.7971,
+    "setPoint.hips_over_knees": 0.054,
+    "release.hand_height": 0.5084,
+    "release.elbow_bend": 158.0352,
+    "release.knee_bend": 177.8348,
+    "release.back": -3.0238,
+    "release.hips_over_knees": 0.1517
+   },
+   "loadDepthDeepest": 0.7751,
+   "kneesDeepestFrame": 175.73,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 156.20552981537807,
+      "legFrame": 157.08985762699774,
+      "offsetMs": -29.477593720655022,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 176.54879508906544,
+      "legFrame": 175.73404575656278,
+      "offsetMs": 27.158311083422632,
+      "order": "after"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 180.94854006189001,
+      "legFrame": 176.65704477380282,
+      "offsetMs": 143.04984293623875,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 181.52936998726167,
+      "legFrame": 181.78078838076823,
+      "offsetMs": -8.380613116885797,
+      "order": "together"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0256,
+     "from": 156.21,
+     "to": 176.55
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 175.09,
+     "to": 181.53
+    },
+    "head_drift": {
+     "value": -0.112,
+     "from": 176.55,
+     "to": 184.99
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "youth #8",
+   "source": "youth",
+   "clip": "reference-data/view-tests/20231018_174116",
+   "shot": 8,
+   "video": "(local only) 20231018_174116.mp4",
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 12.9
+   },
+   "keyframes": {
+    "setup": 1920.58,
+    "load": 1932.08,
+    "rise": 1937.58,
+    "setPoint": 1938.39,
+    "release": 1942.73
+   },
+   "checks": {
+    "setup.hand_height": 0.4191,
+    "setup.ball_close": 0.4499,
+    "setup.elbow_bend": 88.6162,
+    "setup.knee_bend": 148.383,
+    "setup.back": 3.0427,
+    "setup.hips_over_knees": -0.2935,
+    "load.hand_height": 0.4357,
+    "load.ball_close": 0.3584,
+    "load.elbow_bend": 62.3646,
+    "load.knee_bend": 109.3381,
+    "load.load_depth": 0.8074,
+    "load.back": 0.6397,
+    "load.hips_over_knees": -0.4699,
+    "rise.hand_height": -0.3208,
+    "rise.ball_path": 0.3556,
+    "rise.elbow_bend": 52.897,
+    "rise.knee_bend": 136.6982,
+    "rise.back": -0.2515,
+    "rise.hips_over_knees": -0.2284,
+    "setPoint.hand_height": -0.2094,
+    "setPoint.hold": 0.0271,
+    "setPoint.elbow_bend": 58.12,
+    "setPoint.knee_bend": 147.4862,
+    "setPoint.back": -0.1228,
+    "setPoint.hips_over_knees": -0.1523,
+    "release.hand_height": 0.4994,
+    "release.elbow_bend": 162.1218,
+    "release.knee_bend": 176.787,
+    "release.back": 0.242,
+    "release.hips_over_knees": 0.1016
+   },
+   "loadDepthDeepest": 0.8074,
+   "kneesDeepestFrame": 1932.77,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 1920.575927745592,
+      "legFrame": 1924.8248728140636,
+      "offsetMs": -141.63150228241284,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 1932.076463613175,
+      "legFrame": 1932.7701320251895,
+      "offsetMs": -23.12228040048649,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 1937.5805105102795,
+      "legFrame": 1933.3145849207503,
+      "offsetMs": 142.19751965096657,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 1938.393299023299,
+      "legFrame": 1939.8632946786809,
+      "offsetMs": -48.99985517939058,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0126,
+     "from": 1920.58,
+     "to": 1932.08
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 1930.88,
+     "to": 1938.39
+    },
+    "head_drift": {
+     "value": -0.1806,
+     "from": 1932.08,
+     "to": 1942.73
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20181219_173607 #2",
+   "source": "test",
+   "clip": "test-data/20181219_173607",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 33.2
+   },
+   "keyframes": {
+    "setup": 296.34,
+    "load": 316.38,
+    "rise": 334.72,
+    "setPoint": 338.38,
+    "release": 343.12
+   },
+   "checks": {
+    "setup.hand_height": 0.2653,
+    "setup.ball_close": 0.4266,
+    "setup.knee_bend": 175.9168,
+    "setup.back": 0.539,
+    "setup.hips_over_knees": -0.003,
+    "load.hand_height": 0.2004,
+    "load.ball_close": 0.8114,
+    "load.elbow_bend": 127.0376,
+    "load.knee_bend": 163.1171,
+    "load.load_depth": 0.9004,
+    "load.back": 14.5736,
+    "load.hips_over_knees": -0.0634,
+    "rise.hand_height": 0.1978,
+    "rise.ball_path": 0.7925,
+    "rise.elbow_bend": 73.876,
+    "rise.knee_bend": 145.2363,
+    "rise.back": -2.9201,
+    "rise.hips_over_knees": 0.04,
+    "setPoint.hand_height": 0.2546,
+    "setPoint.hold": 0.122,
+    "setPoint.elbow_bend": 77.0042,
+    "setPoint.knee_bend": 168.021,
+    "setPoint.back": -3.6036,
+    "setPoint.hips_over_knees": 0.2144,
+    "release.hand_height": 0.7498,
+    "release.elbow_bend": 170.7422,
+    "release.knee_bend": 174.2514,
+    "release.back": -1.2931,
+    "release.hips_over_knees": 0.185
+   },
+   "loadDepthDeepest": 0.9004,
+   "kneesDeepestFrame": 331.4,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 296.33735503223227,
+      "legFrame": 322.99273925178915,
+      "offsetMs": -888.5128073185606,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 316.38426169714035,
+      "legFrame": 331.40428803320395,
+      "offsetMs": -500.667544535454,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 334.7189089054113,
+      "legFrame": 332.5059167157342,
+      "offsetMs": 73.76640632257113,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 338.37745340984037,
+      "legFrame": 338.4113509129623,
+      "offsetMs": -1.1299167707275046,
+      "order": "together"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0512,
+     "from": 296.34,
+     "to": 316.38
+    },
+    "elbow_hitch": {
+     "value": 1.0066,
+     "from": 315.16,
+     "to": 338.38
+    },
+    "head_drift": {
+     "value": -0.3498,
+     "from": 316.38,
+     "to": 343.12
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20181219_173607 #4",
+   "source": "test",
+   "clip": "test-data/20181219_173607",
+   "shot": 4,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 7.5
+   },
+   "keyframes": {
+    "setup": 820.5,
+    "load": 833.93,
+    "rise": 850.25,
+    "setPoint": 853.66,
+    "release": 858.87
+   },
+   "checks": {
+    "setup.hand_height": 0.3125,
+    "setup.ball_close": 0.6945,
+    "setup.elbow_bend": 95.8856,
+    "setup.knee_bend": 151.2359,
+    "setup.back": 16.3366,
+    "setup.hips_over_knees": -0.2721,
+    "load.hand_height": 0.1997,
+    "load.ball_close": 0.898,
+    "load.elbow_bend": 106.8802,
+    "load.knee_bend": 130.7278,
+    "load.load_depth": 0.7946,
+    "load.back": 25.5423,
+    "load.hips_over_knees": -0.4891,
+    "rise.hand_height": 0.2177,
+    "rise.ball_path": 0.8834,
+    "rise.elbow_bend": 82.6262,
+    "rise.knee_bend": 125.5935,
+    "rise.back": 3.6308,
+    "rise.hips_over_knees": -0.3853,
+    "setPoint.hand_height": 0.2786,
+    "setPoint.hold": 0.1134,
+    "setPoint.elbow_bend": 87.7288,
+    "setPoint.knee_bend": 157.9638,
+    "setPoint.back": 0.4843,
+    "setPoint.hips_over_knees": -0.0956,
+    "release.hand_height": 0.6662,
+    "release.elbow_bend": 170.0156,
+    "release.knee_bend": 174.4842,
+    "release.back": -0.6779,
+    "release.hips_over_knees": -0.011
+   },
+   "loadDepthDeepest": 0.7946,
+   "kneesDeepestFrame": 844.09,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 820.5,
+      "legFrame": 823.0019371556532,
+      "offsetMs": -83.39790518844529,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 833.9257188934229,
+      "legFrame": 844.0858657561456,
+      "offsetMs": -338.6715620907562,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 850.2531091662531,
+      "legFrame": 847.8385994930069,
+      "offsetMs": 80.48365577487493,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 853.6556931133249,
+      "legFrame": 854.5147626733407,
+      "offsetMs": -28.635652000524715,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0087,
+     "from": 820.5,
+     "to": 833.93
+    },
+    "elbow_hitch": {
+     "value": 10.2902,
+     "from": 833.12,
+     "to": 853.66
+    },
+    "head_drift": {
+     "value": -0.4345,
+     "from": 833.93,
+     "to": 858.87
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190103_180930 #1",
+   "source": "test",
+   "clip": "test-data/20190103_180930",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 12.1
+   },
+   "keyframes": {
+    "setup": 69.5,
+    "load": 89.12,
+    "rise": 96.26,
+    "setPoint": 97.67,
+    "release": 102.89
+   },
+   "checks": {
+    "setup.hand_height": 0.512,
+    "setup.ball_close": 0.3849,
+    "setup.elbow_bend": 90.8285,
+    "setup.knee_bend": 175.9007,
+    "setup.back": 3.8727,
+    "setup.hips_over_knees": -0.0262,
+    "load.hand_height": 0.2822,
+    "load.ball_close": 0.5466,
+    "load.elbow_bend": 92.5948,
+    "load.knee_bend": 120.4309,
+    "load.load_depth": 0.7859,
+    "load.back": 10.9192,
+    "load.hips_over_knees": -0.4592,
+    "rise.hand_height": 0.021,
+    "rise.ball_path": 0.5523,
+    "rise.elbow_bend": 67.1044,
+    "rise.knee_bend": 126.3415,
+    "rise.back": 1.1521,
+    "rise.hips_over_knees": -0.312,
+    "setPoint.hand_height": 0.1363,
+    "setPoint.hold": 0.047,
+    "setPoint.elbow_bend": 69.1496,
+    "setPoint.knee_bend": 145.2087,
+    "setPoint.back": 0.6532,
+    "setPoint.hips_over_knees": -0.157,
+    "release.hand_height": 0.6027,
+    "release.elbow_bend": 167.6865,
+    "release.knee_bend": 179.1076,
+    "release.back": 0.7832,
+    "release.hips_over_knees": 0.02
+   },
+   "loadDepthDeepest": 0.7859,
+   "kneesDeepestFrame": 93.47,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 69.5,
+      "legFrame": 82.2079754716764,
+      "offsetMs": -423.5991823892132,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 89.11940264270152,
+      "legFrame": 93.46651056423957,
+      "offsetMs": -144.9035973846012,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 96.26276880573135,
+      "legFrame": 93.88430671087843,
+      "offsetMs": 79.28206982843085,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 97.6714140094069,
+      "legFrame": 99.26970651977454,
+      "offsetMs": -53.276417012255024,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0163,
+     "from": 69.5,
+     "to": 89.12
+    },
+    "elbow_hitch": {
+     "value": 1.5815,
+     "from": 88.59,
+     "to": 97.67
+    },
+    "head_drift": {
+     "value": -0.3588,
+     "from": 89.12,
+     "to": 102.89
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190103_181419 #1",
+   "source": "test",
+   "clip": "test-data/20190103_181419",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 5.7
+   },
+   "keyframes": {
+    "setup": null,
+    "load": 16.21,
+    "rise": 22.33,
+    "setPoint": 23.41,
+    "release": 27.08
+   },
+   "checks": {
+    "load.hand_height": 0.272,
+    "load.ball_close": 0.6762,
+    "load.elbow_bend": 92.3328,
+    "load.knee_bend": 129.4536,
+    "load.load_depth": 0.8587,
+    "load.back": 15.0902,
+    "load.hips_over_knees": -0.4545,
+    "rise.hand_height": -0.0658,
+    "rise.ball_path": 0.6284,
+    "rise.elbow_bend": 69.5898,
+    "rise.knee_bend": 134.3794,
+    "rise.back": 4.8244,
+    "rise.hips_over_knees": -0.2635,
+    "setPoint.hand_height": 0.0545,
+    "setPoint.hold": 0.0359,
+    "setPoint.elbow_bend": 72.5542,
+    "setPoint.knee_bend": 149.1957,
+    "setPoint.back": 5.0133,
+    "setPoint.hips_over_knees": -0.157,
+    "release.hand_height": 0.5335,
+    "release.elbow_bend": 165.9773,
+    "release.knee_bend": 178.5663,
+    "release.back": 5.2806,
+    "release.hips_over_knees": 0.0221
+   },
+   "loadDepthDeepest": 0.8587,
+   "kneesDeepestFrame": 19.75,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": null,
+      "legFrame": 10.109054981061211,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 16.21279039445539,
+      "legFrame": 19.74812901901479,
+      "offsetMs": -117.8446208186466,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 22.332903625110408,
+      "legFrame": 20.568595161194512,
+      "offsetMs": 58.810282130529686,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 23.411356322897458,
+      "legFrame": 24.67114415387154,
+      "offsetMs": -41.99292769913632,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": null,
+     "from": null,
+     "to": 16.21
+    },
+    "elbow_hitch": {
+     "value": 11.0193,
+     "from": 0,
+     "to": 23.41
+    },
+    "head_drift": {
+     "value": -0.1951,
+     "from": 16.21,
+     "to": 27.08
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190103_181419 #2",
+   "source": "test",
+   "clip": "test-data/20190103_181419",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 10.8
+   },
+   "keyframes": {
+    "setup": 101.28,
+    "load": 125.58,
+    "rise": 130.77,
+    "setPoint": 131.86,
+    "release": 136.43
+   },
+   "checks": {
+    "setup.hand_height": 0.6624,
+    "setup.ball_close": -0.2461,
+    "setup.elbow_bend": 97.386,
+    "setup.knee_bend": 170.2931,
+    "setup.back": 14.5243,
+    "setup.hips_over_knees": 0.0871,
+    "load.hand_height": 0.3256,
+    "load.ball_close": 0.6151,
+    "load.elbow_bend": 88.5618,
+    "load.knee_bend": 120.3449,
+    "load.load_depth": 0.8198,
+    "load.back": 11.6738,
+    "load.hips_over_knees": -0.4587,
+    "rise.hand_height": -0.0195,
+    "rise.ball_path": 0.5705,
+    "rise.elbow_bend": 62.6283,
+    "rise.knee_bend": 134.302,
+    "rise.back": 0.3828,
+    "rise.hips_over_knees": -0.2603,
+    "setPoint.hand_height": 0.026,
+    "setPoint.hold": 0.0366,
+    "setPoint.elbow_bend": 64.0323,
+    "setPoint.knee_bend": 149.6075,
+    "setPoint.back": -0.2329,
+    "setPoint.hips_over_knees": -0.1622,
+    "release.hand_height": 0.6444,
+    "release.elbow_bend": 167.0893,
+    "release.knee_bend": 176.3612,
+    "release.back": 2.3253,
+    "release.hips_over_knees": -0.0873
+   },
+   "loadDepthDeepest": 0.8198,
+   "kneesDeepestFrame": 127.54,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 101.27771152435932,
+      "legFrame": 119.47653341826056,
+      "offsetMs": -606.6273964633742,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 125.58440071682453,
+      "legFrame": 127.5439359314685,
+      "offsetMs": -65.31784048813188,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 130.76644232972964,
+      "legFrame": 128.1480506519286,
+      "offsetMs": 87.2797225933682,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 131.8638301623945,
+      "legFrame": 132.9029385677139,
+      "offsetMs": -34.636946843980695,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0507,
+     "from": 101.28,
+     "to": 125.58
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 124.95,
+     "to": 131.86
+    },
+    "head_drift": {
+     "value": -0.2088,
+     "from": 125.58,
+     "to": 136.43
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190124_175609 #2",
+   "source": "test",
+   "clip": "test-data/20190124_175609",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 15.2
+   },
+   "keyframes": {
+    "setup": 270.5,
+    "load": 278.31,
+    "rise": 288.64,
+    "setPoint": 291.5,
+    "release": 293.39
+   },
+   "checks": {
+    "setup.hand_height": 0.2401,
+    "setup.ball_close": 0.6056,
+    "setup.knee_bend": 140.6772,
+    "setup.back": 17.8446,
+    "setup.hips_over_knees": -0.3978,
+    "load.hand_height": 0.2451,
+    "load.ball_close": 0.7959,
+    "load.knee_bend": 118.4459,
+    "load.load_depth": 0.7686,
+    "load.back": 24.6575,
+    "load.hips_over_knees": -0.5194,
+    "rise.hand_height": 0.2733,
+    "rise.ball_path": 0.7686,
+    "rise.knee_bend": 165.2354,
+    "rise.back": -2.696,
+    "rise.hips_over_knees": 0.0633,
+    "setPoint.hand_height": 0.5104,
+    "setPoint.hold": 0.0952,
+    "setPoint.elbow_bend": 122.508,
+    "setPoint.knee_bend": 169.1792,
+    "setPoint.back": -4.3762,
+    "setPoint.hips_over_knees": 0.0847,
+    "release.hand_height": 0.7089,
+    "release.elbow_bend": 168.4545,
+    "release.knee_bend": 164.7409,
+    "release.back": -5.1085,
+    "release.hips_over_knees": -0.0099
+   },
+   "loadDepthDeepest": 0.7686,
+   "kneesDeepestFrame": 281.76,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 270.5000000000002,
+      "legFrame": 278.05859839126583,
+      "offsetMs": -251.95327970885046,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 278.30537657114223,
+      "legFrame": 281.7574065500105,
+      "offsetMs": -115.06766596227862,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 288.6446397091821,
+      "legFrame": 282.13504684449714,
+      "offsetMs": 216.9864288228291,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 291.5000000000007,
+      "legFrame": 287.8257392622016,
+      "offsetMs": 122.47535792663439,
+      "order": "after"
+     }
+    },
+    "style": "two-motion-set-and-hold"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0055,
+     "from": 270.5,
+     "to": 278.31
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 277.48,
+     "to": 291.5
+    },
+    "head_drift": {
+     "value": -0.5374,
+     "from": 278.31,
+     "to": 293.39
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190124_175609 #3",
+   "source": "test",
+   "clip": "test-data/20190124_175609",
+   "shot": 3,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 6.3
+   },
+   "keyframes": {
+    "setup": 567.44,
+    "load": 572.72,
+    "rise": 580.82,
+    "setPoint": 582,
+    "release": null
+   },
+   "checks": {
+    "setup.hand_height": 0.2393,
+    "setup.ball_close": 0.6546,
+    "setup.knee_bend": 158.4982,
+    "setup.back": 30.0376,
+    "setup.hips_over_knees": -0.1227,
+    "load.hand_height": 0.2334,
+    "load.ball_close": 0.8166,
+    "load.knee_bend": 157.0783,
+    "load.load_depth": 0.8492,
+    "load.back": 30.4744,
+    "load.hips_over_knees": -0.1629,
+    "rise.hand_height": -0.3281,
+    "rise.ball_path": 0.7502,
+    "rise.knee_bend": 121.6547,
+    "rise.back": 26.4712,
+    "rise.hips_over_knees": -0.478,
+    "setPoint.hand_height": -0.1742,
+    "setPoint.hold": 0.0392,
+    "setPoint.elbow_bend": 86.8547,
+    "setPoint.knee_bend": 116.233,
+    "setPoint.back": 21.6398,
+    "setPoint.hips_over_knees": -0.4985
+   },
+   "loadDepthDeepest": 0.8492,
+   "kneesDeepestFrame": 582,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 567.4382733856136,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 572.7202174624604,
+      "legFrame": 581.9999999999993,
+      "offsetMs": -309.32608458463073,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 580.8241112781733,
+      "legFrame": 582.9017296314139,
+      "offsetMs": -69.25394510802289,
+      "order": "before"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 581.9999999999993,
+      "legFrame": 589.4320527892194,
+      "offsetMs": -247.73509297400233,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0201,
+     "from": 567.44,
+     "to": 572.72
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 572.11,
+     "to": 582
+    },
+    "head_drift": {
+     "value": null,
+     "from": 572.72,
+     "to": null
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190124_175609 #4",
+   "source": "test",
+   "clip": "test-data/20190124_175609",
+   "shot": 4,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 21.7
+   },
+   "keyframes": {
+    "setup": 798.72,
+    "load": 801.44,
+    "rise": 812.62,
+    "setPoint": 814.17,
+    "release": 818.55
+   },
+   "checks": {
+    "setup.hand_height": 0.37,
+    "setup.ball_close": 1.1814,
+    "setup.elbow_bend": 131.8588,
+    "setup.knee_bend": 134.6359,
+    "setup.back": 42.3836,
+    "setup.hips_over_knees": -0.4323,
+    "load.hand_height": 0.3859,
+    "load.ball_close": 1.2169,
+    "load.elbow_bend": 131.6078,
+    "load.knee_bend": 131.7091,
+    "load.load_depth": 0.8272,
+    "load.back": 42.8295,
+    "load.hips_over_knees": -0.4588,
+    "rise.hand_height": 0.1829,
+    "rise.ball_path": 0.87,
+    "rise.elbow_bend": 75.0343,
+    "rise.knee_bend": 150.5946,
+    "rise.back": 0.3828,
+    "rise.hips_over_knees": -0.056,
+    "setPoint.hand_height": 0.2952,
+    "setPoint.hold": 0.0518,
+    "setPoint.elbow_bend": 80.8024,
+    "setPoint.knee_bend": 167.7581,
+    "setPoint.back": -0.9657,
+    "setPoint.hips_over_knees": 0.049,
+    "release.hand_height": 0.6723,
+    "release.elbow_bend": 173.0228,
+    "release.knee_bend": 169.309,
+    "release.back": -2.9276,
+    "release.hips_over_knees": 0.0262
+   },
+   "loadDepthDeepest": 0.8272,
+   "kneesDeepestFrame": 807.3,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 798.7181575468115,
+      "legFrame": 800.6117462900463,
+      "offsetMs": -63.11962477449197,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 801.4419042471122,
+      "legFrame": 807.297440714814,
+      "offsetMs": -195.18454892339287,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 812.6203961958357,
+      "legFrame": 808.4048337439355,
+      "offsetMs": 140.5187483966729,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 814.1744076831994,
+      "legFrame": 813.8116884088015,
+      "offsetMs": 12.090642479932285,
+      "order": "together"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0016,
+     "from": 798.72,
+     "to": 801.44
+    },
+    "elbow_hitch": {
+     "value": 0.0784,
+     "from": 799.84,
+     "to": 814.17
+    },
+    "head_drift": {
+     "value": -0.6776,
+     "from": 801.44,
+     "to": 818.55
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190124_175609 #5",
+   "source": "test",
+   "clip": "test-data/20190124_175609",
+   "shot": 5,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 11.9
+   },
+   "keyframes": {
+    "setup": null,
+    "load": 943.08,
+    "rise": 953.4,
+    "setPoint": 955.66,
+    "release": 960.39
+   },
+   "checks": {
+    "load.hand_height": 0.1226,
+    "load.ball_close": 0.8123,
+    "load.elbow_bend": 134.678,
+    "load.knee_bend": 133.9705,
+    "load.load_depth": 0.8461,
+    "load.back": 32.3569,
+    "load.hips_over_knees": -0.4879,
+    "rise.hand_height": 0.1937,
+    "rise.ball_path": 0.7402,
+    "rise.elbow_bend": 89.46,
+    "rise.knee_bend": 151.8941,
+    "rise.back": -2.6441,
+    "rise.hips_over_knees": -0.1357,
+    "setPoint.hand_height": 0.3019,
+    "setPoint.hold": 0.0754,
+    "setPoint.elbow_bend": 92.6424,
+    "setPoint.knee_bend": 172.6525,
+    "setPoint.back": -4.489,
+    "setPoint.hips_over_knees": 0.0026,
+    "release.hand_height": 0.6394,
+    "release.elbow_bend": 158.9905,
+    "release.knee_bend": 172.1978,
+    "release.back": -6.7989,
+    "release.hips_over_knees": -0.0294
+   },
+   "loadDepthDeepest": 0.8461,
+   "kneesDeepestFrame": 948.55,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": null,
+      "legFrame": 940.8284614119622,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 943.0823946338563,
+      "legFrame": 948.5546621279619,
+      "offsetMs": -182.40891647018725,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 953.4028540639664,
+      "legFrame": 949.2734162836618,
+      "offsetMs": 137.64792601015142,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 955.6639459365367,
+      "legFrame": 954.7566112230516,
+      "offsetMs": 30.244490449509613,
+      "order": "after"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": null,
+     "from": null,
+     "to": 943.08
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 929,
+     "to": 955.66
+    },
+    "head_drift": {
+     "value": -0.6136,
+     "from": 943.08,
+     "to": 960.39
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190804_140617 #1",
+   "source": "test",
+   "clip": "test-data/20190804_140617",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 5.1
+   },
+   "keyframes": {
+    "setup": 60.13,
+    "load": 86.25,
+    "rise": 93.37,
+    "setPoint": 94.59,
+    "release": 100.08
+   },
+   "checks": {
+    "setup.hand_height": 0.3111,
+    "setup.ball_close": 0.3787,
+    "setup.elbow_bend": 87.2761,
+    "setup.knee_bend": 147.4383,
+    "setup.back": 6.784,
+    "setup.hips_over_knees": -0.3094,
+    "load.hand_height": 0.3753,
+    "load.ball_close": 0.5369,
+    "load.elbow_bend": 88.9544,
+    "load.knee_bend": 129.8728,
+    "load.load_depth": 0.8617,
+    "load.back": 8.2365,
+    "load.hips_over_knees": -0.4446,
+    "rise.hand_height": -0.3018,
+    "rise.ball_path": 0.529,
+    "rise.elbow_bend": 51.7313,
+    "rise.knee_bend": 126.6785,
+    "rise.back": -0.4888,
+    "rise.hips_over_knees": -0.4478,
+    "setPoint.hand_height": -0.1793,
+    "setPoint.hold": 0.0405,
+    "setPoint.elbow_bend": 53.5388,
+    "setPoint.knee_bend": 137.1085,
+    "setPoint.back": -1.4566,
+    "setPoint.hips_over_knees": -0.3437,
+    "release.hand_height": 0.6188,
+    "release.elbow_bend": 156.2958,
+    "release.knee_bend": 176.5195,
+    "release.back": 3.7726,
+    "release.hips_over_knees": -0.085
+   },
+   "loadDepthDeepest": 0.8617,
+   "kneesDeepestFrame": 91.33,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 60.130566063137536,
+      "legFrame": 78.73301794828352,
+      "offsetMs": -620.081729504866,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 86.24585079140581,
+      "legFrame": 91.32993033738893,
+      "offsetMs": -169.4693181994371,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 93.37075942530038,
+      "legFrame": 91.90467227081479,
+      "offsetMs": 48.86957181618618,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 94.58563095651472,
+      "legFrame": 97.34429469503178,
+      "offsetMs": -91.95545795056842,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0227,
+     "from": 60.13,
+     "to": 86.25
+    },
+    "elbow_hitch": {
+     "value": 3.9823,
+     "from": 75.75,
+     "to": 94.59
+    },
+    "head_drift": {
+     "value": -0.2239,
+     "from": 86.25,
+     "to": 100.08
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190804_140617 #2",
+   "source": "test",
+   "clip": "test-data/20190804_140617",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 17.1
+   },
+   "keyframes": {
+    "setup": 184.77,
+    "load": 201.51,
+    "rise": 207.68,
+    "setPoint": 208.68,
+    "release": 213.72
+   },
+   "checks": {
+    "setup.hand_height": 1.0872,
+    "setup.ball_close": 0.8465,
+    "setup.elbow_bend": 98.7953,
+    "setup.knee_bend": 161.8223,
+    "setup.back": 2.5927,
+    "setup.hips_over_knees": -0.2721,
+    "load.hand_height": 0.4123,
+    "load.ball_close": 0.5312,
+    "load.elbow_bend": 88.6982,
+    "load.knee_bend": 131.7238,
+    "load.load_depth": 0.8583,
+    "load.back": 5.0817,
+    "load.hips_over_knees": -0.4479,
+    "rise.hand_height": -0.2593,
+    "rise.ball_path": 0.5315,
+    "rise.elbow_bend": 47.8367,
+    "rise.knee_bend": 129.6877,
+    "rise.back": -0.7892,
+    "rise.hips_over_knees": -0.4361,
+    "setPoint.hand_height": -0.1575,
+    "setPoint.hold": 0.0332,
+    "setPoint.elbow_bend": 51.1648,
+    "setPoint.knee_bend": 140.0236,
+    "setPoint.back": -1.5776,
+    "setPoint.hips_over_knees": -0.3438,
+    "release.hand_height": 0.5844,
+    "release.elbow_bend": 154.9679,
+    "release.knee_bend": 171.7942,
+    "release.back": 0.3216,
+    "release.hips_over_knees": -0.0837
+   },
+   "loadDepthDeepest": 0.8583,
+   "kneesDeepestFrame": 205.54,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 184.76595433189573,
+      "legFrame": 196.17477338481245,
+      "offsetMs": -380.2939684305584,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 201.51047774534823,
+      "legFrame": 205.54346754559302,
+      "offsetMs": -134.43299334149287,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 207.6849364224011,
+      "legFrame": 205.93198580322996,
+      "offsetMs": 58.431687305705964,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 208.67950552401211,
+      "legFrame": 210.68845399476595,
+      "offsetMs": -66.96494902512768,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0,
+     "from": 184.77,
+     "to": 201.51
+    },
+    "elbow_hitch": {
+     "value": 2.3224,
+     "from": 195.41,
+     "to": 208.68
+    },
+    "head_drift": {
+     "value": -0.1325,
+     "from": 201.51,
+     "to": 213.72
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190804_140617 #3",
+   "source": "test",
+   "clip": "test-data/20190804_140617",
+   "shot": 3,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 26.7
+   },
+   "keyframes": {
+    "setup": 826.56,
+    "load": 839.97,
+    "rise": 847.35,
+    "setPoint": 848.84,
+    "release": 853
+   },
+   "checks": {
+    "setup.hand_height": 0.818,
+    "setup.ball_close": 0.6398,
+    "setup.elbow_bend": 74.4623,
+    "setup.knee_bend": 161.0978,
+    "setup.back": 4.0968,
+    "setup.hips_over_knees": 0.0166,
+    "load.hand_height": 0.4064,
+    "load.ball_close": 0.4501,
+    "load.knee_bend": 141.5898,
+    "load.load_depth": 0.9051,
+    "load.back": 4.1265,
+    "load.hips_over_knees": -0.1369,
+    "rise.hand_height": -0.0116,
+    "rise.ball_path": 0.4328,
+    "rise.elbow_bend": 71.2056,
+    "rise.knee_bend": 149.6329,
+    "rise.back": -2.292,
+    "rise.hips_over_knees": 0.0136,
+    "setPoint.hand_height": 0.0772,
+    "setPoint.hold": 0.0495,
+    "setPoint.elbow_bend": 70.1537,
+    "setPoint.knee_bend": 162.3018,
+    "setPoint.back": -2.1075,
+    "setPoint.hips_over_knees": 0.1063,
+    "release.hand_height": 0.5837,
+    "release.elbow_bend": 168.179,
+    "release.knee_bend": 171.456,
+    "release.back": -0.2744,
+    "release.hips_over_knees": 0.0544
+   },
+   "loadDepthDeepest": 0.9051,
+   "kneesDeepestFrame": 839,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 826.5598943347483,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 839.9740492326589,
+      "legFrame": 838.9999999999993,
+      "offsetMs": 32.468307755319984,
+      "order": "after"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 847.3531388895314,
+      "legFrame": 839.4999999999993,
+      "offsetMs": 261.77129631774005,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 848.839247271892,
+      "legFrame": 840.3909767981315,
+      "offsetMs": 281.60901579201163,
+      "order": "after"
+     }
+    },
+    "style": "two-motion-set-and-hold"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0481,
+     "from": 826.56,
+     "to": 839.97
+    },
+    "elbow_hitch": {
+     "value": 5.8815,
+     "from": 838.81,
+     "to": 848.84
+    },
+    "head_drift": {
+     "value": -0.1584,
+     "from": 839.97,
+     "to": 853
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190804_140654 #1",
+   "source": "test",
+   "clip": "test-data/20190804_140654",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 34
+   },
+   "keyframes": {
+    "setup": 9.87,
+    "load": 22.98,
+    "rise": 32.15,
+    "setPoint": 33.55,
+    "release": 39.56
+   },
+   "checks": {
+    "setup.hand_height": 0.7748,
+    "setup.ball_close": 1.0415,
+    "setup.elbow_bend": 101.3027,
+    "setup.knee_bend": 135.0723,
+    "setup.back": 19.9837,
+    "setup.hips_over_knees": -0.4475,
+    "load.hand_height": 0.3941,
+    "load.ball_close": 0.8063,
+    "load.elbow_bend": 133.5576,
+    "load.knee_bend": 120.3137,
+    "load.load_depth": 0.7251,
+    "load.back": 19.0161,
+    "load.hips_over_knees": -0.5247,
+    "rise.hand_height": 0.0089,
+    "rise.ball_path": 0.6715,
+    "rise.elbow_bend": 42.832,
+    "rise.knee_bend": 105.4355,
+    "rise.back": 1.5453,
+    "rise.hips_over_knees": -0.4949,
+    "setPoint.hand_height": 0.0529,
+    "setPoint.hold": 0.0469,
+    "setPoint.elbow_bend": 53.382,
+    "setPoint.knee_bend": 120.4983,
+    "setPoint.back": 1.192,
+    "setPoint.hips_over_knees": -0.3752,
+    "release.hand_height": 0.5098,
+    "release.elbow_bend": 163.9634,
+    "release.knee_bend": 174.9981,
+    "release.back": -3.7038,
+    "release.hips_over_knees": -0.0149
+   },
+   "loadDepthDeepest": 0.7251,
+   "kneesDeepestFrame": 29.37,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 9.866676077407345,
+      "legFrame": 18.543150428088442,
+      "offsetMs": -289.21581168936973,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 22.979145284043717,
+      "legFrame": 29.373754737150687,
+      "offsetMs": -213.15364843689918,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 32.1486545365677,
+      "legFrame": 30.143018456381895,
+      "offsetMs": 66.85453600619348,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 33.55453705044215,
+      "legFrame": 36.26986333976236,
+      "offsetMs": -90.51087631067344,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0602,
+     "from": 9.87,
+     "to": 22.98
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 22.71,
+     "to": 33.55
+    },
+    "head_drift": {
+     "value": -0.4323,
+     "from": 22.98,
+     "to": 39.56
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190804_140654 #6",
+   "source": "test",
+   "clip": "test-data/20190804_140654",
+   "shot": 6,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 5.6
+   },
+   "keyframes": {
+    "setup": 612.96,
+    "load": 628.6,
+    "rise": 636.56,
+    "setPoint": 637.65,
+    "release": 642.57
+   },
+   "checks": {
+    "setup.hand_height": 1.0052,
+    "setup.ball_close": 0.7531,
+    "setup.elbow_bend": 72.561,
+    "setup.knee_bend": 151.6623,
+    "setup.back": 9.4648,
+    "setup.hips_over_knees": -0.2048,
+    "load.hand_height": 1.0371,
+    "load.ball_close": 0.8242,
+    "load.elbow_bend": 60.3692,
+    "load.knee_bend": 112.7451,
+    "load.load_depth": 0.7867,
+    "load.back": 13.805,
+    "load.hips_over_knees": -0.737,
+    "rise.hand_height": 0.0887,
+    "rise.ball_path": 0.6017,
+    "rise.elbow_bend": 60.7701,
+    "rise.knee_bend": 134.9399,
+    "rise.back": -0.1858,
+    "rise.hips_over_knees": -0.3779,
+    "setPoint.hand_height": 0.1178,
+    "setPoint.hold": 0.0363,
+    "setPoint.elbow_bend": 64.9195,
+    "setPoint.knee_bend": 146.6129,
+    "setPoint.back": -1.7997,
+    "setPoint.hips_over_knees": -0.2837,
+    "release.hand_height": 0.56,
+    "release.elbow_bend": 165.5599,
+    "release.knee_bend": 167.0136,
+    "release.back": -1.3608,
+    "release.hips_over_knees": -0.1652
+   },
+   "loadDepthDeepest": 0.7867,
+   "kneesDeepestFrame": 632.28,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 612.9585364627138,
+      "legFrame": 624.0758243745302,
+      "offsetMs": -370.5762637272164,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 628.6017850003175,
+      "legFrame": 632.2829285069992,
+      "offsetMs": -122.70478355605883,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 636.5646078286545,
+      "legFrame": 633.0229081693582,
+      "offsetMs": 118.05665530987972,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 637.6529859832608,
+      "legFrame": 638.6297511508911,
+      "offsetMs": -32.55883892100974,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0071,
+     "from": 612.96,
+     "to": 628.6
+    },
+    "elbow_hitch": {
+     "value": 3.0269,
+     "from": 624.88,
+     "to": 637.65
+    },
+    "head_drift": {
+     "value": -0.2549,
+     "from": 628.6,
+     "to": 642.57
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190804_140654 #7",
+   "source": "test",
+   "clip": "test-data/20190804_140654",
+   "shot": 7,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 5
+   },
+   "keyframes": {
+    "setup": 746.25,
+    "load": 752.74,
+    "rise": 763.28,
+    "setPoint": 764.53,
+    "release": 774.04
+   },
+   "checks": {
+    "setup.hand_height": 0.576,
+    "setup.ball_close": 0.6994,
+    "setup.elbow_bend": 65.489,
+    "setup.knee_bend": 138.639,
+    "setup.back": 17.7541,
+    "setup.hips_over_knees": -0.3894,
+    "load.hand_height": 0.574,
+    "load.ball_close": 0.8914,
+    "load.elbow_bend": 72.2124,
+    "load.knee_bend": 128.8398,
+    "load.load_depth": 0.7602,
+    "load.back": 23.2025,
+    "load.hips_over_knees": -0.6313,
+    "rise.hand_height": 0.0275,
+    "rise.ball_path": 0.6508,
+    "rise.elbow_bend": 62.5347,
+    "rise.knee_bend": 121.2324,
+    "rise.back": 1.9856,
+    "rise.hips_over_knees": -0.5413,
+    "setPoint.hand_height": 0.0782,
+    "setPoint.hold": 0.0419,
+    "setPoint.elbow_bend": 63.9394,
+    "setPoint.knee_bend": 134.4562,
+    "setPoint.back": 0.6185,
+    "setPoint.hips_over_knees": -0.4327,
+    "release.hand_height": 0.5893,
+    "release.elbow_bend": 167.79,
+    "release.knee_bend": 170.0697,
+    "release.back": -3.9857,
+    "release.hips_over_knees": -0.1015
+   },
+   "loadDepthDeepest": 0.7602,
+   "kneesDeepestFrame": 759.55,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 746.2549926127964,
+      "legFrame": 751.1045094982279,
+      "offsetMs": -161.65056284771708,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 752.7362830669613,
+      "legFrame": 759.5477702266369,
+      "offsetMs": -227.04957198918783,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 763.2752791338903,
+      "legFrame": 760.2104043618575,
+      "offsetMs": 102.16249240109028,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 764.5336540271809,
+      "legFrame": 766.7212371088391,
+      "offsetMs": -72.91943605527194,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0129,
+     "from": 746.25,
+     "to": 752.74
+    },
+    "elbow_hitch": {
+     "value": 3.2796,
+     "from": 752.02,
+     "to": 764.53
+    },
+    "head_drift": {
+     "value": -0.5619,
+     "from": 752.74,
+     "to": 774.04
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190818_142631 #1",
+   "source": "test",
+   "clip": "test-data/20190818_142631",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 33.6
+   },
+   "keyframes": {
+    "setup": 28.94,
+    "load": 34.85,
+    "rise": 41.48,
+    "setPoint": 42.6,
+    "release": 47.85
+   },
+   "checks": {
+    "setup.hand_height": 0.3634,
+    "setup.ball_close": 0.6866,
+    "setup.elbow_bend": 123.453,
+    "setup.knee_bend": 133.4755,
+    "setup.back": 14.2775,
+    "setup.hips_over_knees": -0.0431,
+    "load.hand_height": 0.3493,
+    "load.ball_close": 0.5061,
+    "load.elbow_bend": 137.5954,
+    "load.knee_bend": 92.684,
+    "load.load_depth": 0.6427,
+    "load.back": 1.2009,
+    "load.hips_over_knees": -0.4196,
+    "rise.hand_height": -0.0843,
+    "rise.ball_path": 0.5471,
+    "rise.elbow_bend": 44.8316,
+    "rise.knee_bend": 132.0734,
+    "rise.back": -5.9214,
+    "rise.hips_over_knees": -0.2618,
+    "setPoint.hand_height": 0.0298,
+    "setPoint.hold": 0.0376,
+    "setPoint.elbow_bend": 48.8657,
+    "setPoint.knee_bend": 139.4481,
+    "setPoint.back": -5.745,
+    "setPoint.hips_over_knees": -0.1925,
+    "release.hand_height": 0.775,
+    "release.elbow_bend": 166.1033,
+    "release.knee_bend": 164.4867,
+    "release.back": -3.6128,
+    "release.hips_over_knees": -0.1223
+   },
+   "loadDepthDeepest": 0.6427,
+   "kneesDeepestFrame": 34,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 28.940087926665655,
+      "legFrame": 28.691118245919085,
+      "offsetMs": 8.298989358219046,
+      "order": "together"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 34.85415173484751,
+      "legFrame": 33.999999999999964,
+      "offsetMs": 28.47172449491859,
+      "order": "after"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 41.47639205989299,
+      "legFrame": 34.49999999999996,
+      "offsetMs": 232.5464019964345,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 42.60416177276273,
+      "legFrame": 44.93017066492008,
+      "offsetMs": -77.53362973857816,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0058,
+     "from": 28.94,
+     "to": 34.85
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 34.42,
+     "to": 42.6
+    },
+    "head_drift": {
+     "value": -0.1079,
+     "from": 34.85,
+     "to": 47.85
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190818_142631 #2",
+   "source": "test",
+   "clip": "test-data/20190818_142631",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 31.9
+   },
+   "keyframes": {
+    "setup": 272.5,
+    "load": 285.95,
+    "rise": 296.88,
+    "setPoint": 298.84,
+    "release": 303.8
+   },
+   "checks": {
+    "setup.hand_height": -0.0176,
+    "setup.ball_close": 0.4521,
+    "setup.elbow_bend": 162.7973,
+    "setup.knee_bend": 138.5611,
+    "setup.back": 7.9392,
+    "setup.hips_over_knees": -0.385,
+    "load.hand_height": 0.0476,
+    "load.ball_close": 0.481,
+    "load.elbow_bend": 156.9456,
+    "load.knee_bend": 123.4506,
+    "load.load_depth": 0.8523,
+    "load.back": 8.4331,
+    "load.hips_over_knees": -0.4179,
+    "rise.hand_height": -0.1604,
+    "rise.ball_path": 0.6362,
+    "rise.elbow_bend": 51.4436,
+    "rise.knee_bend": 135.4756,
+    "rise.back": -1.8178,
+    "rise.hips_over_knees": -0.2049,
+    "setPoint.hand_height": 0.0035,
+    "setPoint.hold": 0.0653,
+    "setPoint.elbow_bend": 51.6375,
+    "setPoint.knee_bend": 153.067,
+    "setPoint.back": -1.9343,
+    "setPoint.hips_over_knees": -0.0581,
+    "release.hand_height": 0.6956,
+    "release.elbow_bend": 164.7917,
+    "release.knee_bend": 171.2113,
+    "release.back": -0.3058,
+    "release.hips_over_knees": 0.0252
+   },
+   "loadDepthDeepest": 0.8523,
+   "kneesDeepestFrame": 293.69,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 272.5,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 285.95426225231427,
+      "legFrame": 293.69413829809764,
+      "offsetMs": -257.9958681927783,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 296.8795331177968,
+      "legFrame": 294.0717508307275,
+      "offsetMs": 93.59274290231042,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 298.83812444344915,
+      "legFrame": 301.3858110693712,
+      "offsetMs": -84.92288753073444,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0066,
+     "from": 272.5,
+     "to": 285.95
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 277.93,
+     "to": 298.84
+    },
+    "head_drift": {
+     "value": -0.2246,
+     "from": 285.95,
+     "to": 303.8
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20190818_142631 #3",
+   "source": "test",
+   "clip": "test-data/20190818_142631",
+   "shot": 3,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 18.8
+   },
+   "keyframes": {
+    "setup": 542.49,
+    "load": 556.4,
+    "rise": 563.21,
+    "setPoint": 564.69,
+    "release": 569.95
+   },
+   "checks": {
+    "setup.hand_height": 0.407,
+    "setup.ball_close": 0.9754,
+    "setup.elbow_bend": 129.4459,
+    "setup.knee_bend": 151.6731,
+    "setup.back": 19.9523,
+    "setup.hips_over_knees": -0.3227,
+    "load.hand_height": 0.3976,
+    "load.ball_close": 0.5433,
+    "load.elbow_bend": 116.6358,
+    "load.knee_bend": 93.9338,
+    "load.load_depth": 0.709,
+    "load.back": 2.199,
+    "load.hips_over_knees": -0.6831,
+    "rise.hand_height": 0.0024,
+    "rise.ball_path": 0.5608,
+    "rise.elbow_bend": 76.228,
+    "rise.knee_bend": 121.239,
+    "rise.back": -4.3388,
+    "rise.hips_over_knees": -0.474,
+    "setPoint.hand_height": 0.1414,
+    "setPoint.hold": 0.0493,
+    "setPoint.elbow_bend": 81.7863,
+    "setPoint.knee_bend": 133.397,
+    "setPoint.back": -4.6261,
+    "setPoint.hips_over_knees": -0.3605,
+    "release.hand_height": 0.6969,
+    "release.elbow_bend": 165.871,
+    "release.knee_bend": 161.3341,
+    "release.back": -2.3604,
+    "release.hips_over_knees": -0.2208
+   },
+   "loadDepthDeepest": 0.709,
+   "kneesDeepestFrame": 555,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 542.488314683467,
+      "legFrame": 550.4999999999993,
+      "offsetMs": -267.0561772177498,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 556.3980307438351,
+      "legFrame": 554.9999999999992,
+      "offsetMs": 46.60102479452689,
+      "order": "after"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 563.2146865732476,
+      "legFrame": 555.8922267916903,
+      "offsetMs": 244.08199271857666,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 564.6944740484149,
+      "legFrame": 566.5741857142181,
+      "offsetMs": -62.657055526775366,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.014,
+     "from": 542.49,
+     "to": 556.4
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 551.18,
+     "to": 564.69
+    },
+    "head_drift": {
+     "value": -0.1456,
+     "from": 556.4,
+     "to": 569.95
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20200606_111929 #1",
+   "source": "test",
+   "clip": "test-data/20200606_111929",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 8.6
+   },
+   "keyframes": {
+    "setup": 98.21,
+    "load": 106.25,
+    "rise": 112.83,
+    "setPoint": 114.09,
+    "release": 118.42
+   },
+   "checks": {
+    "setup.hand_height": 0.3231,
+    "setup.ball_close": 0.5971,
+    "setup.elbow_bend": 108.8931,
+    "setup.knee_bend": 148.739,
+    "setup.back": 7.2388,
+    "setup.hips_over_knees": -0.2936,
+    "load.hand_height": 0.2877,
+    "load.ball_close": 0.6504,
+    "load.elbow_bend": 107.2504,
+    "load.knee_bend": 109.0147,
+    "load.load_depth": 0.7826,
+    "load.back": 11.9745,
+    "load.hips_over_knees": -0.6549,
+    "rise.hand_height": -0.1685,
+    "rise.ball_path": 0.6241,
+    "rise.elbow_bend": 64.6188,
+    "rise.knee_bend": 125.2809,
+    "rise.back": 3.1402,
+    "rise.hips_over_knees": -0.4396,
+    "setPoint.hand_height": -0.0415,
+    "setPoint.hold": 0.042,
+    "setPoint.elbow_bend": 66.3928,
+    "setPoint.knee_bend": 136.6577,
+    "setPoint.back": 1.5383,
+    "setPoint.hips_over_knees": -0.3352,
+    "release.hand_height": 0.5599,
+    "release.elbow_bend": 158.4746,
+    "release.knee_bend": 176.4495,
+    "release.back": -3.5187,
+    "release.hips_over_knees": -0.0099
+   },
+   "loadDepthDeepest": 0.7826,
+   "kneesDeepestFrame": 108.36,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 98.20718902805062,
+      "legFrame": 99.64815008228351,
+      "offsetMs": -48.03203514109646,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 106.25153299686886,
+      "legFrame": 108.36198569841554,
+      "offsetMs": -70.34842338488897,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 112.82766535024348,
+      "legFrame": 109.64752904946809,
+      "offsetMs": 106.00454335917993,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 114.08636121788913,
+      "legFrame": 116.30853845731085,
+      "offsetMs": -74.07257464738996,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0092,
+     "from": 98.21,
+     "to": 106.25
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 105.8,
+     "to": 114.09
+    },
+    "head_drift": {
+     "value": -0.3429,
+     "from": 106.25,
+     "to": 118.42
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20200606_111929 #2",
+   "source": "test",
+   "clip": "test-data/20200606_111929",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 6.3
+   },
+   "keyframes": {
+    "setup": 422.99,
+    "load": 429.27,
+    "rise": 435.71,
+    "setPoint": 436.79,
+    "release": 440.84
+   },
+   "checks": {
+    "setup.hand_height": 0.3334,
+    "setup.ball_close": 0.507,
+    "setup.elbow_bend": 109.7208,
+    "setup.knee_bend": 161.1615,
+    "setup.back": -0.8524,
+    "setup.hips_over_knees": -0.1688,
+    "load.hand_height": 0.3645,
+    "load.ball_close": 0.606,
+    "load.elbow_bend": 100.5806,
+    "load.knee_bend": 112.6765,
+    "load.load_depth": 0.7946,
+    "load.back": 5.3117,
+    "load.hips_over_knees": -0.6362,
+    "rise.hand_height": -0.1254,
+    "rise.ball_path": 0.6021,
+    "rise.elbow_bend": 64.8729,
+    "rise.knee_bend": 124.218,
+    "rise.back": -3.6934,
+    "rise.hips_over_knees": -0.4802,
+    "setPoint.hand_height": 0.0151,
+    "setPoint.hold": 0.0359,
+    "setPoint.elbow_bend": 68.1798,
+    "setPoint.knee_bend": 134.7248,
+    "setPoint.back": -5.6698,
+    "setPoint.hips_over_knees": -0.3868,
+    "release.hand_height": 0.608,
+    "release.elbow_bend": 157.07,
+    "release.knee_bend": 172.0921,
+    "release.back": -9.6146,
+    "release.hips_over_knees": -0.0811
+   },
+   "loadDepthDeepest": 0.7946,
+   "kneesDeepestFrame": 431.52,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 422.99024713653625,
+      "legFrame": 421.1306320083049,
+      "offsetMs": 61.987170941045406,
+      "order": "after"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 429.2749741864662,
+      "legFrame": 431.51591012896716,
+      "offsetMs": -74.69786475003639,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 435.7144710533664,
+      "legFrame": 432.142075540959,
+      "offsetMs": 119.07985041358188,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 436.7916018697964,
+      "legFrame": 439.37280418981584,
+      "offsetMs": -86.04007733398066,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0289,
+     "from": 422.99,
+     "to": 429.27
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 428.67,
+     "to": 436.79
+    },
+    "head_drift": {
+     "value": -0.3655,
+     "from": 429.27,
+     "to": 440.84
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20200606_111929 #3",
+   "source": "test",
+   "clip": "test-data/20200606_111929",
+   "shot": 3,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 12.5
+   },
+   "keyframes": {
+    "setup": 644.17,
+    "load": 649.43,
+    "rise": 656.26,
+    "setPoint": 657.47,
+    "release": 661.8
+   },
+   "checks": {
+    "setup.hand_height": 0.3618,
+    "setup.ball_close": 0.5165,
+    "setup.elbow_bend": 108.3603,
+    "setup.knee_bend": 161.0666,
+    "setup.back": -1.1931,
+    "setup.hips_over_knees": -0.2215,
+    "load.hand_height": 0.3482,
+    "load.ball_close": 0.6151,
+    "load.elbow_bend": 104.4145,
+    "load.knee_bend": 118.7311,
+    "load.load_depth": 0.8151,
+    "load.back": 4.2831,
+    "load.hips_over_knees": -0.6129,
+    "rise.hand_height": -0.1124,
+    "rise.ball_path": 0.615,
+    "rise.elbow_bend": 62.1377,
+    "rise.knee_bend": 134.7582,
+    "rise.back": -4.3837,
+    "rise.hips_over_knees": -0.3951,
+    "setPoint.hand_height": 0.0094,
+    "setPoint.hold": 0.0403,
+    "setPoint.elbow_bend": 65.0633,
+    "setPoint.knee_bend": 147.1378,
+    "setPoint.back": -5.5178,
+    "setPoint.hips_over_knees": -0.2838,
+    "release.hand_height": 0.6485,
+    "release.elbow_bend": 158.6317,
+    "release.knee_bend": 172.6861,
+    "release.back": -9.9215,
+    "release.hips_over_knees": -0.0879
+   },
+   "loadDepthDeepest": 0.8151,
+   "kneesDeepestFrame": 652.25,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 644.1724629992326,
+      "legFrame": 642.8247184584088,
+      "offsetMs": 44.92481802745897,
+      "order": "after"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 649.4308146231206,
+      "legFrame": 652.2466844681658,
+      "offsetMs": -93.86232816817574,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 656.2626464369696,
+      "legFrame": 652.9454622878894,
+      "offsetMs": 110.5728049693389,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 657.4729649311541,
+      "legFrame": 658.9521112069218,
+      "offsetMs": -49.30487585892479,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0084,
+     "from": 644.17,
+     "to": 649.43
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 648.93,
+     "to": 657.47
+    },
+    "head_drift": {
+     "value": -0.3595,
+     "from": 649.43,
+     "to": 661.8
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "20201212_134104 #1",
+   "source": "test",
+   "clip": "test-data/20201212_134104",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 9.6
+   },
+   "keyframes": {
+    "setup": 70.22,
+    "load": 83.64,
+    "rise": 92.77,
+    "setPoint": 95.02,
+    "release": 98.67
+   },
+   "checks": {
+    "setup.hand_height": 0.3212,
+    "setup.ball_close": 0.5683,
+    "setup.elbow_bend": 85.2431,
+    "setup.knee_bend": 141.4023,
+    "setup.back": 16.1704,
+    "setup.hips_over_knees": -0.2639,
+    "load.hand_height": 0.0717,
+    "load.ball_close": 0.7651,
+    "load.elbow_bend": 137.9467,
+    "load.knee_bend": 89.3594,
+    "load.load_depth": 0.6404,
+    "load.back": 27.7271,
+    "load.hips_over_knees": -0.8054,
+    "rise.hand_height": -0.0556,
+    "rise.ball_path": 0.7061,
+    "rise.elbow_bend": 58.3746,
+    "rise.knee_bend": 102.583,
+    "rise.back": 13.5725,
+    "rise.hips_over_knees": -0.6252,
+    "setPoint.hand_height": 0.0439,
+    "setPoint.hold": 0.0751,
+    "setPoint.elbow_bend": 66.2169,
+    "setPoint.knee_bend": 128.7737,
+    "setPoint.back": 7.8964,
+    "setPoint.hips_over_knees": -0.3551,
+    "release.hand_height": 0.4949,
+    "release.elbow_bend": 161.9966,
+    "release.knee_bend": 173.4539,
+    "release.back": 6.9785,
+    "release.hips_over_knees": -0.0834
+   },
+   "loadDepthDeepest": 0.6404,
+   "kneesDeepestFrame": 86.53,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 70.2215914982494,
+      "legFrame": 75.15411249106255,
+      "offsetMs": -164.41736642710475,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 83.64485193876789,
+      "legFrame": 86.53107120425396,
+      "offsetMs": -96.20730884953628,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 92.7654992247348,
+      "legFrame": 90.22543114636024,
+      "offsetMs": 84.66893594581916,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 95.01756185772145,
+      "legFrame": 96.74331617786828,
+      "offsetMs": -57.52514400489508,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0478,
+     "from": 70.22,
+     "to": 83.64
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 83.38,
+     "to": 95.02
+    },
+    "head_drift": {
+     "value": -0.3518,
+     "from": 83.64,
+     "to": 98.67
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "chris-5 #1",
+   "source": "test",
+   "clip": "test-data/chris-5",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 25.7
+   },
+   "keyframes": {
+    "setup": 41.63,
+    "load": 62.13,
+    "rise": 68.7,
+    "setPoint": 69.8,
+    "release": 75.71
+   },
+   "checks": {
+    "setup.hand_height": 0.3857,
+    "setup.ball_close": 0.4762,
+    "setup.elbow_bend": 90.0806,
+    "setup.knee_bend": 169.893,
+    "setup.back": 2.3608,
+    "setup.hips_over_knees": -0.0774,
+    "load.hand_height": 0.2312,
+    "load.ball_close": 0.775,
+    "load.elbow_bend": 104.1885,
+    "load.knee_bend": 128.7881,
+    "load.load_depth": 0.8384,
+    "load.back": 17.3016,
+    "load.hips_over_knees": -0.507,
+    "rise.hand_height": -0.2497,
+    "rise.ball_path": 0.7523,
+    "rise.elbow_bend": 51.3948,
+    "rise.knee_bend": 131.7848,
+    "rise.back": 2.4243,
+    "rise.hips_over_knees": -0.3515,
+    "setPoint.hand_height": -0.1519,
+    "setPoint.hold": 0.0367,
+    "setPoint.elbow_bend": 54.7447,
+    "setPoint.knee_bend": 143.8976,
+    "setPoint.back": 0.7721,
+    "setPoint.hips_over_knees": -0.2312,
+    "release.hand_height": 0.5791,
+    "release.elbow_bend": 165.753,
+    "release.knee_bend": 170.2264,
+    "release.back": 2.613,
+    "release.hips_over_knees": -0.1077
+   },
+   "loadDepthDeepest": 0.8384,
+   "kneesDeepestFrame": 65.67,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 41.6271323711066,
+      "legFrame": 53.14903087260542,
+      "offsetMs": -384.063283383294,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 62.130345169406624,
+      "legFrame": 65.67235388937642,
+      "offsetMs": -118.06695733232618,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 68.69550898108723,
+      "legFrame": 66.14004897260266,
+      "offsetMs": 85.18200028281854,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 69.79572755087214,
+      "legFrame": 72.06675454677284,
+      "offsetMs": -75.70089986335643,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0352,
+     "from": 41.63,
+     "to": 62.13
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 61.21,
+     "to": 69.8
+    },
+    "head_drift": {
+     "value": -0.2581,
+     "from": 62.13,
+     "to": 75.71
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "stephen-curry-1 #1",
+   "source": "test",
+   "clip": "test-data/stephen-curry-1",
+   "shot": 1,
+   "video": null,
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 39.7
+   },
+   "keyframes": {
+    "setup": 27.65,
+    "load": 34.29,
+    "rise": 41.28,
+    "setPoint": 43.51,
+    "release": 46.68
+   },
+   "checks": {
+    "setup.hand_height": 0.3762,
+    "setup.ball_close": 0.4516,
+    "setup.knee_bend": 178.7604,
+    "setup.back": -0.7206,
+    "setup.hips_over_knees": 0.0681,
+    "load.hand_height": 0.3246,
+    "load.ball_close": 0.453,
+    "load.elbow_bend": 175.99,
+    "load.knee_bend": 155.635,
+    "load.load_depth": 0.9038,
+    "load.back": 1.9576,
+    "load.hips_over_knees": -0.1074,
+    "rise.hand_height": -0.1,
+    "rise.ball_path": 0.1552,
+    "rise.elbow_bend": 30.6643,
+    "rise.knee_bend": 146.2722,
+    "rise.back": -10.3035,
+    "rise.hips_over_knees": -0.1333,
+    "setPoint.hand_height": -0.0859,
+    "setPoint.hold": 0.0743,
+    "setPoint.elbow_bend": 52.6826,
+    "setPoint.knee_bend": 172.0084,
+    "setPoint.back": -9.845,
+    "setPoint.hips_over_knees": 0.0801,
+    "release.hand_height": 0.5082,
+    "release.elbow_bend": 160.2869,
+    "release.knee_bend": 173.9432,
+    "release.back": -9.4048,
+    "release.hips_over_knees": -0.0387
+   },
+   "loadDepthDeepest": 0.9038,
+   "kneesDeepestFrame": 39.05,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 27.64614136989265,
+      "legFrame": 34.73224683599848,
+      "offsetMs": -236.20351553686112,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 34.28501495984712,
+      "legFrame": 39.047154681913355,
+      "offsetMs": -158.7379907355412,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 41.28334713273626,
+      "legFrame": 39.49999999999996,
+      "offsetMs": 59.44490442454344,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 43.51111450083413,
+      "legFrame": 43.11122754205571,
+      "offsetMs": 13.329565292614006,
+      "order": "together"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.006,
+     "from": 27.65,
+     "to": 34.29
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 33.91,
+     "to": 43.51
+    },
+    "head_drift": {
+     "value": -0.3491,
+     "from": 34.29,
+     "to": 46.68
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "stephen-curry-1 #2",
+   "source": "test",
+   "clip": "test-data/stephen-curry-1",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 31.1
+   },
+   "keyframes": {
+    "setup": 143.5,
+    "load": 153.31,
+    "rise": 159.84,
+    "setPoint": 160.5,
+    "release": 166.24
+   },
+   "checks": {
+    "setup.hand_height": 0.7757,
+    "setup.ball_close": 0.634,
+    "setup.knee_bend": 172.4834,
+    "setup.back": 0.8339,
+    "setup.hips_over_knees": -0.028,
+    "load.hand_height": 0.42,
+    "load.ball_close": 0.5151,
+    "load.elbow_bend": 138.8472,
+    "load.knee_bend": 149.2591,
+    "load.load_depth": 0.8839,
+    "load.back": 4.8416,
+    "load.hips_over_knees": -0.1403,
+    "rise.hand_height": -0.2278,
+    "rise.ball_path": 0.4784,
+    "rise.elbow_bend": 34.0537,
+    "rise.knee_bend": 133.5462,
+    "rise.back": -5.9626,
+    "rise.hips_over_knees": -0.183,
+    "setPoint.hand_height": -0.1412,
+    "setPoint.hold": 0.0218,
+    "setPoint.elbow_bend": 36.9077,
+    "setPoint.knee_bend": 138.7452,
+    "setPoint.back": -6.5633,
+    "setPoint.hips_over_knees": -0.1345,
+    "release.hand_height": 0.5171,
+    "release.elbow_bend": 161.1139,
+    "release.knee_bend": 170.0308,
+    "release.back": -4.7209,
+    "release.hips_over_knees": 0.0364
+   },
+   "loadDepthDeepest": 0.8839,
+   "kneesDeepestFrame": 158,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 143.49999999999991,
+      "legFrame": 148.7743786598744,
+      "offsetMs": -175.8126219958167,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 153.3126279689242,
+      "legFrame": 158.00398637420483,
+      "offsetMs": -156.3786135093551,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 159.844843384901,
+      "legFrame": 158.49999999999977,
+      "offsetMs": 44.82811283004139,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 160.49999999999977,
+      "legFrame": 163.13026506921946,
+      "offsetMs": -87.67550230732377,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0089,
+     "from": 143.5,
+     "to": 153.31
+    },
+    "elbow_hitch": {
+     "value": 46.9018,
+     "from": 152.44,
+     "to": 160.5
+    },
+    "head_drift": {
+     "value": -0.2828,
+     "from": 153.31,
+     "to": 166.24
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "stephen-curry-1 #3",
+   "source": "test",
+   "clip": "test-data/stephen-curry-1",
+   "shot": 3,
+   "video": null,
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 35.9
+   },
+   "keyframes": {
+    "setup": 238.77,
+    "load": 247.22,
+    "rise": 255.52,
+    "setPoint": 257.14,
+    "release": 260.96
+   },
+   "checks": {
+    "setup.hand_height": 0.7133,
+    "setup.ball_close": 0.7812,
+    "setup.knee_bend": 169.4373,
+    "setup.back": 3.9345,
+    "setup.hips_over_knees": -0.0019,
+    "load.hand_height": 0.2595,
+    "load.ball_close": 0.4831,
+    "load.elbow_bend": 170.6202,
+    "load.knee_bend": 156.5207,
+    "load.load_depth": 0.897,
+    "load.back": 8.4364,
+    "load.hips_over_knees": -0.0554,
+    "rise.hand_height": -0.0306,
+    "rise.ball_path": 0.2787,
+    "rise.elbow_bend": 49.2664,
+    "rise.knee_bend": 142.5887,
+    "rise.back": -4.1481,
+    "rise.hips_over_knees": -0.0521,
+    "setPoint.hand_height": -0.0722,
+    "setPoint.hold": 0.0542,
+    "setPoint.elbow_bend": 55.1849,
+    "setPoint.knee_bend": 158.9664,
+    "setPoint.back": -3.2523,
+    "setPoint.hips_over_knees": 0.0708,
+    "release.hand_height": 0.4841,
+    "release.elbow_bend": 163.3464,
+    "release.knee_bend": 170.0434,
+    "release.back": -4.7994,
+    "release.hips_over_knees": 0.0348
+   },
+   "loadDepthDeepest": 0.897,
+   "kneesDeepestFrame": 253.23,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 238.7700491898758,
+      "legFrame": 243.54240520118256,
+      "offsetMs": -159.07853371022338,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 247.21900876442564,
+      "legFrame": 253.23487951131258,
+      "offsetMs": -200.52902489623375,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 255.51557114412788,
+      "legFrame": 253.95976462205132,
+      "offsetMs": 51.860217402550916,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 257.14076471794465,
+      "legFrame": 260.2921120119207,
+      "offsetMs": -105.04490979920229,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0039,
+     "from": 238.77,
+     "to": 247.22
+    },
+    "elbow_hitch": {
+     "value": 0.4487,
+     "from": 246.71,
+     "to": 257.14
+    },
+    "head_drift": {
+     "value": -0.355,
+     "from": 247.22,
+     "to": 260.96
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "stephen-curry-1 #4",
+   "source": "test",
+   "clip": "test-data/stephen-curry-1",
+   "shot": 4,
+   "video": null,
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 32.6
+   },
+   "keyframes": {
+    "setup": 352.5,
+    "load": 354.7,
+    "rise": 362.02,
+    "setPoint": 363.77,
+    "release": 367.35
+   },
+   "checks": {
+    "setup.hand_height": 0.2969,
+    "setup.ball_close": 0.5084,
+    "setup.knee_bend": 154.4504,
+    "setup.back": 7.2553,
+    "setup.hips_over_knees": -0.1093,
+    "load.hand_height": 0.3175,
+    "load.ball_close": 0.5891,
+    "load.elbow_bend": 153.3091,
+    "load.knee_bend": 148.9799,
+    "load.load_depth": 0.9065,
+    "load.back": 8.4102,
+    "load.hips_over_knees": -0.1591,
+    "rise.hand_height": 0.0004,
+    "rise.ball_path": 0.5205,
+    "rise.elbow_bend": 55.1947,
+    "rise.knee_bend": 141.7304,
+    "rise.back": -6.6984,
+    "rise.hips_over_knees": -0.105,
+    "setPoint.hand_height": 0.1193,
+    "setPoint.hold": 0.0584,
+    "setPoint.elbow_bend": 61.0577,
+    "setPoint.knee_bend": 159.781,
+    "setPoint.back": -7.6543,
+    "setPoint.hips_over_knees": 0.0261,
+    "release.hand_height": 0.5065,
+    "release.elbow_bend": 151.5413,
+    "release.knee_bend": 172.6564,
+    "release.back": -4.5296,
+    "release.hips_over_knees": 0.0336
+   },
+   "loadDepthDeepest": 0.9065,
+   "kneesDeepestFrame": 360.13,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 352.5000000000004,
+      "legFrame": 355.12080690432504,
+      "offsetMs": -87.36023014415696,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 354.6999249023797,
+      "legFrame": 360.13378697537564,
+      "offsetMs": -181.12873576653328,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 362.0240736629037,
+      "legFrame": 360.7887148381459,
+      "offsetMs": 41.17862749192136,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 363.77466726952633,
+      "legFrame": 365.1485319359549,
+      "offsetMs": -45.79548888095451,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0233,
+     "from": 352.5,
+     "to": 354.7
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 354.18,
+     "to": 363.77
+    },
+    "head_drift": {
+     "value": -0.3984,
+     "from": 354.7,
+     "to": 367.35
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "stephen-curry-1 #5",
+   "source": "test",
+   "clip": "test-data/stephen-curry-1",
+   "shot": 5,
+   "video": null,
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 30.6
+   },
+   "keyframes": {
+    "setup": 441.08,
+    "load": 449,
+    "rise": 456.2,
+    "setPoint": 457.47,
+    "release": 461.73
+   },
+   "checks": {
+    "setup.hand_height": 0.6907,
+    "setup.ball_close": 0.7571,
+    "setup.knee_bend": 166.9489,
+    "setup.back": 5.8444,
+    "setup.hips_over_knees": -0.0183,
+    "load.hand_height": 0.3197,
+    "load.ball_close": 0.537,
+    "load.elbow_bend": 161.1515,
+    "load.knee_bend": 152.859,
+    "load.load_depth": 0.8926,
+    "load.back": 7.8126,
+    "load.hips_over_knees": -0.0842,
+    "rise.hand_height": -0.0363,
+    "rise.ball_path": 0.5363,
+    "rise.elbow_bend": 41.2736,
+    "rise.knee_bend": 139.9784,
+    "rise.back": -5.5561,
+    "rise.hips_over_knees": -0.13,
+    "setPoint.hand_height": 0.0435,
+    "setPoint.hold": 0.0425,
+    "setPoint.elbow_bend": 49.2682,
+    "setPoint.knee_bend": 152.7233,
+    "setPoint.back": -5.7433,
+    "setPoint.hips_over_knees": -0.0251,
+    "release.hand_height": 0.5139,
+    "release.elbow_bend": 164.1426,
+    "release.knee_bend": 172.6487,
+    "release.back": -4.2324,
+    "release.hips_over_knees": 0.03
+   },
+   "loadDepthDeepest": 0.8926,
+   "kneesDeepestFrame": 454.31,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 441.0772299808709,
+      "legFrame": 448.58901904747654,
+      "offsetMs": -250.39296888685203,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 448.99868948226253,
+      "legFrame": 454.30504144464777,
+      "offsetMs": -176.87839874617384,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 456.19828197234665,
+      "legFrame": 454.6995472433446,
+      "offsetMs": 49.95782430006875,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 457.47222609697064,
+      "legFrame": 459.52485395106,
+      "offsetMs": -68.42092846964624,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0109,
+     "from": 441.08,
+     "to": 449
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 448.75,
+     "to": 457.47
+    },
+    "head_drift": {
+     "value": -0.3606,
+     "from": 449,
+     "to": 461.73
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "stephen-curry-1 #6",
+   "source": "test",
+   "clip": "test-data/stephen-curry-1",
+   "shot": 6,
+   "video": null,
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 29.6
+   },
+   "keyframes": {
+    "setup": 551.29,
+    "load": 559.91,
+    "rise": 566.17,
+    "setPoint": 567.03,
+    "release": 570.87
+   },
+   "checks": {
+    "setup.hand_height": 0.6792,
+    "setup.ball_close": 1.0054,
+    "setup.elbow_bend": 100.8003,
+    "setup.knee_bend": 164.7409,
+    "setup.back": 12.4195,
+    "setup.hips_over_knees": -0.0891,
+    "load.hand_height": 0.3257,
+    "load.ball_close": 0.6038,
+    "load.elbow_bend": 163.038,
+    "load.knee_bend": 135.4959,
+    "load.load_depth": 0.9348,
+    "load.back": 10.8093,
+    "load.hips_over_knees": -0.3147,
+    "rise.hand_height": -0.0997,
+    "rise.ball_path": 0.5037,
+    "rise.elbow_bend": 44.2242,
+    "rise.knee_bend": 150.8803,
+    "rise.back": -6.0422,
+    "rise.hips_over_knees": -0.0851,
+    "setPoint.hand_height": 0.0371,
+    "setPoint.hold": 0.0284,
+    "setPoint.elbow_bend": 49.8237,
+    "setPoint.knee_bend": 156.7973,
+    "setPoint.back": -5.3283,
+    "setPoint.hips_over_knees": -0.0146,
+    "release.hand_height": 0.6179,
+    "release.elbow_bend": 165.0474,
+    "release.knee_bend": 175.1741,
+    "release.back": -5.407,
+    "release.hips_over_knees": 0.0871
+   },
+   "loadDepthDeepest": 0.9348,
+   "kneesDeepestFrame": 564.26,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 551.2852654520752,
+      "legFrame": 553.4085120541665,
+      "offsetMs": -70.77488673637708,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 559.914077776095,
+      "legFrame": 564.2637872566294,
+      "offsetMs": -144.99031601781098,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 566.1722246197394,
+      "legFrame": 564.4999999999987,
+      "offsetMs": 55.74082065801849,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 567.0253497143447,
+      "legFrame": 568.4966582565307,
+      "offsetMs": -49.04361807286841,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0207,
+     "from": 551.29,
+     "to": 559.91
+    },
+    "elbow_hitch": {
+     "value": 21.8878,
+     "from": 558,
+     "to": 567.03
+    },
+    "head_drift": {
+     "value": -0.4644,
+     "from": 559.91,
+     "to": 570.87
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "stephen-curry-1 #7",
+   "source": "test",
+   "clip": "test-data/stephen-curry-1",
+   "shot": 7,
+   "video": null,
+   "fps": 30,
+   "width": 1920,
+   "height": 1080,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 36.6
+   },
+   "keyframes": {
+    "setup": 639.5,
+    "load": 652.24,
+    "rise": 659.62,
+    "setPoint": 661.12,
+    "release": 664.19
+   },
+   "checks": {
+    "setup.hand_height": 1.2247,
+    "setup.ball_close": 0.5535,
+    "setup.knee_bend": 159.8125,
+    "setup.back": 10.1912,
+    "setup.hips_over_knees": -0.1499,
+    "load.hand_height": 0.2718,
+    "load.ball_close": 0.6118,
+    "load.elbow_bend": 147.1128,
+    "load.knee_bend": 142.0846,
+    "load.load_depth": 0.939,
+    "load.back": 9.1188,
+    "load.hips_over_knees": -0.2491,
+    "rise.hand_height": 0.0983,
+    "rise.ball_path": 0.6284,
+    "rise.elbow_bend": 74.2959,
+    "rise.knee_bend": 157.5198,
+    "rise.back": -5.5476,
+    "rise.hips_over_knees": -0.0716,
+    "setPoint.hand_height": 0.2193,
+    "setPoint.hold": 0.0499,
+    "setPoint.elbow_bend": 75.1289,
+    "setPoint.knee_bend": 167.0368,
+    "setPoint.back": -5.5323,
+    "setPoint.hips_over_knees": 0.0277,
+    "release.hand_height": 0.4799,
+    "release.elbow_bend": 152.6191,
+    "release.knee_bend": 170.3947,
+    "release.back": -4.8486,
+    "release.hips_over_knees": 0.0281
+   },
+   "loadDepthDeepest": 0.939,
+   "kneesDeepestFrame": 651.83,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 639.5,
+      "legFrame": 649.0011377790294,
+      "offsetMs": -316.7045926343126,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 652.2448730879105,
+      "legFrame": 651.8349487777135,
+      "offsetMs": 13.66414367323523,
+      "order": "together"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 659.6205404648089,
+      "legFrame": 651.9679590221707,
+      "offsetMs": 255.08604808793825,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 661.1175319663919,
+      "legFrame": 653.3293605432292,
+      "offsetMs": 259.6057141054225,
+      "order": "after"
+     }
+    },
+    "style": "two-motion-set-and-hold"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0367,
+     "from": 639.5,
+     "to": 652.24
+    },
+    "elbow_hitch": {
+     "value": 1.9685,
+     "from": 651.82,
+     "to": 661.12
+    },
+    "head_drift": {
+     "value": -0.4155,
+     "from": 652.24,
+     "to": 664.19
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "zak-1 #2",
+   "source": "test",
+   "clip": "test-data/zak-1",
+   "shot": 2,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 17.6
+   },
+   "keyframes": {
+    "setup": 101.8,
+    "load": 110.86,
+    "rise": 119.38,
+    "setPoint": 121.95,
+    "release": 125.98
+   },
+   "checks": {
+    "setup.hand_height": 0.926,
+    "setup.ball_close": 0.7038,
+    "setup.elbow_bend": 81.732,
+    "setup.knee_bend": 139.9217,
+    "setup.back": 12.5962,
+    "setup.hips_over_knees": -0.3015,
+    "load.hand_height": 0.463,
+    "load.ball_close": 0.8088,
+    "load.elbow_bend": 79.7829,
+    "load.knee_bend": 114.7356,
+    "load.load_depth": 0.8217,
+    "load.back": 18.062,
+    "load.hips_over_knees": -0.5749,
+    "rise.hand_height": 0.1047,
+    "rise.ball_path": 0.6583,
+    "rise.elbow_bend": 60.6688,
+    "rise.knee_bend": 127.8138,
+    "rise.back": 4.1151,
+    "rise.hips_over_knees": -0.3072,
+    "setPoint.hand_height": 0.1717,
+    "setPoint.hold": 0.0856,
+    "setPoint.elbow_bend": 70.63,
+    "setPoint.knee_bend": 152.9096,
+    "setPoint.back": 0.147,
+    "setPoint.hips_over_knees": -0.0598,
+    "release.hand_height": 0.5579,
+    "release.elbow_bend": 167.4204,
+    "release.knee_bend": 167.7563,
+    "release.back": -0.0044,
+    "release.hips_over_knees": -0.0195
+   },
+   "loadDepthDeepest": 0.8217,
+   "kneesDeepestFrame": 116.03,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 101.79599607041723,
+      "legFrame": 92.9109612675956,
+      "offsetMs": 296.1678267607208,
+      "order": "after"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 110.85508650329365,
+      "legFrame": 116.03269423127347,
+      "offsetMs": -172.58692426599464,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 119.37929817110222,
+      "legFrame": 116.84043316250235,
+      "offsetMs": 84.62883361999593,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 121.94654975868902,
+      "legFrame": 122.68019160296562,
+      "offsetMs": -24.454728142553904,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0167,
+     "from": 101.8,
+     "to": 110.86
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 110.32,
+     "to": 121.95
+    },
+    "head_drift": {
+     "value": -0.3553,
+     "from": 110.86,
+     "to": 125.98
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "zak-1 #3",
+   "source": "test",
+   "clip": "test-data/zak-1",
+   "shot": 3,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "angle",
+    "angle": 40.2
+   },
+   "keyframes": {
+    "setup": 230.24,
+    "load": 243.97,
+    "rise": 252.99,
+    "setPoint": 255.01,
+    "release": 258.67
+   },
+   "checks": {
+    "setup.hand_height": 0.7879,
+    "setup.ball_close": 0.432,
+    "setup.elbow_bend": 7.5306,
+    "setup.knee_bend": 166.2892,
+    "setup.back": 1.8155,
+    "setup.hips_over_knees": -0.1342,
+    "load.hand_height": 0.5397,
+    "load.ball_close": 0.5089,
+    "load.elbow_bend": 47.0645,
+    "load.knee_bend": 142.9747,
+    "load.load_depth": 0.9254,
+    "load.back": 3.6693,
+    "load.hips_over_knees": -0.3342,
+    "rise.hand_height": 0.071,
+    "rise.ball_path": 0.3879,
+    "rise.elbow_bend": 57.6999,
+    "rise.knee_bend": 151.7272,
+    "rise.back": -2.3952,
+    "rise.hips_over_knees": -0.1516,
+    "setPoint.hand_height": 0.1455,
+    "setPoint.hold": 0.0673,
+    "setPoint.elbow_bend": 64.5675,
+    "setPoint.knee_bend": 166.2692,
+    "setPoint.back": -4.1862,
+    "setPoint.hips_over_knees": -0.0033,
+    "release.hand_height": 0.5119,
+    "release.elbow_bend": 148.014,
+    "release.knee_bend": 173.2915,
+    "release.back": -5.0227,
+    "release.hips_over_knees": -0.0634
+   },
+   "loadDepthDeepest": 0.9254,
+   "kneesDeepestFrame": 249.12,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 230.24478810641813,
+      "legFrame": 245.23499748363005,
+      "offsetMs": -499.67364590706256,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 243.96935751898937,
+      "legFrame": 249.11698741550967,
+      "offsetMs": -171.58766321734493,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 252.98658668503396,
+      "legFrame": 249.51104844317751,
+      "offsetMs": 115.85127472854765,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 255.00700535380878,
+      "legFrame": 255.4139981235398,
+      "offsetMs": -13.566425657701984,
+      "order": "together"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0182,
+     "from": 230.24,
+     "to": 243.97
+    },
+    "elbow_hitch": {
+     "value": 22.1367,
+     "from": 240,
+     "to": 255.01
+    },
+    "head_drift": {
+     "value": -0.1705,
+     "from": 243.97,
+     "to": 258.67
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "zak-1 #7",
+   "source": "test",
+   "clip": "test-data/zak-1",
+   "shot": 7,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 21.7
+   },
+   "keyframes": {
+    "setup": 676.5,
+    "load": 678.19,
+    "rise": 685.5,
+    "setPoint": 686.77,
+    "release": 691.87
+   },
+   "checks": {
+    "setup.hand_height": 0.3396,
+    "setup.ball_close": 0.6074,
+    "setup.knee_bend": 116.5545,
+    "setup.back": 11.5263,
+    "setup.hips_over_knees": -0.5806,
+    "load.hand_height": 0.3296,
+    "load.ball_close": 0.6915,
+    "load.elbow_bend": 110.6946,
+    "load.knee_bend": 114.976,
+    "load.load_depth": 0.8,
+    "load.back": 11.0771,
+    "load.hips_over_knees": -0.5923,
+    "rise.hand_height": -0.0323,
+    "rise.ball_path": 0.6514,
+    "rise.elbow_bend": 58.4715,
+    "rise.knee_bend": 121.8432,
+    "rise.back": 2.1139,
+    "rise.hips_over_knees": -0.3243,
+    "setPoint.hand_height": 0.0737,
+    "setPoint.hold": 0.0423,
+    "setPoint.elbow_bend": 62.84,
+    "setPoint.knee_bend": 135.6381,
+    "setPoint.back": 1.6457,
+    "setPoint.hips_over_knees": -0.1647,
+    "release.hand_height": 0.5189,
+    "release.elbow_bend": 161.1754,
+    "release.knee_bend": 161.5121,
+    "release.back": 0.963,
+    "release.hips_over_knees": -0.0817
+   },
+   "loadDepthDeepest": 0.8,
+   "kneesDeepestFrame": 682.79,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 676.4999999999991,
+      "legFrame": null,
+      "offsetMs": null,
+      "order": null
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 678.1927615667587,
+      "legFrame": 682.7940807352372,
+      "offsetMs": -153.37730561595163,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 685.4994722388934,
+      "legFrame": 683.1216294369093,
+      "offsetMs": 79.26142673280629,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 686.7689864695867,
+      "legFrame": 688.6397829836909,
+      "offsetMs": -62.35988380347408,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0001,
+     "from": 676.5,
+     "to": 678.19
+    },
+    "elbow_hitch": {
+     "value": 5.3392,
+     "from": 677.94,
+     "to": 686.77
+    },
+    "head_drift": {
+     "value": -0.2091,
+     "from": 678.19,
+     "to": 691.87
+    }
+   },
+   "excluded": {}
+  },
+  {
+   "id": "zak-1 #8",
+   "source": "test",
+   "clip": "test-data/zak-1",
+   "shot": 8,
+   "video": null,
+   "fps": 30,
+   "width": 1080,
+   "height": 1920,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 34.2
+   },
+   "keyframes": {
+    "setup": 769.69,
+    "load": 784.5,
+    "rise": 791.93,
+    "setPoint": 793.69,
+    "release": 797.81
+   },
+   "checks": {
+    "setup.hand_height": 0.9536,
+    "setup.ball_close": 0.7908,
+    "setup.elbow_bend": 91.9156,
+    "setup.knee_bend": 158.8336,
+    "setup.back": 6.338,
+    "setup.hips_over_knees": 0.0001,
+    "load.hand_height": 0.371,
+    "load.ball_close": 0.5838,
+    "load.elbow_bend": 136.1386,
+    "load.knee_bend": 130.1455,
+    "load.load_depth": 0.8482,
+    "load.back": 0.6687,
+    "load.hips_over_knees": -0.4291,
+    "rise.hand_height": 0.0527,
+    "rise.ball_path": 0.5985,
+    "rise.elbow_bend": 60.4188,
+    "rise.knee_bend": 133.8493,
+    "rise.back": -3.7535,
+    "rise.hips_over_knees": -0.2496,
+    "setPoint.hand_height": -0.0028,
+    "setPoint.hold": 0.0586,
+    "setPoint.elbow_bend": 56.29,
+    "setPoint.knee_bend": 154.0818,
+    "setPoint.back": -2.1172,
+    "setPoint.hips_over_knees": -0.0588,
+    "release.hand_height": 0.6663,
+    "release.elbow_bend": 162.1456,
+    "release.knee_bend": 160.6277,
+    "release.back": -3.5972,
+    "release.hips_over_knees": -0.1397
+   },
+   "loadDepthDeepest": 0.8482,
+   "kneesDeepestFrame": 788.42,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 769.6893884365026,
+      "legFrame": 784.8141835666045,
+      "offsetMs": -504.159837670064,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 784.4999999999993,
+      "legFrame": 788.4238736826906,
+      "offsetMs": -130.79578942303488,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 791.9335771431871,
+      "legFrame": 789.9440383753146,
+      "offsetMs": 66.31795892908849,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 793.6907415649545,
+      "legFrame": 794.5939528216417,
+      "offsetMs": -30.107041889576067,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.001,
+     "from": 769.69,
+     "to": 784.5
+    },
+    "elbow_hitch": {
+     "value": 7.4585,
+     "from": 784.12,
+     "to": 793.69
+    },
+    "head_drift": {
+     "value": -0.1373,
+     "from": 784.5,
+     "to": 797.81
+    }
+   },
+   "excluded": {}
+  }
+ ]
+}
