@@ -48,7 +48,6 @@ export {
 } from "./setup/angle-gate";
 export {
   analyzeAndScore,
-  scorecardForShot,
   createRepoShotStore,
   createLiveShotPipeline,
   createLocalPipeline,

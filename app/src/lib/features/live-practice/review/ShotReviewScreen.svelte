@@ -30,7 +30,6 @@
     type ShotKeyframes,
   } from "basketball-shot-analysis";
   import {
-    loadEnabledChecks,
     loadKeyframeTargets,
     type CheckResult,
   } from "$lib/features/scoring/keyframes";
@@ -210,9 +209,35 @@
     }
     return out;
   });
+  /** The Form check the player tapped (a row or a dot), not auto-selected. */
+  let tapped = $state<string | null>(null);
+  function pickCheck(id: string) {
+    sel = id;
+    tapped = id;
+  }
+  /**
+   * A tapped Form check's own frame, when it was measured off its keyframe's
+   * frame (Load depth: at the deepest knee bend; Ball path: where the ball is
+   * farthest out). The stage shows that frame, still as the keyframe, so its
+   * band is drawn on the pose that was measured. Arriving at a keyframe shows
+   * the keyframe's own frame.
+   */
+  const selFrame = $derived.by((): number | null => {
+    if (tab !== "form" || !sel || sel !== tapped || !chosenKf) return null;
+    if (!poses?.frames.length) return null;
+    const r = score?.form.standards.find((x) => x.id === sel);
+    if (!r || r.keyframe !== chosenKf || r.frame === null) return null;
+    let best = poses.frames[0]!.frameIndex;
+    for (const fr of poses.frames)
+      if (Math.abs(fr.frameIndex - r.frame) < Math.abs(best - r.frame))
+        best = fr.frameIndex;
+    return best === kfFrame[chosenKf] ? null : best;
+  });
   /** The keyframe being shown (null between keyframes). */
   const atKeyframe = $derived(
-    chosenKf && kfFrame[chosenKf] === current
+    chosenKf &&
+      (kfFrame[chosenKf] === current ||
+        (selFrame !== null && selFrame === current))
       ? chosenKf
       : (KEYFRAMES.find((k) => kfFrame[k] === current) ?? null),
   );
@@ -252,6 +277,23 @@
           s <= 0 ? "green" : Math.ceil(s - 1e-9) >= 4 ? "red" : "yellow"
         ];
 
+  // At a keyframe, the stage follows a tapped check to its own frame, and
+  // back to the keyframe's frame for the others.
+  let ownShown: number | null = null;
+  $effect(() => {
+    const target = selFrame;
+    const k = chosenKf;
+    untrack(() => {
+      if (playing || !k || tab !== "form") return;
+      const here =
+        current === kfFrame[k] || (ownShown !== null && current === ownShown);
+      if (!here) return;
+      const f = target ?? kfFrame[k];
+      if (f !== null && current !== f) current = f;
+      ownShown = target;
+    });
+  });
+
   // Arriving at a keyframe selects its worst check.
   $effect(() => {
     const k = atKeyframe;
@@ -281,12 +323,11 @@
   });
 
   async function load(id: string) {
-    const [s, p, t, player, en, fo] = await Promise.all([
+    const [s, p, t, player, fo] = await Promise.all([
       services.repos.shot.get(id),
       services.repos.shot.getPoses(id),
       loadKeyframeTargets(),
       services.repos.player.getFirst(),
-      loadEnabledChecks(services.repos.settings),
       loadFocus(services.repos.settings),
     ]);
     if (!s) {
@@ -295,14 +336,7 @@
     }
     const hand = player?.shootingHand ?? "right";
     // Older shots get their keyframe checks computed from the pose track here.
-    const scored = await scoreStoredShot(
-      services.repos.shot,
-      s,
-      hand,
-      t,
-      p,
-      en,
-    );
+    const scored = await scoreStoredShot(services.repos.shot, s, hand, t, p);
     shot = scored.record;
     poses = p;
     targets = t;
@@ -312,7 +346,7 @@
     const frames = p?.frames ?? [];
     current = frames[0]?.frameIndex ?? s.analysis.frameRange.start;
     // Open on the focus's tab (Auto: the worst item's), at its worst item.
-    const sc = checks ? scoreShot(checks, t) : null;
+    const sc = scored.score;
     if (sc) {
       chosenKf = openingKeyframe(sc, fo);
       seqSel = openingSequencingCheck(sc, fo);
@@ -367,6 +401,7 @@
     chosenKf = k;
     current = f;
     sel = worstAt(k)?.id ?? null;
+    tapped = null;
   }
 
   /** A sequencing chip: select it and move the clip to its hand event. */
@@ -1032,7 +1067,7 @@
     }
     if (!best || bd > 28) return;
     const i = sel ? best.ids.indexOf(sel) : -1;
-    sel = best.ids[(i + 1) % best.ids.length]!;
+    pickCheck(best.ids[(i + 1) % best.ids.length]!);
   }
 </script>
 
@@ -1397,7 +1432,7 @@
                       data-kind={r.kind}
                       data-band={r.band ?? "none"}
                       aria-pressed={r.id === sel}
-                      onclick={() => (sel = r.id)}
+                      onclick={() => pickCheck(r.id)}
                     >
                       <span
                         class="dot"

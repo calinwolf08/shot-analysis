@@ -20,20 +20,15 @@
  * is never picked up mid-feedback. There is no fixed pause: tracking resumes
  * as soon as the readback has been heard.
  *
- * The scorecard is produced by the pipeline and shown/stored as measurements
- * (recomputed on read elsewhere); this store only orchestrates the live loop.
+ * Each shot gets its Sequencing and Form scores (/100) from its keyframe
+ * checks; the focus only chooses what's spoken. This store only orchestrates
+ * the live loop.
  *
  * @see docs/live-redesign-plan.md §3.6
  */
 import type { AnalyzeOptions } from "$lib/features/analysis";
 import { landmarkFramesToPoseData } from "$lib/features/analysis/replay/replay-pipeline";
 import type { AudioFeedbackService } from "$lib/shared/audio";
-import type { KeyframeTargets } from "basketball-shot-analysis";
-import {
-  scoreShotKeyframes,
-  type CheckResult,
-  type KeyframeScorecard,
-} from "$lib/features/scoring/keyframes";
 import {
   ALL_IN_ZONE,
   DEFAULT_FOCUS,
@@ -41,12 +36,9 @@ import {
   READBACK_COUNT,
   readbackItems,
   readbackText,
-  resolveFocus,
-  scoreShot,
   type FeedbackFocus,
   type ReadbackItem,
 } from "$lib/features/scoring/feedback";
-import type { StoredShotAnalysis } from "$lib/features/analysis/replay/replay-pipeline";
 import type {
   CoordinatorEvents,
   LiveRepCoordinator,
@@ -78,15 +70,11 @@ export interface ShotEntry {
   /** 1-based position in the continuous history. */
   index: number;
   shotId: string;
-  /** Overall score (0 = on target … 10+), or null when not enough measured. */
-  overall: number | null;
-  /** Feedback v2 scores /100 (null: nothing measured). */
-  sequencingScore?: number | null;
-  formScore?: number | null;
-  /** Off-target enabled checks, worst first. */
-  worst: readonly CheckResult[];
-  /** Scored with the player's feedback filter (turned-off checks left out). */
-  scorecard: KeyframeScorecard;
+  /** Sequencing and Form scores /100 (null: nothing measured). */
+  sequencingScore: number | null;
+  formScore: number | null;
+  /** The readback items (spoken, or for shots from history: in the focus). */
+  items: readonly ReadbackItem[];
   excluded: boolean;
   /**
    * When the rep started (pose-frame clock, ms) and the offset from that clock
@@ -103,10 +91,7 @@ export interface ShotEntry {
 
 export interface ShotFeedback {
   index: number;
-  overall: number | null;
-  /** The form checks among the items (older screens). */
-  worst: readonly CheckResult[];
-  /** Feedback v2: the items spoken, in the order spoken, with their colors. */
+  /** The items spoken, in the order spoken, with their colors. */
   items: readonly ReadbackItem[];
   sequencingScore: number | null;
   formScore: number | null;
@@ -131,11 +116,7 @@ export interface LivePracticeStoreDeps {
   frameSize?: () => { width: number; height: number } | null;
   /** Max checks fed back (default 3). */
   maxWorstSpoken?: number;
-  /** Keyframe targets (to score each shot with the feedback filter). */
-  targets: KeyframeTargets;
-  /** Feedback filter: enabled check ids; null = every check (the default). */
-  enabled?: ReadonlySet<string> | null;
-  /** Feedback v2 focus (default: from `enabled`, see `resolveFocus`). */
+  /** What the readback speaks (default: everything, Auto). */
   focus?: FeedbackFocus;
   /** Shots already recorded today (continues the counter/average). */
   initialShots?: ShotEntry[];
@@ -156,9 +137,7 @@ export class LivePracticeStore {
   wrongAngleFlash = $state(false);
   muted = $state(false);
   error = $state<string | null>(null);
-  /** Feedback filter (enabled check ids; null = all). Changeable mid-session. */
-  enabled = $state.raw<ReadonlySet<string> | null>(null);
-  /** Feedback v2 focus: what the readback speaks. Scores ignore it. */
+  /** Feedback focus: what the readback speaks. Scores ignore it. */
   focus = $state.raw<FeedbackFocus>(DEFAULT_FOCUS);
 
   private started = false;
@@ -178,9 +157,7 @@ export class LivePracticeStore {
   constructor(private readonly deps: LivePracticeStoreDeps) {
     this.maxWorstSpoken = deps.maxWorstSpoken ?? READBACK_COUNT;
     this.muted = deps.audio.isMuted();
-    this.enabled = deps.enabled ?? null;
-    this.focus =
-      deps.focus ?? resolveFocus(null, this.enabled ? [...this.enabled] : null);
+    this.focus = deps.focus ?? DEFAULT_FOCUS;
     this.shots = deps.initialShots ?? [];
   }
 
@@ -192,22 +169,23 @@ export class LivePracticeStore {
     this.deps.coordinator.setArmed(armed);
   }
 
-  /** Change the feedback filter (applies to the next scored shot). */
-  setEnabled(enabled: ReadonlySet<string> | null): void {
-    this.enabled = enabled;
-  }
-
   setFocus(focus: FeedbackFocus): void {
     this.focus = focus;
   }
 
-  /** Mean overall score across included shots (0 = on target), or null. */
-  get average(): number | null {
-    const scores = this.shots
-      .filter((s) => !s.excluded && s.overall !== null)
-      .map((s) => s.overall!);
-    if (scores.length === 0) return null;
-    return scores.reduce((a, b) => a + b, 0) / scores.length;
+  /** Mean Sequencing and Form scores across included shots (null: none). */
+  get averages(): { sequencing: number | null; form: number | null } {
+    const mean = (f: (s: ShotEntry) => number | null) => {
+      const xs = this.shots
+        .filter((s) => !s.excluded)
+        .map(f)
+        .filter((n): n is number => n !== null);
+      return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+    };
+    return {
+      sequencing: mean((s) => s.sequencingScore),
+      form: mean((s) => s.formScore),
+    };
   }
 
   get shotCount(): number {
@@ -354,25 +332,18 @@ export class LivePracticeStore {
     }
 
     const first = result.shots[0]!;
-    const checks = (first.shot.analysis as StoredShotAnalysis).keyframes;
-    // The old scorecard (breakdown sheet, history average) keeps the filter.
-    const card = checks
-      ? scoreShotKeyframes(checks, this.deps.targets, this.enabled)
-      : first.scorecard;
-    // Feedback v2: every check counts toward the scores; the focus only
-    // chooses what's spoken.
-    const v2 = checks ? scoreShot(checks, this.deps.targets) : null;
-    const items = v2 ? readbackItems(v2, this.focus, this.maxWorstSpoken) : [];
+    // Every check counts toward the scores; the focus only chooses what's
+    // spoken.
+    const v2 = first.score;
+    const items = readbackItems(v2, this.focus, this.maxWorstSpoken);
 
     const last = event.window.frames.at(-1);
     const entry: ShotEntry = {
       index: this.shots.length + 1,
       shotId: first.shot.id,
-      overall: card.overall,
-      sequencingScore: v2?.sequencing.score ?? null,
-      formScore: v2?.form.score ?? null,
-      worst: card.worst,
-      scorecard: card,
+      sequencingScore: v2.sequencing.score,
+      formScore: v2.form.score,
+      items,
       excluded: false,
       capture: {
         repStartTs: event.window.startedAt,
@@ -384,16 +355,13 @@ export class LivePracticeStore {
     this.shots = [...this.shots, entry];
 
     // Audio-first: never fall silent after "Analyzing".
-    const spoken = v2 ? readbackText(items) : NOT_SCORED_TEXT;
-    const formIds = items.filter((i) => i.area === "form").map((i) => i.id);
+    const spoken = readbackText(items);
     this.feedback = {
       index: entry.index,
-      overall: entry.overall,
-      worst: card.checks.filter((c) => formIds.includes(c.id)),
       items,
-      sequencingScore: entry.sequencingScore ?? null,
-      formScore: entry.formScore ?? null,
-      arcHint: v2?.form.arcHint ?? null,
+      sequencingScore: entry.sequencingScore,
+      formScore: entry.formScore,
+      arcHint: v2.form.arcHint,
       spoken,
     };
     this.cycle = "readback";

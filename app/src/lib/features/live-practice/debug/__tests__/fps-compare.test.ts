@@ -28,8 +28,8 @@ import {
   POSE_PAD_AFTER,
   POSE_PAD_BEFORE,
   keyframesForPoses,
-  scoreShotKeyframes,
 } from "$lib/features/scoring/keyframes";
+import { scoreShot } from "$lib/features/scoring/feedback/score";
 import type { ReviewPoseFrame, ShotReviewPoses } from "$lib/shared/db/repos";
 
 const ROOT = join(process.cwd(), "..", "test-data");
@@ -86,7 +86,7 @@ function analyse(
       ),
     };
     const kf = keyframesForPoses(poses, hand);
-    const card = scoreShotKeyframes(kf, targets);
+    const card = { overall: scoreShot(kf, targets).form.score };
     const t0 = review[a.frameRange.start]?.t ?? 0;
     const t1 = review[a.frameRange.end]?.t ?? t0;
     const metrics: ShotOut["metrics"] = {};

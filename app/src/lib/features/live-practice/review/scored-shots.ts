@@ -1,12 +1,11 @@
 /**
- * Read path for stored shots: each shot's keyframe scorecard against the
- * current targets and the player's feedback filter (scores are derived on
- * read, never stored).
+ * Read path for stored shots: each shot's Sequencing / Form score against the
+ * current targets (scores are derived on read, never stored).
  *
  * Read-time migration: a shot stored before the keyframe checks (or with an
  * older definition) has them recomputed from its stored review pose track —
  * exactly as live computes them — and persisted, so this happens once per
- * shot. A shot with no pose track can't be re-analyzed: its scorecard is null
+ * shot. A shot with no pose track can't be re-analyzed: its score is null
  * ("Re-analysis unavailable") and it's left out of trends.
  */
 import type { KeyframeTargets } from "basketball-shot-analysis";
@@ -15,17 +14,17 @@ import type {
   ShotRepo,
   ShotReviewPoses,
 } from "$lib/shared/db/repos";
+import { ensureKeyframes, hasKeyframes } from "$lib/features/scoring/keyframes";
 import {
-  ensureKeyframes,
-  hasKeyframes,
-  scorecardForStoredShot,
-  type KeyframeScorecard,
-} from "$lib/features/scoring/keyframes";
+  scoreShot,
+  type ShotScore,
+} from "$lib/features/scoring/feedback/score";
+import type { StoredShotAnalysis } from "$lib/features/analysis";
 
 export interface ScoredShotRecord {
   readonly record: ShotRecord;
   /** Null when the shot has no keyframe checks and no pose track to compute them. */
-  readonly card: KeyframeScorecard | null;
+  readonly score: ShotScore | null;
 }
 
 type Repo = Pick<ShotRepo, "getPoses" | "updateAnalysis">;
@@ -58,13 +57,10 @@ export async function scoreStoredShot(
   shootingHand: "left" | "right",
   targets: KeyframeTargets,
   poses?: ShotReviewPoses | null,
-  enabled?: ReadonlySet<string> | null,
 ): Promise<ScoredShotRecord> {
   const next = await migrated(repo, record, shootingHand, poses);
-  return {
-    record: next,
-    card: scorecardForStoredShot(next.analysis, targets, enabled),
-  };
+  const k = (next.analysis as StoredShotAnalysis).keyframes;
+  return { record: next, score: k ? scoreShot(k, targets) : null };
 }
 
 /** Many shots (order preserved). */
@@ -73,11 +69,8 @@ export function scoreStoredShots(
   records: readonly ShotRecord[],
   shootingHand: "left" | "right",
   targets: KeyframeTargets,
-  enabled?: ReadonlySet<string> | null,
 ): Promise<ScoredShotRecord[]> {
   return Promise.all(
-    records.map((r) =>
-      scoreStoredShot(repo, r, shootingHand, targets, undefined, enabled),
-    ),
+    records.map((r) => scoreStoredShot(repo, r, shootingHand, targets)),
   );
 }

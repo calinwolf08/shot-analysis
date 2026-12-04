@@ -62,8 +62,9 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
     (await apiGet<ShotJson>(page, `/api/shots/${id}`)).analysis.keyframes,
   ).toBeUndefined();
 
-  // Reading the Shots list re-analyzes it: the row names a keyframe-labelled
-  // issue (or "On target"), never "Re-analysis unavailable".
+  // Reading the Shots list re-analyzes it: the row shows both scores and the
+  // first thing its readback says (or "All in zone."), never "Re-analysis
+  // unavailable".
   await page.reload();
   await expect(page.getByTestId(`shot-row-${id}`)).toBeVisible({
     timeout: 15_000,
@@ -71,11 +72,14 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await expect(page.getByTestId(`shot-row-${id}`)).not.toContainText(
     "Re-analysis unavailable",
   );
-  await expect(
-    page.getByTestId(`shot-row-${id}`).getByTestId("shot-label"),
-  ).toContainText(
-    /(Setup|Load|Rise|Set point|Release): .+ too .+ by |On target/,
+  const row = page.getByTestId(`shot-row-${id}`);
+  await expect(row.getByTestId("shot-note")).toHaveText(
+    /^(.+, (at .+, .+ by \d+|.+ by \d+|out of sequence, .+)\.|.+, at .+, .+\.|All in zone\.)$/,
   );
+  await expect(row.getByTestId("shot-score-sequencing")).toHaveText(
+    /^Seq(\d{1,3}|–)$/,
+  );
+  await expect(row.getByTestId("shot-score-form")).toHaveText(/^Form\d{1,3}$/);
   // …and saves the result.
   await expect
     .poll(

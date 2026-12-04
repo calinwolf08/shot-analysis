@@ -7,22 +7,17 @@
    * stored keyframes (older shots are backfilled on read).
    */
   import { useAppServices } from "$lib/shared/config/services-context";
-  import {
-    loadEnabledChecks,
-    loadKeyframeTargets,
-  } from "$lib/features/scoring/keyframes";
+  import { loadKeyframeTargets } from "$lib/features/scoring/keyframes";
   import { scoreStoredShots } from "$lib/features/live-practice/review/scored-shots";
   import {
     PROGRESS_RANGES,
     scoreBand,
-    scoreShot,
     summarizeProgress,
     trendDescription,
     type ProgressRange,
     type ProgressShot,
     type TrendPoint,
   } from "$lib/features/scoring/feedback";
-  import type { StoredShotAnalysis } from "$lib/features/analysis";
   import { EmptyState } from "$lib/shared/ui";
 
   const services = useAppServices();
@@ -40,10 +35,7 @@
       shots = [];
       return;
     }
-    const [targets, enabled] = await Promise.all([
-      loadKeyframeTargets(),
-      loadEnabledChecks(services.repos.settings),
-    ]);
+    const targets = await loadKeyframeTargets();
     const rows = await services.repos.shot.listByPlayer(player.id, {
       limit: 1000,
     });
@@ -54,15 +46,10 @@
       rows,
       player.shootingHand,
       targets,
-      enabled,
     );
-    const out: ProgressShot[] = [];
-    for (const { record } of scored) {
-      const k = (record.analysis as StoredShotAnalysis).keyframes;
-      if (k)
-        out.push({ createdAt: record.createdAt, score: scoreShot(k, targets) });
-    }
-    shots = out;
+    shots = scored.flatMap(({ record, score }) =>
+      score ? [{ createdAt: record.createdAt, score }] : [],
+    );
   }
 
   const p = $derived(

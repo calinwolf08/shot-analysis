@@ -527,6 +527,38 @@ targets:build:pros:keyframes` applies them to the app's targets file (style
 
 ### Phase 7: live practice and cleanup
 
+**Status: done** (decisions D13, D14; open questions 12 and 19 closed).
+
+- Live practice: the post-shot card tags each item with its area; the footer
+  shows today's Sequencing / Form averages; today's drawer rows show both
+  scores and the first readback line and open the shot's review; "Review
+  shot" replaces "Full breakdown". The store keeps each shot's scores and
+  readback items (`ShotEntry`), with no old overall.
+- Shots list: Sequencing and Form badges and the first readback line in the
+  focus (`shotNote`).
+- Removed: the old 0–10 overall scorecard (`scoreShotKeyframes`, display,
+  severity, headline and spoken-readback helpers), `KeyframeScoreCard`, the
+  feedback-filter loaders and presets' labels (`filter.ts` keeps only what
+  the focus migration and the Form presets need), the store's filter. The
+  live pipeline (device and server) returns the v2 score; the debug replay
+  page shows it. Read path: `scoreStoredShot(s)` returns the v2 score.
+- Review: tapping Load depth or Ball path shows the frame they were measured
+  on (D13).
+- Validation: `feedback-v2-journey.mobile.spec.ts`, the user journey (onboard;
+  in zone, `seq-release-late`, `fault-shoulder-shrug`,
+  `style-two-motion-bottom`, each readback heard word for word; card tags,
+  today's drawer and averages; the Shots list; each shot reviewed: opening
+  tab, every keyframe, the scrubber, every chip; focus Form → Release and
+  `fault-lean-back` heard as only its release item; "Review shot"; Progress,
+  every range). Its approved screens are `toHaveScreenshot` baselines
+  (`docs/feedback-v2-screens.md`). The two-motion fixture reads "All in
+  zone." (style is information only).
+- Real pose (the user's side-on clip, real MediaPipe, same machine): 5 shots,
+  every readback "All in zone."; "shot captured" to the readback median
+  2067 ms (Phase 3: 2070 ms); analysis and scoring 34–41 ms per shot. Review
+  screens from the real shot in `test-results/screens/feedback-v2/phase7-real/`
+  (`manual/real-pose-review.spec.ts`).
+
 - **Live practice:** the post-shot card uses the new items, colors and
   sequencing or form badges; the Focus button opens the new sheet.
 - **Remove:** the old filter presets and wording, the Overview remnants, unused

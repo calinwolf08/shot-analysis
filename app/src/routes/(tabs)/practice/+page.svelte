@@ -41,13 +41,11 @@
     withAudioProbe,
   } from "$lib/shared/audio/audio-probe";
   import type { KeyframeTargets } from "basketball-shot-analysis";
-  import {
-    loadEnabledChecks,
-    loadKeyframeTargets,
-  } from "$lib/features/scoring/keyframes";
+  import { loadKeyframeTargets } from "$lib/features/scoring/keyframes";
   import {
     DEFAULT_FOCUS,
     loadFocus,
+    readbackItems,
     saveFocus,
     type FeedbackFocus,
   } from "$lib/features/scoring/feedback";
@@ -136,8 +134,6 @@
   let requiredSide = $state<SideOrientation>("side-left");
   let playerId = "";
   let targets: KeyframeTargets | null = null;
-  /** Feedback filter (enabled check ids; null = every check). */
-  let enabled: ReadonlySet<string> | null = null;
   /** Feedback focus (what the readback speaks), shared with shot review. */
   let focus: FeedbackFocus = DEFAULT_FOCUS;
   let captureHandle: CaptureHandle | null = null;
@@ -152,7 +148,6 @@
   /** The focus sheet's choice, shared with shot review (saving it retires the old filter). */
   function persistFeedback(next: FeedbackFocus) {
     focus = next;
-    enabled = null;
     void saveFocus(services.repos.settings, next);
   }
 
@@ -171,9 +166,8 @@
     playerId = player.id;
     shootingHand = player.shootingHand;
     requiredSide = requiredOrientation(shootingHand);
-    [targets, enabled, focus] = await Promise.all([
+    [targets, focus] = await Promise.all([
       loadKeyframeTargets(),
-      loadEnabledChecks(services.repos.settings),
       loadFocus(services.repos.settings),
     ]);
     const loaded = await loadLiveTuning();
@@ -182,7 +176,7 @@
     // Profile → "Voice feedback" off = practice starts muted (the speaker
     // button still unmutes for this session).
     audio.setMuted(!(await services.repos.settings.get("voiceFeedback")));
-    initialShots = await loadTodaysShots(player.id, targets, enabled);
+    initialShots = await loadTodaysShots(player.id, targets, focus);
     await clipStore.setCap(getVideoRetention()).catch(() => undefined);
     if (destroyed) return;
 
@@ -421,7 +415,6 @@
               );
               liveCapture.event("pipeline.result", {
                 shots: r.shots.map((x) => ({
-                  overall: x.scorecard.overall,
                   frames: [
                     x.shot.analysis.frameRange.start,
                     x.shot.analysis.frameRange.end,
@@ -458,8 +451,6 @@
       playerId,
       opts: { shootingHand, profile: "pro-form" },
       fps: session.fps,
-      targets,
-      enabled,
       focus,
       frameSize: () => session?.frameSize?.() ?? null,
       initialShots,
@@ -568,7 +559,7 @@
   async function loadTodaysShots(
     id: string,
     t: KeyframeTargets,
-    on: ReadonlySet<string> | null,
+    fo: FeedbackFocus,
   ): Promise<ShotEntry[]> {
     // Local midnight (plain timestamp math; no reactive Date needed).
     const now = Date.now();
@@ -587,17 +578,16 @@
         sorted,
         shootingHand,
         t,
-        on,
       );
       // Shots that can't be re-analyzed are left out of today's count.
       return scored
-        .filter((x) => x.card !== null)
-        .map(({ record, card }, i) => ({
+        .filter((x) => x.score !== null)
+        .map(({ record, score }, i) => ({
           index: i + 1,
           shotId: record.id,
-          overall: card!.overall,
-          worst: card!.worst,
-          scorecard: card!,
+          sequencingScore: score!.sequencing.score,
+          formScore: score!.form.score,
+          items: readbackItems(score!, fo),
           excluded: record.excluded,
         }));
     } catch {
@@ -664,6 +654,7 @@
     capture={liveCapture}
     needsStart={!started}
     onstart={handleStart}
+    reviewHref={(id) => `/shots/${id}${page.url.search}`}
   />
   {#if liveCapture}
     <LiveCapturePanel capture={liveCapture} exportFile={exportCapture} />

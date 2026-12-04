@@ -4,8 +4,8 @@
  * Runs the SAME isomorphic analysis pipeline the client replay and server paths
  * already share (`runReplayAnalysis`, depends only on `basketball-shot-analysis`)
  * over a pose window to detect each shot, then measures the keyframe checks
- * (from the shot's padded pose track) and scores them on the 0–10+ scale
- * against the keyframe targets. Identical output whether invoked in the browser
+ * (from the shot's padded pose track) and scores them against the keyframe
+ * targets (Sequencing and Form /100, `scoring/feedback`). Identical output whether invoked in the browser
  * (on-device analysis) or on the server — the only thing that changes between
  * those is who calls this and where the result is persisted.
  *
@@ -26,11 +26,11 @@ import {
   POSE_PAD_AFTER,
   POSE_PAD_BEFORE,
   keyframesForPoses,
-  scoreShotKeyframes,
-  scorecardForStoredShot,
-  type CheckResult,
-  type KeyframeScorecard,
 } from "$lib/features/scoring/keyframes";
+import {
+  scoreShot,
+  type ShotScore,
+} from "$lib/features/scoring/feedback/score";
 import type { ReviewPoseFrame, ShotReviewPoses } from "$lib/shared/db/repos";
 import type { LandmarkFrame } from "$lib/features/analysis";
 import { requiredOrientation } from "../setup/angle-gate";
@@ -74,9 +74,8 @@ export interface AnalyzeAndScoreResult {
 export interface ScoredShot {
   /** The full analysis for one detected shot (incl. keyframe checks). */
   readonly analysis: StoredShotAnalysis;
-  /** Every check (the player's feedback filter is applied by the caller). */
-  readonly scorecard: KeyframeScorecard;
-  readonly worst: readonly CheckResult[];
+  /** Sequencing and Form, from every check (the focus only picks what's spoken). */
+  readonly score: ShotScore;
   /**
    * Analysis-aligned 2D skeleton track for the shot (for scrub review), with
    * POSE_PAD_BEFORE / _AFTER frames of context so v3 can be recomputed from
@@ -204,8 +203,8 @@ export function analyzeAndScore(
       });
       continue;
     }
-    const scorecard = scoreShotKeyframes(analysis.keyframes!, targets);
-    shots.push({ analysis, scorecard, worst: scorecard.worst, reviewPoses });
+    const score = scoreShot(analysis.keyframes!, targets);
+    shots.push({ analysis, score, reviewPoses });
   }
   return { shots, rejected };
 }
@@ -259,17 +258,4 @@ function nearestShot<T extends { frameRange: { start: number; end: number } }>(
     }
   }
   return best ? [best] : [];
-}
-
-/**
- * A stored shot's keyframe scorecard against the current targets (scores are
- * recomputed on read, never stored), or null when the shot has no keyframe
- * checks yet (see `ensureKeyframes` to recompute them from the pose track).
- */
-export function scorecardForShot(
-  analysis: ShotAnalysis,
-  targets: KeyframeTargets,
-  enabled?: ReadonlySet<string> | null,
-): KeyframeScorecard | null {
-  return scorecardForStoredShot(analysis, targets, enabled);
 }

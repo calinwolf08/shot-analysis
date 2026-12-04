@@ -18,10 +18,7 @@ import type { PoseData } from "basketball-shot-analysis";
 import type { ApiClient } from "$lib/shared/api/client";
 import type { AnalyzeOptions } from "$lib/features/analysis";
 import type { KeyframeTargets } from "basketball-shot-analysis";
-import type {
-  CheckResult,
-  KeyframeScorecard,
-} from "$lib/features/scoring/keyframes";
+import type { ShotScore } from "$lib/features/scoring/feedback/score";
 import type { ShotRecord } from "$lib/shared/db/repos";
 import { analyzeAndScore, type RejectedShot } from "./core";
 import type { ShotStore } from "./shot-store";
@@ -39,9 +36,8 @@ export interface ProcessInput {
 
 export interface ProcessedShot {
   readonly shot: ShotRecord;
-  /** Every check, unfiltered (the caller applies the feedback filter). */
-  readonly scorecard: KeyframeScorecard;
-  readonly worst: readonly CheckResult[];
+  /** Sequencing and Form, from every check. */
+  readonly score: ShotScore;
 }
 
 export interface ProcessResult {
@@ -82,7 +78,7 @@ export function createLocalPipeline(deps: {
           analysis: s.analysis,
           reviewPoses: s.reviewPoses,
         });
-        out.push({ shot, scorecard: s.scorecard, worst: s.worst });
+        out.push({ shot, score: s.score });
       }
       return { shots: out, rejected };
     },

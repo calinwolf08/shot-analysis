@@ -2,18 +2,10 @@ import { expect, test } from "./fixtures";
 import { onboard, screenPath } from "./helpers";
 
 /**
- * Keyframe scoring (docs/keyframe-review-plan.md), reached through the debug
- * tools: Profile → Debug tools → Replay scoring, then load a recorded shot.
+ * Live scoring (docs/feedback-v2-plan.md), reached through the debug tools:
+ * Profile → Debug tools → Replay scoring, then load a recorded shot.
  */
-const LEAD_INS = [
-  "At setup:",
-  "In the load:",
-  "When the ball reaches set point:",
-  "At set point:",
-  "At release:",
-];
-
-test("replayed shot: keyframe scorecard in shot order, 0–10+ scale, readback in the card's words", async ({
+test("replayed shot: Sequencing and Form /100, readback and every item off", async ({
   page,
 }) => {
   test.setTimeout(90_000);
@@ -25,46 +17,47 @@ test("replayed shot: keyframe scorecard in shot order, 0–10+ scale, readback i
   await page
     .locator('input[type="file"]')
     .setInputFiles("src-tests/fixtures/poses/20201212_134104.json");
-  const card = page.getByTestId("scorecard-keyframes");
-  await expect(card).toBeVisible({ timeout: 30_000 });
+  const seq = page.getByTestId("replay-score-sequencing");
+  await expect(seq).toBeVisible({ timeout: 30_000 });
+  for (const [el, name] of [
+    [seq, "Sequencing"],
+    [page.getByTestId("replay-score-form"), "Form"],
+  ] as const) {
+    const m = (await el.textContent())!.match(
+      new RegExp(`^${name} (\\d+\\.\\d|–)$`),
+    );
+    expect(m).not.toBeNull();
+    if (m![1] !== "–") {
+      const n = Number(m![1]);
+      expect(n).toBeGreaterThanOrEqual(0);
+      expect(n).toBeLessThanOrEqual(100);
+    }
+  }
 
-  // Keyframes in shot order, each with its score chip.
-  const ids = await card
-    .locator('[data-testid^="kf-phase-"]:not([data-testid*="score"])')
-    .evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
-  expect(ids).toEqual([
-    "kf-phase-setup",
-    "kf-phase-load",
-    "kf-phase-rise",
-    "kf-phase-setPoint",
-    "kf-phase-release",
-  ]);
-  const overall = (await page.getByTestId("kf-overall").textContent())!.trim();
-  expect(
-    overall === "10+" || (Number(overall) >= 0 && Number(overall) < 10),
-  ).toBe(true);
-
-  // Rows in the card's words: "<part> too <direction> by N" or in range.
-  await expect(page.getByTestId("kf-row-rise.knee_bend")).toContainText(
-    /Knees too (bent|straight) by (\d|10\+)|Knee bend: (in range|not measured)/,
+  // The readback: up to 3 of the items off, in the same words, or all in zone.
+  const spoken = (await page.getByTestId("replay-readback").textContent())!;
+  const items = await page.getByTestId("replay-item").evaluateAll((els) =>
+    els.map((e) => ({
+      area: e.getAttribute("data-area"),
+      text: (e.textContent ?? "")
+        .replace(/^\s*(sequencing|fault|form)\s*/, "")
+        .trim(),
+    })),
   );
-  const rows = await card
-    .locator('[data-testid^="kf-row-"]')
-    .evaluateAll((els) => els.map((e) => e.textContent ?? ""));
-  expect(rows).toHaveLength(30);
-  for (const t of rows) expect(t).not.toMatch(/°|%|length/);
-
-  // Spoken feedback: keyframe lead-ins in shot order, at most 3 checks.
-  // (Absent when nothing is off: "On target — nothing to call out.")
-  const readback = page.getByTestId("replay-readback");
-  const spoken =
-    (await readback.count()) > 0 ? ((await readback.textContent()) ?? "") : "";
-  const named = LEAD_INS.filter((p) => spoken.includes(p));
-  const positions = named.map((p) => spoken.indexOf(p));
-  expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  expect((spoken.match(/ by (\d|10\+)/g) ?? []).length).toBeLessThanOrEqual(3);
+  if (items.length === 0) {
+    expect(spoken).toContain("All in zone.");
+  } else {
+    expect(spoken).toContain(items[0]!.text);
+    const said = items.filter((i) => spoken.includes(i.text));
+    expect(said.length).toBeGreaterThan(0);
+    expect(said.length).toBeLessThanOrEqual(3);
+  }
+  for (const i of items) {
+    expect(i.text).not.toMatch(/°|%|length/);
+    expect(["sequencing", "fault", "form"]).toContain(i.area);
+  }
   await page.screenshot({
-    path: screenPath("keyframes", "replay-keyframe-scorecard"),
+    path: screenPath("keyframes", "replay-scores"),
     fullPage: true,
   });
 });

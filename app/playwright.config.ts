@@ -27,6 +27,18 @@ export default defineConfig({
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
+  // Screen baselines (feedback v2, Phase 7): element shots of the reviewed
+  // screens, in src-tests/e2e/__screenshots__/. Update after a reviewed UI
+  // change with `--update-snapshots`.
+  snapshotPathTemplate:
+    "{testDir}/__screenshots__/{testFileName}/{arg}-{projectName}{ext}",
+  expect: {
+    toHaveScreenshot: {
+      animations: "disabled",
+      scale: "css",
+      maxDiffPixelRatio: 0.01,
+    },
+  },
   use: {
     trace: "on-first-retry",
     ...(executablePath ? { launchOptions: { executablePath } } : {}),

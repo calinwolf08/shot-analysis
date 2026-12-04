@@ -1,13 +1,19 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type {
-  CheckResult,
-  KeyframeScorecard,
-} from "$lib/features/scoring/keyframes";
+import type { KeyframeTargets } from "basketball-shot-analysis";
+import { keyframesForPoses } from "$lib/features/scoring/keyframes";
+import {
+  ALL_IN_ZONE,
+  DEFAULT_FOCUS,
+  readbackItems,
+  scoreShot,
+} from "$lib/features/scoring/feedback";
 import {
   REANALYSIS_UNAVAILABLE,
   dayLabel,
   groupByDay,
-  shotIssue,
+  shotNote,
   timeLabel,
 } from "../shot-list";
 
@@ -55,36 +61,53 @@ describe("groupByDay", () => {
   });
 });
 
-describe("shotIssue", () => {
-  const card = (
-    overall: number | null,
-    worst: Partial<CheckResult>[],
-  ): KeyframeScorecard =>
-    ({
-      overall,
-      worst: worst as CheckResult[],
-    }) as unknown as KeyframeScorecard;
+describe("shotNote", () => {
+  const APP = join(__dirname, "../../../../../..");
+  const GEN = join(APP, "src-tests/fixtures/poses/generated");
+  const targets = JSON.parse(
+    readFileSync(
+      join(APP, "static/reference/live-targets-keyframes.json"),
+      "utf8",
+    ),
+  ) as KeyframeTargets;
+  function score(id: string) {
+    const p = JSON.parse(readFileSync(join(GEN, `${id}.json`), "utf8"));
+    const k = keyframesForPoses(
+      {
+        fps: p.fps,
+        width: p.width,
+        height: p.height,
+        frames: p.frames.map(
+          (f: { frameIndex: number; timestamp: number; landmarks: [] }) => ({
+            frameIndex: f.frameIndex,
+            t: f.timestamp,
+            landmarks: f.landmarks,
+          }),
+        ),
+      },
+      "right",
+    );
+    return scoreShot(k, targets);
+  }
 
-  it("names the worst check with its phase, in the screen's words", () => {
-    const worst = {
-      id: "rise.knee_bend",
-      keyframe: "rise",
-      phase: "rise",
-      name: "Knee bend",
-      phrase: "Knees too bent",
-      direction: "low",
-      score: 4.2,
-      value: 132,
-    } as Partial<CheckResult>;
-    expect(shotIssue(card(3.2, [worst]))).toBe("Rise: Knees too bent by 5");
+  it("is the first thing the readback says", () => {
+    const s = score("seq-release-late");
+    expect(shotNote(s, DEFAULT_FOCUS)).toBe(
+      readbackItems(s, DEFAULT_FOCUS)[0]!.text,
+    );
+    expect(shotNote(s, DEFAULT_FOCUS)).toMatch(/^Release/);
   });
-  it("says on target when nothing is off", () => {
-    expect(shotIssue(card(1, []))).toBe("On target");
+  it("follows the focus", () => {
+    const s = score("seq-release-late");
+    const formOnly = { ...DEFAULT_FOCUS, sequencing: [] };
+    expect(shotNote(s, formOnly)).not.toMatch(/^Release/);
   });
-  it("is null when too little was measured to score it", () => {
-    expect(shotIssue(card(null, []))).toBeNull();
+  it("says all in zone when nothing in the focus is off", () => {
+    const s = score("seq-release-late");
+    const none = { ...DEFAULT_FOCUS, sequencing: [], form: [], faults: false };
+    expect(shotNote(s, none)).toBe(ALL_IN_ZONE);
   });
   it("flags an old shot that can't be re-analyzed", () => {
-    expect(shotIssue(null)).toBe(REANALYSIS_UNAVAILABLE);
+    expect(shotNote(null, DEFAULT_FOCUS)).toBe(REANALYSIS_UNAVAILABLE);
   });
 });

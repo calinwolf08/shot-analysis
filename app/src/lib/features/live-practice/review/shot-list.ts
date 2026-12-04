@@ -1,15 +1,17 @@
 /**
  * Shots-tab list presentation: rows grouped under day headers ("Today",
- * "Yesterday", "Nov 14"), each labeled by time + its worst issue, named with
- * its phase — e.g. "4:12 PM · Rise: Knees too bent by 5". (The orientation used to be the label; every
- * stored shot is now the same side-on view, so it no longer tells shots apart.)
+ * "Yesterday", "Nov 14"), each labeled by time + the first thing its readback
+ * says in the player's focus — e.g. "4:12 PM · Hands, at set point, too low
+ * by 3." — next to its Sequencing and Form scores.
  *
  * Pure; dates use the device's local time zone.
  */
 import {
-  headlineIssue,
-  type KeyframeScorecard,
-} from "$lib/features/scoring/keyframes";
+  ALL_IN_ZONE,
+  readbackItems,
+  type FeedbackFocus,
+  type ShotScore,
+} from "$lib/features/scoring/feedback";
 
 /** Shown for an old shot that has no pose track to re-analyze. */
 export const REANALYSIS_UNAVAILABLE = "Re-analysis unavailable";
@@ -53,15 +55,16 @@ export function timeLabel(t: number): string {
 }
 
 /**
- * The shot's headline issue: its worst off-target enabled check with its
- * phase ("Rise: Knees too bent by 5"), "On target" when nothing is off, null
- * when too little was measured to score it, or "Re-analysis unavailable" when
- * the shot has no keyframe checks at all.
+ * The row's line: the first readback item in the focus, "All in zone." when
+ * nothing in it is off, or "Re-analysis unavailable" when the shot has no
+ * keyframe checks at all.
  */
-export function shotIssue(card: KeyframeScorecard | null): string | null {
-  if (!card) return REANALYSIS_UNAVAILABLE;
-  if (card.overall === null) return null;
-  return headlineIssue(card) ?? "On target";
+export function shotNote(
+  score: ShotScore | null,
+  focus: FeedbackFocus,
+): string {
+  if (!score) return REANALYSIS_UNAVAILABLE;
+  return readbackItems(score, focus, 1)[0]?.text ?? ALL_IN_ZONE;
 }
 
 /** Groups rows (already newest-first) under day headers, preserving order. */

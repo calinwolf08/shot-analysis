@@ -9,20 +9,13 @@ import {
 } from "basketball-shot-analysis";
 import {
   FEEDBACK_PRESETS,
-  activePreset,
-  checkText,
   checksForAreas,
-  displayScore,
   ensureKeyframes,
-  feedbackChecks,
-  filterLabel,
   hasKeyframes,
-  headlineIssue,
   normalizeChecks,
   resolveEnabled,
-  scoreShotKeyframes,
-  severity,
-  spokenReadback,
+  scoreOne,
+  wholeScore,
 } from "..";
 import type { ShotReviewPoses } from "$lib/shared/db/repos";
 
@@ -90,137 +83,55 @@ function shot(values: Record<string, number> = {}): ShotKeyframes {
   };
 }
 
-describe("keyframe scorecard", () => {
-  it("scores every check, worst first, and averages keyframe → overall", () => {
-    const card = scoreShotKeyframes(
-      shot({
-        "rise.knee_bend": -5,
-        "release.hand_height": -1,
-        "load.back": 12,
-      }),
-      targets(),
-    );
-    expect(card.checks).toHaveLength(30);
-    expect(card.worst.map((r) => [r.id, r.score])).toEqual([
-      ["rise.knee_bend", 5],
-      ["load.back", 2],
-      ["release.hand_height", 1],
-    ]);
-    const rise = card.keyframes.find((k) => k.keyframe === "rise")!;
-    expect(rise.score).toBeCloseTo(5 / rise.checks.length, 6);
-    expect(card.overall).toBeGreaterThan(0);
+describe("per-check scores", () => {
+  it("scores 0 in the band, +1 per spread outside, with its direction and words", () => {
+    const sh = shot({ "rise.knee_bend": -4.2, "release.hand_height": 11 });
+    const knee = scoreOne("rise.knee_bend", sh, targets())!;
+    expect(knee.score).toBeCloseTo(4.2, 6);
+    expect(knee.direction).toBe("low");
+    expect(knee.phrase).toBe("Knees too bent");
+    expect(knee.keyframe).toBe("rise");
+    const hands = scoreOne("release.hand_height", sh, targets())!;
+    expect(hands.score).toBeCloseTo(1, 6);
+    expect(hands.phrase).toBe("Hands too high");
+    const back = scoreOne("load.back", sh, targets())!;
+    expect(back.score).toBe(0);
+    expect(back.phrase).toBeNull();
   });
 
-  it("leaves turned-off checks out of everything", () => {
-    const enabled = new Set(["rise.knee_bend", "rise.hips_over_knees"]);
-    const card = scoreShotKeyframes(
-      shot({ "rise.knee_bend": -5, "load.back": 12 }),
-      targets(),
-      enabled,
-    );
-    expect(card.checks.map((c) => c.id)).toEqual([
-      "rise.knee_bend",
-      "rise.hips_over_knees",
-    ]);
-    expect(card.worst.map((c) => c.id)).toEqual(["rise.knee_bend"]);
-    expect(card.keyframes.find((k) => k.keyframe === "load")!.score).toBeNull();
-    expect(card.overall).toBeCloseTo(2.5, 6);
+  it("marks unmeasured checks and skips unknown ids", () => {
+    const sh = shot();
+    const checks = {
+      ...sh.checks,
+      "rise.knee_bend": {
+        ...sh.checks["rise.knee_bend"]!,
+        value: NaN,
+        reliable: false,
+      },
+    };
+    const r = scoreOne("rise.knee_bend", { checks }, targets())!;
+    expect(r.value).toBeNull();
+    expect(r.note).toBe("not measured");
+    expect(scoreOne("nope.nothing", sh, targets())).toBeNull();
   });
 
-  it("withholds the overall when too little was measured", () => {
-    const s = shot();
-    const checks = Object.fromEntries(
-      Object.entries(s.checks).map(([id, c]) => [
-        id,
-        { ...c, value: NaN, reliable: false },
-      ]),
-    );
-    const card = scoreShotKeyframes({ checks }, targets());
-    expect(card.overall).toBeNull();
-    expect(card.belowCoverageGate).toBe(true);
-  });
-
-  it("writes '<part> too <direction> by N', and the headline with its phase", () => {
-    const card = scoreShotKeyframes(
-      shot({ "rise.knee_bend": -4.2, "release.hand_height": 11 }),
-      targets(),
-    );
-    const byId = Object.fromEntries(card.checks.map((c) => [c.id, c]));
-    expect(checkText(byId["rise.knee_bend"]!)).toBe("Knees too bent by 5");
-    expect(checkText(byId["release.hand_height"]!)).toBe("Hands too high by 1");
-    expect(checkText(byId["load.back"]!)).toBe("Back posture: in range");
-    expect(headlineIssue(card)).toBe("Rise: Knees too bent by 5");
-  });
-
-  it("shows whole numbers rounded up, capped at 10+", () => {
-    expect(displayScore(0)).toBe("0");
-    expect(displayScore(0.04)).toBe("1");
-    expect(displayScore(2.1)).toBe("3");
-    expect(displayScore(3)).toBe("3");
-    expect(displayScore(9.5)).toBe("10+");
-    expect(displayScore(42)).toBe("10+");
-    expect(displayScore(null)).toBe("–");
-  });
-
-  it("colors 0 green, 1–3 yellow, 4+ red", () => {
-    expect(severity(0)).toBe("good");
-    expect(severity(0.4)).toBe("warn");
-    expect(severity(3)).toBe("warn");
-    expect(severity(3.1)).toBe("bad");
-    expect(severity(null)).toBeNull();
+  it("shows whole numbers rounded up, capped at 10", () => {
+    expect(wholeScore(0)).toBe(0);
+    expect(wholeScore(0.04)).toBe(1);
+    expect(wholeScore(2.1)).toBe(3);
+    expect(wholeScore(3)).toBe(3);
+    expect(wholeScore(9.5)).toBe(10);
+    expect(wholeScore(42)).toBe(10);
   });
 });
 
-describe("after-shot feedback", () => {
-  const card = scoreShotKeyframes(
-    shot({
-      "rise.knee_bend": -5, // knees 5
-      "setPoint.knee_bend": -4, // knees again: same body part, dropped
-      "rise.hand_height": -3, // hands 3
-      "rise.hips_over_knees": -3, // hips 3
-      "release.hand_height": -1, // hands again
-      "load.back": 11, // back 1 (4th body part: past the 3)
-    }),
-    targets(),
-  );
-
-  it("picks the worst three, one per body part, in shot order", () => {
-    expect(feedbackChecks(card).map((c) => c.id)).toEqual([
-      "rise.hand_height",
-      "rise.knee_bend",
-      "rise.hips_over_knees",
-    ]);
-  });
-
-  it("says the screen's words, one lead-in per keyframe", () => {
-    expect(spokenReadback(feedbackChecks(card))).toBe(
-      "When the ball reaches set point: hands too low by 3, knees too bent by 5, hips too far back by 3.",
-    );
-    const two = scoreShotKeyframes(
-      shot({ "setup.knee_bend": 12, "release.hand_height": -1 }),
-      targets(),
-    );
-    expect(spokenReadback(feedbackChecks(two))).toBe(
-      "At setup: knees too straight by 2. At release: hands too low by 1.",
-    );
-    expect(spokenReadback([])).toBe("");
-  });
-});
-
-describe("feedback filter", () => {
+describe("old feedback filter (read into the focus)", () => {
   it("presets only name real checks; 'All feedback' is everything", () => {
     for (const p of FEEDBACK_PRESETS) {
       expect(normalizeChecks(p.checks), p.id).toEqual([...p.checks]);
       expect(p.checks.length, p.id).toBeGreaterThan(0);
     }
     expect(FEEDBACK_PRESETS[0]!.checks).toEqual(ALL_CHECK_KEYS);
-  });
-
-  it("names the selection by its preset, else Custom", () => {
-    expect(filterLabel(null)).toBe("All feedback");
-    const legs = FEEDBACK_PRESETS.find((p) => p.id === "legs")!;
-    expect(activePreset(new Set(legs.checks))?.id).toBe("legs");
-    expect(filterLabel(new Set(legs.checks.slice(1)))).toBe("Custom");
   });
 
   it("maps the old focus areas onto the checks at those keyframes", () => {

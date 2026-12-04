@@ -147,6 +147,36 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
     "data-selected",
     id,
   );
+
+  // A check measured on its own frame (Load depth: at the deepest knee bend,
+  // after the Load frame) moves the stage there, still at Load; the others
+  // go back to the Load frame (open question 12).
+  const scrub = page.getByTestId("review-scrubber");
+  await page.getByTestId("review-icon-load").click();
+  await page.getByTestId("review-row-load.hips_over_knees").click();
+  const loadFrame = Number(await scrub.inputValue());
+  await page.getByTestId("review-row-load.load_depth").click();
+  await expect
+    .poll(async () => Number(await scrub.inputValue()))
+    .toBeGreaterThan(loadFrame);
+  await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
+    "data-keyframe",
+    "load",
+  );
+  await expect(page.getByTestId("review-badge")).toHaveText("Load");
+  await expect(page.getByTestId("review-icon-load")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await shot(
+    page,
+    "form-load-depth-own-frame",
+    page.getByTestId("review-rows"),
+  );
+  await page.getByTestId("review-row-load.hips_over_knees").click();
+  await expect
+    .poll(async () => Number(await scrub.inputValue()))
+    .toBe(loadFrame);
 });
 
 test("form: hands released low show the arc hint", async ({ page }) => {

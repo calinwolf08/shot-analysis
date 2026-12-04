@@ -1,23 +1,26 @@
 <script lang="ts">
   /**
-   * Dev-only replay harness for live scoring (keyframe checks, 0–10+ scale).
+   * Dev-only replay harness for live scoring (Sequencing and Form, /100).
    *
    * Load a `poses.json` (anything from `test-data/`, e.g. the Curry clips) — it's
    * run through the SAME isomorphic core the live pipeline uses (`analyzeAndScore`)
-   * against the keyframe targets, then each detected shot is rendered with the
-   * keyframe scorecard plus the readback the live loop would speak.
+   * against the keyframe targets, then each detected shot is rendered with its
+   * two scores, the readback the live loop would speak (default focus) and
+   * every item that's off, in readback priority.
    * Lets you validate scoring + targets from recorded clips with no camera.
    *
    * For the FULL live loop (rep detection + earcons + voice) driven from a video
    * instead of the webcam, use the practice route with `?liveVideo=<url>` in dev.
    */
   import type { KeyframeTargets, PoseData } from "basketball-shot-analysis";
+  import { loadKeyframeTargets } from "$lib/features/scoring/keyframes";
   import {
-    KeyframeScoreCard,
-    feedbackChecks,
-    loadKeyframeTargets,
-    spokenReadback,
-  } from "$lib/features/scoring/keyframes";
+    DEFAULT_FOCUS,
+    readbackCandidates,
+    readbackItems,
+    readbackText,
+    scoreBand,
+  } from "$lib/features/scoring/feedback";
   import {
     analyzeAndScore,
     type ScoredShot,
@@ -63,16 +66,20 @@
   }
 
   const current = $derived(shots[shotIndex] ?? null);
-  // What the live loop would say: the 3 worst (one per body part), in shot order.
+  // What the live loop would say (default focus), and everything that's off.
   const fb = $derived(
     current
-      ? { spoken: spokenReadback(feedbackChecks(current.scorecard)) }
+      ? {
+          spoken: readbackText(readbackItems(current.score, DEFAULT_FOCUS)),
+          all: readbackCandidates(current.score, DEFAULT_FOCUS),
+        }
       : null,
   );
+  const fmt = (n: number | null) => (n === null ? "–" : n.toFixed(1));
 </script>
 
 <div class="page">
-  <h1>Live deviation scorecard (replay)</h1>
+  <h1>Live scoring (replay)</h1>
   <p class="hint">
     Load a <code>poses.json</code> (from <code>test-data/</code>) to score it
     against the live targets — the same path the on-device live pipeline runs.
@@ -101,14 +108,33 @@
       {/each}
     </div>
     {#if current && fb}
-      {#if fb.spoken}
-        <p class="readback" data-testid="replay-readback">
-          🔊 “{fb.spoken}”
-        </p>
-      {:else}
-        <p class="readback dim">On target — nothing to call out.</p>
+      <p class="scores">
+        <span
+          data-testid="replay-score-sequencing"
+          data-band={scoreBand(current.score.sequencing.score) ?? "none"}
+          >Sequencing {fmt(current.score.sequencing.score)}</span
+        >
+        <span
+          data-testid="replay-score-form"
+          data-band={scoreBand(current.score.form.score) ?? "none"}
+          >Form {fmt(current.score.form.score)}</span
+        >
+      </p>
+      <p class="readback" data-testid="replay-readback">🔊 “{fb.spoken}”</p>
+      {#if fb.all.length > 0}
+        <ul class="items" data-testid="replay-items">
+          {#each fb.all as item (item.area + item.id)}
+            <li
+              data-testid="replay-item"
+              data-area={item.area}
+              data-band={item.band}
+            >
+              <span class="area">{item.area}</span>
+              {item.text}
+            </li>
+          {/each}
+        </ul>
       {/if}
-      <KeyframeScoreCard card={current.scorecard} />
     {/if}
   {/if}
 </div>
@@ -165,7 +191,34 @@
     font-size: 0.95rem;
     margin: 8px 0 16px;
   }
-  .readback.dim {
+  .scores {
+    display: flex;
+    gap: 16px;
+    font-weight: 700;
+  }
+  [data-band="green"] {
+    color: #34d399;
+  }
+  [data-band="yellow"] {
+    color: #fde047;
+  }
+  [data-band="red"] {
+    color: #f87171;
+  }
+  .items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+  }
+  .area {
+    display: inline-block;
+    min-width: 6.5em;
+    font-size: 0.7rem;
+    text-transform: uppercase;
     color: #9ca3af;
   }
 </style>

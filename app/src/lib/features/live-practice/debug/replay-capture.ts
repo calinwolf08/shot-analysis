@@ -155,7 +155,7 @@ export async function replayCapture(
       reps.push({
         ...base,
         outcome: "shot",
-        detail: `scored ${s.scorecard.overall?.toFixed(1) ?? "–"} (${s.analysis.orientation})`,
+        detail: `scored seq ${s.score.sequencing.score?.toFixed(1) ?? "–"} form ${s.score.form.score?.toFixed(1) ?? "–"} (${s.analysis.orientation})`,
       });
     } else if (r.rejected.length > 0) {
       reps.push({

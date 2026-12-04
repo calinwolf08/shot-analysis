@@ -2,7 +2,6 @@
 export {
   allowedOrientations,
   analyzeAndScore,
-  scorecardForShot,
   type AnalyzeAndScoreResult,
   type RejectedShot,
   type ScoredShot,

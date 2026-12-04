@@ -13,13 +13,9 @@ import {
   POSE_PAD_BEFORE,
   ensureKeyframes,
   keyframesForPoses,
-  scoreShotKeyframes,
 } from "$lib/features/scoring/keyframes";
-import {
-  allowedOrientations,
-  analyzeAndScore,
-  scorecardForShot,
-} from "../core";
+import { scoreShot } from "$lib/features/scoring/feedback/score";
+import { allowedOrientations, analyzeAndScore } from "../core";
 
 // Real assets (tests run with cwd = app/).
 const targets = JSON.parse(
@@ -54,28 +50,20 @@ describe("analyzeAndScore (isomorphic core)", () => {
     // The fixture is side-on, shooting (right) arm nearest the camera.
     expect(shots[0]!.analysis.orientation).toBe("side-right");
 
-    const { scorecard, worst, analysis, reviewPoses } = shots[0]!;
-    // The five keyframes, in shot order, on the 0–10+ scale.
-    expect(scorecard.keyframes.map((k) => k.keyframe)).toEqual([
-      "setup",
-      "load",
-      "rise",
-      "setPoint",
-      "release",
-    ]);
-    expect(scorecard.checks).toHaveLength(30);
-    for (const c of scorecard.checks) {
-      if (c.score !== null) expect(c.score).toBeGreaterThanOrEqual(0);
+    const { score, analysis, reviewPoses } = shots[0]!;
+    // Sequencing and Form /100, from the shot's checks.
+    for (const n of [score.sequencing.score, score.form.score]) {
+      expect(n).not.toBeNull();
+      expect(n!).toBeGreaterThanOrEqual(0);
+      expect(n!).toBeLessThanOrEqual(100);
     }
-    // Worst: off-target scored checks, worst first.
-    for (const w of worst) expect(w.score!).toBeGreaterThan(0);
-    for (let i = 1; i < worst.length; i++) {
-      expect(worst[i - 1]!.score!).toBeGreaterThanOrEqual(worst[i]!.score!);
+    for (const c of score.form.standards) {
+      if (c.score !== null) expect(c.score).toBeGreaterThanOrEqual(0);
     }
     // The shot's keyframes were found; the checks travel with the analysis.
     expect(analysis.keyframes).toBeDefined();
     expect(Object.values(analysis.keyframes!.keyframes)).not.toContain(null);
-    expect(scorecard.overall).not.toBeNull();
+    expect(score).toEqual(scoreShot(analysis.keyframes!, targets));
 
     // Review poses: the shot's frame range plus context on each side (as far
     // as the window allows), aligned with the analysis indexes.
@@ -106,14 +94,14 @@ describe("analyzeAndScore (isomorphic core)", () => {
       expect(r.reliable, id).toBe(c.reliable);
       if (c.reliable) expect(r.value, id).toBeCloseTo(c.value, 6);
     }
-    // And a shot stored before the keyframe checks is migrated to the same scorecard.
+    // And a shot stored before the keyframe checks is migrated to the same score.
     const { keyframes: _drop, ...old } = analysis;
     const migrated = ensureKeyframes(old, stored, "right")!;
     expect(migrated.recomputed).toBe(true);
-    expect(scorecardForShot(migrated.analysis, targets)!.overall).toBeCloseTo(
-      scoreShotKeyframes(analysis.keyframes!, targets).overall!,
-      6,
-    );
+    const a = scoreShot(migrated.analysis.keyframes!, targets);
+    const b = scoreShot(analysis.keyframes!, targets);
+    expect(a.sequencing.score!).toBeCloseTo(b.sequencing.score!, 6);
+    expect(a.form.score!).toBeCloseTo(b.form.score!, 6);
     // An older definition is recomputed too…
     const outdated = {
       ...analysis,
@@ -143,14 +131,6 @@ describe("analyzeAndScore (isomorphic core)", () => {
     // Already current → untouched; no pose track → can't migrate.
     expect(ensureKeyframes(analysis, null, "right")!.recomputed).toBe(false);
     expect(ensureKeyframes(old, null, "right")).toBeNull();
-    expect(scorecardForShot(old, targets)).toBeNull();
-  });
-
-  it("scores with the feedback filter when given one", () => {
-    const { shots } = analyzeAndScore(pose, opts, targets);
-    const only = new Set(["rise.knee_bend", "setPoint.knee_bend"]);
-    const card = scorecardForShot(shots[0]!.analysis, targets, only)!;
-    expect(card.checks.map((c) => c.id)).toEqual([...only]);
   });
 
   it("omits the size when the pose data doesn't know it (1×1 placeholder)", () => {

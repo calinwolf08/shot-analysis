@@ -33,8 +33,8 @@ import {
 import {
   POSE_PAD_AFTER,
   POSE_PAD_BEFORE,
-  scoreShotKeyframes,
 } from "$lib/features/scoring/keyframes";
+import { scoreShot } from "$lib/features/scoring/feedback/score";
 import {
   SPAN_EDGE_MS,
   SPAN_EXTEND_MS,
@@ -122,7 +122,7 @@ describe.skipIf(!process.env.SPAN_REPORT)("narrowed vs full re-check", () =>
             fs[i]!.timestamp + (x - i) * (fs[j]!.timestamp - fs[i]!.timestamp)
           );
         };
-        const refScore = scoreShotKeyframes(ref, targets).overall;
+        const refScore = scoreShot(ref, targets).form.score;
         for (const [name, step] of [
           ["15 fps live", 2],
           ["10 fps live", 3],
@@ -197,8 +197,8 @@ describe.skipIf(!process.env.SPAN_REPORT)("narrowed vs full re-check", () =>
             if (rt !== null && lt !== null)
               a.liveOnlyKfErr.push(Math.abs(lt - rt));
           }
-          const s = scoreShotKeyframes(got, targets).overall;
-          const ls = scoreShotKeyframes(lonly, targets).overall;
+          const s = scoreShot(got, targets).form.score;
+          const ls = scoreShot(lonly, targets).form.score;
           if (refScore !== null && s !== null)
             a.scoreErr.push(Math.abs(s - refScore));
           if (refScore !== null && s !== null && Math.abs(s - refScore) > 0.3) {
@@ -254,7 +254,7 @@ describe.skipIf(!process.env.SPAN_REPORT)("narrowed vs full re-check", () =>
         `keyframe time error (ms), live only: median ${q(a.liveOnlyKfErr, 0.5).toFixed(1)}  p90 ${q(a.liveOnlyKfErr, 0.9).toFixed(1)}`,
       );
       rows.push(
-        `overall score error: new median ${q(a.scoreErr, 0.5).toFixed(3)} p90 ${q(a.scoreErr, 0.9).toFixed(3)} max ${q(a.scoreErr, 1).toFixed(3)} | live only median ${q(a.liveOnlyScoreErr, 0.5).toFixed(3)} p90 ${q(a.liveOnlyScoreErr, 0.9).toFixed(3)}`,
+        `form score (/100) error: new median ${q(a.scoreErr, 0.5).toFixed(3)} p90 ${q(a.scoreErr, 0.9).toFixed(3)} max ${q(a.scoreErr, 1).toFixed(3)} | live only median ${q(a.liveOnlyScoreErr, 0.5).toFixed(3)} p90 ${q(a.liveOnlyScoreErr, 0.9).toFixed(3)}`,
       );
       const worst = Object.entries(a.checkErr)
         .map(([k, v]) => [k, q(v, 0.9), q(v, 1)] as const)

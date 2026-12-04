@@ -11,7 +11,7 @@ export const DEBUG_ROUTES: readonly {
     path: "/__debug/replay",
     title: "Replay scoring",
     about:
-      "Load a poses.json and run it through the live analysis + keyframe scoring core (scorecard + voice readback).",
+      "Load a poses.json and run it through the live analysis + scoring core (Sequencing and Form scores + voice readback).",
   },
   {
     path: "/__debug/scorecard",

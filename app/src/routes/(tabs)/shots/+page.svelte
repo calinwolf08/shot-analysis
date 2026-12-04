@@ -5,23 +5,24 @@
   import type { ShotRecord } from "$lib/shared/db/repos";
   import {
     groupByDay,
-    shotIssue,
+    shotNote,
     timeLabel,
   } from "$lib/features/live-practice/review/shot-list";
-  import {
-    displayScore,
-    loadEnabledChecks,
-    loadKeyframeTargets,
-    severity,
-  } from "$lib/features/scoring/keyframes";
+  import { loadKeyframeTargets } from "$lib/features/scoring/keyframes";
+  import { loadFocus, scoreBand } from "$lib/features/scoring/feedback";
   import { scoreStoredShots } from "$lib/features/live-practice/review/scored-shots";
   import { EmptyState } from "$lib/shared/ui";
 
   const services = useAppServices();
 
   let shots = $state<ShotRecord[]>([]);
-  let overall = $state<Record<string, number | null>>({});
-  let issue = $state<Record<string, string | null>>({});
+  /** Per shot: its two scores and its first readback line. */
+  let rowInfo = $state<
+    Record<
+      string,
+      { sequencing: number | null; form: number | null; note: string }
+    >
+  >({});
   const groups = $derived(groupByDay(shots, Date.now()));
   let loading = $state(true);
 
@@ -35,9 +36,9 @@
       loading = false;
       return;
     }
-    const [targets, enabled] = await Promise.all([
+    const [targets, focus] = await Promise.all([
       loadKeyframeTargets(),
-      loadEnabledChecks(services.repos.settings),
+      loadFocus(services.repos.settings),
     ]);
     const rows = await services.repos.shot.listByPlayer(player.id, {
       limit: 50,
@@ -47,17 +48,17 @@
       rows,
       player.shootingHand,
       targets,
-      enabled,
     );
     shots = scored.map((x) => x.record);
-    const m: Record<string, number | null> = {};
-    const iss: Record<string, string | null> = {};
-    for (const { record, card } of scored) {
-      m[record.id] = card?.overall ?? null;
-      iss[record.id] = shotIssue(card);
+    const info: typeof rowInfo = {};
+    for (const { record, score } of scored) {
+      info[record.id] = {
+        sequencing: score?.sequencing.score ?? null,
+        form: score?.form.score ?? null,
+        note: shotNote(score, focus),
+      };
     }
-    overall = m;
-    issue = iss;
+    rowInfo = info;
     loading = false;
   }
 
@@ -65,16 +66,8 @@
     void goto(`/shots/${id}${page.url.search}`);
   }
 
-  const SEVERITY_COLOR = {
-    good: "#34d399",
-    warn: "#fde047",
-    bad: "#f87171",
-  } as const;
-  function color(n: number | null): string {
-    const b = severity(n);
-    return b ? SEVERITY_COLOR[b] : "#6b7280";
-  }
-  const fmt = displayScore;
+  const fmt = (n: number | null | undefined) =>
+    n === null || n === undefined ? "–" : String(Math.round(n));
 </script>
 
 <main class="shots" data-testid="shots-list">
@@ -92,22 +85,37 @@
         <h2 class="day-label" data-testid="shot-day-label">{g.label}</h2>
         <ul>
           {#each g.rows as s (s.id)}
+            {@const info = rowInfo[s.id] ?? null}
             <li class:excluded={s.excluded}>
               <button
                 class="row"
                 data-testid="shot-row-{s.id}"
                 onclick={() => open(s.id)}
               >
-                <span
-                  class="badge"
-                  style="background:{color(overall[s.id] ?? null)}"
-                >
-                  {fmt(overall[s.id] ?? null)}
+                <span class="badges">
+                  <span
+                    class="badge"
+                    data-band={scoreBand(info?.sequencing ?? null) ?? "none"}
+                    data-testid="shot-score-sequencing"
+                    title="Sequencing"
+                    ><span class="badge-label">Seq</span>{fmt(
+                      info?.sequencing,
+                    )}</span
+                  >
+                  <span
+                    class="badge"
+                    data-band={scoreBand(info?.form ?? null) ?? "none"}
+                    data-testid="shot-score-form"
+                    title="Form"
+                    ><span class="badge-label">Form</span>{fmt(
+                      info?.form,
+                    )}</span
+                  >
                 </span>
                 <span class="meta" data-testid="shot-label">
                   <span class="time">{timeLabel(s.createdAt)}</span>
-                  <span class="issue"
-                    >{issue[s.id] ?? "Not enough tracked to score"}</span
+                  <span class="issue" data-testid="shot-note"
+                    >{info?.note ?? ""}</span
                   >
                 </span>
                 <span class="chev">›</span>
@@ -161,14 +169,38 @@
     text-align: left;
     cursor: pointer;
   }
+  .badges {
+    display: flex;
+    gap: 4px;
+  }
   .badge {
-    min-width: 2.4rem;
-    text-align: center;
-    padding: 4px 0;
+    min-width: 2.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3px 0 4px;
     border-radius: 8px;
     font-weight: 800;
     color: #0b1220;
+    background: #6b7280;
     font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .badge-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .badge[data-band="green"] {
+    background: #34d399;
+  }
+  .badge[data-band="yellow"] {
+    background: #fde047;
+  }
+  .badge[data-band="red"] {
+    background: #f87171;
   }
   .meta {
     flex: 1;

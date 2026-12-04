@@ -7,9 +7,10 @@
   /**
    * Continuous, session-less practice loop (live redesign — step 6). Renders a
    * LivePracticeStore: live preview + skeleton overlay, per-shot feedback (the
-   * overall 0–10+ score, the 3 worst checks in shot order, and the full
-   * keyframe scorecard on demand), and a running history. No "End / summary" — you practice until you
-   * leave, and every shot is already persisted.
+   * Sequencing and Form scores /100 and the items read back, each tagged with
+   * its area, plus a link to the shot's review), and today's shots with their
+   * averages. No "End / summary" — you practice until you leave, and every
+   * shot is already persisted.
    */
   import { onMount, untrack } from "svelte";
   import type {
@@ -32,10 +33,6 @@
     drawSkeleton,
     type SkeletonLandmark,
   } from "$lib/shared/ui/pose-skeleton";
-  import {
-    displayScore,
-    KeyframeScoreCard,
-  } from "$lib/features/scoring/keyframes";
   import {
     FocusSheet,
     LEAD_LABEL,
@@ -75,6 +72,7 @@
     capture = null,
     needsStart = false,
     onstart = () => {},
+    reviewHref = (id: string) => `/shots/${id}`,
   }: {
     store: LivePracticeStore;
     session?: LiveAnalysisSession | null;
@@ -98,13 +96,14 @@
     /** Show the one-time "Tap to start" overlay (audio unlock). */
     needsStart?: boolean;
     onstart?: () => void;
+    /** Where a shot's review lives (keeps the route's query string). */
+    reviewHref?: (shotId: string) => string;
   } = $props();
 
   let feedbackOpen = $state(false);
 
   /** The focus applies from the next shot on (same sheet as shot review). */
   function changeFeedback(next: FeedbackFocus) {
-    store.setEnabled(null);
     store.setFocus(next);
     onfeedbackchange?.(next);
   }
@@ -113,7 +112,6 @@
   const gateActive = $derived(!!stream && !!requiredOrientation);
 
   let drawerOpen = $state(false);
-  let breakdownOpen = $state(false);
   let videoEl = $state<HTMLVideoElement | null>(null);
   let overlayEl = $state<HTMLCanvasElement | null>(null);
   let frameCapture: FrameCaptureHandle | null = null;
@@ -377,9 +375,22 @@
     };
   });
 
-  const fmt = displayScore;
   /** A /100 score with one decimal ("–": nothing measured). */
   const fmt100 = (s: number | null) => (s === null ? "–" : s.toFixed(1));
+  /** Averages: whole numbers (the footer is tight). */
+  const fmtAvg = (s: number | null) =>
+    s === null ? "–" : String(Math.round(s));
+  const avgs = $derived(store.averages);
+  /** The latest shot's id (for its review link). */
+  const feedbackShotId = $derived(
+    store.shots.find((s) => s.index === store.feedback?.index)?.shotId ?? null,
+  );
+  /** The card items' area tags (CSS only, so the text matches what's spoken). */
+  const AREA_TAG = {
+    sequencing: "Sequencing",
+    fault: "Fault",
+    form: "Form",
+  } as const;
 
   /**
    * One glanceable line mirroring what the player hears — for a spotter
@@ -605,6 +616,7 @@
                   data-testid="feedback-item"
                   data-band={item.band}
                   data-area={item.area}
+                  data-tag={AREA_TAG[item.area]}
                 >
                   {item.text}
                 </li>
@@ -619,13 +631,15 @@
             </p>
           {/if}
           <div class="feedback-actions">
-            <button
-              class="link"
-              data-testid="toggle-breakdown"
-              onclick={() => (breakdownOpen = true)}
-            >
-              Full breakdown
-            </button>
+            {#if feedbackShotId}
+              <a
+                class="link"
+                data-testid="rep-review"
+                href={reviewHref(feedbackShotId)}
+              >
+                Review shot
+              </a>
+            {/if}
             <button
               class="link"
               data-testid="rep-not-a-shot"
@@ -651,7 +665,18 @@
       Today ▴
     </button>
     <span class="avg" data-testid="session-average">
-      avg <strong class="sc-numeral">{fmt(store.average)}</strong>
+      avg Seq
+      <strong
+        class="sc-numeral"
+        data-band={scoreBand(avgs.sequencing) ?? "none"}
+        data-testid="session-avg-sequencing">{fmtAvg(avgs.sequencing)}</strong
+      >
+      · Form
+      <strong
+        class="sc-numeral"
+        data-band={scoreBand(avgs.form) ?? "none"}
+        data-testid="session-avg-form">{fmtAvg(avgs.form)}</strong
+      >
     </span>
   </footer>
 
@@ -662,30 +687,36 @@
       {:else}
         <ul>
           {#each [...store.shots].reverse() as shot (shot.index)}
-            <li
-              class:excluded={shot.excluded}
-              data-testid="rep-row-{shot.index}"
-            >
-              <span>Shot {shot.index}</span>
-              <span class="sc-numeral">{fmt(shot.overall)}</span>
+            <li class:excluded={shot.excluded}>
+              <a
+                class="rep-row"
+                data-testid="rep-row-{shot.index}"
+                href={reviewHref(shot.shotId)}
+              >
+                <span class="rep-head">
+                  <span class="rep-name">Shot {shot.index}</span>
+                  <span class="rep-scores sc-numeral">
+                    <span
+                      data-band={scoreBand(shot.sequencingScore) ?? "none"}
+                      data-testid="rep-row-sequencing"
+                      >Seq {fmt100(shot.sequencingScore)}</span
+                    >
+                    <span
+                      data-band={scoreBand(shot.formScore) ?? "none"}
+                      data-testid="rep-row-form"
+                      >Form {fmt100(shot.formScore)}</span
+                    >
+                  </span>
+                </span>
+                <span class="rep-note" data-testid="rep-row-note"
+                  >{shot.items[0]?.text ?? ALL_IN_ZONE}</span
+                >
+              </a>
             </li>
           {/each}
         </ul>
       {/if}
     </section>
-  </Sheet>
-
-  <Sheet bind:open={breakdownOpen} title="Full breakdown">
-    {#if store.feedback}
-      {@const entry = store.shots.find(
-        (s) => s.index === store.feedback?.index,
-      )}
-      {#if entry}
-        <div class="breakdown" data-testid="rep-breakdown">
-          <KeyframeScoreCard card={entry.scorecard} />
-        </div>
-      {/if}
-    {/if}
   </Sheet>
 
   <FocusSheet
@@ -1041,6 +1072,31 @@
   .item[data-band="green"]::before {
     background: #34d399;
   }
+  .item::after {
+    content: attr(data-tag);
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+    color: var(--sc-text-dim);
+    border: 1px solid var(--sc-border);
+  }
+  .item[data-area="sequencing"]::after {
+    color: #ff7a29;
+    border-color: #ff7a2966;
+  }
+  .item[data-area="form"]::after {
+    color: #60a5fa;
+    border-color: #60a5fa66;
+  }
+  .item[data-area="fault"]::after {
+    color: #f87171;
+    border-color: #f8717166;
+  }
   .hint {
     margin: 0;
     font-size: 12px;
@@ -1087,6 +1143,15 @@
   .avg strong {
     color: var(--sc-text);
   }
+  .avg strong[data-band="green"] {
+    color: #34d399;
+  }
+  .avg strong[data-band="yellow"] {
+    color: #fde047;
+  }
+  .avg strong[data-band="red"] {
+    color: #f87171;
+  }
   .dim {
     color: var(--sc-text-dim);
   }
@@ -1098,21 +1163,48 @@
     flex-direction: column;
     gap: var(--sc-space-2);
   }
-  .drawer li {
+  .rep-row {
     display: flex;
-    justify-content: space-between;
-    gap: var(--sc-space-3);
+    flex-direction: column;
+    gap: 2px;
     padding: 8px 12px;
     border: 1px solid var(--sc-border);
     border-radius: var(--sc-radius);
     background: var(--sc-card);
     font-size: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .rep-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sc-space-3);
+  }
+  .rep-name {
+    font-weight: 700;
+  }
+  .rep-scores {
+    display: flex;
+    gap: 10px;
+    font-weight: 700;
+  }
+  .rep-note {
+    font-size: 12px;
+    color: var(--sc-text-dim);
   }
   .drawer li.excluded {
     opacity: 0.5;
+  }
+  .drawer li.excluded .rep-name {
     text-decoration: line-through;
   }
-  .breakdown {
-    text-align: left;
+  .rep-scores [data-band="green"] {
+    color: #34d399;
+  }
+  .rep-scores [data-band="yellow"] {
+    color: #fde047;
+  }
+  .rep-scores [data-band="red"] {
+    color: #f87171;
   }
 </style>

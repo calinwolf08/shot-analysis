@@ -1,12 +1,10 @@
 /**
- * Feedback filter: which keyframe checks the player wants feedback on, shared
- * by shot review and live practice (`feedbackChecks` setting). Turned-off
- * checks are left out of the scores, the worst list, the screen and the voice.
+ * The old feedback filter (`feedbackChecks` setting: the keyframe checks the
+ * player wanted feedback on), kept only to read a saved selection into the
+ * feedback focus (`../feedback/focus.ts`, `resolveFocus`), and for the form
+ * presets the focus sheet builds from `FEEDBACK_PRESETS`.
  *
- * Presets ("Focus areas") turn on a common set in one tap; "Pick checks"
- * toggles single check × keyframe pairs.
- *
- * Pure (plus `loadEnabledChecks`, which only reads settings).
+ * Pure.
  */
 import {
   ALL_CHECK_KEYS,
@@ -16,7 +14,6 @@ import {
   type CheckId,
   type Keyframe,
 } from "basketball-shot-analysis";
-import type { SettingsRepo } from "$lib/shared/db/repos";
 
 /**
  * The old live focus areas (one per v3 phase, plus rhythm), kept only to read
@@ -108,23 +105,6 @@ export function normalizeChecks(ids: readonly string[]): string[] {
   return ALL_CHECK_KEYS.filter((id) => set.has(id));
 }
 
-/** The preset the selection matches exactly, or null ("Custom"). */
-export function activePreset(
-  enabled: ReadonlySet<string> | null,
-): FeedbackPreset | null {
-  const on = enabled ?? new Set(ALL_CHECK_KEYS);
-  return (
-    FEEDBACK_PRESETS.find(
-      (p) => p.checks.length === on.size && p.checks.every((id) => on.has(id)),
-    ) ?? null
-  );
-}
-
-/** Pill / chip label for the selection: a preset name, else "Custom". */
-export function filterLabel(enabled: ReadonlySet<string> | null): string {
-  return activePreset(enabled)?.name ?? "Custom";
-}
-
 /**
  * Legacy focus areas (one per v3 phase, plus rhythm) → the checks at those
  * keyframes. Rhythm (timing) becomes the hold at set point.
@@ -159,22 +139,4 @@ export function resolveEnabled(
   if (feedbackChecks) return new Set(normalizeChecks(feedbackChecks));
   const mapped = checksForAreas(legacyAreas);
   return mapped.length > 0 ? new Set(mapped) : null;
-}
-
-export async function loadEnabledChecks(
-  settings: Pick<SettingsRepo, "get">,
-): Promise<ReadonlySet<string> | null> {
-  const [checks, areas] = await Promise.all([
-    settings.get("feedbackChecks").catch(() => null),
-    settings.get("liveFocusAreas").catch(() => [] as string[]),
-  ]);
-  return resolveEnabled(checks, areas);
-}
-
-/** Saves the selection (every check is stored as the full list). */
-export async function saveEnabledChecks(
-  settings: Pick<SettingsRepo, "set">,
-  enabled: ReadonlySet<string>,
-): Promise<void> {
-  await settings.set("feedbackChecks", normalizeChecks([...enabled]));
 }

@@ -8,10 +8,7 @@ import {
   type KeyframeTargets,
   type ShotKeyframes,
 } from "basketball-shot-analysis";
-import type {
-  CheckResult,
-  KeyframeScorecard,
-} from "$lib/features/scoring/keyframes";
+import { scoreShot } from "$lib/features/scoring/feedback/score";
 import type { ShotRecord } from "$lib/shared/db/repos";
 import type { AnalyzeOptions } from "$lib/features/analysis";
 import type {
@@ -71,46 +68,6 @@ function shotRecord(id: string): ShotRecord {
     excluded: false,
     analysis: {} as ShotRecord["analysis"],
     createdAt: 0,
-  };
-}
-
-/** An off-target check ("setPoint.elbow_bend"), below its band by `score`. */
-function worst(id: string, score = 3): CheckResult {
-  const k = parseCheckKey(id)!;
-  const def = CHECK_DEFS[k.check];
-  return {
-    id,
-    keyframe: k.keyframe,
-    phase: k.keyframe,
-    check: k.check,
-    part: def.part,
-    name: def.name,
-    label: def.name,
-    unit: def.unit,
-    value: -score,
-    note: null,
-    scored: true,
-    score,
-    direction: "low",
-    magnitude: score,
-    passMin: 0,
-    passMax: 10,
-    phrase: def.low,
-    frame: null,
-  };
-}
-
-function scorecard(
-  overall: number,
-  worstList: CheckResult[],
-): KeyframeScorecard {
-  return {
-    overall,
-    keyframes: [],
-    checks: worstList,
-    worst: worstList,
-    measuredFraction: 1,
-    belowCoverageGate: false,
   };
 }
 
@@ -178,25 +135,12 @@ function keyframes(offs: readonly string[]): ShotKeyframes {
   };
 }
 
-/**
- * A processed shot whose scorecard has `overall` and `offs` off target. With
- * `stored`, the shot also carries its keyframe checks, so the store re-scores
- * it with the feedback filter.
- */
-function processed(
-  id: string,
-  overall: number,
-  offs: string[],
-  stored = true,
-): ProcessedShot {
-  const w = offs.map((o) => worst(o));
+/** A processed shot (stored keyframe checks) with `offs` off target by 3. */
+function processed(id: string, offs: string[]): ProcessedShot {
   const shot = shotRecord(id);
-  if (stored) {
-    shot.analysis = {
-      keyframes: keyframes(offs),
-    } as unknown as ShotRecord["analysis"];
-  }
-  return { shot, scorecard: scorecard(overall, w), worst: w };
+  const k = keyframes(offs);
+  shot.analysis = { keyframes: k } as unknown as ShotRecord["analysis"];
+  return { shot, score: scoreShot(k, targets) };
 }
 
 type Outcome =
@@ -243,7 +187,6 @@ function makeStore(
     playerId: "p1",
     opts,
     fps: 30,
-    targets,
   });
   store.start();
   return { store, emit, audio, pipeline, shotStore, excluded, coordinator };
@@ -261,7 +204,7 @@ function repEvent(): CoordinatorEvents["repResult"] {
 describe("LivePracticeStore — per-shot cycle", () => {
   it("captured → analyzing → readback → ready, strictly in order", async () => {
     const { store, emit, audio, coordinator } = makeStore([
-      [processed("s1", 3.4, ["setPoint.elbow_bend", "setPoint.hand_height"])],
+      [processed("s1", ["setPoint.elbow_bend", "setPoint.hand_height"])],
     ]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
@@ -287,7 +230,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
   });
 
   it("speaks up to 3 standards (one per body part), in the screen's words", async () => {
-    const shot = processed("s1", 4, [
+    const shot = processed("s1", [
       "load.load_depth",
       "load.hips_over_knees", // hips again: one per body part
       "setPoint.hand_height",
@@ -315,7 +258,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "setPoint.hand_height",
       "release.elbow_bend",
     ];
-    const focused = makeStore([[processed("s1", 4, offs, true)]]);
+    const focused = makeStore([[processed("s1", offs)]]);
     // Form → Set point area (the focus sheet's preset).
     focused.store.setFocus({
       lead: "form",
@@ -333,7 +276,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "setPoint.hand_height",
     ]);
 
-    const unfiltered = makeStore([[processed("s1", 4, offs, true)]]);
+    const unfiltered = makeStore([[processed("s1", offs)]]);
     unfiltered.emit("repResult", repEvent());
     await vi.waitFor(() => expect(unfiltered.store.cycle).toBe("tracking"));
     expect(unfiltered.store.feedback?.items).toHaveLength(3);
@@ -344,7 +287,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("holds shot detection until the readback has FINISHED", async () => {
     const { store, emit, audio, coordinator } = makeStore(
-      [[processed("s1", 2, ["setPoint.hand_height"])]],
+      [[processed("s1", ["setPoint.hand_height"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());
@@ -372,7 +315,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
   });
 
   it("says 'All in zone.' instead of falling silent", async () => {
-    const { store, emit, audio } = makeStore([[processed("s1", 1, [])]]);
+    const { store, emit, audio } = makeStore([[processed("s1", [])]]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
     expect(audio.spoken.at(-1)).toBe(ON_TARGET_TEXT);
@@ -437,7 +380,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("pausing mid-cycle abandons it without resuming tracking", async () => {
     const { store, emit, audio, coordinator } = makeStore(
-      [[processed("s1", 2, ["setPoint.hand_height"])]],
+      [[processed("s1", ["setPoint.hand_height"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());
@@ -454,7 +397,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("'Not a shot?' excludes, re-averages, and cuts its readback short", async () => {
     const { store, emit, audio, excluded } = makeStore(
-      [[processed("s1", 4, ["setPoint.elbow_bend"])]],
+      [[processed("s1", ["setPoint.elbow_bend"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());
@@ -470,7 +413,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     expect(excluded).toEqual(["s1"]);
     expect(store.shots[0]!.excluded).toBe(true);
     expect(store.shotCount).toBe(0);
-    expect(store.average).toBeNull();
+    expect(store.averages).toEqual({ sequencing: null, form: null });
     expect(store.feedback).toBeNull();
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
   });
@@ -493,29 +436,43 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("continues today's shots (counter + average) and numbers new ones after them", async () => {
     const { coordinator } = fakeCoordinator();
-    const earlier = processed("old", 5, ["setPoint.hand_height"]);
     const store = new LivePracticeStore({
       coordinator,
-      pipeline: fakePipeline([[processed("s2", 3, [])]]),
+      pipeline: fakePipeline([[processed("s2", [])]]),
       shotStore: fakeStore().store,
       audio: createFakeAudio(),
       playerId: "p1",
       opts,
       fps: 30,
-      targets,
       initialShots: [
         {
           index: 1,
           shotId: "old",
-          overall: 5,
-          worst: earlier.worst,
-          scorecard: earlier.scorecard,
+          sequencingScore: 75,
+          formScore: 90,
+          items: [],
           excluded: false,
+        },
+        {
+          index: 2,
+          shotId: "older",
+          sequencingScore: 85,
+          formScore: null,
+          items: [],
+          excluded: false,
+        },
+        {
+          index: 3,
+          shotId: "not-a-shot",
+          sequencingScore: 0,
+          formScore: 0,
+          items: [],
+          excluded: true,
         },
       ],
     });
-    expect(store.shotCount).toBe(1);
-    expect(store.average).toBe(5);
+    expect(store.shotCount).toBe(2);
+    expect(store.averages).toEqual({ sequencing: 80, form: 90 });
     expect(store.running).toBe(false);
     store.start();
     expect(store.running).toBe(true);
@@ -535,7 +492,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 describe("LivePracticeStore — full-rate refinement", () => {
   it("announces when the quick pass sees a shot, scores only from the full-rate result", async () => {
     const { store, emit, audio, pipeline } = makeStore([
-      [processed("s1", 2, ["setPoint.hand_height"])],
+      [processed("s1", ["setPoint.hand_height"])],
     ]);
     emit("repRefining", { quickShots: 1 });
     await vi.waitFor(() => expect(store.cycle).toBe("analyzing"));

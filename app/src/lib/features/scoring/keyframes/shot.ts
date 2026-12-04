@@ -10,7 +10,6 @@ import {
   EVENT_PAD_BEFORE,
   KEYFRAME_SCHEMA_VERSION,
   computeShotKeyframes,
-  type KeyframeTargets,
   type ShotAnalysis,
   type ShotKeyframes,
   type SignalFrame,
@@ -18,7 +17,6 @@ import {
 import type { StoredShotAnalysis } from "$lib/features/analysis/replay/replay-pipeline";
 import type { ShotReviewPoses } from "$lib/shared/db/repos";
 import { estimateAspect } from "$lib/features/live-practice/review/framing";
-import { scoreShotKeyframes, type KeyframeScorecard } from "./score";
 
 /**
  * Frames of context stored around a shot's detected range, so the keyframes
@@ -79,14 +77,4 @@ export function ensureKeyframes(
     analysis: { ...a, keyframes: keyframesForPoses(poses, shootingHand) },
     recomputed: true,
   };
-}
-
-/** The shot's keyframe scorecard, or null when it has no keyframe checks. */
-export function scorecardForStoredShot(
-  analysis: ShotAnalysis,
-  targets: KeyframeTargets,
-  enabled?: ReadonlySet<string> | null,
-): KeyframeScorecard | null {
-  const k = (analysis as StoredShotAnalysis).keyframes;
-  return k ? scoreShotKeyframes(k, targets, enabled) : null;
 }

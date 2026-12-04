@@ -116,9 +116,40 @@ fault rows have no "mostly late in sessions" line (no session data).
 
 ## Phase 7: final
 
-All rows above re-taken from the user journey spec and the real-pose run, then
-turned into `toHaveScreenshot` baselines.
+| Screen and state                    | Mock artboard | Screenshot                            | Status   |
+| ----------------------------------- | ------------- | ------------------------------------- | -------- |
+| Card with area tags                 | Main          | `phase7/practice-card-tags`           | baseline |
+| Card, fault                         | Main          | (baseline only)                       | baseline |
+| Card, focus Form → Release          | Main          | `phase7/practice-focused`             | baseline |
+| Today's shots drawer                | Main          | `phase7/practice-today-drawer`        | baseline |
+| Shots list (scores + first line)    | —             | `phase7/shots-list`                   | baseline |
+| Review of each journey shot         | Focus, Form   | `phase7/review-1` … `review-4`        | taken    |
+| Review: out of sequence detail      | Focus         | (baseline only)                       | baseline |
+| Review: Load fault row              | FormLoad      | (baseline only)                       | baseline |
+| Review: Load depth on its own frame | FormLoad      | `phase4/form-load-depth-own-frame`    | taken    |
+| Progress, each range                | Progress      | `phase7/progress-<range>`             | baseline |
+| Real shot: card, drawer, list       | Main          | `phase7-real/practice-card`, …        | taken    |
+| Real shot: review, every chip / kf  | Focus, Form   | `phase7-real/review-seq-*`, `-form-*` | taken    |
+
+Taken by `app/src-tests/e2e/feedback-v2-journey.mobile.spec.ts` (the user
+journey: in zone, `seq-release-late`, `fault-shoulder-shrug`,
+`style-two-motion-bottom`, then `fault-lean-back` with focus Form → Release)
+and `app/src-tests/e2e/manual/real-pose-review.spec.ts` (the user's side-on
+clip through real MediaPipe; `LIVE_VIDEO=`). Checked by eye against the mock.
+
+**Baselines** (`toHaveScreenshot`, in
+`app/src-tests/e2e/__screenshots__/feedback-v2-journey.mobile.spec.ts/`):
+element shots, so the skeleton and the clock stay out of them: the post-shot
+card (sequencing, fault, focused), today's drawer, the Shots list (times
+masked), the out-of-sequence detail card, the Load fault row, each range's
+average cards, and the Least consistent, Recurring faults and Style mix
+cards (the trend is left out: its labels are clock times). Stable over three
+runs. Update after a reviewed UI change:
+`npx playwright test feedback-v2-journey --project=mobile-fakecam --update-snapshots`.
 
 ## Differences
 
-None recorded yet.
+- Phase 7: the post-shot card tags each item with its area (Sequencing, Fault,
+  Form) as a small CSS label after the text, so the item's text stays the
+  spoken sentence. "Full breakdown" is replaced by "Review shot" (the shot's
+  review); today's drawer rows open the review too.

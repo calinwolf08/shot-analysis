@@ -3,4 +3,3 @@ export * from "./score";
 export * from "./shot";
 export * from "./targets";
 export * from "./filter";
-export { default as KeyframeScoreCard } from "./KeyframeScoreCard.svelte";

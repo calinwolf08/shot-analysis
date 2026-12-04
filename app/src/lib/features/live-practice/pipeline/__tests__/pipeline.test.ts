@@ -95,7 +95,7 @@ describe("createLocalPipeline (on-device analysis)", () => {
     expect(saved.length).toBe(result.length); // one persist per detected shot
     expect(result[0]!.shot.playerId).toBe("p1");
     expect(result[0]!.shot.sessionId).toBeNull();
-    expect(result[0]!.scorecard.keyframes).toHaveLength(5);
+    expect(result[0]!.score.form.standards.length).toBeGreaterThan(0);
     expect(saved[0]!.keyframes).toBeDefined();
   });
 });
@@ -134,7 +134,7 @@ describe.each(CASES)(
       pg = null;
     });
 
-    it("POSTs the window, analyzes + persists server-side, returns scorecards", async () => {
+    it("POSTs the window, analyzes + persists server-side, returns scores", async () => {
       const api = createApiClient({
         fetch: inProcessFetch(userA),
         baseUrl: "http://localhost",
@@ -155,7 +155,7 @@ describe.each(CASES)(
         opts, // ignored server-side (derived from the player there)
       });
       expect(result.length).toBeGreaterThanOrEqual(1);
-      expect(result[0]!.scorecard.keyframes).toHaveLength(5);
+      expect(result[0]!.score.form.standards.length).toBeGreaterThan(0);
 
       // Persisted player-rooted, with no session.
       const shots = await repos.shot.listByPlayer(player.id);
@@ -189,7 +189,7 @@ describe.each(CASES)(
       expect((old.analysis as StoredShotAnalysis).keyframes).toBeUndefined();
 
       const scored = await scoreStoredShot(repos.shot, old, "right", targets);
-      expect(scored.card).not.toBeNull();
+      expect(scored.score).not.toBeNull();
       // Persisted: the next read already has them — equal to what live stored.
       const after = (await repos.shot.get(live!.id))!;
       const again = (after.analysis as StoredShotAnalysis).keyframes!;
