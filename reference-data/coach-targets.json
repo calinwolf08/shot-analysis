@@ -100,5 +100,25 @@
       "scored": false,
       "reason": "Style (display only). Hands start rising − knees bottom out: the reference shots run −350 to +47 ms, most −60 to −240."
     }
+  },
+  "faults": {
+    "shoulder_shrug": {
+      "passMin": -3,
+      "passMax": 0.11,
+      "reason": "Head-to-shoulders gap shrinking from Setup to Load (torso lengths; + = shoulders up). Reference shots read −0.05 to +0.08 (Lillard #4 the most); the shrug fixture reads 0.15.",
+      "sheet": "review-to-confirm/coach-fault-shoulder-shrug.png"
+    },
+    "elbow_hitch": {
+      "passMin": -1,
+      "passMax": 25,
+      "reason": "Largest open-then-re-bend of the shooting elbow on the way to set point (degrees). Reference shots read 0–21° (Klay #4 the most; most under 12°): pose noise and small adjustments. The hitch fixture reads 40°.",
+      "sheet": "review-to-confirm/coach-fault-elbow-hitch.png"
+    },
+    "head_drift": {
+      "passMin": -0.32,
+      "passMax": 0.08,
+      "reason": "Head vs shoulders toward the facing direction, Load → Release (torso lengths; + = forward). Reference shots read −0.20 to 0.00: the head tips back a little as the player looks up at the rim. The drift fixture reads +0.16. A lean of the whole body is the No lean back standard (the lean-back fixture reads −0.15 here and fails that standard instead).",
+      "sheet": "review-to-confirm/coach-fault-head-drift.png"
+    }
   }
 }

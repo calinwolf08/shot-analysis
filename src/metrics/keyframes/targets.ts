@@ -15,6 +15,7 @@
  *
  * Pure.
  */
+import type { FaultThreshold } from "../faults/thresholds";
 import type { SequencingZone } from "../sequencing/zones";
 import type { ReleaseHandsWindow } from "./coach-targets";
 import {
@@ -74,6 +75,8 @@ export interface KeyframeTargets {
   readonly releaseHands?: ReleaseHandsWindow;
   /** Coach-set sequencing zones by check id (feedback v2). */
   readonly sequencing?: Readonly<Record<string, SequencingZone>>;
+  /** Coach-set fault thresholds by fault id (feedback v2). */
+  readonly faults?: Readonly<Record<string, FaultThreshold>>;
 }
 
 /** Notes every build writes; hand-added notes are kept after them. */

@@ -64,6 +64,15 @@ describe("coach targets", () => {
     }
   });
 
+  it("ships the fault thresholds without their reasons", () => {
+    for (const [id, t] of Object.entries(coach.faults)) {
+      expect(shipped.faults?.[id]).toEqual({
+        passMin: t.passMin,
+        passMax: t.passMax,
+      });
+    }
+  });
+
   it("applying again (a rebuild) gives the same overrides", () => {
     const again = applyCoachTargets(shipped, coach);
     expect(again.checks).toEqual(shipped.checks);

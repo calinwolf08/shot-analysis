@@ -1,0 +1,1 @@
+{"title":"Fault · Shoulder shrug (head-to-shoulder gap shrinking, Setup → Load; torsos). Fails above 0.11. Frame = Load","value":"faults.shoulder_shrug","frame":"faults.shoulder_shrug.to","joints":[[11,12],[8,12],[7,11]],"min":null,"max":0.11,"fmt":"{:+.3f}","nose":true}

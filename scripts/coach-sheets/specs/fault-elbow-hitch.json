@@ -1,0 +1,1 @@
+{"title":"Fault · Elbow hitch (largest re-bend on the way to set point, °). Fails above 25°. Frame = set point","value":"faults.elbow_hitch","frame":"faults.elbow_hitch.to","joints":[[12,14,16]],"min":null,"max":25,"fmt":"{:.1f}°"}

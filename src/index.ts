@@ -345,6 +345,7 @@ export type {
   CoachTarget,
   CoachTargets,
   CoachSequencingZone,
+  CoachFaultThreshold,
   ReleaseHandsWindow,
 } from "./metrics/keyframes";
 
@@ -375,6 +376,20 @@ export type {
   SequencingScore,
   ZoneOrder,
 } from "./metrics/sequencing";
+
+// Faults (docs/feedback-v2-plan.md, Form changes): amounts and thresholds.
+export {
+  FAULTS,
+  faultMeasures,
+  faultFails,
+  checkFaultThresholds,
+} from "./metrics/faults";
+export type {
+  FaultId,
+  FaultMeasure,
+  FaultThreshold,
+  FaultThresholds,
+} from "./metrics/faults";
 
 // Camera view check (docs/feedback-v2-plan.md, Camera view).
 export {

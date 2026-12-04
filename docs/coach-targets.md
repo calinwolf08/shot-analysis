@@ -68,4 +68,34 @@ are the legs still bent?).
 
 ## Fault thresholds
 
-Set in Phase 2, task 20 (below).
+A fault fails outside its pass range (`faultFails`); failing faults count as
+red in the Form score (Phase 3). Stored in `coach-targets.json` (`faults`).
+
+| Fault          | Fails when               | Reference values | Fixture | Why                                                                                                                                                                                                                                                                                                                        |
+| -------------- | ------------------------ | ---------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shoulder shrug | > 0.11 torso             | −0.05 to +0.08   | 0.15    | The head-to-shoulders gap shrinking from Setup to Load. Lillard #4 shrugs the most of the reference shots (0.08).                                                                                                                                                                                                          |
+| Elbow hitch    | > 25°                    | 0–21°            | 40°     | The largest re-bend of the elbow on the way to set point. Most reference shots read under 12°; Klay #4's 21° is a blurry, low-resolution clip.                                                                                                                                                                             |
+| Head drift     | < −0.32 or > +0.08 torso | −0.20 to 0.00    | +0.16   | Head vs shoulders, Load → Release. Measured against the shoulders, not the hips or the ground: against the hips every shot reads the head moving back 0.1–0.56 (the hips come forward as the body un-hinges), and against the ground a panning camera moves it (Robinson). A whole-body lean is the No lean back standard. |
+
+Sheets: `review-to-confirm/coach-fault-*.png`.
+
+## Validation
+
+Every accepted reference shot scored against the shipped targets (the release
+hands minimum from its set point height):
+
+- **In zone on everything:** all 8 Buddy Hield shots, the 3 Duncan Robinson
+  shots, JJ Redick #1 and #4, the 3 side-on youth shots (the multi-angle clip)
+  and 10 of the 14 side-on test shots.
+- **Lillard** fails Ball path on all three shots (0.73–0.75, 1 point) and Set
+  point sequencing on #2 (+359 ms, 4 points). **Klay** fails Ball path (0.83–0.84,
+  3 points) and Load depth (0.92–0.96, 2–3 points). **JJ #2** fails Ball path
+  (0.74, 1 point).
+- **Test shots:** 20181219_173607 #4 pushes the ball out (Ball path 0.88, 5
+  points); chris-5 #1 is just over (0.75); 20200606_111929 #2 and #3 lean back at
+  release (−9.6°, −9.9°, 2 points). These have no video, so they weren't checked
+  by eye (open question 16).
+- **Fixtures** land where they were built to (tests): the base shot is in zone
+  with no fault; set point early and late are outside the Set point zone;
+  release late and set and hold are out of sequence; each fault fixture trips
+  its fault and only that one.

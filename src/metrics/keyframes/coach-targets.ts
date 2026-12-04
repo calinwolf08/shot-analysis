@@ -7,6 +7,10 @@
  * Pure.
  */
 import { checkSequencingZones, type SequencingZone } from "../sequencing/zones";
+import {
+  checkFaultThresholds,
+  type FaultThreshold,
+} from "../faults/thresholds";
 import { STANDARD_CHECK_KEYS } from "./catalog";
 import type { KeyframeTargets } from "./targets";
 
@@ -39,6 +43,12 @@ export interface CoachTargets {
   readonly checks: Readonly<Record<string, CoachTarget>>;
   readonly releaseHands: ReleaseHandsWindow;
   readonly sequencing: Readonly<Record<string, CoachSequencingZone>>;
+  readonly faults: Readonly<Record<string, CoachFaultThreshold>>;
+}
+
+export interface CoachFaultThreshold extends FaultThreshold {
+  readonly reason: string;
+  readonly sheet?: string;
 }
 
 /** The release hands minimum for a set point hand height (null: unknown). */
@@ -54,7 +64,7 @@ export function releaseHandsMin(
 /**
  * Applies coach targets: standards get their band as a scored override,
  * every other check an unscored one; the release hands window and the
- * sequencing zones are copied in. Throws if a standard has no target, a
+ * sequencing zones and fault thresholds are copied in. Throws if a standard has no target, a
  * target names a check that isn't a standard, or the zones are incomplete.
  */
 export function applyCoachTargets<T extends KeyframeTargets>(
@@ -63,8 +73,10 @@ export function applyCoachTargets<T extends KeyframeTargets>(
 ): T & {
   readonly releaseHands: ReleaseHandsWindow;
   readonly sequencing: Readonly<Record<string, SequencingZone>>;
+  readonly faults: Readonly<Record<string, FaultThreshold>>;
 } {
   checkSequencingZones(coach.sequencing);
+  checkFaultThresholds(coach.faults);
   for (const id of STANDARD_CHECK_KEYS) {
     if (!coach.checks[id]) throw new Error(`no coach target for ${id}`);
   }
@@ -105,5 +117,11 @@ export function applyCoachTargets<T extends KeyframeTargets>(
       },
     ]),
   );
-  return { ...targets, checks, releaseHands, sequencing };
+  const faults = Object.fromEntries(
+    Object.entries(coach.faults).map(([id, t]) => [
+      id,
+      { passMin: t.passMin, passMax: t.passMax },
+    ]),
+  );
+  return { ...targets, checks, releaseHands, sequencing, faults };
 }

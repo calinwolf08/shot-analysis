@@ -326,6 +326,23 @@ only through function or API calls.
 
 ### Phase 2: coach-set targets
 
+**Status: done.** Targets, reasons and validation: `docs/coach-targets.md`.
+
+- Measure: `npm run targets:measure` writes `reference-data/coach-reference.json`.
+  It covers 21 approved pro shots, 3 side-on youth shots and 34 test shots,
+  measured as the app measures a user's shot, with the view check. 36 pass the
+  view check. This replaces the planned `targets:build:sequencing`.
+- Targets: `reference-data/coach-targets.json` (form standards, release hands
+  window, sequencing zones, fault thresholds). `npm run
+targets:build:pros:keyframes` applies them to the app's targets file (style
+  checks unscored).
+- Changed from the starting targets: set point hands ≥ −0.45 (not −0.10: a
+  one-motion release starts below the forehead), release arm ≥ 140° (not 150°),
+  hips over knees −1.00 to −0.20. Load depth is read at the deepest knee bend
+  (schema 8). Head drift is measured against the shoulders.
+- Sheets: `scripts/coach-sheets/` → `review-to-confirm/coach-*.png`.
+- Open questions 13–16 are for the user (`docs/feedback-v2-open-questions.md`).
+
 - **Measure first:** `npm run targets:build:sequencing` computes the four
   sequencing offsets on all approved pro shots (the 25° limit on gaps that
   involve set point or release, as today). The keyframe build gives the form

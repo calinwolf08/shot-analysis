@@ -63,7 +63,8 @@ test("phase icons jump to each keyframe; its worst check is called out", async (
     const title = page.getByTestId("review-callout-title");
     await expect(title).toBeVisible();
     await expect(title).toHaveText(
-      /^([A-Z][a-z]+( [a-z]+)* too [a-z ]+ by (\d|10\+)|[A-Z][a-z ]+: (in range|not measured))$/,
+      // A check's wording may end in a parenthesis: "… from body (pulled) by 1".
+      /^([A-Z][a-z]+( [a-z]+)* too [a-z ]+( \([a-z ]+\))? by (\d|10\+)|[A-Z][a-z ]+: (in range|not measured))$/,
     );
     // The selected check is one of this keyframe's.
     expect(await canvas.getAttribute("data-selected")).toMatch(

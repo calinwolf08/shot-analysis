@@ -11,7 +11,7 @@
  *   shooting elbow on the way up to set point, in degrees (0 = the elbow only
  *   folds until set point).
  * - Head drift (Load → Release): how far the head moves toward the facing
- *   direction relative to the hips, in torso lengths (+ = forward).
+ *   direction relative to the shoulders, in torso lengths (+ = forward).
  */
 import type { Keyframe } from "../keyframes/catalog";
 import { valueAt, type ShotEvents } from "../v3/events";
@@ -78,11 +78,14 @@ export function faultMeasures(
     }
   }
 
-  // Head drift: head minus hips, toward facing, Load → Release.
+  // Head drift: head minus shoulders, toward facing, Load → Release. Against
+  // the hips every shot reads the head moving back (the hips come forward as
+  // the body un-hinges from the load); against the ground a panning camera
+  // moves it. A lean of the whole body is the No lean back standard.
   const rel = (x: number | null) => {
     if (x === null) return null;
     const h = xx("head", x);
-    const c = xx("hipCentre", x);
+    const c = xx("shoulderCentre", x);
     return h === null || c === null ? null : sig.facing * (h - c);
   };
   const r0 = rel(kf.load);

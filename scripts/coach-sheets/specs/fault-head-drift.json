@@ -1,0 +1,1 @@
+{"title":"Fault · Head drift (head vs shoulders, Load → Release; torsos, + = forward). Fails outside −0.32 to +0.08. Frame = release","value":"faults.head_drift","frame":"faults.head_drift.to","joints":[[11,12],[12,24]],"min":-0.32,"max":0.08,"fmt":"{:+.3f}","nose":true}
