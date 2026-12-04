@@ -1,7 +1,11 @@
 import * as fs from "fs";
 import * as path from "path";
 import { describe, expect, it } from "vitest";
-import { keyframeSamples, resampleUniform } from "../keyframes/measure";
+import {
+  computeShotKeyframes,
+  keyframeSamples,
+  resampleUniform,
+} from "../keyframes/measure";
 import { detectEvents } from "../v3/events";
 import { computeSignals, type SignalFrame } from "../v3/signals";
 import { FAULTS, faultMeasures, type FaultId } from "./measure";
@@ -77,6 +81,24 @@ describe("fault thresholds", () => {
         expect(faultFails(m, thresholds[f]), `${s.id} ${f}`).not.toBe(true);
       }
     }
+  });
+
+  it("are stored with the keyframes, read between source frames", () => {
+    const p = read<{ width: number; height: number; frames: SignalFrame[] }>(
+      `${GEN}/fault-elbow-hitch.json`,
+    );
+    const k = computeShotKeyframes(p.frames, {
+      aspect: p.width / p.height,
+      shootingHand: "right",
+    });
+    const direct = measure("fault-elbow-hitch");
+    for (const f of FAULTS) {
+      expect(k.faults![f].value).toBeCloseTo(direct[f].value!, 9);
+      // Source frames: inside the clip, in shot order.
+      expect(k.faults![f].from!).toBeLessThan(k.faults![f].to!);
+      expect(k.faults![f].to!).toBeLessThan(p.frames.length);
+    }
+    expect(k.faults!.head_drift.to).toBeCloseTo(k.keyframes.release!, 6);
   });
 
   it("an unmeasured fault is not judged", () => {

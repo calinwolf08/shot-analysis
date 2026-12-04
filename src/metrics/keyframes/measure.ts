@@ -20,6 +20,7 @@
  *
  * Pure.
  */
+import { faultMeasures, type FaultId, type FaultMeasure } from "../faults/measure";
 import {
   detectEvents,
   frameAt,
@@ -64,9 +65,10 @@ import {
  * stalls. 6: Ball path (push vs pull) at Rise. 7 (feedback v2): sequencing
  * and the camera view check stored with the checks; Load depth in, wrist
  * hinge out; knee events past a wobble at the bottom of the dip.
- * 8: Load depth read at the deepest knee bend, not at Load.
+ * 8: Load depth read at the deepest knee bend, not at Load. 9: fault
+ * amounts stored (head drift against the shoulders).
  */
-export const KEYFRAME_SCHEMA_VERSION = 8 as const;
+export const KEYFRAME_SCHEMA_VERSION = 9 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -140,6 +142,11 @@ export interface ShotKeyframes {
   readonly points: Readonly<Record<Keyframe, KeyframePoints | null>>;
   /** Hand vs leg events and the style (schema 7+). */
   readonly sequencing?: ShotSequencing;
+  /**
+   * Fault amounts (schema 9+), `from` / `to` as fractional SOURCE frames
+   * (pass / fail against the targets' fault thresholds).
+   */
+  readonly faults?: Readonly<Record<FaultId, FaultMeasure>>;
   /** The camera view check (schema 7+; computeShotKeyframes only). */
   readonly view?: SideOnView;
 }
@@ -451,6 +458,16 @@ export function keyframesFromSignals(
     xScale: sig.aspect,
     lengths: { torso: seg.torso, thigh: seg.thigh, leg: legAtLoad },
     sequencing: sequencingFromSignals(sig, ev, kf.rise),
+    faults: Object.fromEntries(
+      Object.values(faultMeasures(sig, ev, kf)).map((f) => [
+        f.id,
+        {
+          ...f,
+          from: f.from === null ? null : frameAt(sig, f.from),
+          to: f.to === null ? null : frameAt(sig, f.to),
+        },
+      ]),
+    ) as Record<FaultId, FaultMeasure>,
     centreLine: sig.centreLine,
     points: Object.fromEntries(
       KEYFRAMES.map((k) => {
