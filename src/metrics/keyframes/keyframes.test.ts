@@ -8,7 +8,9 @@ import {
   CHECKS,
   CHECK_DEFS,
   KEYFRAMES,
+  STANDARD_CHECK_KEYS,
   checkKey,
+  checkKind,
   parseCheckKey,
 } from "./catalog";
 import { computeShotKeyframes, type ShotKeyframes } from "./measure";
@@ -43,8 +45,8 @@ const measure = (frames: F[], aspect = P.width / P.height) =>
 const shots: ShotKeyframes[] = L.shots.map((s) => measure(windowOf(s)));
 
 describe("keyframe catalog", () => {
-  it("has the agreed 34 checks, every one with a name, help and both phrases", () => {
-    expect(ALL_CHECK_KEYS).toHaveLength(34);
+  it("has the agreed 30 checks, every one with a name, help and both phrases", () => {
+    expect(ALL_CHECK_KEYS).toHaveLength(30);
     for (const c of CHECKS) {
       const d = CHECK_DEFS[c];
       expect(d.name, c).toBeTruthy();
@@ -56,6 +58,19 @@ describe("keyframe catalog", () => {
     expect(CHECK_DEFS.ball_close.keyframes).toEqual(["setup", "load"]);
     expect(CHECK_DEFS.hold.keyframes).toEqual(["setPoint"]);
     expect(CHECK_DEFS.ball_path.keyframes).toEqual(["rise"]);
+    expect(CHECK_DEFS.load_depth.keyframes).toEqual(["load"]);
+    // Wrist hinge is gone: the pose model doesn't see the hand well enough.
+    expect(CHECKS as readonly string[]).not.toContain("wrist_hinge");
+  });
+
+  it("8 scored standards, all real checks; the rest are style", () => {
+    expect(STANDARD_CHECK_KEYS).toHaveLength(8);
+    for (const k of STANDARD_CHECK_KEYS) {
+      expect(ALL_CHECK_KEYS, k).toContain(k);
+      expect(checkKind(k)).toBe("standard");
+    }
+    expect(checkKind("load.knee_bend")).toBe("style");
+    expect(checkKind("setPoint.hold")).toBe("style");
   });
 
   it("parses only check ids that exist at that keyframe", () => {
@@ -109,7 +124,7 @@ describe("keyframe detection (Curry reference shots)", () => {
       expect(Object.keys(s.checks).sort()).toEqual([...ALL_CHECK_KEYS].sort());
       const reliable = Object.values(s.checks).filter((c) => c.reliable).length;
       // The shooting elbow / wrist can be hidden at Setup (ball in front of the body).
-      expect(reliable).toBeGreaterThanOrEqual(31);
+      expect(reliable).toBeGreaterThanOrEqual(27);
       expect(s.checks["setPoint.hold"]!.value).toBeGreaterThanOrEqual(0);
     }
   });
@@ -130,6 +145,9 @@ describe("keyframe detection (Curry reference shots)", () => {
       expect(bp.value).toBeGreaterThan(0);
       expect(bp.value).toBeLessThan(1.2);
       expect(bp.frame!).toBeLessThanOrEqual(Math.ceil(s.keyframes.setPoint!));
+      // Load depth: the hips below their standing height, not absurdly low.
+      expect(v("load.load_depth")).toBeGreaterThan(0.6);
+      expect(v("load.load_depth")).toBeLessThan(1);
     }
   });
 

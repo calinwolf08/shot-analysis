@@ -6,12 +6,12 @@
   "shots": 34,
   "generatedAt": "2026-12-03T01:26:04.959Z",
   "notes": [
-    "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
+    "Band = the 20th\u201380th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
     "Checks measured as on a user's shot, at reviewer-confirmed keyframes (corrected where the app's detection was wrong), with the camera angle corrected; values flagged in review or beyond the check's camera-angle limit are left out.",
     "style = pros disagree far more than any one varies; unscored.",
     "Set `override` ({ passMin, passMax, scored }) to hand-tune a check; rebuilds keep it.",
-    "rise.ball_path (push vs pull) is a coach-set target (override), not a pro band: pushers (Hield, Robinson, Redick: 0.53–0.68) pass; slight pullers (Lillard 0.73–0.75, Klay 0.84) and pullers (Edwards 0.83, Durant 0.86) score outside. Not corrected for camera angle (no angle effect in the pro study; the 1/cos correction over-corrects)."
+    "rise.ball_path (push vs pull) is a coach-set target (override), not a pro band: pushers (Hield, Robinson, Redick: 0.53\u20130.68) pass; slight pullers (Lillard 0.73\u20130.75, Klay 0.84) and pullers (Edwards 0.83, Durant 0.86) score outside. Not corrected for camera angle (no angle effect in the pro study; the 1/cos correction over-corrects)."
   ],
   "checks": {
     "setup.hand_height": {
@@ -39,21 +39,6 @@
       "passMin": 0.41836685791962036,
       "passMax": 1.1016443926188453,
       "rampSd": 0.26617566742688026,
-      "n": 7,
-      "players": 2,
-      "style": false,
-      "styleRatio": null
-    },
-    "setup.wrist_hinge": {
-      "keyframe": "setup",
-      "check": "wrist_hinge",
-      "unit": "deg",
-      "scored": true,
-      "ideal": 159.5747446981527,
-      "sd": 9.33095741523095,
-      "passMin": 152.08773371934637,
-      "passMax": 169.37389253220002,
-      "rampSd": 9.45671198167479,
       "n": 7,
       "players": 2,
       "style": false,
@@ -149,21 +134,6 @@
       "style": false,
       "styleRatio": 1.9532509234848277
     },
-    "load.wrist_hinge": {
-      "keyframe": "load",
-      "check": "wrist_hinge",
-      "unit": "deg",
-      "scored": true,
-      "ideal": 162.88078129426387,
-      "sd": 16.53430733018839,
-      "passMin": 150.60410878386335,
-      "passMax": 172.97297177954746,
-      "rampSd": 14.836276393262649,
-      "n": 15,
-      "players": 4,
-      "style": false,
-      "styleRatio": 1.1392699064899332
-    },
     "load.elbow_bend": {
       "keyframe": "load",
       "check": "elbow_bend",
@@ -193,6 +163,21 @@
       "players": 5,
       "style": true,
       "styleRatio": 3.2012600769521784
+    },
+    "load.load_depth": {
+      "keyframe": "load",
+      "check": "load_depth",
+      "unit": "ratio",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.02,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null
     },
     "load.back": {
       "keyframe": "load",
@@ -259,21 +244,6 @@
         "scored": true,
         "rampSd": 0.04
       }
-    },
-    "rise.wrist_hinge": {
-      "keyframe": "rise",
-      "check": "wrist_hinge",
-      "unit": "deg",
-      "scored": true,
-      "ideal": 143.21399775043616,
-      "sd": 14.891560936113525,
-      "passMin": 135.7182029016767,
-      "passMax": 153.61884139500594,
-      "rampSd": 10.074286709862458,
-      "n": 11,
-      "players": 3,
-      "style": false,
-      "styleRatio": 0.525734758886142
     },
     "rise.elbow_bend": {
       "keyframe": "rise",
@@ -349,21 +319,6 @@
       "players": 5,
       "style": false,
       "styleRatio": 1.0870745042086403
-    },
-    "setPoint.wrist_hinge": {
-      "keyframe": "setPoint",
-      "check": "wrist_hinge",
-      "unit": "deg",
-      "scored": true,
-      "ideal": 155.70886816921941,
-      "sd": 39.32589296858827,
-      "passMin": 139.68616878627364,
-      "passMax": 161.32866860864047,
-      "rampSd": 11.519425704031981,
-      "n": 7,
-      "players": 2,
-      "style": false,
-      "styleRatio": null
     },
     "setPoint.hold": {
       "keyframe": "setPoint",
@@ -454,21 +409,6 @@
       "players": 5,
       "style": true,
       "styleRatio": 4.416979168250829
-    },
-    "release.wrist_hinge": {
-      "keyframe": "release",
-      "check": "wrist_hinge",
-      "unit": "deg",
-      "scored": true,
-      "ideal": 166.19656141810066,
-      "sd": 22.427129150108758,
-      "passMin": 155.5941408709248,
-      "passMax": 171.50276286317785,
-      "rampSd": 8.198517639982583,
-      "n": 14,
-      "players": 4,
-      "style": false,
-      "styleRatio": 0.8972394745382092
     },
     "release.elbow_bend": {
       "keyframe": "release",

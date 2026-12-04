@@ -124,7 +124,12 @@ export interface ShotKeyframes {
    * were measured at their midpoints (else the near side).
    */
   readonly xScale: number;
-  readonly lengths: Readonly<{ torso: number | null; thigh: number | null }>;
+  readonly lengths: Readonly<{
+    torso: number | null;
+    thigh: number | null;
+    /** The hip's height above the ankle standing tall (Load depth's 1.0). */
+    standing?: number | null;
+  }>;
   readonly centreLine: boolean;
   /** The smoothed joints each keyframe's checks were measured from. */
   readonly points: Readonly<Record<Keyframe, KeyframePoints | null>>;
@@ -321,6 +326,14 @@ export function keyframesFromSignals(
   };
   const bp = ballPath();
 
+  /** The hip's greatest height above the ankle in the window (standing tall). */
+  let standingHeight: number | null = null;
+  for (let i = 0; i < sig.t.length; i++) {
+    const h = above("hip", "ankle", i);
+    if (h !== null && (standingHeight === null || h > standingHeight))
+      standingHeight = h;
+  }
+
   const measureAt = (k: Keyframe, c: CheckId, x: number): number | null => {
     switch (c) {
       case "hand_height":
@@ -331,8 +344,12 @@ export function keyframesFromSignals(
         return norm(fwd("wrist", "hipCentre", x), seg.torso);
       case "ball_path":
         return bp?.value ?? null;
-      case "wrist_hinge":
-        return ang("elbow", "wrist", "index", x);
+      case "load_depth": {
+        const h = above("hip", "ankle", x);
+        return h === null || standingHeight === null || standingHeight <= 0
+          ? null
+          : h / standingHeight;
+      }
       case "hold": {
         const r = kf.rise;
         return r === null ? null : timeAt(sig, x) - timeAt(sig, r);
@@ -402,7 +419,7 @@ export function keyframesFromSignals(
     nearSide: sig.nearSide,
     shootingSide: sig.shootingSide,
     xScale: sig.aspect,
-    lengths: { torso: seg.torso, thigh: seg.thigh },
+    lengths: { torso: seg.torso, thigh: seg.thigh, standing: standingHeight },
     centreLine: sig.centreLine,
     points: Object.fromEntries(
       KEYFRAMES.map((k) => {

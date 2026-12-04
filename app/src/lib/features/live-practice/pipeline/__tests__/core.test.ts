@@ -60,7 +60,7 @@ describe("analyzeAndScore (isomorphic core)", () => {
       "setPoint",
       "release",
     ]);
-    expect(scorecard.checks).toHaveLength(34);
+    expect(scorecard.checks).toHaveLength(30);
     for (const c of scorecard.checks) {
       if (c.score !== null) expect(c.score).toBeGreaterThanOrEqual(0);
     }

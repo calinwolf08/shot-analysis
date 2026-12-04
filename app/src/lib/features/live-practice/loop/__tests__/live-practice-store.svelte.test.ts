@@ -282,7 +282,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("speaks the 3 worst (one per body part) in shot order, in the screen's words", async () => {
     const shot = processed("s1", 4, [
-      "release.wrist_hinge",
+      "release.hand_height",
       "rise.knee_bend",
       "load.knee_bend", // knees again: one per body part
       "load.back",
@@ -292,12 +292,12 @@ describe("LivePracticeStore — per-shot cycle", () => {
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
     expect(audio.sequence).toContain(
-      "speak:In the load: leaning too far back by 3. When the ball reaches set point: knees too bent by 3. At release: wrist too bent by 3.",
+      "speak:In the load: leaning too far back by 3. When the ball reaches set point: knees too bent by 3. At release: hands too low by 3.",
     );
     expect(store.feedback?.worst.map((m) => m.id)).toEqual([
       "load.back",
       "rise.knee_bend",
-      "release.wrist_hinge",
+      "release.hand_height",
     ]);
   });
 
@@ -320,8 +320,8 @@ describe("LivePracticeStore — per-shot cycle", () => {
     expect(entry.scorecard.checks.every((c) => c.keyframe === "setPoint")).toBe(
       true,
     );
-    // One of 7 set-point checks at 3 → the set-point (and overall) score is 3/7.
-    expect(entry.overall).toBeCloseTo(3 / 7, 6);
+    // One of 6 set-point checks at 3 → the set-point (and overall) score is 3/6.
+    expect(entry.overall).toBeCloseTo(3 / 6, 6);
 
     const unfiltered = makeStore([[processed("s1", 4, offs, true)]]);
     unfiltered.emit("repResult", repEvent());

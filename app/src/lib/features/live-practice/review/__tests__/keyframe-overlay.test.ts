@@ -133,13 +133,26 @@ describe("checkGeometry", () => {
     }
   });
 
-  it("wrist hinge: dot on the wrist, box where the fingertip should point", () => {
-    const g = checkGeometry(lm, shot, [
-      check("rise.wrist_hinge", raw.hinge - 5, raw.hinge + 5),
-    ])["rise.wrist_hinge"]!;
-    expect(g.joint).toBe("wrist");
-    expect(inside(g.zone!, lm[20]!)).toBe(true);
-    expect(g.limbs).toHaveLength(3);
+  it("load depth: dot on the hip, a band of hip heights above the ankle", () => {
+    // Hip 0.30 above the ankle; standing tall it was 0.36 → 0.83.
+    const tall = { ...shot, lengths: { ...shot.lengths, standing: 0.36 } };
+    const ok = checkGeometry(lm, tall, [check("load.load_depth", 0.78, 0.88)])[
+      "load.load_depth"
+    ]!;
+    expect(ok.joint).toBe("hip");
+    expect(inside(ok.zone!, lm[24]!)).toBe(true);
+    // Target 0.6–0.7: the band sits lower than the hip (sit deeper).
+    const deeper = checkGeometry(lm, tall, [
+      check("load.load_depth", 0.6, 0.7),
+    ])["load.load_depth"]!.zone!;
+    expect(inside(deeper, lm[24]!)).toBe(false);
+    if (deeper.kind === "band") expect(deeper.y).toBeGreaterThan(lm[24]!.y);
+    // Without the standing height (an older shot) there is no zone.
+    expect(
+      checkGeometry(lm, shot, [check("load.load_depth", 0.78, 0.88)])[
+        "load.load_depth"
+      ]!.zone,
+    ).toBeNull();
   });
 
   it("hand height and ball close each get their own box at the wrist", () => {

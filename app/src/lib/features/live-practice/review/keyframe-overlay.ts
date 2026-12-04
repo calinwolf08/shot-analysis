@@ -261,7 +261,7 @@ export function checkGeometry(
   };
 
   const early = (k: Keyframe) => k === "setup" || k === "load";
-  const { wr, el, sh, ix, kn, an, hc, sc } = J;
+  const { wr, el, sh, kn, an, hc, sc } = J;
   for (const c of checks) {
     switch (c.check) {
       case "hand_height": {
@@ -311,18 +311,6 @@ export function checkGeometry(
         put(c, "wrist", wr, zone, [hc, sc]);
         break;
       }
-      case "wrist_hinge": {
-        const zone =
-          wr && el && ix
-            ? boxOf(
-                steps(c.passMin, c.passMax).map((d) => endAt(wr, el, ix, d)),
-                "box",
-                ix,
-              )
-            : null;
-        put(c, "wrist", wr, zone, [el, wr, ix]);
-        break;
-      }
       case "elbow_bend": {
         const zone =
           sh && wr && el
@@ -360,6 +348,27 @@ export function checkGeometry(
           zone = { kind: "wedge", pts: [hc, ray(c.passMin), ray(c.passMax)] };
         }
         put(c, "shoulders", sc, zone, [hc, sc]);
+        break;
+      }
+      case "load_depth": {
+        // How low the hips may sit: a band of hip heights above the ankle,
+        // as shares of the standing height.
+        let zone: Zone | null = null;
+        const hp = J.hip;
+        const standing = shot.lengths.standing ?? null;
+        if (hp && an && standing && thigh) {
+          const y0 = an.y - c.passMax * standing;
+          const y1 = an.y - c.passMin * standing;
+          const half = 0.6 * thigh;
+          zone = {
+            kind: "band",
+            x: hp.x - half,
+            y: y0,
+            w: 2 * half,
+            h: y1 - y0,
+          };
+        }
+        put(c, "hip", hp, zone, [hp, an]);
         break;
       }
       case "hips_over_knees": {

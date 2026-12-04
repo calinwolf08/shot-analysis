@@ -100,7 +100,7 @@ describe("keyframe scorecard", () => {
       }),
       targets(),
     );
-    expect(card.checks).toHaveLength(34);
+    expect(card.checks).toHaveLength(30);
     expect(card.worst.map((r) => [r.id, r.score])).toEqual([
       ["rise.knee_bend", 5],
       ["load.back", 2],
@@ -276,7 +276,7 @@ describe("stored shots", () => {
     const first = ensureKeyframes({} as never, poses, "right")!;
     expect(first.recomputed).toBe(true);
     expect(hasKeyframes(first.analysis)).toBe(true);
-    expect(Object.keys(first.analysis.keyframes!.checks)).toHaveLength(34);
+    expect(Object.keys(first.analysis.keyframes!.checks)).toHaveLength(30);
     const again = ensureKeyframes(first.analysis, poses, "right")!;
     expect(again.recomputed).toBe(false);
     expect(ensureKeyframes({} as never, null, "right")).toBeNull();

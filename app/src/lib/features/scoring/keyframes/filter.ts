@@ -66,15 +66,15 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
     name: "Leg drive",
     description:
       "Knees and hips from Load to Release: are your legs done by the time the ball reaches set point?",
-    checks: pick(["knee_bend", "hips_over_knees"], LEGS),
+    checks: pick(["knee_bend", "load_depth", "hips_over_knees"], LEGS),
   },
   {
     id: "set-point",
     name: "Set point",
     description:
-      "Hands, wrist and elbow as the ball arrives at set point, the ball's path on the way up, and how long you hold it.",
+      "Hands and elbow as the ball arrives at set point, the ball's path on the way up, and how long you hold it.",
     checks: pick(
-      ["hand_height", "ball_path", "wrist_hinge", "elbow_bend", "hold"],
+      ["hand_height", "ball_path", "elbow_bend", "hold"],
       ["rise", "setPoint"],
     ),
   },
@@ -84,18 +84,15 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
     description:
       "Where the ball goes and how you sit into the shot at Setup and Load.",
     checks: pick(
-      ["hand_height", "ball_close", "knee_bend", "back"],
+      ["hand_height", "ball_close", "knee_bend", "load_depth", "back"],
       ["setup", "load"],
     ),
   },
   {
     id: "release",
     name: "Release",
-    description: "Hands, wrist and elbow at the release, plus staying tall.",
-    checks: pick(
-      ["hand_height", "wrist_hinge", "elbow_bend", "back"],
-      ["release"],
-    ),
+    description: "Hands and elbow at the release, plus staying tall.",
+    checks: pick(["hand_height", "elbow_bend", "back"], ["release"]),
   },
   {
     id: "posture",

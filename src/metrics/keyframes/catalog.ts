@@ -20,16 +20,17 @@ export const CHECKS = [
   "hand_height",
   "ball_close",
   "ball_path",
-  "wrist_hinge",
   "hold",
   "elbow_bend",
   "knee_bend",
+  "load_depth",
   "back",
   "hips_over_knees",
 ] as const;
 export type CheckId = (typeof CHECKS)[number];
 
-export type CheckUnit = "deg" | "torso" | "thigh" | "s";
+/** `ratio`: a share of the same distance elsewhere in the shot (0–1). */
+export type CheckUnit = "deg" | "torso" | "thigh" | "s" | "ratio";
 
 export const BODY_PARTS = ["hands", "elbow", "knees", "back", "hips"] as const;
 export type BodyPart = (typeof BODY_PARTS)[number];
@@ -90,16 +91,6 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     low: "Ball too close to body",
     high: "Ball too far out from body (pulled)",
   },
-  wrist_hinge: {
-    id: "wrist_hinge",
-    name: "Wrist hinge",
-    part: "hands",
-    unit: "deg",
-    keyframes: ALL,
-    help: "How far your shooting wrist is cocked back under the ball.",
-    low: "Wrist too bent",
-    high: "Wrist too flat",
-  },
   hold: {
     id: "hold",
     name: "Hold at set point",
@@ -129,6 +120,16 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     help: "How bent your knees are. Bent knees at Rise or Set point mean the legs are late.",
     low: "Knees too bent",
     high: "Knees too straight",
+  },
+  load_depth: {
+    id: "load_depth",
+    name: "Load depth",
+    part: "hips",
+    unit: "ratio",
+    keyframes: ["load"],
+    help: "How low your hips drop in the load: their height above your ankles, as a share of that height standing tall.",
+    low: "Hips too low (dip too deep)",
+    high: "Hips too high (dip too shallow)",
   },
   back: {
     id: "back",
@@ -197,3 +198,24 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
     checkKey(k, c),
   ),
 );
+
+/**
+ * Scored standards (docs/feedback-v2-plan.md, Form changes): only measures
+ * that hold up from side-on to 35° off it. Every other check is style:
+ * shown with its value, not scored.
+ */
+export const STANDARD_CHECK_KEYS: readonly string[] = [
+  "load.load_depth",
+  "load.hips_over_knees",
+  "rise.ball_path",
+  "setPoint.hand_height",
+  "setPoint.elbow_bend",
+  "release.elbow_bend",
+  "release.hand_height",
+  "release.back",
+];
+
+export type CheckKind = "standard" | "style";
+
+export const checkKind = (key: string): CheckKind =>
+  STANDARD_CHECK_KEYS.includes(key) ? "standard" : "style";

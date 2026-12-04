@@ -78,16 +78,18 @@ test("a joint with several checks opens a chooser; tapping a dot selects it", as
   await openReview(page);
   const canvas = page.getByTestId("review-skeleton");
   await page.getByTestId("review-icon-load").click();
-  // At Load the wrist carries hand height, ball close and wrist hinge.
-  const wrist = (await stacks(page)).find((s) => s.ids.length > 1)!;
+  // At Load the wrist carries hand height and ball close.
+  const wrist = (await stacks(page)).find((s) =>
+    s.ids.includes("load.hand_height"),
+  )!;
   expect(wrist.ids).toEqual(
-    expect.arrayContaining(["load.hand_height", "load.wrist_hinge"]),
+    expect.arrayContaining(["load.hand_height", "load.ball_close"]),
   );
   await tapStack(page, wrist);
   await expect(page.getByTestId("review-chooser")).toBeVisible();
-  await page.getByTestId("review-chooser-load.wrist_hinge").click();
+  await page.getByTestId("review-chooser-load.ball_close").click();
   await expect(page.getByTestId("review-chooser")).toHaveCount(0);
-  await expect(canvas).toHaveAttribute("data-selected", "load.wrist_hinge");
+  await expect(canvas).toHaveAttribute("data-selected", "load.ball_close");
 
   // A single dot selects directly, and its target zone is drawn.
   const knee = (await stacks(page)).find((s) =>
@@ -100,6 +102,10 @@ test("a joint with several checks opens a chooser; tapping a dot selects it", as
     s.ids.includes("load.hips_over_knees"),
   )!;
   await tapStack(page, hips);
+  // The hip also carries Load depth: pick hips over knees from the chooser.
+  if (hips.ids.length > 1)
+    await page.getByTestId("review-chooser-load.hips_over_knees").click();
+  await expect(canvas).toHaveAttribute("data-selected", "load.hips_over_knees");
   await expect(canvas).toHaveAttribute("data-zone", "band");
 });
 
@@ -115,7 +121,7 @@ test("the Feedback filter hides other checks, is remembered, and Pick checks edi
   await page.getByTestId("feedback-preset-legs").click();
   await page.screenshot({ path: screenPath("keyframes", "sheet-focus") });
   await expect(page.getByTestId("feedback-count")).toHaveText(
-    "8 of 34 checks on",
+    "9 of 30 checks on",
   );
   await page.getByTestId("feedback-done").click();
   await expect(pill).toContainText("Leg drive");
@@ -143,7 +149,7 @@ test("the Feedback filter hides other checks, is remembered, and Pick checks edi
   await expect(chip).toHaveAttribute("aria-pressed", "false");
   await page.screenshot({ path: screenPath("keyframes", "sheet-pick") });
   await expect(page.getByTestId("feedback-count")).toHaveText(
-    "7 of 34 checks on",
+    "8 of 30 checks on",
   );
   await page.getByTestId("feedback-tab-focus").click();
   await page.getByTestId("feedback-preset-all").click();
