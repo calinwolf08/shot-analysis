@@ -95,7 +95,7 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await page.screenshot({ path: screenPath("keyframes", "migrated-review") });
 
   // Progress scores the migrated shot (backfilled on read).
-  await page.getByTestId("tab-insights").click();
+  await page.getByTestId("tab-progress").click();
   await page.getByTestId("range-all").click();
   await expect(page.getByTestId("progress-count")).toHaveText(
     /^\d+ shots? over /,

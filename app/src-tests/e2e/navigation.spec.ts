@@ -21,7 +21,7 @@ test("navigates every tab via the tab bar", async ({ page }) => {
   // Fresh profile → no shots yet.
   await expect(page.getByTestId("empty-state")).toBeVisible();
 
-  await page.getByTestId("tab-insights").click();
+  await page.getByTestId("tab-progress").click();
   await page.waitForURL("**/insights**");
   await expect(page.getByTestId("insights")).toBeVisible();
 

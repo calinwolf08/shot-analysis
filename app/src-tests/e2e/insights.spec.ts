@@ -11,7 +11,7 @@ test("progress tab shows range chips and an empty state before any shots", async
 }) => {
   await onboard(page, "?e2e=replay", "Insighter");
 
-  await page.getByTestId("tab-insights").click();
+  await page.getByTestId("tab-progress").click();
   await page.waitForURL("**/insights**");
   await expect(page.getByTestId("insights")).toBeVisible();
 

@@ -50,7 +50,7 @@ test("main screens have no serious/critical axe violations", async ({
   await page.waitForURL("**/shots**");
   await expectClean(page, "shots");
 
-  await page.getByTestId("tab-insights").click();
+  await page.getByTestId("tab-progress").click();
   await page.waitForURL("**/insights**");
   await expectClean(page, "insights");
 
