@@ -361,6 +361,9 @@ export {
   sequencingFromSignals,
   scoreSequencingCheck,
   checkSequencingZones,
+  zoneValue,
+  setPointArrived,
+  SET_POINT_ARRIVAL_FRACTION,
   RED_SCORE,
 } from "./metrics/sequencing";
 export type {
@@ -375,6 +378,7 @@ export type {
   SequencingZone,
   SequencingScore,
   ZoneOrder,
+  ZoneUnit,
 } from "./metrics/sequencing";
 
 // Faults (docs/feedback-v2-plan.md, Form changes): amounts and thresholds.

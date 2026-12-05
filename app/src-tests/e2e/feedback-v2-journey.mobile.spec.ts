@@ -20,6 +20,8 @@ import {
 test.use({ viewport: { width: 390, height: 844 } });
 
 const BP = "Ball, at rise, too far out from body by 1.";
+/** The base shot's load (0.640) is deeper than the 0.66 limit (open question 24). */
+const HIPS = "Hips, at load, too low by 1.";
 
 interface Step {
   fixture: string;
@@ -42,21 +44,22 @@ const STEPS: Step[] = [
   },
   {
     fixture: "generated/seq-release-late",
-    line: `Release out of sequence, starts after legs straight. ${BP}`,
-    areas: ["sequencing", "form"],
+    line: `Release out of sequence, starts after legs straight. ${HIPS} ${BP}`,
+    areas: ["sequencing", "form", "form"],
     tab: "sequencing",
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: "Shoulders, at load, shrugged.",
-    areas: ["fault"],
+    line: `Shoulders, at load, shrugged. ${HIPS}`,
+    areas: ["fault", "form"],
     tab: "form",
   },
-  // A style, not an issue: nothing to say.
+  // Two-motion from the bottom: set point well before leg drive now reads
+  // early (open question 25).
   {
     fixture: "generated/style-two-motion-bottom",
-    line: "All in zone.",
-    areas: [],
+    line: `Set point vs leg drive, early by 5. ${HIPS}`,
+    areas: ["sequencing", "form"],
     tab: "sequencing",
   },
 ];

@@ -74,6 +74,15 @@ describe("sequencing on the generated fixtures", () => {
     for (const [id, check, frames] of cases) {
       const s = gen(id);
       const moved = off(s, check) - off(base, check);
+      // Set point is read against the shoulder, which rises and falls with
+      // the legs: it moves the same way, by at least half the shift.
+      if (check === "seq.set_point") {
+        expect(Math.sign(moved), id).toBe(Math.sign(frames));
+        expect(Math.abs(moved), id).toBeGreaterThanOrEqual(
+          (Math.abs(frames) * FRAME_MS) / 2,
+        );
+        continue;
+      }
       const tol = Math.max(1.5, Math.abs(frames) * 0.3) * FRAME_MS;
       expect(Math.abs(moved - frames * FRAME_MS), id).toBeLessThanOrEqual(tol);
     }
@@ -200,7 +209,8 @@ describe("sequencing zones", () => {
     const z: SequencingZone = {
       passMin: -100,
       passMax: 0,
-      rampMs: 50,
+      ramp: 50,
+      unit: "ms",
       order: "before",
       scored: true,
     };
@@ -209,6 +219,7 @@ describe("sequencing zones", () => {
       handFrame: 0,
       legFrame: 0,
       offsetMs,
+      offsetPct: offsetMs / 10,
       order: (Math.abs(offsetMs) <= 15
         ? "together"
         : offsetMs < 0
@@ -230,22 +241,34 @@ describe("sequencing zones", () => {
       scoreSequencingCheck(c(500), { ...z, order: "either" }).outOfSequence,
     ).toBe(false);
     expect(
-      scoreSequencingCheck({ ...c(0), offsetMs: null, order: null }, z).score,
+      scoreSequencingCheck(
+        { ...c(0), offsetMs: null, offsetPct: null, order: null },
+        z,
+      ).score,
     ).toBeNull();
+    // A % zone reads the % offset (here a tenth of the ms).
+    const pz: SequencingZone = { ...z, passMin: -10, passMax: 0, ramp: 5, unit: "pct" };
+    expect(scoreSequencingCheck(c(-50), pz).score).toBe(0);
+    expect(scoreSequencingCheck(c(-200), pz).score).toBe(2);
   });
 
   it("the fixtures land where they were built to", () => {
     const sp = (id: string) => score(id, "seq.set_point");
     const rel = (id: string) => score(id, "seq.release");
     // A one-motion shot is in zone on both standards.
-    for (const id of ["seq-base", "style-two-motion-bottom"]) {
-      expect(sp(id).score, id).toBe(0);
-      expect(rel(id).score, id).toBe(0);
+    expect(sp("seq-base").score).toBe(0);
+    expect(rel("seq-base").score).toBe(0);
+    // Set point early: outside. Set at the bottom reads the same: measured
+    // against the shoulder, its ball reaches set point while the knees are
+    // still bending (every shot is graded as one-motion).
+    for (const id of ["seq-set-point-early", "style-two-motion-bottom"]) {
+      expect(sp(id).score, id).toBeGreaterThan(0);
+      expect(sp(id).outOfSequence, id).toBe(false);
     }
-    // Set point early / late: outside, in either order.
-    expect(sp("seq-set-point-early").score).toBeGreaterThan(0);
-    expect(sp("seq-set-point-late").score).toBeGreaterThan(0);
-    expect(sp("seq-set-point-late").outOfSequence).toBe(false);
+    expect(rel("style-two-motion-bottom").score).toBe(0);
+    // Set point 4 frames late lands at +12 % of the shot: inside the zone
+    // (pros reach +18 %, the youth shots +43 %).
+    expect(sp("seq-set-point-late").score).toBe(0);
     // Release after the legs are straight: out of sequence.
     for (const id of ["seq-release-late", "style-set-and-hold"]) {
       expect(rel(id).outOfSequence, id).toBe(true);

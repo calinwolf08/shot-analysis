@@ -53,6 +53,8 @@ function fixture(id: string): ShotKeyframes {
   }
   return cache.get(id)!;
 }
+/** The fixtures' base shot loads past the 0.66 limit: said on every one. */
+const HIPS = "Hips, at load, too low by 1.";
 const spoken = (id: string, focus: FeedbackFocus = DEFAULT_FOCUS) =>
   readbackText(readbackItems(scoreShot(fixture(id), targets), focus));
 
@@ -75,11 +77,16 @@ describe("scores /100", () => {
     expect(itemBand(3.1)).toBe("red");
   });
 
-  it("the base shot is in zone: 100 / 100", () => {
+  // The fixtures' base shot dips to 0.640 load depth: in sequence, but just
+  // past the 0.66 limit (too deep, 1 point; release hands are hidden).
+  it("the base shot: Sequencing 100, Form (6 × 10 + 9) / 7", () => {
     const s = scoreShot(fixture("seq-base"), targets);
     expect(s.sequencing.score).toBe(100);
-    expect(s.form.score).toBe(100);
-    expect(s.form.standards).toHaveLength(8);
+    expect(s.form.score).toBe(98.6);
+    expect(s.form.standards).toHaveLength(7);
+    expect(
+      s.form.standards.find((r) => r.id === "load.load_depth")!.direction,
+    ).toBe("low");
     expect(s.form.faults.every((f) => f.fails === false)).toBe(true);
     expect(s.style).toBe("one-motion");
   });
@@ -99,23 +106,21 @@ describe("scores /100", () => {
     expect(s.sequencing.score).toBe(100);
   });
 
-  it("a failing fault counts as red in Form: (8 × 10 + 6) / 9", () => {
+  it("a failing fault counts as red in Form: (6 × 10 + 9 + 6) / 8", () => {
     const s = scoreShot(fixture("fault-shoulder-shrug"), targets);
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.form.score).toBe(95.6);
+    expect(s.form.score).toBe(93.8);
   });
 
-  it("release hands: the minimum follows the set point, and the arc hint shows when low", () => {
+  it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
     const shot = fixture("seq-base");
-    const sp = shot.checks["setPoint.hand_height"]!.value;
-    const rel = scoreShot(shot, targets).form.standards.find(
-      (r) => r.id === "release.hand_height",
-    )!;
-    const w = targets.releaseHands!;
-    const clamped = Math.min(w.setPointMax, Math.max(w.setPointMin, sp));
-    expect(rel.passMin).toBeCloseTo(w.intercept + w.slope * clamped, 6);
+    expect(
+      scoreShot(shot, targets).form.standards.find(
+        (r) => r.id === "release.hand_height",
+      ),
+    ).toBeUndefined();
     const low: ShotKeyframes = {
       ...shot,
       checks: {
@@ -127,39 +132,54 @@ describe("scores /100", () => {
       },
     };
     const s = scoreShot(low, targets);
-    expect(s.form.arcHint).toBe(ARC_HINT);
-    expect(scoreShot(shot, targets).form.arcHint).toBeNull();
+    expect(s.form.arcHint).toBeNull();
+    expect(s.form.score).toBe(scoreShot(shot, targets).form.score);
+    expect(ARC_HINT).toMatch(/arc/);
   });
 });
 
 describe("readback per fixture (Auto focus)", () => {
   const cases: [string, string][] = [
-    ["seq-base", ALL_IN_ZONE],
-    ["seq-dip-early", ALL_IN_ZONE],
-    ["seq-dip-late", ALL_IN_ZONE],
-    ["seq-rise-late", ALL_IN_ZONE],
-    ["style-two-motion-bottom", ALL_IN_ZONE],
+    // The base shot's deep load (0.640 < 0.66) is in every fixture.
+    ["seq-base", HIPS],
+    ["seq-dip-early", HIPS],
+    ["seq-dip-late", HIPS],
+    ["seq-rise-late", HIPS],
+    // Set at the bottom: against the shoulder, the ball reaches set point
+    // while the knees are still bending.
     [
-      "seq-release-late",
-      "Release out of sequence, starts after legs straight.",
+      "style-two-motion-bottom",
+      `Set point vs leg drive, early by 5. ${HIPS}`,
     ],
     [
+      "seq-release-late",
+      `Release out of sequence, starts after legs straight. ${HIPS}`,
+    ],
+    // Set point 4 frames late is in zone (+12 % of the shot); the release
+    // moved with it.
+    [
       "seq-set-point-late",
-      "Release out of sequence, starts after legs straight. Set point vs leg drive, late by 1.",
+      `Release out of sequence, starts after legs straight. ${HIPS}`,
     ],
     [
       "seq-set-point-early",
-      "Set point vs leg drive, early by 1. Head, at release, drifted forward.",
+      `Set point vs leg drive, early by 3. Head, at release, drifted forward. ${HIPS}`,
     ],
     [
       "style-set-and-hold",
-      "Release out of sequence, starts after legs straight. Set point vs leg drive, late by 1.",
+      `Release out of sequence, starts after legs straight. ${HIPS}`,
     ],
-    ["seq-rise-early", "Ball, at rise, too far out from body by 1."],
-    ["fault-shoulder-shrug", "Shoulders, at load, shrugged."],
-    ["fault-elbow-hitch", "Elbow, at rise, hitched."],
-    ["fault-head-drift", "Head, at release, drifted forward."],
-    ["fault-lean-back", "Leaning, at release, too far back by 1."],
+    [
+      "seq-rise-early",
+      `${HIPS} Ball, at rise, too far out from body by 1.`,
+    ],
+    ["fault-shoulder-shrug", `Shoulders, at load, shrugged. ${HIPS}`],
+    ["fault-elbow-hitch", `Elbow, at rise, hitched. ${HIPS}`],
+    ["fault-head-drift", `Head, at release, drifted forward. ${HIPS}`],
+    [
+      "fault-lean-back",
+      `${HIPS} Leaning, at release, too far back by 1.`,
+    ],
   ];
   it.each(cases)("%s", (id, line) => {
     expect(spoken(id)).toBe(line);
@@ -170,7 +190,7 @@ describe("readback focus", () => {
   it("Form leads: sequencing is left out", () => {
     expect(
       spoken("seq-set-point-early", { ...DEFAULT_FOCUS, lead: "form" }),
-    ).toBe("Head, at release, drifted forward.");
+    ).toBe(`Head, at release, drifted forward. ${HIPS}`);
   });
   it("Sequencing leads: faults and form are left out", () => {
     expect(
@@ -179,7 +199,7 @@ describe("readback focus", () => {
   });
   it("an unchecked check isn't spoken, but still scores", () => {
     const focus = { ...DEFAULT_FOCUS, sequencing: ["seq.set_point"] };
-    expect(spoken("seq-release-late", focus)).toBe(ALL_IN_ZONE);
+    expect(spoken("seq-release-late", focus)).toBe(HIPS);
     expect(
       scoreShot(fixture("seq-release-late"), targets).sequencing.score,
     ).toBe(80);
@@ -187,7 +207,7 @@ describe("readback focus", () => {
   it("faults off", () => {
     expect(
       spoken("fault-elbow-hitch", { ...DEFAULT_FOCUS, faults: false }),
-    ).toBe(ALL_IN_ZONE);
+    ).toBe(HIPS);
   });
   it("at most 3 items, one per body part, sequencing → faults → form", () => {
     const shot = fixture("fault-elbow-hitch");

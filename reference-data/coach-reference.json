@@ -83,6 +83,7 @@
       "handFrame": 161.1725546771181,
       "legFrame": 160.186124752999,
       "offsetMs": 32.88099747063552,
+      "offsetPct": 9.158411933856932,
       "order": "after"
      },
      "seq.rise": {
@@ -90,13 +91,15 @@
       "handFrame": 166.76496734525466,
       "legFrame": 166.882526680507,
       "offsetMs": -3.9186445084114894,
+      "offsetPct": -1.0914681241780793,
       "order": "together"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 173.27586070346914,
+      "handFrame": 169.8314129356001,
       "legFrame": 169.19438448732092,
-      "offsetMs": 136.049207204941,
+      "offsetMs": 21.23428160930598,
+      "offsetPct": 5.9144281821505205,
       "order": "after"
      },
      "seq.release": {
@@ -104,6 +107,7 @@
       "handFrame": 175.65245213178474,
       "legFrame": 177.69370399320772,
       "offsetMs": -68.04172871409992,
+      "offsetPct": -18.95180280987456,
       "order": "before"
      }
     },
@@ -237,6 +241,7 @@
       "handFrame": 6.756546758855647,
       "legFrame": 24.499999999999993,
       "offsetMs": -591.4484413714782,
+      "offsetPct": -192.64731937219065,
       "order": "before"
      },
      "seq.rise": {
@@ -244,13 +249,15 @@
       "handFrame": 26.733738829591584,
       "legFrame": 31.381361397549245,
       "offsetMs": -154.92075226525526,
+      "offsetPct": -50.460979438577134,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 31.416606893459914,
+      "handFrame": 31.13610774452044,
       "legFrame": 33.43854761328257,
-      "offsetMs": -67.39802399408882,
+      "offsetMs": -76.74799562540466,
+      "offsetPct": -24.998452257542496,
       "order": "before"
      },
      "seq.release": {
@@ -258,6 +265,7 @@
       "handFrame": 32.22136728859315,
       "legFrame": 42.27783680785147,
       "offsetMs": -335.2156506419442,
+      "offsetPct": -109.18685719760782,
       "order": "before"
      }
     },
@@ -381,6 +389,7 @@
       "handFrame": 160.73377647606094,
       "legFrame": 174.61168311693206,
       "offsetMs": -462.5968880290393,
+      "offsetPct": -200.12076906324697,
       "order": "before"
      },
      "seq.rise": {
@@ -388,13 +397,15 @@
       "handFrame": 178.4601397368811,
       "legFrame": 183.1064238174783,
       "offsetMs": -154.87613601990597,
+      "offsetPct": -66.99987019346744,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 183.21959702247815,
+      "handFrame": 182.99913888893417,
       "legFrame": 183.77104785265357,
-      "offsetMs": -18.381694339180285,
+      "offsetMs": -25.730298790646884,
+      "offsetPct": -11.131002640657954,
       "order": "before"
      },
      "seq.release": {
@@ -402,6 +413,7 @@
       "handFrame": 183.96495864434482,
       "legFrame": 193.5294137423058,
       "offsetMs": -318.8151699320315,
+      "offsetPct": -137.9203765673037,
       "order": "before"
      }
     },
@@ -520,6 +532,7 @@
       "handFrame": 342.9956285703383,
       "legFrame": 356.50000000000045,
       "offsetMs": -450.1457143220705,
+      "offsetPct": -172.16546276778735,
       "order": "before"
      },
      "seq.rise": {
@@ -527,20 +540,23 @@
       "handFrame": 356.4272479569128,
       "legFrame": 363.50473391658795,
       "offsetMs": -235.91619865583561,
+      "offsetPct": -90.22994160272908,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 365.96124000269185,
+      "handFrame": 364.48196634404985,
       "legFrame": 364.6149868382182,
-      "offsetMs": 44.87510548245518,
-      "order": "after"
+      "offsetMs": -4.434016472279836,
+      "offsetPct": -1.6958608592324913,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 367.3085118994785,
       "legFrame": 373.5986497209963,
       "offsetMs": -209.67126071726307,
+      "offsetPct": -80.19214330376911,
       "order": "before"
      }
     },
@@ -659,6 +675,7 @@
       "handFrame": 465.16171707730416,
       "legFrame": 481.7939146751724,
       "offsetMs": -554.406586595609,
+      "offsetPct": -241.499605522794,
       "order": "before"
      },
      "seq.rise": {
@@ -666,13 +683,15 @@
       "handFrame": 485.56108286440787,
       "legFrame": 490.99999999999875,
       "offsetMs": -181.2972378530303,
+      "offsetPct": -78.97310833324386,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 489.9208607246505,
+      "handFrame": 489.7593217680918,
       "legFrame": 491.49999999999875,
-      "offsetMs": -52.63797584494205,
+      "offsetMs": -58.02260773023045,
+      "offsetPct": -25.27465801641948,
       "order": "before"
      },
      "seq.release": {
@@ -680,6 +699,7 @@
       "handFrame": 490.8950275860439,
       "legFrame": 499.6694950589871,
       "offsetMs": -292.48224909810233,
+      "offsetPct": -127.40531856475371,
       "order": "before"
      }
     },
@@ -798,6 +818,7 @@
       "handFrame": 630.6276371178647,
       "legFrame": 642.928752573362,
       "offsetMs": -410.0371818499116,
+      "offsetPct": -137.9609000205796,
       "order": "before"
      },
      "seq.rise": {
@@ -805,13 +826,15 @@
       "handFrame": 646.4756900334995,
       "legFrame": 649.313691682978,
       "offsetMs": -94.60005498261671,
+      "offsetPct": -31.829086007559418,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 649.9637461276361,
+      "handFrame": 649.6918010899034,
       "legFrame": 649.888516569025,
-      "offsetMs": 2.5076519536996784,
+      "offsetMs": -6.557182637388905,
+      "offsetPct": -2.2062263089707317,
       "order": "together"
      },
      "seq.release": {
@@ -819,6 +842,7 @@
       "handFrame": 650.480741464414,
       "legFrame": 659.7098027575712,
       "offsetMs": -307.63537643857126,
+      "offsetPct": -103.50684106294115,
       "order": "before"
      }
     },
@@ -934,6 +958,7 @@
       "handFrame": 816.5083201469535,
       "legFrame": 828.879903484607,
       "offsetMs": -412.38611125512034,
+      "offsetPct": -137.8641768451728,
       "order": "before"
      },
      "seq.rise": {
@@ -941,20 +966,23 @@
       "handFrame": 835.6562759656019,
       "legFrame": 839.4041828278403,
       "offsetMs": -124.93022874127928,
+      "offsetPct": -41.7652357303577,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 842.5403806916894,
+      "handFrame": 840.8397949104314,
       "legFrame": 841.3827420150558,
-      "offsetMs": 38.587955887789576,
-      "order": "after"
+      "offsetMs": -18.09823682080969,
+      "offsetPct": -6.050394165933359,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 843.7102424214772,
       "legFrame": 848.1374115390746,
       "offsetMs": -147.5723039199038,
+      "offsetPct": -49.3346736221117,
       "order": "before"
      }
     },
@@ -1078,6 +1106,7 @@
       "handFrame": 1021.5,
       "legFrame": 1029.0459003235526,
       "offsetMs": -251.5300107850926,
+      "offsetPct": -79.97243856263644,
       "order": "before"
      },
      "seq.rise": {
@@ -1085,13 +1114,15 @@
       "handFrame": 1036.8631693811003,
       "legFrame": 1040.4415885870476,
       "offsetMs": -119.28064019825251,
+      "offsetPct": -37.92455476860357,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 1043.9705317436305,
+      "handFrame": 1042.7049277889446,
       "legFrame": 1041.6291165049468,
-      "offsetMs": 78.04717462278495,
+      "offsetMs": 35.86037613325607,
+      "offsetPct": 11.401588693923847,
       "order": "after"
      },
      "seq.release": {
@@ -1099,6 +1130,7 @@
       "handFrame": 1045.0450658559075,
       "legFrame": 1050.2315304793613,
       "offsetMs": -172.8821541151192,
+      "offsetPct": -54.96683042072618,
       "order": "before"
      }
     },
@@ -1217,6 +1249,7 @@
       "handFrame": 1169.5,
       "legFrame": 1184.5000000000014,
       "offsetMs": -500.0000000000364,
+      "offsetPct": -173.32392379453952,
       "order": "before"
      },
      "seq.rise": {
@@ -1224,13 +1257,15 @@
       "handFrame": 1184.4763604101288,
       "legFrame": 1188.9970495152736,
       "offsetMs": -150.68963683815673,
+      "offsetPct": -52.23623826392323,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 1191.5912126349483,
+      "handFrame": 1190.589760333362,
       "legFrame": 1189.6719618818329,
-      "offsetMs": 63.975025103849475,
+      "offsetMs": 30.593281717636273,
+      "offsetPct": 10.605095258104166,
       "order": "after"
      },
      "seq.release": {
@@ -1238,6 +1273,7 @@
       "handFrame": 1192.629599977466,
       "legFrame": 1199.930306682097,
       "offsetMs": -243.3568901543622,
+      "offsetPct": -84.35914216797546,
       "order": "before"
      }
     },
@@ -1349,6 +1385,7 @@
       "handFrame": 130.0061008284755,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -1356,13 +1393,15 @@
       "handFrame": 141.0675933914368,
       "legFrame": 139.64823614405302,
       "offsetMs": 47.31190824612622,
+      "offsetPct": 7.399627903545717,
       "order": "after"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 150.816279727772,
+      "handFrame": 150.26390848571916,
       "legFrame": 140.0549352807587,
-      "offsetMs": 358.71148156710933,
+      "offsetMs": 340.29910683201433,
+      "offsetPct": 53.22310724323898,
       "order": "after"
      },
      "seq.release": {
@@ -1370,6 +1409,7 @@
       "handFrame": 152.04785812096972,
       "legFrame": 151.86036681632686,
       "offsetMs": 6.249710154762397,
+      "offsetPct": 0.9774606724732842,
       "order": "together"
      }
     },
@@ -1490,6 +1530,7 @@
       "handFrame": 299.2484812533698,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -1497,20 +1538,23 @@
       "handFrame": 309.6544246653883,
       "legFrame": 313.2203062110321,
       "offsetMs": -118.86271818812747,
+      "offsetPct": -25.524457303699233,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 317.8431022041085,
+      "handFrame": 313.1140077830794,
       "legFrame": 316.61424629176884,
-      "offsetMs": 40.96186374465651,
-      "order": "after"
+      "offsetMs": -116.6746169563121,
+      "offsetPct": -25.054586705760798,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 322.3241104914952,
       "legFrame": 321.92407712813343,
       "offsetMs": 13.334445445392703,
+      "offsetPct": 2.8634250387976476,
       "order": "together"
      }
     },
@@ -1628,6 +1672,7 @@
       "handFrame": 473.58126534897656,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -1635,13 +1680,15 @@
       "handFrame": 481.50000000000045,
       "legFrame": 492.0000000000007,
       "offsetMs": -350.0000000000109,
+      "offsetPct": -131.52110332312728,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 491.7194385367071,
+      "handFrame": 489.8388740652147,
       "legFrame": 492.5000000000007,
-      "offsetMs": -26.018715443118708,
+      "offsetMs": -88.70419782620047,
+      "offsetPct": -33.332782764269915,
       "order": "before"
      },
      "seq.release": {
@@ -1649,6 +1696,7 @@
       "handFrame": 493.73125016878816,
       "legFrame": 496.47205626532104,
       "offsetMs": -91.3602032177696,
+      "offsetPct": -34.33084207721658,
       "order": "before"
      }
     },
@@ -1767,6 +1815,7 @@
       "handFrame": 16.88458430746839,
       "legFrame": 14.797690764656894,
       "offsetMs": 69.56311809371653,
+      "offsetPct": 15.272641928200626,
       "order": "after"
      },
      "seq.rise": {
@@ -1774,13 +1823,15 @@
       "handFrame": 25.86482582705606,
       "legFrame": 25.596634570292778,
       "offsetMs": 8.939708558776033,
+      "offsetPct": 1.9627206413708693,
       "order": "together"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 31.20239022428137,
+      "handFrame": 30.009685588503345,
       "legFrame": 27.50105533131794,
-      "offsetMs": 123.37782976544759,
+      "offsetMs": 83.6210085728469,
+      "offsetPct": 18.35906377697932,
       "order": "after"
      },
      "seq.release": {
@@ -1788,6 +1839,7 @@
       "handFrame": 34.94639116621068,
       "legFrame": 34.473935190213744,
       "offsetMs": 15.748532533231355,
+      "offsetPct": 3.4576037541995484,
       "order": "after"
      }
     },
@@ -1900,6 +1952,7 @@
       "handFrame": 174.73036434154375,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -1907,13 +1960,15 @@
       "handFrame": 193.49999999999977,
       "legFrame": 198.99999999999974,
       "offsetMs": -183.33333333333212,
+      "offsetPct": -63.50289720135768,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 198.42006645502155,
+      "handFrame": 197.9568429596083,
       "legFrame": 199.49999999999972,
-      "offsetMs": -35.99778483260707,
+      "offsetMs": -51.43856801304901,
+      "offsetPct": -17.81726234573301,
       "order": "before"
      },
      "seq.release": {
@@ -1921,6 +1976,7 @@
       "handFrame": 203.30051119051186,
       "legFrame": 202.66259981951436,
       "offsetMs": 21.263712366583604,
+      "offsetPct": 7.365312766551304,
       "order": "after"
      }
     },
@@ -2041,6 +2097,7 @@
       "handFrame": 286.10531704227014,
       "legFrame": 289.99430438796776,
       "offsetMs": -129.6329115232511,
+      "offsetPct": -37.43646990553386,
       "order": "before"
      },
      "seq.rise": {
@@ -2048,13 +2105,15 @@
       "handFrame": 304.6897975963277,
       "legFrame": 307.5163297994212,
       "offsetMs": -94.21774010311674,
+      "offsetPct": -27.208982275346813,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 310.57285800033367,
+      "handFrame": 309.31404882787723,
       "legFrame": 308.59474128458663,
-      "offsetMs": 65.9372238582364,
+      "offsetMs": 23.976918109687176,
+      "offsetPct": 6.9242537461619635,
       "order": "after"
      },
      "seq.release": {
@@ -2062,6 +2121,7 @@
       "handFrame": 313.581189364933,
       "legFrame": 313.3772269036809,
       "offsetMs": 6.798748708401035,
+      "offsetPct": 1.9633991740723296,
       "order": "together"
      }
     },
@@ -2181,6 +2241,7 @@
       "handFrame": 22.59609773066655,
       "legFrame": 34.500000000000014,
       "offsetMs": -396.79674231111585,
+      "offsetPct": -217.10656711651282,
       "order": "before"
      },
      "seq.rise": {
@@ -2188,20 +2249,23 @@
       "handFrame": 40.38691528938321,
       "legFrame": 45.99096380365634,
       "offsetMs": -186.80161714243764,
+      "offsetPct": -102.20814211677475,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 47.877826669849185,
+      "handFrame": 44.24233999179462,
       "legFrame": 46.38877270710893,
-      "offsetMs": 49.63513209134203,
-      "order": "after"
+      "offsetMs": -71.54775717714347,
+      "offsetPct": -39.14721641902025,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 48.649878048072225,
       "legFrame": 51.74257038787974,
       "offsetMs": -103.08974466025074,
+      "offsetPct": -56.40535362701214,
       "order": "before"
      }
     },
@@ -2324,6 +2388,7 @@
       "handFrame": 132.5,
       "legFrame": 142.4185606383608,
       "offsetMs": -330.61868794536076,
+      "offsetPct": -78.35654357390777,
       "order": "before"
      },
      "seq.rise": {
@@ -2331,20 +2396,23 @@
       "handFrame": 145.73017881668562,
       "legFrame": 148.21566474687825,
       "offsetMs": -82.84953100642088,
+      "offsetPct": -19.63531743086253,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 152.91670514341325,
+      "handFrame": 152.1728481278186,
       "legFrame": 152.86652045428988,
-      "offsetMs": 1.6728229707796345,
-      "order": "together"
+      "offsetMs": -23.122410882374425,
+      "offsetPct": -5.48000540168496,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 154.68393718170626,
       "legFrame": 155.28998847902383,
       "offsetMs": -20.201709910586942,
+      "offsetPct": -4.787800026409736,
       "order": "before"
      }
     },
@@ -2466,6 +2534,7 @@
       "handFrame": 346.6174754967908,
       "legFrame": 352.3861938935216,
       "offsetMs": -192.290613224357,
+      "offsetPct": -179.5340287060202,
       "order": "before"
      },
      "seq.rise": {
@@ -2473,20 +2542,23 @@
       "handFrame": 357.45321741981365,
       "legFrame": 363.72397858553376,
       "offsetMs": -209.02537219067017,
+      "offsetPct": -195.15860156616765,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 363.8533196720307,
+      "handFrame": 363.0751959766265,
       "legFrame": 364.18907684802974,
-      "offsetMs": -11.191905866635352,
-      "order": "together"
+      "offsetMs": -37.129362380104794,
+      "offsetPct": -34.66619560679417,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 365.5512994460552,
       "legFrame": 366.64660607923867,
       "offsetMs": -36.51022110611484,
+      "offsetPct": -34.08812824617942,
       "order": "before"
      }
     },
@@ -2608,6 +2680,7 @@
       "handFrame": 255.50000000000023,
       "legFrame": 262.83938334325575,
       "offsetMs": -244.64611144184892,
+      "offsetPct": -73.19357467017798,
       "order": "before"
      },
      "seq.rise": {
@@ -2615,13 +2688,15 @@
       "handFrame": 267.2500570099984,
       "legFrame": 270.67896462697985,
       "offsetMs": -114.29692056605018,
+      "offsetPct": -34.195516702545675,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 273.8221412956468,
+      "handFrame": 271.9756742427784,
       "legFrame": 271.31120219243064,
-      "offsetMs": 83.69797010720322,
+      "offsetMs": 22.149068344921034,
+      "offsetPct": 6.626590049702044,
       "order": "after"
      },
      "seq.release": {
@@ -2629,6 +2704,7 @@
       "handFrame": 275.93001448885815,
       "legFrame": 279.27719485808313,
       "offsetMs": -111.57267897416568,
+      "offsetPct": -33.38047419400126,
       "order": "before"
      }
     },
@@ -2747,6 +2823,7 @@
       "handFrame": 143.30726058447135,
       "legFrame": 154.10315079203008,
       "offsetMs": -359.8630069186247,
+      "offsetPct": -123.46591999003905,
       "order": "before"
      },
      "seq.rise": {
@@ -2754,20 +2831,23 @@
       "handFrame": 154.59503202410158,
       "legFrame": 159.32398621048642,
       "offsetMs": -157.63180621282754,
+      "offsetPct": -54.08212458514596,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 161.00811021665973,
+      "handFrame": 159.21090104845666,
       "legFrame": 159.55667667735406,
-      "offsetMs": 48.38111797685451,
-      "order": "after"
+      "offsetMs": -11.525854296580292,
+      "offsetPct": -3.9544220357171147,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 163.29944565327904,
       "legFrame": 163.3754857495164,
       "offsetMs": -2.5346698745797767,
+      "offsetPct": -0.8696235565185362,
       "order": "together"
      }
     },
@@ -2884,6 +2964,7 @@
       "handFrame": 386.5533432695195,
       "legFrame": 387.26385707199034,
       "offsetMs": -23.6837934156938,
+      "offsetPct": -6.805507020693631,
       "order": "before"
      },
      "seq.rise": {
@@ -2891,20 +2972,23 @@
       "handFrame": 394.82744283320994,
       "legFrame": 398.63332700788504,
       "offsetMs": -126.8628058225022,
+      "offsetPct": -36.45386110815474,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 401.46937434473654,
+      "handFrame": 399.2779890385432,
       "legFrame": 398.9018412418931,
-      "offsetMs": 85.58443676144998,
-      "order": "after"
+      "offsetMs": 12.538259888337052,
+      "offsetPct": 3.602852558273739,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 404.00632530461655,
       "legFrame": 404.40077935700674,
       "offsetMs": -13.148468413008231,
+      "offsetPct": -3.778195178682893,
       "order": "together"
      }
     },
@@ -3027,6 +3111,7 @@
       "handFrame": 6.595059114016483,
       "legFrame": 8.874190619965818,
       "offsetMs": -75.97105019831113,
+      "offsetPct": -23.803120050530886,
       "order": "before"
      },
      "seq.rise": {
@@ -3034,13 +3119,15 @@
       "handFrame": 21.817606141482415,
       "legFrame": 21.849127415202016,
       "offsetMs": -1.050709123986735,
+      "offsetPct": -0.3292063931084157,
       "order": "together"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 25.67040620490203,
+      "handFrame": 25.163403134852867,
       "legFrame": 22.57077736441912,
-      "offsetMs": 103.32096134943049,
+      "offsetMs": 86.42085901445842,
+      "offsetPct": 27.077236350181295,
       "order": "after"
      },
      "seq.release": {
@@ -3048,6 +3135,7 @@
       "handFrame": 26.197766024561094,
       "legFrame": 28.998661437719203,
       "offsetMs": -93.36318043860354,
+      "offsetPct": -29.252392674293457,
       "order": "before"
      }
     },
@@ -3166,6 +3254,7 @@
       "handFrame": 156.20552981537807,
       "legFrame": 157.08985762699774,
       "offsetMs": -29.477593720655022,
+      "offsetPct": -9.553686652281893,
       "order": "before"
      },
      "seq.rise": {
@@ -3173,13 +3262,15 @@
       "handFrame": 176.54879508906544,
       "legFrame": 175.73404575656278,
       "offsetMs": 27.158311083422632,
+      "offsetPct": 8.802007265416938,
       "order": "after"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 180.94854006189001,
+      "handFrame": 180.65383119440293,
       "legFrame": 176.65704477380282,
-      "offsetMs": 143.04984293623875,
+      "offsetMs": 133.22621402000277,
+      "offsetPct": 43.178609308435384,
       "order": "after"
      },
      "seq.release": {
@@ -3187,6 +3278,7 @@
       "handFrame": 181.52936998726167,
       "legFrame": 181.78078838076823,
       "offsetMs": -8.380613116885797,
+      "offsetPct": -2.7161562925208558,
       "order": "together"
      }
     },
@@ -3305,6 +3397,7 @@
       "handFrame": 1920.575927745592,
       "legFrame": 1924.8248728140636,
       "offsetMs": -141.63150228241284,
+      "offsetPct": -42.65712255100314,
       "order": "before"
      },
      "seq.rise": {
@@ -3312,13 +3405,15 @@
       "handFrame": 1932.076463613175,
       "legFrame": 1932.7701320251895,
       "offsetMs": -23.12228040048649,
+      "offsetPct": -6.9640576623657555,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 1937.5805105102795,
+      "handFrame": 1936.9901712337958,
       "legFrame": 1933.3145849207503,
-      "offsetMs": 142.19751965096657,
+      "offsetMs": 122.51954376818321,
+      "offsetPct": 36.90090911406909,
       "order": "after"
      },
      "seq.release": {
@@ -3326,6 +3421,7 @@
       "handFrame": 1938.393299023299,
       "legFrame": 1939.8632946786809,
       "offsetMs": -48.99985517939058,
+      "offsetPct": -14.75796552098156,
       "order": "before"
      }
     },
@@ -3442,6 +3538,7 @@
       "handFrame": 296.33735503223227,
       "legFrame": 322.99273925178915,
       "offsetMs": -888.5128073185606,
+      "offsetPct": -227.61169681217496,
       "order": "before"
      },
      "seq.rise": {
@@ -3449,20 +3546,23 @@
       "handFrame": 316.38426169714035,
       "legFrame": 331.40428803320395,
       "offsetMs": -500.667544535454,
+      "offsetPct": -128.25677740584587,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 334.7189089054113,
+      "handFrame": 329.89638155957573,
       "legFrame": 332.5059167157342,
-      "offsetMs": 73.76640632257113,
-      "order": "after"
+      "offsetMs": -86.9845052052824,
+      "offsetPct": -22.28295491416965,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 338.37745340984037,
       "legFrame": 338.4113509129623,
       "offsetMs": -1.1299167707275046,
+      "offsetPct": -0.28945252260118787,
       "order": "together"
      }
     },
@@ -3581,6 +3681,7 @@
       "handFrame": 820.5,
       "legFrame": 823.0019371556532,
       "offsetMs": -83.39790518844529,
+      "offsetPct": -16.922221155949583,
       "order": "before"
      },
      "seq.rise": {
@@ -3588,20 +3689,23 @@
       "handFrame": 833.9257188934229,
       "legFrame": 844.0858657561456,
       "offsetMs": -338.6715620907562,
+      "offsetPct": -68.71965260974832,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 850.2531091662531,
+      "handFrame": 845.8544994555301,
       "legFrame": 847.8385994930069,
-      "offsetMs": 80.48365577487493,
-      "order": "after"
+      "offsetMs": -66.1366679158964,
+      "offsetPct": -13.419753391425175,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 853.6556931133249,
       "legFrame": 854.5147626733407,
       "offsetMs": -28.635652000524715,
+      "offsetPct": -5.810443739596798,
       "order": "before"
      }
     },
@@ -3720,6 +3824,7 @@
       "handFrame": 69.5,
       "legFrame": 82.2079754716764,
       "offsetMs": -423.5991823892132,
+      "offsetPct": -134.84570306465594,
       "order": "before"
      },
      "seq.rise": {
@@ -3727,20 +3832,23 @@
       "handFrame": 89.11940264270152,
       "legFrame": 93.46651056423957,
       "offsetMs": -144.9035973846012,
+      "offsetPct": -46.127632626001876,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 96.26276880573135,
+      "handFrame": 94.208222681515,
       "legFrame": 93.88430671087843,
-      "offsetMs": 79.28206982843085,
-      "order": "after"
+      "offsetMs": 10.797199021218603,
+      "offsetPct": 3.437107420588622,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 97.6714140094069,
       "legFrame": 99.26970651977454,
       "offsetMs": -53.276417012255024,
+      "offsetPct": -16.959654804485446,
       "order": "before"
      }
     },
@@ -3847,6 +3955,7 @@
       "handFrame": null,
       "legFrame": 10.109054981061211,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -3854,13 +3963,15 @@
       "handFrame": 16.21279039445539,
       "legFrame": 19.74812901901479,
       "offsetMs": -117.8446208186466,
+      "offsetPct": -48.24436855892596,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 22.332903625110408,
+      "handFrame": 21.24749730367861,
       "legFrame": 20.568595161194512,
-      "offsetMs": 58.810282130529686,
+      "offsetMs": 22.630071416136502,
+      "offsetPct": 9.264517110162005,
       "order": "after"
      },
      "seq.release": {
@@ -3868,6 +3979,7 @@
       "handFrame": 23.411356322897458,
       "legFrame": 24.67114415387154,
       "offsetMs": -41.99292769913632,
+      "offsetPct": -17.19147014697595,
       "order": "before"
      }
     },
@@ -3986,6 +4098,7 @@
       "handFrame": 101.27771152435932,
       "legFrame": 119.47653341826056,
       "offsetMs": -606.6273964633742,
+      "offsetPct": -204.79617109611863,
       "order": "before"
      },
      "seq.rise": {
@@ -3993,13 +4106,15 @@
       "handFrame": 125.58440071682453,
       "legFrame": 127.5439359314685,
       "offsetMs": -65.31784048813188,
+      "offsetPct": -22.051169654096032,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 130.76644232972964,
+      "handFrame": 128.98467060714285,
       "legFrame": 128.1480506519286,
-      "offsetMs": 87.2797225933682,
+      "offsetMs": 27.887331840473962,
+      "offsetPct": 9.414706319418205,
       "order": "after"
      },
      "seq.release": {
@@ -4007,6 +4122,7 @@
       "handFrame": 131.8638301623945,
       "legFrame": 132.9029385677139,
       "offsetMs": -34.636946843980695,
+      "offsetPct": -11.693362570602785,
       "order": "before"
      }
     },
@@ -4119,6 +4235,7 @@
       "handFrame": 270.5000000000002,
       "legFrame": 278.05859839126583,
       "offsetMs": -251.95327970885046,
+      "offsetPct": -65.00149166338188,
       "order": "before"
      },
      "seq.rise": {
@@ -4126,13 +4243,15 @@
       "handFrame": 278.30537657114223,
       "legFrame": 281.7574065500105,
       "offsetMs": -115.06766596227862,
+      "offsetPct": -29.68633684155661,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 288.6446397091821,
+      "handFrame": 286.9795348842506,
       "legFrame": 282.13504684449714,
-      "offsetMs": 216.9864288228291,
+      "offsetMs": 161.48293465844472,
+      "offsetPct": 41.66102399265817,
       "order": "after"
      },
      "seq.release": {
@@ -4140,6 +4259,7 @@
       "handFrame": 291.5000000000007,
       "legFrame": 287.8257392622016,
       "offsetMs": 122.47535792663439,
+      "offsetPct": 31.59744920342938,
       "order": "after"
      }
     },
@@ -4242,6 +4362,7 @@
       "handFrame": 567.4382733856136,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -4249,13 +4370,15 @@
       "handFrame": 572.7202174624604,
       "legFrame": 581.9999999999993,
       "offsetMs": -309.32608458463073,
+      "offsetPct": null,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 580.8241112781733,
+      "handFrame": 580.6822663442177,
       "legFrame": 582.9017296314139,
-      "offsetMs": -69.25394510802289,
+      "offsetMs": -73.98210957320407,
+      "offsetPct": null,
       "order": "before"
      },
      "seq.release": {
@@ -4263,6 +4386,7 @@
       "handFrame": 581.9999999999993,
       "legFrame": 589.4320527892194,
       "offsetMs": -247.73509297400233,
+      "offsetPct": null,
       "order": "before"
      }
     },
@@ -4381,6 +4505,7 @@
       "handFrame": 798.7181575468115,
       "legFrame": 800.6117462900463,
       "offsetMs": -63.11962477449197,
+      "offsetPct": -16.8214396615669,
       "order": "before"
      },
      "seq.rise": {
@@ -4388,13 +4513,15 @@
       "handFrame": 801.4419042471122,
       "legFrame": 807.297440714814,
       "offsetMs": -195.18454892339287,
+      "offsetPct": -52.016866771867335,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 812.6203961958357,
+      "handFrame": 811.3122380868299,
       "legFrame": 808.4048337439355,
-      "offsetMs": 140.5187483966729,
+      "offsetMs": 96.91347809647777,
+      "offsetPct": 25.82753351302075,
       "order": "after"
      },
      "seq.release": {
@@ -4402,6 +4529,7 @@
       "handFrame": 814.1744076831994,
       "legFrame": 813.8116884088015,
       "offsetMs": 12.090642479932285,
+      "offsetPct": 3.2221676486890276,
       "order": "together"
      }
     },
@@ -4508,6 +4636,7 @@
       "handFrame": null,
       "legFrame": 940.8284614119622,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -4515,13 +4644,15 @@
       "handFrame": 943.0823946338563,
       "legFrame": 948.5546621279619,
       "offsetMs": -182.40891647018725,
+      "offsetPct": -46.24013346888217,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 953.4028540639664,
+      "handFrame": 951.7612534958026,
       "legFrame": 949.2734162836618,
-      "offsetMs": 137.64792601015142,
+      "offsetMs": 82.92790707136373,
+      "offsetPct": 21.021984919808677,
       "order": "after"
      },
      "seq.release": {
@@ -4529,6 +4660,7 @@
       "handFrame": 955.6639459365367,
       "legFrame": 954.7566112230516,
       "offsetMs": 30.244490449509613,
+      "offsetPct": 7.666890973020103,
       "order": "after"
      }
     },
@@ -4647,6 +4779,7 @@
       "handFrame": 60.130566063137536,
       "legFrame": 78.73301794828352,
       "offsetMs": -620.081729504866,
+      "offsetPct": -212.49001367361,
       "order": "before"
      },
      "seq.rise": {
@@ -4654,20 +4787,23 @@
       "handFrame": 86.24585079140581,
       "legFrame": 91.32993033738893,
       "offsetMs": -169.4693181994371,
+      "offsetPct": -58.07385708688773,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 93.37075942530038,
+      "handFrame": 92.25038058838402,
       "legFrame": 91.90467227081479,
-      "offsetMs": 48.86957181618618,
-      "order": "after"
+      "offsetMs": 11.523610585640654,
+      "offsetPct": 3.9489184318773325,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 94.58563095651472,
       "legFrame": 97.34429469503178,
       "offsetMs": -91.95545795056842,
+      "offsetPct": -31.511356628555557,
       "order": "before"
      }
     },
@@ -4786,6 +4922,7 @@
       "handFrame": 184.76595433189573,
       "legFrame": 196.17477338481245,
       "offsetMs": -380.2939684305584,
+      "offsetPct": -139.59381523755422,
       "order": "before"
      },
      "seq.rise": {
@@ -4793,13 +4930,15 @@
       "handFrame": 201.51047774534823,
       "legFrame": 205.54346754559302,
       "offsetMs": -134.43299334149287,
+      "offsetPct": -49.34607433241578,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 207.6849364224011,
+      "handFrame": 206.8171735023938,
       "legFrame": 205.93198580322996,
-      "offsetMs": 58.431687305705964,
+      "offsetMs": 29.506256638793275,
+      "offsetPct": 10.830807952558088,
       "order": "after"
      },
      "seq.release": {
@@ -4807,6 +4946,7 @@
       "handFrame": 208.67950552401211,
       "legFrame": 210.68845399476595,
       "offsetMs": -66.96494902512768,
+      "offsetPct": -24.580702029495463,
       "order": "before"
      }
     },
@@ -4923,6 +5063,7 @@
       "handFrame": 826.5598943347483,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -4930,13 +5071,15 @@
       "handFrame": 839.9740492326589,
       "legFrame": 838.9999999999993,
       "offsetMs": 32.468307755319984,
+      "offsetPct": 6.958079067735898,
       "order": "after"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 847.3531388895314,
+      "handFrame": 846.3413350088273,
       "legFrame": 839.4999999999993,
-      "offsetMs": 261.77129631774005,
+      "offsetMs": 228.04450029426516,
+      "offsetPct": 48.87078427269827,
       "order": "after"
      },
      "seq.release": {
@@ -4944,6 +5087,7 @@
       "handFrame": 848.839247271892,
       "legFrame": 840.3909767981315,
       "offsetMs": 281.60901579201163,
+      "offsetPct": 60.34985909442859,
       "order": "after"
      }
     },
@@ -5062,6 +5206,7 @@
       "handFrame": 9.866676077407345,
       "legFrame": 18.543150428088442,
       "offsetMs": -289.21581168936973,
+      "offsetPct": -85.13742695750952,
       "order": "before"
      },
      "seq.rise": {
@@ -5069,20 +5214,23 @@
       "handFrame": 22.979145284043717,
       "legFrame": 29.373754737150687,
       "offsetMs": -213.15364843689918,
+      "offsetPct": -62.74675325847747,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 32.1486545365677,
+      "handFrame": 29.57566921536298,
       "legFrame": 30.143018456381895,
-      "offsetMs": 66.85453600619348,
-      "order": "after"
+      "offsetMs": -18.911641367297193,
+      "offsetPct": -5.567083196973286,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 33.55453705044215,
       "legFrame": 36.26986333976236,
       "offsetMs": -90.51087631067344,
+      "offsetPct": -26.643989745057816,
       "order": "before"
      }
     },
@@ -5201,6 +5349,7 @@
       "handFrame": 612.9585364627138,
       "legFrame": 624.0758243745302,
       "offsetMs": -370.5762637272164,
+      "offsetPct": -108.07329597795217,
       "order": "before"
      },
      "seq.rise": {
@@ -5208,20 +5357,23 @@
       "handFrame": 628.6017850003175,
       "legFrame": 632.2829285069992,
       "offsetMs": -122.70478355605883,
+      "offsetPct": -35.78510468475685,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 636.5646078286545,
+      "handFrame": 631.8077784709651,
       "legFrame": 633.0229081693582,
-      "offsetMs": 118.05665530987972,
-      "order": "after"
+      "offsetMs": -40.50432327976523,
+      "offsetPct": -11.812509722487205,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 637.6529859832608,
       "legFrame": 638.6297511508911,
       "offsetMs": -32.55883892100974,
+      "offsetPct": -9.495322231428514,
       "order": "before"
      }
     },
@@ -5340,6 +5492,7 @@
       "handFrame": 746.2549926127964,
       "legFrame": 751.1045094982279,
       "offsetMs": -161.65056284771708,
+      "offsetPct": -33.46955142832779,
       "order": "before"
      },
      "seq.rise": {
@@ -5347,20 +5500,23 @@
       "handFrame": 752.7362830669613,
       "legFrame": 759.5477702266369,
       "offsetMs": -227.04957198918783,
+      "offsetPct": -47.01033632422799,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 763.2752791338903,
+      "handFrame": 758.8193910589342,
       "legFrame": 760.2104043618575,
-      "offsetMs": 102.16249240109028,
-      "order": "after"
+      "offsetMs": -46.36711009744249,
+      "offsetPct": -9.600253464327514,
+      "order": "before"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 764.5336540271809,
       "legFrame": 766.7212371088391,
       "offsetMs": -72.91943605527194,
+      "offsetPct": -15.097880095077265,
       "order": "before"
      }
     },
@@ -5479,6 +5635,7 @@
       "handFrame": 28.940087926665655,
       "legFrame": 28.691118245919085,
       "offsetMs": 8.298989358219046,
+      "offsetPct": 1.797680860663502,
       "order": "together"
      },
      "seq.rise": {
@@ -5486,13 +5643,15 @@
       "handFrame": 34.85415173484751,
       "legFrame": 33.999999999999964,
       "offsetMs": 28.47172449491859,
+      "offsetPct": 6.16738641120311,
       "order": "after"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 41.47639205989299,
+      "handFrame": 40.682226047332115,
       "legFrame": 34.49999999999996,
-      "offsetMs": 232.5464019964345,
+      "offsetMs": 206.07420157773845,
+      "offsetPct": 44.638645991987666,
       "order": "after"
      },
      "seq.release": {
@@ -5500,6 +5659,7 @@
       "handFrame": 42.60416177276273,
       "legFrame": 44.93017066492008,
       "offsetMs": -77.53362973857816,
+      "offsetPct": -16.79490311682041,
       "order": "before"
      }
     },
@@ -5618,6 +5778,7 @@
       "handFrame": 272.5,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -5625,13 +5786,15 @@
       "handFrame": 285.95426225231427,
       "legFrame": 293.69413829809764,
       "offsetMs": -257.9958681927783,
+      "offsetPct": -76.56063772125913,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 296.8795331177968,
+      "handFrame": 295.537455233395,
       "legFrame": 294.0717508307275,
-      "offsetMs": 93.59274290231042,
+      "offsetMs": 48.856813422249616,
+      "offsetPct": 14.498328282688,
       "order": "after"
      },
      "seq.release": {
@@ -5639,6 +5802,7 @@
       "handFrame": 298.83812444344915,
       "legFrame": 301.3858110693712,
       "offsetMs": -84.92288753073444,
+      "offsetPct": -25.2009866360557,
       "order": "before"
      }
     },
@@ -5757,6 +5921,7 @@
       "handFrame": 542.488314683467,
       "legFrame": 550.4999999999993,
       "offsetMs": -267.0561772177498,
+      "offsetPct": -53.58287694496408,
       "order": "before"
      },
      "seq.rise": {
@@ -5764,13 +5929,15 @@
       "handFrame": 556.3980307438351,
       "legFrame": 554.9999999999992,
       "offsetMs": 46.60102479452689,
+      "offsetPct": 9.350156222143328,
       "order": "after"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 563.2146865732476,
+      "handFrame": 562.300599828514,
       "legFrame": 555.8922267916903,
-      "offsetMs": 244.08199271857666,
+      "offsetMs": 213.6124345607932,
+      "offsetPct": 42.859779220356565,
       "order": "after"
      },
      "seq.release": {
@@ -5778,6 +5945,7 @@
       "handFrame": 564.6944740484149,
       "legFrame": 566.5741857142181,
       "offsetMs": -62.657055526775366,
+      "offsetPct": -12.5716818498735,
       "order": "before"
      }
     },
@@ -5896,6 +6064,7 @@
       "handFrame": 98.20718902805062,
       "legFrame": 99.64815008228351,
       "offsetMs": -48.03203514109646,
+      "offsetPct": -14.325262671696215,
       "order": "before"
      },
      "seq.rise": {
@@ -5903,13 +6072,15 @@
       "handFrame": 106.25153299686886,
       "legFrame": 108.36198569841554,
       "offsetMs": -70.34842338488897,
+      "offsetPct": -20.98098988660147,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 112.82766535024348,
+      "handFrame": 111.92149789669855,
       "legFrame": 109.64752904946809,
-      "offsetMs": 106.00454335917993,
+      "offsetMs": 75.7989615743495,
+      "offsetPct": 22.60657978794062,
       "order": "after"
      },
      "seq.release": {
@@ -5917,6 +6088,7 @@
       "handFrame": 114.08636121788913,
       "legFrame": 116.30853845731085,
       "offsetMs": -74.07257464738996,
+      "offsetPct": -22.091695375297483,
       "order": "before"
      }
     },
@@ -6035,6 +6207,7 @@
       "handFrame": 422.99024713653625,
       "legFrame": 421.1306320083049,
       "offsetMs": 61.987170941045406,
+      "offsetPct": 19.944562692427724,
       "order": "after"
      },
      "seq.rise": {
@@ -6042,13 +6215,15 @@
       "handFrame": 429.2749741864662,
       "legFrame": 431.51591012896716,
       "offsetMs": -74.69786475003639,
+      "offsetPct": -24.03426747632213,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 435.7144710533664,
+      "handFrame": 434.7821964817864,
       "legFrame": 432.142075540959,
-      "offsetMs": 119.07985041358188,
+      "offsetMs": 88.00403136091336,
+      "offsetPct": 28.315567463684456,
       "order": "after"
      },
      "seq.release": {
@@ -6056,6 +6231,7 @@
       "handFrame": 436.7916018697964,
       "legFrame": 439.37280418981584,
       "offsetMs": -86.04007733398066,
+      "offsetPct": -27.683659221695823,
       "order": "before"
      }
     },
@@ -6174,6 +6350,7 @@
       "handFrame": 644.1724629992326,
       "legFrame": 642.8247184584088,
       "offsetMs": 44.92481802745897,
+      "offsetPct": 14.11062789590018,
       "order": "after"
      },
      "seq.rise": {
@@ -6181,13 +6358,15 @@
       "handFrame": 649.4308146231206,
       "legFrame": 652.2466844681658,
       "offsetMs": -93.86232816817574,
+      "offsetPct": -29.481619389408834,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 656.2626464369696,
+      "handFrame": 655.4471753329327,
       "legFrame": 652.9454622878894,
-      "offsetMs": 110.5728049693389,
+      "offsetMs": 83.39043483477872,
+      "offsetPct": 26.192457703705262,
       "order": "after"
      },
      "seq.release": {
@@ -6195,6 +6374,7 @@
       "handFrame": 657.4729649311541,
       "legFrame": 658.9521112069218,
       "offsetMs": -49.30487585892479,
+      "offsetPct": -15.486378960368842,
       "order": "before"
      }
     },
@@ -6313,6 +6493,7 @@
       "handFrame": 70.2215914982494,
       "legFrame": 75.15411249106255,
       "offsetMs": -164.41736642710475,
+      "offsetPct": -40.63024185586066,
       "order": "before"
      },
      "seq.rise": {
@@ -6320,20 +6501,23 @@
       "handFrame": 83.64485193876789,
       "legFrame": 86.53107120425396,
       "offsetMs": -96.20730884953628,
+      "offsetPct": -23.774412106224705,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 92.7654992247348,
+      "handFrame": 90.11178656762219,
       "legFrame": 90.22543114636024,
-      "offsetMs": 84.66893594581916,
-      "order": "after"
+      "offsetMs": -3.78815262460148,
+      "offsetPct": -0.9361149656457356,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 95.01756185772145,
       "legFrame": 96.74331617786828,
       "offsetMs": -57.52514400489508,
+      "offsetPct": -14.215411452587256,
       "order": "before"
      }
     },
@@ -6452,6 +6636,7 @@
       "handFrame": 41.6271323711066,
       "legFrame": 53.14903087260542,
       "offsetMs": -384.063283383294,
+      "offsetPct": -114.83319144821928,
       "order": "before"
      },
      "seq.rise": {
@@ -6459,13 +6644,15 @@
       "handFrame": 62.130345169406624,
       "legFrame": 65.67235388937642,
       "offsetMs": -118.06695733232618,
+      "offsetPct": -35.301488326653974,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 68.69550898108723,
+      "handFrame": 67.00298427817722,
       "legFrame": 66.14004897260266,
-      "offsetMs": 85.18200028281854,
+      "offsetMs": 28.76451018581929,
+      "offsetPct": 8.600458955577734,
       "order": "after"
      },
      "seq.release": {
@@ -6473,6 +6660,7 @@
       "handFrame": 69.79572755087214,
       "legFrame": 72.06675454677284,
       "offsetMs": -75.70089986335643,
+      "offsetPct": -22.634228011157532,
       "order": "before"
      }
     },
@@ -6589,6 +6777,7 @@
       "handFrame": 27.64614136989265,
       "legFrame": 34.73224683599848,
       "offsetMs": -236.20351553686112,
+      "offsetPct": -92.88205150634718,
       "order": "before"
      },
      "seq.rise": {
@@ -6596,20 +6785,23 @@
       "handFrame": 34.28501495984712,
       "legFrame": 39.047154681913355,
       "offsetMs": -158.7379907355412,
+      "offsetPct": -62.420367444580705,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 41.28334713273626,
+      "handFrame": 39.5175612506662,
       "legFrame": 39.49999999999996,
-      "offsetMs": 59.44490442454344,
-      "order": "after"
+      "offsetMs": 0.5853750222081544,
+      "offsetPct": 0.23018638329615376,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 43.51111450083413,
       "legFrame": 43.11122754205571,
       "offsetMs": 13.329565292614006,
+      "offsetPct": 5.241570462030578,
       "order": "together"
      }
     },
@@ -6726,6 +6918,7 @@
       "handFrame": 143.49999999999991,
       "legFrame": 148.7743786598744,
       "offsetMs": -175.8126219958167,
+      "offsetPct": -64.05051840137692,
       "order": "before"
      },
      "seq.rise": {
@@ -6733,13 +6926,15 @@
       "handFrame": 153.3126279689242,
       "legFrame": 158.00398637420483,
       "offsetMs": -156.3786135093551,
+      "offsetPct": -56.9704902211235,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 159.844843384901,
+      "handFrame": 159.09187263702418,
       "legFrame": 158.49999999999977,
-      "offsetMs": 44.82811283004139,
+      "offsetMs": 19.729087900814193,
+      "offsetPct": 7.187528934433102,
       "order": "after"
      },
      "seq.release": {
@@ -6747,6 +6942,7 @@
       "handFrame": 160.49999999999977,
       "legFrame": 163.13026506921946,
       "offsetMs": -87.67550230732377,
+      "offsetPct": -31.94117299506986,
       "order": "before"
      }
     },
@@ -6863,6 +7059,7 @@
       "handFrame": 238.7700491898758,
       "legFrame": 243.54240520118256,
       "offsetMs": -159.07853371022338,
+      "offsetPct": -61.809773169888544,
       "order": "before"
      },
      "seq.rise": {
@@ -6870,20 +7067,23 @@
       "handFrame": 247.21900876442564,
       "legFrame": 253.23487951131258,
       "offsetMs": -200.52902489623375,
+      "offsetPct": -77.91531172517077,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 255.51557114412788,
+      "handFrame": 254.09001118244754,
       "legFrame": 253.95976462205132,
-      "offsetMs": 51.860217402550916,
-      "order": "after"
+      "offsetMs": 4.341552013207547,
+      "offsetPct": 1.6869048191659664,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 257.14076471794465,
       "legFrame": 260.2921120119207,
       "offsetMs": -105.04490979920229,
+      "offsetPct": -40.81507351059289,
       "order": "before"
      }
     },
@@ -7000,6 +7200,7 @@
       "handFrame": 352.5000000000004,
       "legFrame": 355.12080690432504,
       "offsetMs": -87.36023014415696,
+      "offsetPct": -36.32211857371619,
       "order": "before"
      },
      "seq.rise": {
@@ -7007,20 +7208,23 @@
       "handFrame": 354.6999249023797,
       "legFrame": 360.13378697537564,
       "offsetMs": -181.12873576653328,
+      "offsetPct": -75.3086319342688,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 362.0240736629037,
+      "handFrame": 361.2189669939922,
       "legFrame": 360.7887148381459,
-      "offsetMs": 41.17862749192136,
-      "order": "after"
+      "offsetMs": 14.341738528206406,
+      "offsetPct": 5.962923020179207,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 363.77466726952633,
       "legFrame": 365.1485319359549,
       "offsetMs": -45.79548888095451,
+      "offsetPct": -19.04057686810691,
       "order": "before"
      }
     },
@@ -7137,6 +7341,7 @@
       "handFrame": 441.0772299808709,
       "legFrame": 448.58901904747654,
       "offsetMs": -250.39296888685203,
+      "offsetPct": -101.19965646336428,
       "order": "before"
      },
      "seq.rise": {
@@ -7144,13 +7349,15 @@
       "handFrame": 448.99868948226253,
       "legFrame": 454.30504144464777,
       "offsetMs": -176.87839874617384,
+      "offsetPct": -71.4877628891866,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 456.19828197234665,
+      "handFrame": 455.37764871446234,
       "legFrame": 454.6995472433446,
-      "offsetMs": 49.95782430006875,
+      "offsetMs": 22.603382370591135,
+      "offsetPct": 9.135458319708434,
       "order": "after"
      },
      "seq.release": {
@@ -7158,6 +7365,7 @@
       "handFrame": 457.47222609697064,
       "legFrame": 459.52485395106,
       "offsetMs": -68.42092846964624,
+      "offsetPct": -27.65323038747756,
       "order": "before"
      }
     },
@@ -7276,6 +7484,7 @@
       "handFrame": 551.2852654520752,
       "legFrame": 553.4085120541665,
       "offsetMs": -70.77488673637708,
+      "offsetPct": -32.121844161400126,
       "order": "before"
      },
      "seq.rise": {
@@ -7283,13 +7492,15 @@
       "handFrame": 559.914077776095,
       "legFrame": 564.2637872566294,
       "offsetMs": -144.99031601781098,
+      "offsetPct": -65.80521072939392,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 566.1722246197394,
+      "handFrame": 565.5755915595687,
       "legFrame": 564.4999999999987,
-      "offsetMs": 55.74082065801849,
+      "offsetMs": 35.85305198566493,
+      "offsetPct": 16.272242905648756,
       "order": "after"
      },
      "seq.release": {
@@ -7297,6 +7508,7 @@
       "handFrame": 567.0253497143447,
       "legFrame": 568.4966582565307,
       "offsetMs": -49.04361807286841,
+      "offsetPct": -22.258904669333674,
       "order": "before"
      }
     },
@@ -7413,6 +7625,7 @@
       "handFrame": 639.5,
       "legFrame": 649.0011377790294,
       "offsetMs": -316.7045926343126,
+      "offsetPct": -76.90517862719705,
       "order": "before"
      },
      "seq.rise": {
@@ -7420,13 +7633,15 @@
       "handFrame": 652.2448730879105,
       "legFrame": 651.8349487777135,
       "offsetMs": 13.66414367323523,
+      "offsetPct": 3.3180554826724946,
       "order": "together"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 659.6205404648089,
+      "handFrame": 658.2803796005526,
       "legFrame": 651.9679590221707,
-      "offsetMs": 255.08604808793825,
+      "offsetMs": 210.4140192793966,
+      "offsetPct": 51.09470501753402,
       "order": "after"
      },
      "seq.release": {
@@ -7434,6 +7649,7 @@
       "handFrame": 661.1175319663919,
       "legFrame": 653.3293605432292,
       "offsetMs": 259.6057141054225,
+      "offsetPct": 63.039893579855544,
       "order": "after"
      }
     },
@@ -7552,6 +7768,7 @@
       "handFrame": 101.79599607041723,
       "legFrame": 92.9109612675956,
       "offsetMs": 296.1678267607208,
+      "offsetPct": 89.35223742524185,
       "order": "after"
      },
      "seq.rise": {
@@ -7559,13 +7776,15 @@
       "handFrame": 110.85508650329365,
       "legFrame": 116.03269423127347,
       "offsetMs": -172.58692426599464,
+      "offsetPct": -52.068545061669745,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 119.37929817110222,
+      "handFrame": 117.60528471964875,
       "legFrame": 116.84043316250235,
-      "offsetMs": 84.62883361999593,
+      "offsetMs": 25.4950519048798,
+      "offsetPct": 7.691719778914924,
       "order": "after"
      },
      "seq.release": {
@@ -7573,6 +7792,7 @@
       "handFrame": 121.94654975868902,
       "legFrame": 122.68019160296562,
       "offsetMs": -24.454728142553904,
+      "offsetPct": -7.377859705634362,
       "order": "before"
      }
     },
@@ -7691,6 +7911,7 @@
       "handFrame": 230.24478810641813,
       "legFrame": 245.23499748363005,
       "offsetMs": -499.67364590706256,
+      "offsetPct": -156.9528128511125,
       "order": "before"
      },
      "seq.rise": {
@@ -7698,13 +7919,15 @@
       "handFrame": 243.96935751898937,
       "legFrame": 249.11698741550967,
       "offsetMs": -171.58766321734493,
+      "offsetPct": -53.89751213239042,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 252.98658668503396,
+      "handFrame": 250.76032265652034,
       "legFrame": 249.51104844317751,
-      "offsetMs": 115.85127472854765,
+      "offsetMs": 41.642473778096246,
+      "offsetPct": 13.080344434988579,
       "order": "after"
      },
      "seq.release": {
@@ -7712,6 +7935,7 @@
       "handFrame": 255.00700535380878,
       "legFrame": 255.4139981235398,
       "offsetMs": -13.566425657701984,
+      "offsetPct": -4.261358758368197,
       "order": "together"
      }
     },
@@ -7828,6 +8052,7 @@
       "handFrame": 676.4999999999991,
       "legFrame": null,
       "offsetMs": null,
+      "offsetPct": null,
       "order": null
      },
      "seq.rise": {
@@ -7835,13 +8060,15 @@
       "handFrame": 678.1927615667587,
       "legFrame": 682.7940807352372,
       "offsetMs": -153.37730561595163,
+      "offsetPct": -50.70257625335306,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 685.4994722388934,
+      "handFrame": 684.4748351510365,
       "legFrame": 683.1216294369093,
-      "offsetMs": 79.26142673280629,
+      "offsetMs": 45.1068571375763,
+      "offsetPct": 14.911162080873114,
       "order": "after"
      },
      "seq.release": {
@@ -7849,6 +8076,7 @@
       "handFrame": 686.7689864695867,
       "legFrame": 688.6397829836909,
       "offsetMs": -62.35988380347408,
+      "offsetPct": -20.614567135589613,
       "order": "before"
      }
     },
@@ -7967,6 +8195,7 @@
       "handFrame": 769.6893884365026,
       "legFrame": 784.8141835666045,
       "offsetMs": -504.159837670064,
+      "offsetPct": -161.19285704965228,
       "order": "before"
      },
      "seq.rise": {
@@ -7974,20 +8203,23 @@
       "handFrame": 784.4999999999993,
       "legFrame": 788.4238736826906,
       "offsetMs": -130.79578942303488,
+      "offsetPct": -41.818775340373705,
       "order": "before"
      },
      "seq.set_point": {
       "id": "seq.set_point",
-      "handFrame": 791.9335771431871,
+      "handFrame": 789.6294389060201,
       "legFrame": 789.9440383753146,
-      "offsetMs": 66.31795892908849,
-      "order": "after"
+      "offsetMs": -10.486648976482684,
+      "offsetPct": -3.3528511854652767,
+      "order": "together"
      },
      "seq.release": {
       "id": "seq.release",
       "handFrame": 793.6907415649545,
       "legFrame": 794.5939528216417,
       "offsetMs": -30.107041889576067,
+      "offsetPct": -9.62599504538537,
       "order": "before"
      }
     },

@@ -66,9 +66,11 @@ import {
  * and the camera view check stored with the checks; Load depth in, wrist
  * hinge out; knee events past a wobble at the bottom of the dip.
  * 8: Load depth read at the deepest knee bend, not at Load. 9: fault
- * amounts stored (head drift against the shoulders).
+ * amounts stored (head drift against the shoulders). 10: set point timing
+ * from the wrist's height above the shoulder (not the screen), with its
+ * offset also stored as a % of the shot (`offsetPct`).
  */
-export const KEYFRAME_SCHEMA_VERSION = 9 as const;
+export const KEYFRAME_SCHEMA_VERSION = 10 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [

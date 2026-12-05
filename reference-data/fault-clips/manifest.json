@@ -1,5 +1,5 @@
 {
- "note": "Self-recorded form shots (no ball), one practiced fault per clip; every side-on rep is meant to show the fault. Frames are video frame indexes (30 fps). Videos are local only.",
+ "note": "Self-recorded form shots (no ball), one practiced fault per clip; every side-on rep is meant to show the fault. Frames are video frame indexes (30 fps). Videos are local only. `expect`: the check each side-on rep should flag (null: not measured). Clip 6's held follow-through once read as a third shot; it's dropped now.",
  "clips": [
   {
    "clip": "clip-1",
@@ -23,7 +23,11 @@
      ],
      "view": "side-on"
     }
-   ]
+   ],
+   "expect": {
+    "check": "seq.set_point",
+    "direction": "early"
+   }
   },
   {
    "clip": "clip-2",
@@ -47,7 +51,11 @@
      ],
      "view": "side-on"
     }
-   ]
+   ],
+   "expect": {
+    "check": "seq.release",
+    "outOfSequence": true
+   }
   },
   {
    "clip": "clip-3",
@@ -71,7 +79,9 @@
      ],
      "view": "side-on"
     }
-   ]
+   ],
+   "expect": null,
+   "notMeasured": "not measured: the pose model's hand points can't time a wrist hinge (motion blur at 30 fps); both reps do read release out of sequence"
   },
   {
    "clip": "clip-4",
@@ -95,7 +105,11 @@
      ],
      "view": "side-on"
     }
-   ]
+   ],
+   "expect": {
+    "check": "rise.ball_path",
+    "direction": "high"
+   }
   },
   {
    "clip": "clip-5",
@@ -119,7 +133,11 @@
      ],
      "view": "side-on"
     }
-   ]
+   ],
+   "expect": {
+    "check": "load.load_depth",
+    "direction": "low"
+   }
   },
   {
    "clip": "clip-6",
@@ -138,21 +156,14 @@
     },
     {
      "frames": [
-      361,
-      373
-     ],
-     "view": "side-on",
-     "phantom": true,
-     "note": "held follow-through of rep 1 detected as a second shot"
-    },
-    {
-     "frames": [
       448,
       483
      ],
      "view": "side-on"
     }
-   ]
+   ],
+   "expect": null,
+   "notMeasured": "arc hidden for now"
   },
   {
    "clip": "clip-7",
@@ -190,7 +201,9 @@
      ],
      "view": "side-on"
     }
-   ]
+   ],
+   "expect": null,
+   "notMeasured": "arc hidden for now"
   }
  ]
 }

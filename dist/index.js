@@ -56,7 +56,7 @@ export { computeSignals, detectEvents, phaseWindows, frameAt, timeAt, LABEL_FOR_
 // Keyframe checks (docs/keyframe-review-plan.md): positions at five keyframes.
 export { KEYFRAMES, CHECKS, BODY_PARTS, CHECK_DEFS, KEYFRAME_NAME, KEYFRAME_LEAD_IN, BODY_PART_NAME, ALL_CHECK_KEYS, checkKey, checkKind, STANDARD_CHECK_KEYS, parseCheckKey, computeShotKeyframes, keyframesFromSignals, keyframeSamples, setPointReached, KEYFRAME_SCHEMA_VERSION, KEYFRAME_JOINTS, ARRIVAL_HEIGHT_FRACTION, buildKeyframeTargets, scoreCheck, KEYFRAME_TARGETS_VERSION, MIN_RAMP, applyCoachTargets, releaseHandsMin, } from "./metrics/keyframes";
 // Sequencing checks (docs/feedback-v2-plan.md): hand events vs leg events.
-export { SEQUENCING_CHECKS, SEQUENCING_DEFS, TOGETHER_MS, HOLD_MS, BOTTOM_MS, DRIVE_MS, computeShotSequencing, sequencingFromSignals, scoreSequencingCheck, checkSequencingZones, RED_SCORE, } from "./metrics/sequencing";
+export { SEQUENCING_CHECKS, SEQUENCING_DEFS, TOGETHER_MS, HOLD_MS, BOTTOM_MS, DRIVE_MS, computeShotSequencing, sequencingFromSignals, scoreSequencingCheck, checkSequencingZones, zoneValue, setPointArrived, SET_POINT_ARRIVAL_FRACTION, RED_SCORE, } from "./metrics/sequencing";
 // Faults (docs/feedback-v2-plan.md, Form changes): amounts and thresholds.
 export { FAULTS, faultMeasures, faultFails, checkFaultThresholds, } from "./metrics/faults";
 // Camera view check (docs/feedback-v2-plan.md, Camera view).

@@ -18,6 +18,8 @@ import {
   sequencingChip,
   timelineModel,
   zoneWords,
+  pctWords,
+  pctZoneWords,
 } from "..";
 
 const APP = join(__dirname, "../../../../../..");
@@ -51,7 +53,8 @@ const score = (id: string) => scoreShot(fixture(id), targets);
 
 describe("opening tab", () => {
   it("Auto: the tab with the worst item; Sequencing on ties", () => {
-    expect(openingTab(score("seq-base"), DEFAULT_FOCUS)).toBe("sequencing");
+    // The base shot is in sequence; its only item is the deep load (Form).
+    expect(openingTab(score("seq-base"), DEFAULT_FOCUS)).toBe("form");
     expect(openingTab(score("seq-release-late"), DEFAULT_FOCUS)).toBe(
       "sequencing",
     );
@@ -68,7 +71,7 @@ describe("opening tab", () => {
   it("opening keyframe and chip", () => {
     expect(openingKeyframe(score("fault-shoulder-shrug"))).toBe("load");
     expect(openingKeyframe(score("fault-head-drift"))).toBe("release");
-    expect(openingKeyframe(score("seq-base"))).toBe("setup");
+    expect(openingKeyframe(score("seq-base"))).toBe("load");
     expect(openingSequencingCheck(score("seq-release-late"))).toBe(
       "seq.release",
     );
@@ -83,7 +86,7 @@ describe("sequencing chips", () => {
     expect(sp).toMatchObject({ label: "in zone", band: "green" });
     expect(sp.sentence).toBe("Set point vs leg drive, in zone.");
     expect(sp.explanation).toMatch(
-      /^The ball reached set point 0\.\d\d s (before|after) your leg drive started\. In zone: from 0\.08 s before to 0\.17 s after\.$/,
+      /^The ball reached set point \d+% of the shot (before|after) your leg drive started \(0\.\d\d s (before|after)\)\. In zone: from 42% of the shot before to 45% after\.$/,
     );
 
     const late = score("seq-release-late").sequencing.items;
@@ -96,8 +99,8 @@ describe("sequencing chips", () => {
 
     const early = score("seq-set-point-early").sequencing.items;
     const e = sequencingChip(early.find((s) => s.id === "seq.set_point")!);
-    expect(e).toMatchObject({ label: "early 1", band: "yellow" });
-    expect(e.sentence).toBe("Set point vs leg drive, early by 1.");
+    expect(e).toMatchObject({ label: "early 3", band: "yellow" });
+    expect(e.sentence).toBe("Set point vs leg drive, early by 3.");
 
     const dip = sequencingChip(base.find((s) => s.id === "seq.dip")!);
     expect(dip.band).toBe("style");
@@ -124,6 +127,10 @@ describe("sequencing chips", () => {
     expect(zoneWords(-400, 30)).toBe("from 0.40 s before to 0.03 s after");
     expect(zoneWords(-100, -30)).toBe("0.03–0.10 s before");
     expect(zoneWords(20, 90)).toBe("0.02–0.09 s after");
+    expect(pctWords(-9.4)).toBe("9% of the shot before");
+    expect(pctWords(0.4)).toBe("together");
+    expect(pctZoneWords(-42, 45)).toBe("from 42% of the shot before to 45% after");
+    expect(pctZoneWords(5, 30)).toBe("5%–30% of the shot after");
   });
 });
 
@@ -186,7 +193,7 @@ describe("form rows", () => {
       band: "green",
     });
   });
-  it("the arc hint sits under release Hands", () => {
+  it("release Hands (the arc) is hidden: no row or hint", () => {
     const shot = fixture("seq-base");
     const low: ShotKeyframes = {
       ...shot,
@@ -198,13 +205,12 @@ describe("form rows", () => {
         },
       },
     };
-    const row = formRows(scoreShot(low, targets), "release").find(
-      (r) => r.id === "release.hand_height",
-    )!;
-    expect(row.hint).toBe(
-      "For your set point, release a bit higher for a good arc.",
-    );
-    expect(row.value).toMatch(/^too low by \d+$/);
+    // Release hands (the arc) is hidden: no row, however low.
+    expect(
+      formRows(scoreShot(low, targets), "release").find(
+        (r) => r.id === "release.hand_height",
+      ),
+    ).toBeUndefined();
   });
   it("plain values", () => {
     expect(plainValue(152.4, "deg")).toBe("152°");

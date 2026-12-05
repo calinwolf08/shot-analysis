@@ -59,7 +59,7 @@ mock: these are the current app.
 | Form tab at Load                       | Shot review · Form tab (Release) | `phase4/form-load`             | taken  |
 | Form tab at Rise                       | Shot review · Form tab (Release) | `phase4/form-rise`             | taken  |
 | Form tab at Set point                  | Shot review · Form tab (Release) | `phase4/form-set-point`        | taken  |
-| Form tab at Release, with the arc hint | Shot review · Form tab (Release) | `phase4/form-release-arc-hint` | taken  |
+| Form tab at Release, with the arc hint | Shot review · Form tab (Release) | `phase4/form-release-arc-hint` | retired: arc hidden (D17) |
 | Form tab, Load with a fault            | Form tab · Load with a fault     | `phase4/form-load-fault`       | taken  |
 | Style (i) info open                    | Shot review · Sequencing tab     | `phase4/style-info`            | taken  |
 

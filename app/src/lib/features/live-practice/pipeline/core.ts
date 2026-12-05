@@ -191,6 +191,18 @@ export function analyzeAndScore(
         missedStartMs,
       ),
     };
+    // A held follow-through (the arm still up after the last shot) can read
+    // as a second, short shot: a real shot starts with the hands below the
+    // shoulder. Dropped silently, as if not detected (it isn't a camera
+    // problem to report).
+    if (
+      !handsCameDown(
+        reviewPoses.frames,
+        opts.shootingHand,
+        analysis.keyframes?.keyframes.setPoint ?? a.frameRange.end,
+      )
+    )
+      continue;
     // The side-on view check (feedback v2): a shot filmed from elsewhere
     // isn't scored or stored.
     const view = analysis.keyframes?.view;
@@ -207,6 +219,30 @@ export function analyzeAndScore(
     shots.push({ analysis, score, reviewPoses });
   }
   return { shots, rejected };
+}
+
+/** MediaPipe pose landmark indexes: shoulder and wrist, by side. */
+const SHOULDER = { left: 11, right: 12 } as const;
+const WRIST = { left: 15, right: 16 } as const;
+
+/**
+ * Whether the shooting wrist was below the shooting shoulder (screen y) in
+ * any tracked frame up to `untilFrame` (a source frame, e.g. the set point):
+ * every shot brings the ball up from below the shoulder; an arm held up from
+ * the last shot's follow-through never comes down.
+ */
+export function handsCameDown(
+  frames: readonly ReviewPoseFrame[],
+  hand: "left" | "right",
+  untilFrame: number,
+): boolean {
+  for (const f of frames) {
+    if (f.frameIndex > untilFrame) break;
+    const s = f.landmarks[SHOULDER[hand]];
+    const w = f.landmarks[WRIST[hand]];
+    if (s && w && w.y > s.y) return true;
+  }
+  return false;
 }
 
 /** Pre-roll missing beyond this (ms) makes an early Setup suspect. */

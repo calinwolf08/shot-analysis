@@ -156,6 +156,20 @@ export function zoneWords(passMin: number, passMax: number): string {
   return `from ${secs(passMin)} s before to ${secs(passMax)} s after`;
 }
 
+/** A % of the shot in words: "9% of the shot before". */
+export function pctWords(pct: number): string {
+  if (Math.abs(pct) < 1) return "together";
+  return `${Math.round(Math.abs(pct))}% of the shot ${pct < 0 ? "before" : "after"}`;
+}
+
+/** A % zone in words: "from 8% of the shot before to 12% after". */
+export function pctZoneWords(passMin: number, passMax: number): string {
+  const p = (x: number) => `${Math.round(Math.abs(x))}%`;
+  if (passMax <= 0) return `${p(passMax)}–${p(passMin)} of the shot before`;
+  if (passMin >= 0) return `${p(passMin)}–${p(passMax)} of the shot after`;
+  return `from ${p(passMin)} of the shot before to ${p(passMax)} after`;
+}
+
 export type ChipBand = ItemBand | "style" | "none";
 
 export interface SequencingChip {
@@ -185,12 +199,19 @@ export function sequencingChip(s: SequencingResult): SequencingChip {
       sentence: `${w.hand} vs ${w.leg}: not measured.`,
       explanation: "One of the two moments wasn't found in this shot.",
     };
+  const pct = s.zone?.unit === "pct" && s.offsetPct !== null;
   const when =
     Math.abs(s.offsetMs) < 5
       ? `${ev.hand} at the same moment ${ev.leg}.`
-      : `${ev.hand} ${offsetWords(s.offsetMs)} ${ev.leg}.`;
+      : pct
+        ? `${ev.hand} ${pctWords(s.offsetPct!)} ${ev.leg} (${offsetWords(s.offsetMs)}).`
+        : `${ev.hand} ${offsetWords(s.offsetMs)} ${ev.leg}.`;
   const zone = s.zone
-    ? ` In zone: ${zoneWords(s.zone.passMin, s.zone.passMax)}.`
+    ? ` In zone: ${
+        s.zone.unit === "pct"
+          ? pctZoneWords(s.zone.passMin, s.zone.passMax)
+          : zoneWords(s.zone.passMin, s.zone.passMax)
+      }.`
     : "";
   if (s.kind === "style") {
     const label = s.direction ?? "in zone";

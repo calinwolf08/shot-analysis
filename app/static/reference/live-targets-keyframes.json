@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 7 pros, 21 reviewed shots",
   "shootingHand": "right",
   "shots": 21,
-  "generatedAt": "2026-12-04T04:10:48.268Z",
+  "generatedAt": "2026-12-05T00:53:18.359Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -208,7 +208,7 @@
       "style": false,
       "styleRatio": 1.1908083049670468,
       "override": {
-        "passMin": 0.62,
+        "passMin": 0.66,
         "passMax": 0.88,
         "rampSd": 0.03,
         "scored": true
@@ -496,7 +496,7 @@
         "passMin": 0.3,
         "passMax": 3,
         "rampSd": 0.05,
-        "scored": true
+        "scored": false
       }
     },
     "release.elbow_bend": {
@@ -586,30 +586,34 @@
   },
   "sequencing": {
     "seq.set_point": {
-      "passMin": -80,
-      "passMax": 170,
-      "rampMs": 50,
+      "passMin": -42,
+      "passMax": 45,
+      "ramp": 12,
+      "unit": "pct",
       "order": "either",
       "scored": true
     },
     "seq.release": {
       "passMin": -400,
       "passMax": 30,
-      "rampMs": 40,
+      "ramp": 40,
+      "unit": "ms",
       "order": "before",
       "scored": true
     },
     "seq.dip": {
       "passMin": -300,
       "passMax": 100,
-      "rampMs": 100,
+      "ramp": 100,
+      "unit": "ms",
       "order": "either",
       "scored": false
     },
     "seq.rise": {
       "passMin": -250,
       "passMax": 30,
-      "rampMs": 50,
+      "ramp": 50,
+      "unit": "ms",
       "order": "either",
       "scored": false
     }

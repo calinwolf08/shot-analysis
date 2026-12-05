@@ -20,6 +20,11 @@ export interface CoachTarget {
   readonly rampSd: number;
   readonly reason: string;
   readonly sheet?: string;
+  /**
+   * Hidden for now: measured and stored, but not scored, spoken or shown
+   * (its target stays here for when it's turned back on).
+   */
+  readonly hidden?: boolean;
 }
 
 /**
@@ -96,7 +101,7 @@ export function applyCoachTargets<T extends KeyframeTargets>(
                 passMin: c.passMin,
                 passMax: c.passMax,
                 rampSd: c.rampSd,
-                scored: true,
+                scored: !c.hidden,
               }
             : { scored: false },
         },
@@ -111,7 +116,8 @@ export function applyCoachTargets<T extends KeyframeTargets>(
       {
         passMin: z.passMin,
         passMax: z.passMax,
-        rampMs: z.rampMs,
+        ramp: z.ramp,
+        unit: z.unit,
         order: z.order,
         scored: z.scored,
       },

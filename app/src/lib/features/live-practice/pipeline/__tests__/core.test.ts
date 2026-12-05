@@ -15,7 +15,11 @@ import {
   keyframesForPoses,
 } from "$lib/features/scoring/keyframes";
 import { scoreShot } from "$lib/features/scoring/feedback/score";
-import { allowedOrientations, analyzeAndScore } from "../core";
+import {
+  allowedOrientations,
+  analyzeAndScore,
+  handsCameDown,
+} from "../core";
 
 // Real assets (tests run with cwd = app/).
 const targets = JSON.parse(
@@ -297,5 +301,29 @@ describe("side-on view check", () => {
     expect(shots).toEqual([]);
     expect(rejected.length).toBeGreaterThanOrEqual(1);
     expect(rejected.some((r) => r.reason === "view")).toBe(true);
+  });
+});
+
+describe("handsCameDown (a held follow-through isn't a shot)", () => {
+  // Shoulder (12) at y 0.4; the wrist (16) at the given y per frame.
+  const frames = (ys: number[]) =>
+    ys.map((y, i) => {
+      const landmarks = Array.from({ length: 33 }, () => ({
+        x: 0.5,
+        y: 0.5,
+        visibility: 1,
+      }));
+      landmarks[12] = { x: 0.5, y: 0.4, visibility: 1 };
+      landmarks[16] = { x: 0.5, y, visibility: 1 };
+      return { frameIndex: i, landmarks };
+    });
+
+  it("a shot brings the wrist up from below the shoulder", () => {
+    expect(handsCameDown(frames([0.6, 0.5, 0.3, 0.2]), "right", 3)).toBe(true);
+  });
+  it("an arm held up the whole way never came down", () => {
+    expect(handsCameDown(frames([0.2, 0.25, 0.2, 0.6]), "right", 2)).toBe(
+      false,
+    );
   });
 });

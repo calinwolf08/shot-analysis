@@ -148,11 +148,11 @@ function itemResults(
     const label = `${w.hand} vs ${w.leg}`;
     if (q.kind === "standard") {
       if (q.score !== null) out.push({ id: q.id, label, ok: q.score === 0 });
-    } else if (q.offsetMs !== null && q.zone) {
+    } else if (q.value !== null && q.zone) {
       out.push({
         id: q.id,
         label,
-        ok: q.offsetMs >= q.zone.passMin && q.offsetMs <= q.zone.passMax,
+        ok: q.value >= q.zone.passMin && q.value <= q.zone.passMax,
       });
     }
   }

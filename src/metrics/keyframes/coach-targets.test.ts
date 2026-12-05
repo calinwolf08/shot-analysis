@@ -36,7 +36,8 @@ describe("coach targets", () => {
           passMin: c!.passMin,
           passMax: c!.passMax,
           rampSd: c!.rampSd,
-          scored: true,
+          // Hidden standards (release hands, the arc) stay unscored.
+          scored: !c!.hidden,
         });
       } else {
         expect(t.override).toEqual({ scored: false });

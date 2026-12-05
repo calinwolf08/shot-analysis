@@ -17,6 +17,7 @@ import {
 test.use({ viewport: { width: 390, height: 844 } });
 
 const BP = "Ball, at rise, too far out from body by 1.";
+const HIPS = "Hips, at load, too low by 1.";
 
 /** Opens the sheet from practice (the replay loop's camera view). */
 async function openFromPractice(page: Page) {
@@ -142,7 +143,7 @@ test("an unchecked sequencing check isn't spoken or highlighted; the score is un
 }) => {
   test.setTimeout(200_000);
   await onboard(page, "?e2e=replay", "Uncheck");
-  const full = `Release out of sequence, starts after legs straight. ${BP}`;
+  const full = `Release out of sequence, starts after legs straight. ${HIPS} ${BP}`;
   let [lines] = await practiceShots(page, "generated/seq-release-late", 1, {
     pause: false,
   });
@@ -157,7 +158,7 @@ test("an unchecked sequencing check isn't spoken or highlighted; the score is un
   [lines] = await practiceShots(page, "generated/seq-release-late", 1, {
     pause: false,
   });
-  expect(lines!.at(-1)).toBe(BP);
+  expect(lines!.at(-1)).toBe(`${HIPS} ${BP}`);
   expect(await score(page, "rep-score-sequencing")).toBe(seqBefore);
 
   // Review: the Release chip is still red, but dimmed (not highlighted).

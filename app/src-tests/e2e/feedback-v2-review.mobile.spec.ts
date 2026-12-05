@@ -95,7 +95,7 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
 }) => {
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/fault-shoulder-shrug");
-  expect(line).toBe("Shoulders, at load, shrugged.");
+  expect(line).toBe("Shoulders, at load, shrugged. Hips, at load, too low by 1.");
   // Auto: the fault (red) is the worst item, so the review opens on Form, at Load.
   await expect(page.getByTestId("review-tab-form")).toHaveAttribute(
     "aria-selected",
@@ -179,18 +179,20 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
     .toBe(loadFrame);
 });
 
-test("form: hands released low show the arc hint", async ({ page }) => {
+test("form: release hand height is hidden (arc not measured yet)", async ({
+  page,
+}) => {
   test.setTimeout(150_000);
   await practiceAndOpen(page, "generated/form-release-low");
   await page.getByTestId("review-tab-form").click();
   await page.getByTestId("review-icon-release").click();
-  const row = page.getByTestId("review-row-release.hand_height");
-  await expect(row).toHaveAttribute("data-kind", "standard");
-  await expect(row).not.toHaveAttribute("data-band", "green");
-  await expect(page.getByTestId("review-hint-release.hand_height")).toHaveText(
-    "For your set point, release a bit higher for a good arc.",
-  );
-  await shot(page, "form-release-arc-hint", page.getByTestId("review-rows"));
+  await expect(page.getByTestId("review-rows")).toBeVisible();
+  await expect(
+    page.getByTestId("review-row-release.hand_height"),
+  ).toHaveCount(0);
+  await expect(
+    page.getByTestId("review-hint-release.hand_height"),
+  ).toHaveCount(0);
 });
 
 test("style info, play, focus pill, keyboard and axe", async ({ page }) => {

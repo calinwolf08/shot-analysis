@@ -147,7 +147,8 @@ describe("the focus in review and readback", () => {
     expect(readbackItems(s, noFaults).some((i) => i.area === "fault")).toBe(
       false,
     );
-    expect(openingTab(s, noFaults)).toBe("sequencing");
+    // The deep load (the fixtures' base) is left: Form.
+    expect(openingTab(s, noFaults)).toBe("form");
   });
 
   it("back to Auto restores the priority order", () => {

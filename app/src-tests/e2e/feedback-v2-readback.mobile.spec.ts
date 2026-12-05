@@ -28,6 +28,8 @@ interface Case {
  * clip (20190103_180930).
  */
 const BP = "Ball, at rise, too far out from body by 1.";
+/** The base shot's load (0.640) is deeper than the 0.66 limit (open question 24). */
+const HIPS = "Hips, at load, too low by 1.";
 const CASES: Case[] = [
   {
     fixture: "20190103_180930",
@@ -35,47 +37,48 @@ const CASES: Case[] = [
     bands: [],
     screenshot: "practice-card-in-zone",
   },
-  { fixture: "generated/seq-base", line: BP, bands: ["yellow"] },
-  { fixture: "generated/seq-dip-late", line: BP, bands: ["yellow"] },
+  { fixture: "generated/seq-base", line: `${HIPS} ${BP}`, bands: ["yellow", "yellow"] },
+  { fixture: "generated/seq-dip-late", line: `${HIPS} ${BP}`, bands: ["yellow", "yellow"] },
   {
     fixture: "generated/seq-release-late",
-    line: `Release out of sequence, starts after legs straight. ${BP}`,
-    bands: ["red", "yellow"],
+    line: `Release out of sequence, starts after legs straight. ${HIPS} ${BP}`,
+    bands: ["red", "yellow", "yellow"],
     screenshot: "practice-card-sequencing",
   },
   {
+    // Set point +12% of the shot after leg drive: in zone (open question 25).
     fixture: "generated/seq-set-point-late",
-    line: "Release out of sequence, starts after legs straight. Set point vs leg drive, late by 1.",
+    line: `Release out of sequence, starts after legs straight. ${HIPS}`,
     bands: ["red", "yellow"],
   },
   {
     fixture: "generated/seq-set-point-early",
-    line: `Set point vs leg drive, early by 1. Head, at release, drifted forward. ${BP}`,
+    line: `Set point vs leg drive, early by 3. Head, at release, drifted forward. ${HIPS}`,
     bands: ["yellow", "red", "yellow"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: "Shoulders, at load, shrugged.",
-    bands: ["red"],
+    line: `Shoulders, at load, shrugged. ${HIPS}`,
+    bands: ["red", "yellow"],
     screenshot: "practice-card-fault",
   },
   {
     fixture: "generated/fault-elbow-hitch",
-    line: `Elbow, at rise, hitched. ${BP}`,
-    bands: ["red", "yellow"],
+    line: `Elbow, at rise, hitched. ${HIPS} ${BP}`,
+    bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/fault-head-drift",
-    line: `Head, at release, drifted forward. ${BP}`,
-    bands: ["red", "yellow"],
+    line: `Head, at release, drifted forward. ${HIPS} ${BP}`,
+    bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/fault-lean-back",
-    line: `Leaning, at release, too far back by 1. ${BP}`,
-    bands: ["yellow", "yellow"],
+    line: `${HIPS} Leaning, at release, too far back by 1. ${BP}`,
+    bands: ["yellow", "yellow", "yellow"],
     screenshot: "practice-card-form",
   },
-  { fixture: "generated/seq-rise-early", line: BP, bands: ["yellow"] },
+  { fixture: "generated/seq-rise-early", line: `${BP} ${HIPS}`, bands: ["yellow", "yellow"] },
 ];
 
 for (const c of CASES) {

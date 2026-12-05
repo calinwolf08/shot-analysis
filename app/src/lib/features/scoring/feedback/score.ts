@@ -26,6 +26,7 @@ import {
   faultFails,
   releaseHandsMin,
   scoreSequencingCheck,
+  zoneValue,
   type FaultId,
   type Keyframe,
   type KeyframeTargets,
@@ -85,6 +86,10 @@ export interface SequencingResult {
   readonly kind: "standard" | "style";
   /** Hand − leg (ms; + = hand later); null: an event wasn't detected. */
   readonly offsetMs: number | null;
+  /** The same offset as a % of the shot's duration; null: not measured. */
+  readonly offsetPct: number | null;
+  /** The offset in the zone's unit (ms or %); null: not measured / no zone. */
+  readonly value: number | null;
   readonly order: SequencingOrder | null;
   readonly zone: SequencingZone | null;
   /** 0 in zone, +1 per ramp outside (unrounded); null: style or unmeasured. */
@@ -105,21 +110,25 @@ function sequencingResults(
     const c = shot.sequencing?.checks[id];
     const zone = targets.sequencing?.[id] ?? null;
     const offsetMs = c?.offsetMs ?? null;
+    const offsetPct = c?.offsetPct ?? null;
+    const value = zone && c ? zoneValue(c, zone) : null;
     const base = {
       id,
       name: def.name,
       kind: def.kind,
       offsetMs,
+      offsetPct,
+      value,
       order: c?.order ?? null,
       zone,
       handFrame: c?.handFrame ?? null,
       legFrame: c?.legFrame ?? null,
     };
     const direction =
-      zone && offsetMs !== null
-        ? offsetMs < zone.passMin
+      zone && value !== null
+        ? value < zone.passMin
           ? "early"
-          : offsetMs > zone.passMax
+          : value > zone.passMax
             ? "late"
             : null
         : null;
@@ -248,7 +257,7 @@ export interface ShotScore {
   };
   readonly form: {
     readonly score: number | null;
-    /** The 8 standards, catalog order. */
+    /** The scored standards (of the 8), catalog order. */
     readonly standards: readonly CheckResult[];
     /** Every other check: value only. */
     readonly style: readonly CheckResult[];
@@ -267,7 +276,11 @@ export function scoreShot(
   const results = ALL_CHECK_KEYS.map((id) => scoreOne(id, shot, t)).filter(
     (r): r is CheckResult => r !== null,
   );
-  const standards = results.filter((r) => STANDARD_CHECK_KEYS.includes(r.id));
+  // A standard the coach targets hide (not scored) is left out entirely: not
+  // scored, spoken or shown (release hands, the arc, for now).
+  const standards = results.filter(
+    (r) => STANDARD_CHECK_KEYS.includes(r.id) && r.scored,
+  );
   const style = results.filter((r) => !STANDARD_CHECK_KEYS.includes(r.id));
   const faults = faultResults(shot, targets);
   const rel = standards.find((r) => r.id === "release.hand_height");

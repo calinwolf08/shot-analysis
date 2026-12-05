@@ -5,7 +5,12 @@
  * frames and sampling phase.
  */
 import type { ShotSignals } from "../v3/signals";
-import { frameAt, timeAt, type ShotEvents } from "../v3/events";
+import {
+  frameAt,
+  reachFraction,
+  timeAt,
+  type ShotEvents,
+} from "../v3/events";
 
 export const SEQUENCING_CHECKS = [
   "seq.dip",
@@ -19,6 +24,7 @@ export type HandEvent =
   | "ballDropStart"
   | "ballRiseStart"
   | "setPointReached"
+  | "setPointArrived"
   | "setPoint";
 export type LegEvent =
   | "kneesStartBending"
@@ -55,7 +61,7 @@ export const SEQUENCING_DEFS: Readonly<
   "seq.set_point": {
     id: "seq.set_point",
     name: "Set point",
-    hand: "setPointReached",
+    hand: "setPointArrived",
     leg: "kneesStartStraightening",
     kind: "standard",
   },
@@ -79,6 +85,13 @@ export interface SequencingCheck {
   readonly legFrame: number | null;
   /** Hand event time − leg event time (ms, + = hand later); null if either is missing. */
   readonly offsetMs: number | null;
+  /**
+   * The same offset as a % of the shot's duration, deepest knee bend → arm
+   * extended (always inside a detected shot, unlike the start of the dip,
+   * which a window can miss), so fast and slow shots compare; null if any
+   * event is missing.
+   */
+  readonly offsetPct: number | null;
   readonly order: SequencingOrder | null;
 }
 
@@ -104,6 +117,41 @@ export interface ShotSequencing {
   readonly style: ShotStyle | null;
 }
 
+/**
+ * The hand reaching set point, measured against the BODY (the wrist's height
+ * above the shooting shoulder), not the screen: in a dip the whole body sinks
+ * while the ball stays at the forehead, which on screen looks like the ball
+ * still arriving. The hand has arrived once it covers
+ * `SET_POINT_ARRIVAL_FRACTION` of its climb, from its lowest point (relative
+ * to the shoulder) to its height at the set point (release start).
+ */
+export const SET_POINT_ARRIVAL_FRACTION = 0.8;
+
+export function setPointArrived(
+  sig: ShotSignals,
+  ev: ShotEvents,
+): number | null {
+  const sp = ev.setPoint;
+  if (sp === null) return null;
+  const from = ev.ballDropStart ?? ev.ballLowest ?? ev.ballRiseStart;
+  if (from === null || from >= sp) return sp;
+  const w = sig.pos.wrist.y;
+  const sh = sig.pos.shoulder.y;
+  // Wrist below the shoulder (screen y, down +).
+  const rel = w.map((v, i) => {
+    const s = sh[i];
+    return v === null || s === null || s === undefined ? null : v - s;
+  });
+  let lo: number | null = null;
+  for (let i = Math.ceil(from); i <= Math.floor(sp); i++) {
+    const v = rel[i];
+    if (v === null || v === undefined) continue;
+    if (lo === null || v > rel[lo]!) lo = i;
+  }
+  if (lo === null || lo >= sp) return sp;
+  return reachFraction(rel, lo, sp, SET_POINT_ARRIVAL_FRACTION) ?? sp;
+}
+
 /** Sequencing from signals and events already computed (sample indexes). */
 export function sequencingFromSignals(
   sig: ShotSignals,
@@ -115,6 +163,7 @@ export function sequencingFromSignals(
     ballDropStart: ev.ballDropStart,
     ballRiseStart: ev.ballRiseStart,
     setPointReached,
+    setPointArrived: setPointArrived(sig, ev),
     setPoint: ev.setPoint,
     kneesStartBending: ev.kneesStartBending,
     kneesDeepest: ev.kneesDeepest,
@@ -127,6 +176,9 @@ export function sequencingFromSignals(
     const tb = ms(b);
     return ta === null || tb === null ? null : ta - tb;
   };
+  const start = ms(ev.kneesDeepest);
+  const end = ms(ev.armExtended);
+  const span = start !== null && end !== null && end > start ? end - start : null;
   const checks = {} as Record<SequencingCheckId, SequencingCheck>;
   for (const id of SEQUENCING_CHECKS) {
     const d = SEQUENCING_DEFS[id];
@@ -138,6 +190,8 @@ export function sequencingFromSignals(
       handFrame: h === null ? null : frameAt(sig, h),
       legFrame: l === null ? null : frameAt(sig, l),
       offsetMs,
+      offsetPct:
+        offsetMs === null || span === null ? null : (100 * offsetMs) / span,
       order:
         offsetMs === null
           ? null

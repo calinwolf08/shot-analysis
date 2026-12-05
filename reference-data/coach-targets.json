@@ -2,10 +2,10 @@
   "note": "Coach-set targets for the scored form standards (docs/feedback-v2-plan.md, Phase 2). Set by judgment and checked against screenshot sheets of the reference shots (reference-data/coach-reference.json, `npm run targets:measure`); reasons in docs/coach-targets.md. `npm run targets:build:pros:keyframes` applies them as overrides; every other check is style (unscored, display only). A one-sided target uses a bound no real value reaches.",
   "checks": {
     "load.load_depth": {
-      "passMin": 0.62,
+      "passMin": 0.66,
       "passMax": 0.88,
       "rampSd": 0.03,
-      "reason": "Read at the deepest knee bend. Every pro but Klay and every youth / test shot bends to 0.64–0.87; Klay's 0.92–0.96 is a visibly shallow dip. Below 0.62 is deeper than any reference shot.",
+      "reason": "Read at the deepest knee bend. Most pros and every youth / test shot bends to 0.70–0.87; Klay's 0.92–0.96 is a visibly shallow dip. Coach call: below 0.66 is too deep, even though Damian Lillard #2 (0.635) and Duncan Robinson #1 (0.642) go that deep — pros have form flaws too. The too-deep fault clips (reference-data/fault-clips/clip-5) read 0.630 and 0.582; normal reps 0.70–0.83.",
       "sheet": "review-to-confirm/coach-load-depth.png"
     },
     "load.hips_over_knees": {
@@ -47,8 +47,9 @@
       "passMin": 0.3,
       "passMax": 3,
       "rampSd": 0.05,
-      "reason": "Every reference release reads 0.33–0.67 and looks good. The minimum depends on set point height (releaseHands below); passMin here is its value for a set point at the head (0). Release height barely follows set point height in the reference shots (r = 0.15), so the slope is small.",
-      "sheet": "review-to-confirm/coach-release-hands.png"
+      "reason": "Every reference release reads 0.33–0.67 and looks good. The minimum depends on set point height (releaseHands below); passMin here is its value for a set point at the head (0). Release height barely follows set point height in the reference shots (r = 0.15), so the slope is small. HIDDEN for now (arc): hand height at release doesn't tell a high or low arc apart on the fault clips (reference-data/fault-clips/clip-6, clip-7), so it isn't scored, spoken or shown until an arc measure is settled.",
+      "sheet": "review-to-confirm/coach-release-hands.png",
+      "hidden": true
     },
     "release.back": {
       "passMin": -5,
@@ -67,18 +68,20 @@
   },
   "sequencing": {
     "seq.set_point": {
-      "passMin": -80,
-      "passMax": 170,
-      "rampMs": 50,
+      "passMin": -42,
+      "passMax": 45,
+      "ramp": 12,
+      "unit": "pct",
       "order": "either",
       "scored": true,
-      "reason": "Ball reaches set point − leg drive starts. At the leg drive start Buddy, JJ and Klay hold the ball near set point (−67 to +86 ms); Robinson #1 and the youth player still have it at the chest (+103 to +143 ms), a fluid one-motion rise. Lillard #2 (+359 ms) has it at the waist: the legs drive well ahead of the hands. Fixtures: set point 6 frames early (−104) and 3 frames late (+197) land outside.",
+      "reason": "Ball reaches set point (wrist height above the shoulder, so a dip doesn't read as the ball still rising) − leg drive starts, as a % of deepest knee bend → release, so fast and slow shots compare. Pros read −39 % (JJ Redick #1) to +18 % (Duncan Robinson #1); the youth shots +27 to +43 %. Damian Lillard #2 (+53 %, ball at the waist as the legs drive) stays outside, as before. The set-point-early fault clips (reference-data/fault-clips/clip-1) read −76 and −44 %: the hands reach set point while the knees are still bending.",
       "sheet": "review-to-confirm/coach-seq-set-point.png"
     },
     "seq.release": {
       "passMin": -400,
       "passMax": 30,
-      "rampMs": 40,
+      "ramp": 40,
+      "unit": "ms",
       "order": "before",
       "scored": true,
       "reason": "Release starts − legs straight. Every reference shot starts the release before or as the legs straighten (Buddy up to −335 ms, his release starts during the leg drive; Robinson and Lillard +6 to +21 ms, effectively together). A release after the legs are straight, outside the zone, is out of sequence (always red): the release-late fixture (+44 ms) and set and hold (+145 ms).",
@@ -87,7 +90,8 @@
     "seq.dip": {
       "passMin": -300,
       "passMax": 100,
-      "rampMs": 100,
+      "ramp": 100,
+      "unit": "ms",
       "order": "either",
       "scored": false,
       "reason": "Style (display only). Hands start dropping − knees start bending. On catch-and-shoot and pick-up shots the hands drop with the catch, up to 1.3 s before the knees bend (the base fixture: −934 ms); the timeline shows it as early, information only (open question 10, D6)."
@@ -95,7 +99,8 @@
     "seq.rise": {
       "passMin": -250,
       "passMax": 30,
-      "rampMs": 50,
+      "ramp": 50,
+      "unit": "ms",
       "order": "either",
       "scored": false,
       "reason": "Style (display only). Hands start rising − knees bottom out: the reference shots run −350 to +47 ms, most −60 to −240."
