@@ -4,31 +4,21 @@
  *
  * Every approved pro shot, the side-on youth shots and one self-recorded
  * fault clip, scored exactly as the app scores a shot: keyframes from the
- * shot's poses (same padding), then the shipped targets. Values a reviewer
+ * metric cache (./metric-cache.ts), then the shipped targets. Values a reviewer
  * flagged as wrong (reference-data/coach-reference.json `excluded`) are left
  * out of the metric averages; the scores are the app's, all checks in.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, it } from "vitest";
-import type {
-  KeyframeTargets,
-  PoseData,
-  ShotKeyframes,
-} from "basketball-shot-analysis";
-import {
-  POSE_PAD_AFTER,
-  POSE_PAD_BEFORE,
-  keyframesForPoses,
-} from "$lib/features/scoring/keyframes";
+import type { KeyframeTargets } from "basketball-shot-analysis";
 import {
   scoreShot,
   type ShotScore,
 } from "$lib/features/scoring/feedback/score";
-import { analyzeAndScore } from "../core";
+import { ROOT, loadMetricCache } from "./metric-cache";
 
 const OUT = process.env.PLAYER_REPORT;
-const ROOT = resolve(process.cwd(), "..");
 const targets = JSON.parse(
   readFileSync(
     resolve(process.cwd(), "static/reference/live-targets-keyframes.json"),
@@ -47,61 +37,8 @@ interface Row {
   excluded: Record<string, string>;
 }
 
-function scoreWindow(
-  poses: { fps?: number; width: number; height: number; frames: PoseData["frames"] },
-  start: number,
-  end: number,
-  hand: "left" | "right",
-): ShotScore {
-  const frames = poses.frames
-    .slice(Math.max(0, start - POSE_PAD_BEFORE), end + POSE_PAD_AFTER + 1)
-    .filter((f) => f.landmarks && f.landmarks.length > 0)
-    .map((f) => ({
-      frameIndex: f.frameIndex,
-      t: f.timestamp,
-      landmarks: f.landmarks!.map((l) => ({
-        x: l.x,
-        y: l.y,
-        visibility: l.visibility ?? 1,
-      })),
-    }));
-  const kf: ShotKeyframes = keyframesForPoses(
-    { fps: poses.fps ?? 30, width: poses.width, height: poses.height, frames },
-    hand,
-  );
-  return scoreShot(kf, targets);
-}
-
-type Labels = {
-  shots: {
-    shotNumber: number;
-    startFrame: number;
-    endFrame: number;
-    status?: string;
-  }[];
-};
-
-function labeledClip(
-  dir: string,
-  player: string,
-  name: string,
-  hand: "left" | "right",
-  keep: (s: Labels["shots"][number]) => boolean,
-): Row[] {
-  const poses = JSON.parse(readFileSync(join(dir, "poses.json"), "utf8"));
-  const labels = JSON.parse(
-    readFileSync(join(dir, "labels.json"), "utf8"),
-  ) as Labels;
-  return labels.shots.filter(keep).map((s) => {
-    const id = `${name} #${s.shotNumber}`;
-    return {
-      player,
-      id,
-      score: scoreWindow(poses, s.startFrame, s.endFrame, hand),
-      excluded: excludedOf.get(id) ?? {},
-    };
-  });
-}
+/** The fault clip that stands for me (not each fault). */
+const SELF = "clip-7";
 
 const METRICS: { id: string; label: string; unit: string; fmt: (v: number) => string }[] = [
   { id: "seq.set_point", label: "Set point vs leg drive", unit: "% of shot", fmt: (v) => v.toFixed(0) },
@@ -147,58 +84,18 @@ const stat = (xs: number[]) => ({
 });
 
 it.skipIf(!OUT)("player metrics report", () => {
-  const rows: Row[] = [];
-  const players = join(ROOT, "reference-data/players");
-  for (const p of readdirSync(players).sort()) {
-    if (p.startsWith("_")) continue;
-    const info = JSON.parse(
-      readFileSync(join(players, p, "player.json"), "utf8"),
-    ) as { name: string; shootingHand: "left" | "right" };
-    for (const c of readdirSync(join(players, p)).sort()) {
-      const dir = join(players, p, c);
-      if (!existsSync(join(dir, "labels.json"))) continue;
-      rows.push(
-        ...labeledClip(
-          dir,
-          info.name,
-          c === "clip-1" ? p : `${p} ${c}`,
-          info.shootingHand,
-          (s) => s.status === "approved",
-        ),
-      );
-    }
-  }
-  rows.push(
-    ...labeledClip(
-      join(ROOT, "reference-data/view-tests/20231018_174116"),
-      "Youth (uploaded clip)",
-      "youth",
-      "right",
-      (s) => [1, 2, 8].includes(s.shotNumber),
-    ),
-  );
-  // Me: one fault clip, scored as live practice scores it.
-  const SELF = "clip-7";
-  const raw = JSON.parse(
-    readFileSync(join(ROOT, `reference-data/fault-clips/${SELF}/poses.json`), "utf8"),
-  ) as PoseData;
-  const pose = {
-    ...raw,
-    frames: raw.frames.map((f) => ({ ...f, timestamp: f.timestamp / 1000 })),
-  };
-  const mine = analyzeAndScore(
-    pose,
-    { shootingHand: "right", profile: "pro-form" },
-    targets,
-  ).shots;
-  mine.forEach((s, i) =>
-    rows.push({
-      player: `Me (fault clip 7, low arc: hidden)`,
-      id: `me #${i + 1}`,
-      score: s.score,
-      excluded: {},
-    }),
-  );
+  // Measured keyframes come from the metric cache; scores from the targets.
+  const rows: Row[] = loadMetricCache(targets)
+    .shots.filter(
+      (c) => c.group !== "fault-clip" || c.id.startsWith(`${SELF} #`),
+    )
+    .map((c) => ({
+      player:
+        c.group === "fault-clip" ? "Me (fault clip 7, low arc: hidden)" : c.player,
+      id: c.group === "fault-clip" ? c.id.replace(`${SELF} `, "me ") : c.id,
+      score: scoreShot(c.keyframes, targets),
+      excluded: excludedOf.get(c.id) ?? {},
+    }));
   expect(rows.length).toBeGreaterThan(20);
 
   const order = [...new Set(rows.map((r) => r.player))];
