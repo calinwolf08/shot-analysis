@@ -11,19 +11,19 @@ changed: this compares today's scores with proposed ones.
 
 ## Ideal bands used
 
-Proposed ideal bands, with the pros' middle half (25th–75th percentile) and range for comparison. Lean's zone is narrowed to −5° to 15° in this experiment.
+Ideal = the pros' 20th–80th percentile, each pro weighted equally, flagged-wrong values left out (ball path: high side only). Pros' middle half (25th–75th, unweighted) and range for comparison. Lean's zone is narrowed to −5° to 15° in this experiment.
 
 | Item | Zone | Ideal | Pros middle half | Pros range |
 |---|---|---|---|---|
-| Set point vs leg drive (% of shot) | -42 to 45 | -25 to 15 | -18 to 6.6 | -41 to 53 |
-| Release vs legs straight (ms) | -400 to 30 | -300 to 0.00 | -243 to -2.5 | -837 to 21 |
-| Load depth | 0.66 to 0.88 | 0.72 to 0.84 | 0.81 to 0.86 | 0.64 to 0.96 |
-| Hips over knees | -1.0 to -0.20 | -0.80 to -0.35 | -0.60 to -0.39 | -0.93 to -0.25 |
-| Ball path at rise | -3.0 to 0.72 | -3.0 to 0.65 | 0.61 to 0.74 | 0.52 to 0.86 |
-| Set point hand height | -0.45 to 3.0 | -0.30 to 0.30 | -0.18 to 0.12 | -0.54 to 0.26 |
-| Set point elbow bend (°) | 0.00 to 100 | 55 to 90 | 56 to 78 | 33 to 130 |
-| Release elbow bend (°) | 140 to 180 | 150 to 170 | 154 to 162 | 104 to 168 |
-| Lean at release (°) | -5.0 to 15 | -2.0 to 6.0 | -1.3 to 4.6 | -8.6 to 9.5 |
+| Set point vs leg drive (% of shot) | -42 to 45 | -18 to 6.8 | -18 to 6.6 | -41 to 53 |
+| Release vs legs straight (ms) | -400 to 30 | -182 to 6.4 | -243 to -2.5 | -837 to 21 |
+| Load depth | 0.66 to 0.88 | 0.76 to 0.86 | 0.81 to 0.86 | 0.64 to 0.96 |
+| Hips over knees | -1.0 to -0.20 | -0.64 to -0.39 | -0.60 to -0.39 | -0.93 to -0.25 |
+| Ball path at rise | -3.0 to 0.72 | -3.0 to 0.72 | 0.61 to 0.74 | 0.52 to 0.86 |
+| Set point hand height | -0.45 to 3.0 | -0.00 to 0.22 | -0.18 to 0.12 | -0.54 to 0.26 |
+| Set point elbow bend (°) | 0.00 to 100 | 62 to 82 | 56 to 78 | 33 to 130 |
+| Release elbow bend (°) | 140 to 180 | 151 to 164 | 154 to 162 | 104 to 168 |
+| Lean at release (°) | -5.0 to 15 | -4.9 to 4.6 | -1.3 to 4.6 | -8.6 to 9.5 |
 
 ## Pros, youth and me (clip 7)
 
@@ -32,14 +32,14 @@ Mean (min–max) per player.
 | Player | Shots | Seq now | Seq worst only | Seq graded only | **Seq proposed** | Form now | Form worst only | Form graded only | **Form proposed** |
 |---|---|---|---|---|---|---|---|---|---|
 | Anthony Edwards | 1 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 87 (87–87) | 74 (74–74) | 80 (80–80) | **61 (61–61)** |
-| Buddy Hield | 8 | 100 (100–100) | 100 (100–100) | 99 (97–100) | **99 (95–100)** | 100 (100–100) | 100 (100–100) | 98 (96–99) | **94 (91–97)** |
-| Damian Lillard | 3 | 98 (95–100) | 98 (93–100) | 92 (85–95) | **88 (79–93)** | 98 (97–99) | 94 (94–94) | 92 (90–96) | **83 (81–87)** |
-| Duncan Robinson | 3 | 100 (100–100) | 100 (100–100) | 95 (93–98) | **93 (89–97)** | 100 (99–100) | 98 (94–100) | 97 (94–99) | **92 (84–96)** |
-| JJ Redick | 3 | 83 (50–100) | 75 (25–100) | 80 (41–100) | **73 (20–100)** | 97 (93–100) | 89 (71–100) | 94 (87–100) | **82 (61–100)** |
-| Kevin Durant | 1 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 94 (94–94) | 77 (77–77) | 91 (91–91) | **68 (68–68)** |
-| Klay Thompson | 2 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 92 (91–93) | 81 (81–81) | 86 (84–87) | **68 (68–69)** |
-| Youth (uploaded clip) | 3 | 100 (100–100) | 100 (100–100) | 93 (91–96) | **90 (86–94)** | 100 (100–100) | 100 (100–100) | 99 (99–100) | **97 (96–100)** |
-| Me (clip-7): Low arc | 4 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 100 (100–100) | 100 (100–100) | 98 (96–99) | **94 (90–98)** |
+| Buddy Hield | 8 | 100 (100–100) | 100 (100–100) | 95 (90–100) | **94 (88–100)** | 100 (100–100) | 100 (100–100) | 98 (96–100) | **94 (89–100)** |
+| Damian Lillard | 3 | 98 (95–100) | 98 (93–100) | 91 (87–94) | **88 (80–94)** | 98 (97–99) | 94 (94–94) | 92 (89–97) | **83 (80–88)** |
+| Duncan Robinson | 3 | 100 (100–100) | 100 (100–100) | 96 (93–100) | **94 (91–100)** | 100 (99–100) | 98 (94–100) | 96 (94–100) | **91 (84–99)** |
+| JJ Redick | 3 | 83 (50–100) | 75 (25–100) | 80 (40–100) | **73 (20–100)** | 97 (93–100) | 89 (71–100) | 94 (88–100) | **82 (61–99)** |
+| Kevin Durant | 1 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 94 (94–94) | 77 (77–77) | 92 (92–92) | **69 (69–69)** |
+| Klay Thompson | 2 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 92 (91–93) | 81 (81–81) | 85 (84–87) | **68 (68–69)** |
+| Youth (uploaded clip) | 3 | 100 (100–100) | 100 (100–100) | 92 (91–95) | **89 (86–92)** | 100 (100–100) | 100 (100–100) | 98 (97–99) | **93 (91–95)** |
+| Me (clip-7): Low arc | 4 | 100 (100–100) | 100 (100–100) | 99 (98–100) | **99 (98–100)** | 100 (100–100) | 100 (100–100) | 99 (98–99) | **96 (92–98)** |
 
 ## My fault clips (every rep)
 
@@ -47,13 +47,49 @@ Mean (min–max) per player.
 
 | Player | Shots | Seq now | Seq worst only | Seq graded only | **Seq proposed** | Form now | Form worst only | Form graded only | **Form proposed** |
 |---|---|---|---|---|---|---|---|---|---|
-| Me (clip-1): Set point reached early while still bending | 2 | 90 (85–95) | 85 (78–93) | 83 (76–89) | **74 (64–84)** | 96 (94–99) | 86 (77–94) | 92 (91–94) | **76 (69–82)** |
-| Me (clip-2): Release starts late after legs extend | 2 | 80 (80–80) | 70 (70–70) | 70 (70–70) | **55 (55–55)** | 100 (100–100) | 100 (100–100) | 98 (98–98) | **93 (92–94)** |
-| Me (clip-3): Hands flip on rise (wrist hinges late near set point) | 2 | 80 (80–80) | 70 (70–70) | 68 (66–70) | **54 (53–55)** | 100 (100–100) | 100 (100–100) | 100 (99–100) | **99 (98–100)** |
+| Me (clip-1): Set point reached early while still bending | 2 | 90 (85–95) | 85 (78–93) | 82 (76–89) | **74 (64–84)** | 96 (94–99) | 86 (77–94) | 91 (90–92) | **75 (69–81)** |
+| Me (clip-2): Release starts late after legs extend | 2 | 80 (80–80) | 70 (70–70) | 70 (70–70) | **55 (55–55)** | 100 (100–100) | 100 (100–100) | 98 (97–99) | **95 (94–96)** |
+| Me (clip-3): Hands flip on rise (wrist hinges late near set point) | 2 | 80 (80–80) | 70 (70–70) | 67 (65–70) | **54 (52–55)** | 100 (100–100) | 100 (100–100) | 99 (99–100) | **98 (97–98)** |
 | Me (clip-4): Pull on rise instead of push (ball far from body) | 2 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 96 (94–97) | 83 (77–89) | 94 (93–95) | **76 (71–81)** |
-| Me (clip-5): Too deep load | 2 | 100 (100–100) | 100 (100–100) | 96 (95–97) | **94 (93–95)** | 96 (94–99) | 88 (82–94) | 92 (89–96) | **77 (71–83)** |
-| Me (clip-6): High arc | 2 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 100 (100–100) | 100 (100–100) | 100 (100–100) | **99 (98–100)** |
-| Me (clip-7): Low arc | 4 | 100 (100–100) | 100 (100–100) | 100 (100–100) | **100 (100–100)** | 100 (100–100) | 100 (100–100) | 98 (96–99) | **94 (90–98)** |
+| Me (clip-5): Too deep load | 2 | 100 (100–100) | 100 (100–100) | 95 (94–95) | **92 (91–93)** | 96 (94–99) | 88 (82–94) | 91 (88–95) | **77 (71–82)** |
+| Me (clip-6): High arc | 2 | 100 (100–100) | 100 (100–100) | 98 (98–98) | **97 (97–98)** | 100 (100–100) | 100 (100–100) | 99 (99–100) | **97 (97–98)** |
+| Me (clip-7): Low arc | 4 | 100 (100–100) | 100 (100–100) | 99 (98–100) | **99 (98–100)** | 100 (100–100) | 100 (100–100) | 99 (98–99) | **96 (92–98)** |
+
+## Sequencing: where the points go (proposed)
+
+Average points lost per shot to each item (they add up to 100 − the average score), and in brackets how many shots it was the worst item on.
+
+| Group | Shots | Lost | seq.set_point | seq.release |
+|---|---|---|---|---|
+| Pros | 21 | 8.6 | 2.0 (3) | 6.6 (12) |
+|   Anthony Edwards | 1 | 0.0 | 0.0 (0) | 0.0 (0) |
+|   Buddy Hield | 8 | 5.9 | 0.7 (1) | 5.3 (6) |
+|   Damian Lillard | 3 | 11.9 | 10.3 (2) | 1.6 (1) |
+|   Duncan Robinson | 3 | 5.7 | 0.5 (0) | 5.2 (3) |
+|   JJ Redick | 3 | 27.0 | 1.6 (0) | 25.4 (2) |
+|   Kevin Durant | 1 | 0.0 | 0.0 (0) | 0.0 (0) |
+|   Klay Thompson | 2 | 0.0 | 0.0 (0) | 0.0 (0) |
+| Youth | 3 | 11.4 | 11.4 (3) | 0.0 (0) |
+| Me, clip 7 (clean) | 4 | 1.0 | 1.0 (3) | 0.0 (0) |
+| Me, fault clips 1–5 | 10 | 25.1 | 7.1 (4) | 18.0 (4) |
+
+## Form: where the points go (proposed)
+
+Average points lost per shot to each item (they add up to 100 − the average score), and in brackets how many shots it was the worst item on.
+
+| Group | Shots | Lost | load.load_depth | load.hips_over_knees | rise.ball_path | setPoint.hand_height | setPoint.elbow_bend | release.elbow_bend | release.back |
+|---|---|---|---|---|---|---|---|---|---|
+| Pros | 21 | 14.9 | 2.6 (5) | 0.3 (1) | 6.5 (6) | 1.7 (5) | 1.8 (2) | 1.9 (1) | 0.2 (1) |
+|   Anthony Edwards | 1 | 38.9 | 0.0 (0) | 0.0 (0) | 3.5 (0) | 0.0 (0) | 33.1 (1) | 0.0 (0) | 2.3 (0) |
+|   Buddy Hield | 8 | 5.8 | 1.3 (2) | 0.0 (0) | 0.0 (0) | 4.0 (5) | 0.3 (1) | 0.1 (0) | 0.0 (0) |
+|   Damian Lillard | 3 | 17.2 | 5.4 (1) | 0.2 (0) | 10.3 (2) | 0.7 (0) | 0.5 (0) | 0.1 (0) | 0.0 (0) |
+|   Duncan Robinson | 3 | 8.6 | 7.3 (2) | 1.0 (1) | 0.0 (0) | 0.0 (0) | 0.1 (0) | 0.1 (0) | 0.0 (0) |
+|   JJ Redick | 3 | 18.4 | 0.0 (0) | 0.0 (0) | 4.9 (1) | 0.2 (0) | 0.1 (0) | 12.5 (1) | 0.8 (1) |
+|   Kevin Durant | 1 | 31.1 | 0.0 (0) | 0.0 (0) | 31.1 (1) | 0.0 (0) | 0.0 (0) | 0.0 (0) | 0.0 (0) |
+|   Klay Thompson | 2 | 32.0 | 2.8 (0) | 0.9 (0) | 28.1 (2) | 0.0 (0) | 0.1 (0) | 0.1 (0) | 0.0 (0) |
+| Youth | 3 | 7.5 | 0.1 (0) | 0.1 (0) | 0.0 (0) | 7.2 (3) | 0.2 (0) | 0.0 (0) | 0.0 (0) |
+| Me, clip 7 (clean) | 4 | 3.9 | 0.6 (1) | 3.2 (3) | 0.0 (0) | 0.0 (0) | 0.0 (0) | 0.1 (0) | 0.0 (0) |
+| Me, fault clips 1–5 | 10 | 16.0 | 5.8 (6) | 4.9 (2) | 5.0 (2) | 0.0 (0) | 0.2 (0) | 0.0 (0) | 0.0 (0) |
 
 ## Per shot
 
@@ -61,43 +97,43 @@ Seq and Form: now → proposed. Items below 100 under the proposal (worst first)
 
 | Shot | Seq | Form | Items costing points |
 |---|---|---|---|
-| anthony-edwards #2 | 100 → 100 | 87 → 61 | setPoint.elbow_bend 130 → 42*; rise.ball_path 0.83 → 52*; release.back -8.6 → 68* |
-| buddy-hield #1 | 100 → 95 | 100 → 97 | seq.release -335 → 93; setPoint.elbow_bend 43 → 96; setPoint.hand_height -0.32 → 98; release.back -2.3 → 98 |
-| buddy-hield #2 | 100 → 97 | 100 → 94 | load.load_depth 0.86 → 90; seq.release -319 → 96; setPoint.elbow_bend 46 → 97; release.elbow_bend 150 → 100 |
-| buddy-hield #3 | 100 → 100 | 100 → 91 | load.load_depth 0.87 → 85 |
-| buddy-hield #4 | 100 → 100 | 100 → 95 | release.elbow_bend 147 → 93; load.load_depth 0.85 → 94; setPoint.elbow_bend 41 → 95; seq.set_point -25 → 100 |
-| buddy-hield #5 | 100 → 99 | 100 → 91 | setPoint.hand_height -0.41 → 86; setPoint.elbow_bend 33 → 92; load.load_depth 0.85 → 95; seq.release -308 → 98 |
-| buddy-hield #6 | 100 → 100 | 100 → 94 | load.load_depth 0.86 → 90 |
-| buddy-hield #7 | 100 → 100 | 100 → 92 | load.load_depth 0.87 → 86 |
-| buddy-hield #8 | 100 → 100 | 100 → 97 | load.load_depth 0.85 → 95 |
-| damian-lillard #2 | 95 → 79 | 97 → 81 | load.load_depth 0.64 → 72*; seq.set_point 53 → 73*; rise.ball_path 0.73 → 78*; setPoint.elbow_bend 99 → 82; seq.release 6.2 → 96 |
-| damian-lillard #3 | 100 → 93 | 97 → 81 | rise.ball_path 0.76 → 70*; setPoint.hand_height -0.54 → 71*; seq.release 14 → 91; release.elbow_bend 149 → 98 |
-| damian-lillard #4 | 100 → 93 | 99 → 87 | rise.ball_path 0.73 → 78*; seq.set_point -33 → 90; load.load_depth 0.85 → 93 |
-| duncan-robinson #1 | 100 → 92 | 99 → 84 | load.load_depth 0.64 → 74*; load.hips_over_knees -0.93 → 87; seq.release 16 → 90; seq.set_point 18 → 98 |
-| duncan-robinson #2 | 100 → 89 | 100 → 96 | seq.release 21 → 86; rise.ball_path 0.67 → 93 |
-| duncan-robinson #3 | 100 → 97 | 100 → 96 | load.load_depth 0.70 → 93; seq.release 6.8 → 95; load.hips_over_knees -0.82 → 98 |
-| jj-redick #1 | 50 → 20 | 93 → 61 | seq.release -837 → 0*; release.elbow_bend 104 → 35*; seq.set_point -41 → 81; rise.ball_path 0.71 → 84; release.back 9.5 → 92; setPoint.elbow_bend 55 → 100 |
-| jj-redick #2 | 100 → 100 | 99 → 85 | rise.ball_path 0.74 → 74*; release.back 9.5 → 92; load.load_depth 0.84 → 99 |
-| jj-redick #4 | 100 → 100 | 100 → 100 | all ideal |
-| kevin-durant #4 | 100 → 100 | 94 → 68 | rise.ball_path 0.86 → 46*; release.back -3.7 → 88 |
-| klay-thompson #2 | 100 → 100 | 93 → 69 | rise.ball_path 0.84 → 51*; load.load_depth 0.92 → 68*; load.hips_over_knees -0.30 → 93; release.elbow_bend 150 → 100 |
-| klay-thompson #4 | 100 → 100 | 91 → 68 | rise.ball_path 0.83 → 51*; load.load_depth 0.96 → 53*; load.hips_over_knees -0.25 → 87 |
-| youth #1 | 100 → 94 | 100 → 96 | seq.set_point 27 → 92; setPoint.hand_height -0.35 → 93 |
-| youth #2 | 100 → 86 | 100 → 96 | seq.set_point 43 → 81; release.back -3.0 → 93; setPoint.elbow_bend 44 → 96 |
-| youth #8 | 100 → 89 | 100 → 100 | seq.set_point 37 → 85 |
-| clip-1 #1 | 85 → 64 | 94 → 69 | load.hips_over_knees 0.06 → 47*; seq.set_point -76 → 52*; setPoint.elbow_bend 94 → 92; rise.ball_path 0.66 → 96 |
-| clip-1 #2 | 95 → 84 | 99 → 82 | load.hips_over_knees -0.12 → 70*; seq.set_point -44 → 78*; load.load_depth 0.70 → 92; setPoint.elbow_bend 93 → 94; rise.ball_path 0.66 → 99 |
-| clip-2 #1 | 80 → 55 | 100 → 92 | seq.release 90 → 40*; rise.ball_path 0.70 → 86 |
-| clip-2 #2 | 80 → 55 | 100 → 94 | seq.release 152 → 40*; rise.ball_path 0.69 → 89; load.load_depth 0.72 → 99 |
-| clip-3 #1 | 80 → 55 | 100 → 98 | seq.release 128 → 40*; release.back -2.6 → 96 |
-| clip-3 #2 | 80 → 53 | 100 → 100 | seq.release 181 → 40*; seq.set_point 28 → 91 |
-| clip-4 #1 | 100 → 100 | 97 → 81 | rise.ball_path 0.77 → 66* |
+| anthony-edwards #2 | 100 → 100 | 87 → 61 | setPoint.elbow_bend 130 → 42*; rise.ball_path 0.83 → 52*; release.back -8.6 → 68*; setPoint.hand_height 0.23 → 100 |
+| buddy-hield #1 | 100 → 88 | 100 → 92 | setPoint.hand_height -0.32 → 86; seq.release -335 → 86; setPoint.elbow_bend 43 → 94; seq.set_point -25 → 94 |
+| buddy-hield #2 | 100 → 91 | 100 → 95 | seq.release -319 → 87; setPoint.hand_height -0.18 → 92; setPoint.elbow_bend 46 → 95; release.elbow_bend 150 → 98; load.hips_over_knees -0.39 → 100 |
+| buddy-hield #3 | 100 → 98 | 100 → 94 | load.load_depth 0.87 → 90; load.hips_over_knees -0.36 → 96; seq.release -210 → 97; setPoint.elbow_bend 61 → 100 |
+| buddy-hield #4 | 100 → 91 | 100 → 91 | setPoint.hand_height -0.30 → 87; seq.release -292 → 90; release.elbow_bend 147 → 92; setPoint.elbow_bend 41 → 93; seq.set_point -25 → 94; load.hips_over_knees -0.38 → 99 |
+| buddy-hield #5 | 100 → 91 | 100 → 89 | setPoint.hand_height -0.41 → 82; seq.release -308 → 88; setPoint.elbow_bend 33 → 91 |
+| buddy-hield #6 | 100 → 100 | 100 → 100 | setPoint.elbow_bend 59 → 99 |
+| buddy-hield #7 | 100 → 98 | 100 → 95 | load.load_depth 0.87 → 91; seq.set_point 11 → 98; setPoint.elbow_bend 57 → 99; release.elbow_bend 164 → 100 |
+| buddy-hield #8 | 100 → 95 | 100 → 99 | seq.release -243 → 94; setPoint.hand_height -0.06 → 98; seq.set_point 11 → 98; setPoint.elbow_bend 56 → 98 |
+| damian-lillard #2 | 95 → 80 | 97 → 80 | load.load_depth 0.64 → 72*; seq.set_point 53 → 73*; rise.ball_path 0.73 → 78*; setPoint.elbow_bend 99 → 81; load.hips_over_knees -0.77 → 93; release.elbow_bend 164 → 100 |
+| damian-lillard #3 | 100 → 94 | 97 → 81 | rise.ball_path 0.76 → 70*; setPoint.hand_height -0.54 → 71*; seq.release 14 → 94; seq.set_point -24 → 95; release.elbow_bend 149 → 96 |
+| damian-lillard #4 | 100 → 90 | 99 → 88 | rise.ball_path 0.73 → 78*; seq.set_point -33 → 87; setPoint.elbow_bend 83 → 98; release.back 4.8 → 100 |
+| duncan-robinson #1 | 100 → 93 | 99 → 84 | load.load_depth 0.64 → 74*; load.hips_over_knees -0.93 → 84; seq.release 16 → 92; seq.set_point 18 → 94 |
+| duncan-robinson #2 | 100 → 91 | 100 → 99 | seq.release 21 → 87; load.hips_over_knees -0.68 → 98 |
+| duncan-robinson #3 | 100 → 100 | 100 → 92 | load.load_depth 0.70 → 88; load.hips_over_knees -0.82 → 90; release.elbow_bend 168 → 94; setPoint.elbow_bend 85 → 96; release.back 5.0 → 99; seq.release 6.8 → 100; setPoint.hand_height 0.26 → 100; seq.set_point 6.9 → 100 |
+| jj-redick #1 | 50 → 20 | 93 → 61 | seq.release -837 → 0*; release.elbow_bend 104 → 35*; seq.set_point -41 → 81; release.back 9.5 → 91; setPoint.hand_height -0.20 → 91; setPoint.elbow_bend 55 → 98 |
+| jj-redick #2 | 100 → 100 | 99 → 84 | rise.ball_path 0.74 → 74*; release.back 9.5 → 91; release.elbow_bend 166 → 97 |
+| jj-redick #4 | 100 → 99 | 100 → 99 | release.back 5.5 → 98; seq.release -200 → 98; release.elbow_bend 164 → 100; setPoint.hand_height -0.01 → 100 |
+| kevin-durant #4 | 100 → 100 | 94 → 69 | rise.ball_path 0.86 → 46* |
+| klay-thompson #2 | 100 → 100 | 93 → 69 | rise.ball_path 0.84 → 51*; load.load_depth 0.92 → 68*; load.hips_over_knees -0.30 → 90; release.elbow_bend 150 → 98; setPoint.hand_height 0.25 → 100 |
+| klay-thompson #4 | 100 → 100 | 91 → 68 | rise.ball_path 0.83 → 51*; load.load_depth 0.96 → 53*; load.hips_over_knees -0.25 → 85; setPoint.elbow_bend 84 → 97 |
+| youth #1 | 100 → 92 | 100 → 91 | setPoint.hand_height -0.35 → 84; seq.set_point 27 → 89; load.load_depth 0.74 → 96; setPoint.elbow_bend 59 → 99 |
+| youth #2 | 100 → 86 | 100 → 92 | seq.set_point 43 → 81; setPoint.hand_height -0.29 → 87; setPoint.elbow_bend 44 → 94; load.hips_over_knees -0.37 → 98 |
+| youth #8 | 100 → 88 | 100 → 95 | seq.set_point 37 → 84; setPoint.hand_height -0.21 → 91; setPoint.elbow_bend 58 → 99 |
+| clip-1 #1 | 85 → 64 | 94 → 69 | load.hips_over_knees 0.06 → 47*; seq.set_point -76 → 52*; setPoint.elbow_bend 94 → 87; load.load_depth 0.73 → 93; setPoint.hand_height 0.26 → 100 |
+| clip-1 #2 | 95 → 84 | 99 → 81 | load.hips_over_knees -0.12 → 70*; seq.set_point -44 → 78*; load.load_depth 0.70 → 87; setPoint.elbow_bend 93 → 88; seq.release -190 → 99; setPoint.hand_height 0.24 → 100 |
+| clip-2 #1 | 80 → 55 | 100 → 96 | seq.release 90 → 40*; load.load_depth 0.73 → 93 |
+| clip-2 #2 | 80 → 55 | 100 → 94 | seq.release 152 → 40*; load.load_depth 0.72 → 91; setPoint.elbow_bend 86 → 95; release.elbow_bend 168 → 95; setPoint.hand_height 0.25 → 100 |
+| clip-3 #1 | 80 → 55 | 100 → 98 | seq.release 128 → 40*; load.load_depth 0.75 → 97; setPoint.hand_height 0.31 → 99; release.elbow_bend 164 → 100 |
+| clip-3 #2 | 80 → 52 | 100 → 97 | seq.release 181 → 40*; seq.set_point 28 → 89; load.load_depth 0.74 → 95; load.hips_over_knees -0.65 → 99; setPoint.hand_height 0.26 → 100 |
+| clip-4 #1 | 100 → 100 | 97 → 81 | rise.ball_path 0.77 → 66*; setPoint.hand_height 0.27 → 100 |
 | clip-4 #2 | 100 → 100 | 94 → 71 | rise.ball_path 0.84 → 49* |
-| clip-5 #1 | 100 → 95 | 99 → 83 | load.load_depth 0.63 → 70*; seq.set_point 25 → 93 |
-| clip-5 #2 | 100 → 93 | 94 → 71 | load.load_depth 0.58 → 54*; rise.ball_path 0.73 → 78*; load.hips_over_knees -0.91 → 89; seq.set_point 29 → 91 |
-| clip-6 #1 | 100 → 100 | 100 → 98 | rise.ball_path 0.66 → 96 |
-| clip-6 #2 | 100 → 100 | 100 → 100 | all ideal |
-| clip-7 #1 | 100 → 100 | 100 → 98 | release.back -2.7 → 96; load.hips_over_knees -0.35 → 100 |
-| clip-7 #2 | 100 → 100 | 100 → 98 | rise.ball_path 0.66 → 97; load.hips_over_knees -0.35 → 99 |
-| clip-7 #3 | 100 → 100 | 100 → 90 | rise.ball_path 0.70 → 85; load.hips_over_knees -0.27 → 89 |
-| clip-7 #4 | 100 → 100 | 100 → 90 | rise.ball_path 0.71 → 82 |
+| clip-5 #1 | 100 → 93 | 99 → 82 | load.load_depth 0.63 → 70*; seq.set_point 25 → 90; load.hips_over_knees -0.79 → 92 |
+| clip-5 #2 | 100 → 91 | 94 → 71 | load.load_depth 0.58 → 54*; rise.ball_path 0.73 → 78*; load.hips_over_knees -0.91 → 85; seq.set_point 29 → 89 |
+| clip-6 #1 | 100 → 98 | 100 → 97 | load.load_depth 0.73 → 94; seq.set_point 13 → 97 |
+| clip-6 #2 | 100 → 97 | 100 → 98 | seq.set_point 14 → 96; setPoint.hand_height -0.08 → 97; seq.release -194 → 99 |
+| clip-7 #1 | 100 → 98 | 100 → 98 | load.hips_over_knees -0.35 → 96; seq.set_point 13 → 97 |
+| clip-7 #2 | 100 → 99 | 100 → 97 | load.hips_over_knees -0.35 → 95; release.elbow_bend 165 → 99; seq.set_point 8.4 → 99 |
+| clip-7 #3 | 100 → 99 | 100 → 92 | load.hips_over_knees -0.27 → 87; release.elbow_bend 167 → 96; seq.set_point -20 → 99; setPoint.hand_height 0.27 → 100 |
+| clip-7 #4 | 100 → 100 | 100 → 98 | load.load_depth 0.74 → 96; setPoint.hand_height 0.29 → 99 |
