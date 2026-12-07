@@ -153,6 +153,17 @@ export function setPointArrived(
 }
 
 /** Sequencing from signals and events already computed (sample indexes). */
+/**
+ * The shot's length for % timings: deepest knee bend → arm extended, in ms
+ * (null: either event missing). Every timing is a % of it, so a slow and a
+ * fast shot with the same rhythm read the same.
+ */
+export function shotSpanMs(sig: ShotSignals, ev: ShotEvents): number | null {
+  if (ev.kneesDeepest === null || ev.armExtended === null) return null;
+  const span = (timeAt(sig, ev.armExtended) - timeAt(sig, ev.kneesDeepest)) * 1000;
+  return span > 0 ? span : null;
+}
+
 export function sequencingFromSignals(
   sig: ShotSignals,
   ev: ShotEvents,
@@ -171,14 +182,12 @@ export function sequencingFromSignals(
     kneesStraight: ev.kneesStraight,
   };
   const ms = (x: number | null) => (x === null ? null : timeAt(sig, x) * 1000);
+  const span = shotSpanMs(sig, ev);
   const gap = (a: number | null, b: number | null) => {
     const ta = ms(a);
     const tb = ms(b);
     return ta === null || tb === null ? null : ta - tb;
   };
-  const start = ms(ev.kneesDeepest);
-  const end = ms(ev.armExtended);
-  const span = start !== null && end !== null && end > start ? end - start : null;
   const checks = {} as Record<SequencingCheckId, SequencingCheck>;
   for (const id of SEQUENCING_CHECKS) {
     const d = SEQUENCING_DEFS[id];

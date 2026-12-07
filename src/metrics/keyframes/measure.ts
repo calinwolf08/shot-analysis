@@ -42,7 +42,11 @@ import {
   type Side,
 } from "../v3/signals";
 import { overrideEvents } from "../v3/metrics";
-import { sequencingFromSignals, type ShotSequencing } from "../sequencing/core";
+import {
+  sequencingFromSignals,
+  shotSpanMs,
+  type ShotSequencing,
+} from "../sequencing/core";
 import { checkSideOnView, viewWindow, type SideOnView } from "../view/side-on";
 import {
   CHECK_DEFS,
@@ -68,9 +72,10 @@ import {
  * 8: Load depth read at the deepest knee bend, not at Load. 9: fault
  * amounts stored (head drift against the shoulders). 10: set point timing
  * from the wrist's height above the shoulder (not the screen), with its
- * offset also stored as a % of the shot (`offsetPct`).
+ * offset also stored as a % of the shot (`offsetPct`). 11: the hold at set
+ * point as a % of the shot (deepest knee bend → arm extended), not seconds.
  */
-export const KEYFRAME_SCHEMA_VERSION = 10 as const;
+export const KEYFRAME_SCHEMA_VERSION = 11 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -382,8 +387,12 @@ export function keyframesFromSignals(
         return h === null || leg === null || leg <= 0 ? null : h / leg;
       }
       case "hold": {
+        // % of the shot, so a slow shot doesn't read as a longer hold.
         const r = kf.rise;
-        return r === null ? null : timeAt(sig, x) - timeAt(sig, r);
+        const span = shotSpanMs(sig, ev);
+        return r === null || span === null
+          ? null
+          : (100 * (timeAt(sig, x) - timeAt(sig, r)) * 1000) / span;
       }
       // Reference footage with true limb lengths measures these in 3D.
       case "elbow_bend":

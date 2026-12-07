@@ -266,7 +266,7 @@ describe("keyframe targets", () => {
         ...targets.checks,
         "setPoint.hold": {
           ...targets.checks["setPoint.hold"]!,
-          override: { passMax: 0.3 },
+          override: { passMax: 30 },
         },
       },
     };
@@ -275,9 +275,9 @@ describe("keyframe targets", () => {
       { builtFrom: "test", shootingHand: "right" },
       prev,
     );
-    expect(again.checks["setPoint.hold"]!.override).toEqual({ passMax: 0.3 });
+    expect(again.checks["setPoint.hold"]!.override).toEqual({ passMax: 30 });
     expect(
-      scoreCheck(again.checks["setPoint.hold"]!, { value: 0.2, reliable: true })
+      scoreCheck(again.checks["setPoint.hold"]!, { value: 20, reliable: true })
         .score,
     ).toBe(0);
   });

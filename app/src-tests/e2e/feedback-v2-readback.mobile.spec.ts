@@ -52,9 +52,11 @@ const CASES: Case[] = [
     bands: ["red", "yellow"],
   },
   {
+    // The early hands shorten the shot, so its release reads early too
+    // (open question 26).
     fixture: "generated/seq-set-point-early",
-    line: `Set point vs leg drive, early by 3. Head, at release, drifted forward. ${HIPS}`,
-    bands: ["yellow", "red", "yellow"],
+    line: "Set point vs leg drive, early by 3. Release vs legs straight, early by 2. Head, at release, drifted forward.",
+    bands: ["yellow", "yellow", "red"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",

@@ -35,7 +35,7 @@
     "rise.knee_bend": 130.4477,
     "rise.back": -7.5624,
     "rise.hips_over_knees": -0.1882,
-    "setPoint.hold": 0.0792,
+    "setPoint.hold": 22.0652,
     "setPoint.knee_bend": 155.0875,
     "setPoint.back": -8.4947,
     "setPoint.hips_over_knees": -0.0293,
@@ -83,7 +83,7 @@
       "handFrame": 161.1725546771181,
       "legFrame": 160.186124752999,
       "offsetMs": 32.88099747063552,
-      "offsetPct": 9.158411933856932,
+      "offsetPct": 9.15841193385693,
       "order": "after"
      },
      "seq.rise": {
@@ -91,7 +91,7 @@
       "handFrame": 166.76496734525466,
       "legFrame": 166.882526680507,
       "offsetMs": -3.9186445084114894,
-      "offsetPct": -1.0914681241780793,
+      "offsetPct": -1.0914681241780788,
       "order": "together"
      },
      "seq.set_point": {
@@ -99,7 +99,7 @@
       "handFrame": 169.8314129356001,
       "legFrame": 169.19438448732092,
       "offsetMs": 21.23428160930598,
-      "offsetPct": 5.9144281821505205,
+      "offsetPct": 5.914428182150519,
       "order": "after"
      },
      "seq.release": {
@@ -107,7 +107,7 @@
       "handFrame": 175.65245213178474,
       "legFrame": 177.69370399320772,
       "offsetMs": -68.04172871409992,
-      "offsetPct": -18.95180280987456,
+      "offsetPct": -18.951802809874557,
       "order": "before"
      }
     },
@@ -190,7 +190,7 @@
     "rise.back": 7.9331,
     "rise.hips_over_knees": -0.4587,
     "setPoint.hand_height": -0.318,
-    "setPoint.hold": 0.0268,
+    "setPoint.hold": 8.7376,
     "setPoint.elbow_bend": 42.8107,
     "setPoint.knee_bend": 115.535,
     "setPoint.back": 6.9355,
@@ -241,7 +241,7 @@
       "handFrame": 6.756546758855647,
       "legFrame": 24.499999999999993,
       "offsetMs": -591.4484413714782,
-      "offsetPct": -192.64731937219065,
+      "offsetPct": -192.64731937219062,
       "order": "before"
      },
      "seq.rise": {
@@ -249,7 +249,7 @@
       "handFrame": 26.733738829591584,
       "legFrame": 31.381361397549245,
       "offsetMs": -154.92075226525526,
-      "offsetPct": -50.460979438577134,
+      "offsetPct": -50.46097943857713,
       "order": "before"
      },
      "seq.set_point": {
@@ -257,7 +257,7 @@
       "handFrame": 31.13610774452044,
       "legFrame": 33.43854761328257,
       "offsetMs": -76.74799562540466,
-      "offsetPct": -24.998452257542496,
+      "offsetPct": -24.998452257542493,
       "order": "before"
      },
      "seq.release": {
@@ -265,7 +265,7 @@
       "handFrame": 32.22136728859315,
       "legFrame": 42.27783680785147,
       "offsetMs": -335.2156506419442,
-      "offsetPct": -109.18685719760782,
+      "offsetPct": -109.18685719760781,
       "order": "before"
      }
     },
@@ -338,7 +338,7 @@
     "rise.back": 6.0266,
     "rise.hips_over_knees": -0.3967,
     "setPoint.hand_height": -0.1817,
-    "setPoint.hold": 0.0248,
+    "setPoint.hold": 10.7482,
     "setPoint.elbow_bend": 45.9012,
     "setPoint.knee_bend": 120.8888,
     "setPoint.back": 5.4138,
@@ -389,7 +389,7 @@
       "handFrame": 160.73377647606094,
       "legFrame": 174.61168311693206,
       "offsetMs": -462.5968880290393,
-      "offsetPct": -200.12076906324697,
+      "offsetPct": -200.12076906324708,
       "order": "before"
      },
      "seq.rise": {
@@ -397,7 +397,7 @@
       "handFrame": 178.4601397368811,
       "legFrame": 183.1064238174783,
       "offsetMs": -154.87613601990597,
-      "offsetPct": -66.99987019346744,
+      "offsetPct": -66.99987019346749,
       "order": "before"
      },
      "seq.set_point": {
@@ -405,7 +405,7 @@
       "handFrame": 182.99913888893417,
       "legFrame": 183.77104785265357,
       "offsetMs": -25.730298790646884,
-      "offsetPct": -11.131002640657954,
+      "offsetPct": -11.131002640657961,
       "order": "before"
      },
      "seq.release": {
@@ -413,7 +413,7 @@
       "handFrame": 183.96495864434482,
       "legFrame": 193.5294137423058,
       "offsetMs": -318.8151699320315,
-      "offsetPct": -137.9203765673037,
+      "offsetPct": -137.92037656730378,
       "order": "before"
      }
     },
@@ -481,7 +481,7 @@
     "rise.back": 4.3127,
     "rise.hips_over_knees": -0.3583,
     "setPoint.hand_height": 0.0342,
-    "setPoint.hold": 0.0449,
+    "setPoint.hold": 17.1762,
     "setPoint.elbow_bend": 61.4124,
     "setPoint.knee_bend": 137.8527,
     "setPoint.back": 2.9898,
@@ -532,7 +532,7 @@
       "handFrame": 342.9956285703383,
       "legFrame": 356.50000000000045,
       "offsetMs": -450.1457143220705,
-      "offsetPct": -172.16546276778735,
+      "offsetPct": -172.16546276778817,
       "order": "before"
      },
      "seq.rise": {
@@ -540,7 +540,7 @@
       "handFrame": 356.4272479569128,
       "legFrame": 363.50473391658795,
       "offsetMs": -235.91619865583561,
-      "offsetPct": -90.22994160272908,
+      "offsetPct": -90.22994160272953,
       "order": "before"
      },
      "seq.set_point": {
@@ -548,7 +548,7 @@
       "handFrame": 364.48196634404985,
       "legFrame": 364.6149868382182,
       "offsetMs": -4.434016472279836,
-      "offsetPct": -1.6958608592324913,
+      "offsetPct": -1.6958608592324993,
       "order": "together"
      },
      "seq.release": {
@@ -556,7 +556,7 @@
       "handFrame": 367.3085118994785,
       "legFrame": 373.5986497209963,
       "offsetMs": -209.67126071726307,
-      "offsetPct": -80.19214330376911,
+      "offsetPct": -80.1921433037695,
       "order": "before"
      }
     },
@@ -624,7 +624,7 @@
     "rise.back": 6.3257,
     "rise.hips_over_knees": -0.4332,
     "setPoint.hand_height": -0.2999,
-    "setPoint.hold": 0.0325,
+    "setPoint.hold": 14.1449,
     "setPoint.elbow_bend": 40.7761,
     "setPoint.knee_bend": 118.282,
     "setPoint.back": 5.0273,
@@ -675,7 +675,7 @@
       "handFrame": 465.16171707730416,
       "legFrame": 481.7939146751724,
       "offsetMs": -554.406586595609,
-      "offsetPct": -241.499605522794,
+      "offsetPct": -241.49960552279586,
       "order": "before"
      },
      "seq.rise": {
@@ -683,7 +683,7 @@
       "handFrame": 485.56108286440787,
       "legFrame": 490.99999999999875,
       "offsetMs": -181.2972378530303,
-      "offsetPct": -78.97310833324386,
+      "offsetPct": -78.97310833324447,
       "order": "before"
      },
      "seq.set_point": {
@@ -691,7 +691,7 @@
       "handFrame": 489.7593217680918,
       "legFrame": 491.49999999999875,
       "offsetMs": -58.02260773023045,
-      "offsetPct": -25.27465801641948,
+      "offsetPct": -25.274658016419675,
       "order": "before"
      },
      "seq.release": {
@@ -699,7 +699,7 @@
       "handFrame": 490.8950275860439,
       "legFrame": 499.6694950589871,
       "offsetMs": -292.48224909810233,
-      "offsetPct": -127.40531856475371,
+      "offsetPct": -127.4053185647547,
       "order": "before"
      }
     },
@@ -767,7 +767,7 @@
     "rise.back": 7.5142,
     "rise.hips_over_knees": -0.4087,
     "setPoint.hand_height": -0.4062,
-    "setPoint.hold": 0.0172,
+    "setPoint.hold": 5.7983,
     "setPoint.elbow_bend": 32.7369,
     "setPoint.knee_bend": 119.2119,
     "setPoint.back": 6.7524,
@@ -818,7 +818,7 @@
       "handFrame": 630.6276371178647,
       "legFrame": 642.928752573362,
       "offsetMs": -410.0371818499116,
-      "offsetPct": -137.9609000205796,
+      "offsetPct": -137.96090002057923,
       "order": "before"
      },
      "seq.rise": {
@@ -826,7 +826,7 @@
       "handFrame": 646.4756900334995,
       "legFrame": 649.313691682978,
       "offsetMs": -94.60005498261671,
-      "offsetPct": -31.829086007559418,
+      "offsetPct": -31.829086007559333,
       "order": "before"
      },
      "seq.set_point": {
@@ -834,7 +834,7 @@
       "handFrame": 649.6918010899034,
       "legFrame": 649.888516569025,
       "offsetMs": -6.557182637388905,
-      "offsetPct": -2.2062263089707317,
+      "offsetPct": -2.206226308970726,
       "order": "together"
      },
      "seq.release": {
@@ -842,7 +842,7 @@
       "handFrame": 650.480741464414,
       "legFrame": 659.7098027575712,
       "offsetMs": -307.63537643857126,
-      "offsetPct": -103.50684106294115,
+      "offsetPct": -103.50684106294088,
       "order": "before"
      }
     },
@@ -907,7 +907,7 @@
     "rise.back": 5.7487,
     "rise.hips_over_knees": -0.3814,
     "setPoint.hand_height": 0.0068,
-    "setPoint.hold": 0.039,
+    "setPoint.hold": 13.0365,
     "setPoint.elbow_bend": 59.3137,
     "setPoint.knee_bend": 131.2304,
     "setPoint.back": 4.6821,
@@ -958,7 +958,7 @@
       "handFrame": 816.5083201469535,
       "legFrame": 828.879903484607,
       "offsetMs": -412.38611125512034,
-      "offsetPct": -137.8641768451728,
+      "offsetPct": -137.8641768451721,
       "order": "before"
      },
      "seq.rise": {
@@ -966,7 +966,7 @@
       "handFrame": 835.6562759656019,
       "legFrame": 839.4041828278403,
       "offsetMs": -124.93022874127928,
-      "offsetPct": -41.7652357303577,
+      "offsetPct": -41.76523573035748,
       "order": "before"
      },
      "seq.set_point": {
@@ -974,7 +974,7 @@
       "handFrame": 840.8397949104314,
       "legFrame": 841.3827420150558,
       "offsetMs": -18.09823682080969,
-      "offsetPct": -6.050394165933359,
+      "offsetPct": -6.0503941659333265,
       "order": "before"
      },
      "seq.release": {
@@ -982,7 +982,7 @@
       "handFrame": 843.7102424214772,
       "legFrame": 848.1374115390746,
       "offsetMs": -147.5723039199038,
-      "offsetPct": -49.3346736221117,
+      "offsetPct": -49.33467362211144,
       "order": "before"
      }
     },
@@ -1055,7 +1055,7 @@
     "rise.back": 4.9085,
     "rise.hips_over_knees": -0.2797,
     "setPoint.hand_height": -0.0003,
-    "setPoint.hold": 0.0358,
+    "setPoint.hold": 11.3881,
     "setPoint.elbow_bend": 57.2228,
     "setPoint.knee_bend": 137.0184,
     "setPoint.back": 3.8747,
@@ -1106,7 +1106,7 @@
       "handFrame": 1021.5,
       "legFrame": 1029.0459003235526,
       "offsetMs": -251.5300107850926,
-      "offsetPct": -79.97243856263644,
+      "offsetPct": -79.97243856263654,
       "order": "before"
      },
      "seq.rise": {
@@ -1114,7 +1114,7 @@
       "handFrame": 1036.8631693811003,
       "legFrame": 1040.4415885870476,
       "offsetMs": -119.28064019825251,
-      "offsetPct": -37.92455476860357,
+      "offsetPct": -37.92455476860362,
       "order": "before"
      },
      "seq.set_point": {
@@ -1122,7 +1122,7 @@
       "handFrame": 1042.7049277889446,
       "legFrame": 1041.6291165049468,
       "offsetMs": 35.86037613325607,
-      "offsetPct": 11.401588693923847,
+      "offsetPct": 11.40158869392386,
       "order": "after"
      },
      "seq.release": {
@@ -1130,7 +1130,7 @@
       "handFrame": 1045.0450658559075,
       "legFrame": 1050.2315304793613,
       "offsetMs": -172.8821541151192,
-      "offsetPct": -54.96683042072618,
+      "offsetPct": -54.966830420726254,
       "order": "before"
      }
     },
@@ -1198,7 +1198,7 @@
     "rise.back": 4.4172,
     "rise.hips_over_knees": -0.3696,
     "setPoint.hand_height": -0.0575,
-    "setPoint.hold": 0.0346,
+    "setPoint.hold": 11.9985,
     "setPoint.elbow_bend": 56.3441,
     "setPoint.knee_bend": 129.5573,
     "setPoint.back": 4.0246,
@@ -1249,7 +1249,7 @@
       "handFrame": 1169.5,
       "legFrame": 1184.5000000000014,
       "offsetMs": -500.0000000000364,
-      "offsetPct": -173.32392379453952,
+      "offsetPct": -173.3239237945385,
       "order": "before"
      },
      "seq.rise": {
@@ -1257,7 +1257,7 @@
       "handFrame": 1184.4763604101288,
       "legFrame": 1188.9970495152736,
       "offsetMs": -150.68963683815673,
-      "offsetPct": -52.23623826392323,
+      "offsetPct": -52.236238263922914,
       "order": "before"
      },
      "seq.set_point": {
@@ -1265,7 +1265,7 @@
       "handFrame": 1190.589760333362,
       "legFrame": 1189.6719618818329,
       "offsetMs": 30.593281717636273,
-      "offsetPct": 10.605095258104166,
+      "offsetPct": 10.605095258104102,
       "order": "after"
      },
      "seq.release": {
@@ -1273,7 +1273,7 @@
       "handFrame": 1192.629599977466,
       "legFrame": 1199.930306682097,
       "offsetMs": -243.3568901543622,
-      "offsetPct": -84.35914216797546,
+      "offsetPct": -84.35914216797495,
       "order": "before"
      }
     },
@@ -1335,7 +1335,7 @@
     "rise.back": 13.9522,
     "rise.hips_over_knees": -0.311,
     "setPoint.hand_height": 0.0674,
-    "setPoint.hold": 0.0411,
+    "setPoint.hold": 6.4207,
     "setPoint.elbow_bend": 98.9366,
     "setPoint.knee_bend": 158.0446,
     "setPoint.back": 12.4137,
@@ -1393,7 +1393,7 @@
       "handFrame": 141.0675933914368,
       "legFrame": 139.64823614405302,
       "offsetMs": 47.31190824612622,
-      "offsetPct": 7.399627903545717,
+      "offsetPct": 7.399627903545722,
       "order": "after"
      },
      "seq.set_point": {
@@ -1401,7 +1401,7 @@
       "handFrame": 150.26390848571916,
       "legFrame": 140.0549352807587,
       "offsetMs": 340.29910683201433,
-      "offsetPct": 53.22310724323898,
+      "offsetPct": 53.22310724323901,
       "order": "after"
      },
      "seq.release": {
@@ -1409,7 +1409,7 @@
       "handFrame": 152.04785812096972,
       "legFrame": 151.86036681632686,
       "offsetMs": 6.249710154762397,
-      "offsetPct": 0.9774606724732842,
+      "offsetPct": 0.9774606724732848,
       "order": "together"
      }
     },
@@ -1483,7 +1483,7 @@
     "rise.knee_bend": 120.5708,
     "rise.back": 14.5349,
     "rise.hips_over_knees": -0.6114,
-    "setPoint.hold": 0.1494,
+    "setPoint.hold": 32.0749,
     "setPoint.knee_bend": 165.0221,
     "setPoint.back": 12.4526,
     "setPoint.hips_over_knees": -0.0979,
@@ -1538,7 +1538,7 @@
       "handFrame": 309.6544246653883,
       "legFrame": 313.2203062110321,
       "offsetMs": -118.86271818812747,
-      "offsetPct": -25.524457303699233,
+      "offsetPct": -25.524457303699222,
       "order": "before"
      },
      "seq.set_point": {
@@ -1546,7 +1546,7 @@
       "handFrame": 313.1140077830794,
       "legFrame": 316.61424629176884,
       "offsetMs": -116.6746169563121,
-      "offsetPct": -25.054586705760798,
+      "offsetPct": -25.054586705760784,
       "order": "before"
      },
      "seq.release": {
@@ -1554,7 +1554,7 @@
       "handFrame": 322.3241104914952,
       "legFrame": 321.92407712813343,
       "offsetMs": 13.334445445392703,
-      "offsetPct": 2.8634250387976476,
+      "offsetPct": 2.8634250387976463,
       "order": "together"
      }
     },
@@ -1624,7 +1624,7 @@
     "rise.back": 18.0005,
     "rise.hips_over_knees": -0.6829,
     "setPoint.hand_height": 0.0061,
-    "setPoint.hold": 0.0671,
+    "setPoint.hold": 25.1996,
     "setPoint.elbow_bend": 83.4174,
     "setPoint.knee_bend": 141.8534,
     "setPoint.back": 11.4597,
@@ -1680,7 +1680,7 @@
       "handFrame": 481.50000000000045,
       "legFrame": 492.0000000000007,
       "offsetMs": -350.0000000000109,
-      "offsetPct": -131.52110332312728,
+      "offsetPct": -131.52110332312733,
       "order": "before"
      },
      "seq.set_point": {
@@ -1688,7 +1688,7 @@
       "handFrame": 489.8388740652147,
       "legFrame": 492.5000000000007,
       "offsetMs": -88.70419782620047,
-      "offsetPct": -33.332782764269915,
+      "offsetPct": -33.332782764269936,
       "order": "before"
      },
      "seq.release": {
@@ -1696,7 +1696,7 @@
       "handFrame": 493.73125016878816,
       "legFrame": 496.47205626532104,
       "offsetMs": -91.3602032177696,
-      "offsetPct": -34.33084207721658,
+      "offsetPct": -34.33084207721661,
       "order": "before"
      }
     },
@@ -1764,7 +1764,7 @@
     "rise.back": 7.3998,
     "rise.hips_over_knees": -0.6168,
     "setPoint.hand_height": 0.2125,
-    "setPoint.hold": 0.1248,
+    "setPoint.hold": 27.4,
     "setPoint.elbow_bend": 76.5617,
     "setPoint.knee_bend": 152.2624,
     "setPoint.back": 2.941,
@@ -1815,7 +1815,7 @@
       "handFrame": 16.88458430746839,
       "legFrame": 14.797690764656894,
       "offsetMs": 69.56311809371653,
-      "offsetPct": 15.272641928200626,
+      "offsetPct": 15.272641928200628,
       "order": "after"
      },
      "seq.rise": {
@@ -1823,7 +1823,7 @@
       "handFrame": 25.86482582705606,
       "legFrame": 25.596634570292778,
       "offsetMs": 8.939708558776033,
-      "offsetPct": 1.9627206413708693,
+      "offsetPct": 1.9627206413708695,
       "order": "together"
      },
      "seq.set_point": {
@@ -1839,7 +1839,7 @@
       "handFrame": 34.94639116621068,
       "legFrame": 34.473935190213744,
       "offsetMs": 15.748532533231355,
-      "offsetPct": 3.4576037541995484,
+      "offsetPct": 3.457603754199549,
       "order": "after"
      }
     },
@@ -1901,7 +1901,7 @@
     "rise.back": 9.654,
     "rise.hips_over_knees": -0.5909,
     "setPoint.hand_height": 0.2069,
-    "setPoint.hold": 0.1627,
+    "setPoint.hold": 56.3495,
     "setPoint.elbow_bend": 71.3278,
     "setPoint.knee_bend": 157.4862,
     "setPoint.back": 4.2252,
@@ -1960,7 +1960,7 @@
       "handFrame": 193.49999999999977,
       "legFrame": 198.99999999999974,
       "offsetMs": -183.33333333333212,
-      "offsetPct": -63.50289720135768,
+      "offsetPct": -63.502897201357705,
       "order": "before"
      },
      "seq.set_point": {
@@ -1968,7 +1968,7 @@
       "handFrame": 197.9568429596083,
       "legFrame": 199.49999999999972,
       "offsetMs": -51.43856801304901,
-      "offsetPct": -17.81726234573301,
+      "offsetPct": -17.817262345733017,
       "order": "before"
      },
      "seq.release": {
@@ -1976,7 +1976,7 @@
       "handFrame": 203.30051119051186,
       "legFrame": 202.66259981951436,
       "offsetMs": 21.263712366583604,
-      "offsetPct": 7.365312766551304,
+      "offsetPct": 7.365312766551306,
       "order": "after"
      }
     },
@@ -2046,7 +2046,7 @@
     "rise.back": 3.2637,
     "rise.hips_over_knees": -0.6513,
     "setPoint.hand_height": 0.2578,
-    "setPoint.hold": 0.1003,
+    "setPoint.hold": 28.959,
     "setPoint.elbow_bend": 85.2344,
     "setPoint.knee_bend": 149.7993,
     "setPoint.back": 1.6624,
@@ -2097,7 +2097,7 @@
       "handFrame": 286.10531704227014,
       "legFrame": 289.99430438796776,
       "offsetMs": -129.6329115232511,
-      "offsetPct": -37.43646990553386,
+      "offsetPct": -37.43646990553388,
       "order": "before"
      },
      "seq.rise": {
@@ -2105,7 +2105,7 @@
       "handFrame": 304.6897975963277,
       "legFrame": 307.5163297994212,
       "offsetMs": -94.21774010311674,
-      "offsetPct": -27.208982275346813,
+      "offsetPct": -27.20898227534683,
       "order": "before"
      },
      "seq.set_point": {
@@ -2113,7 +2113,7 @@
       "handFrame": 309.31404882787723,
       "legFrame": 308.59474128458663,
       "offsetMs": 23.976918109687176,
-      "offsetPct": 6.9242537461619635,
+      "offsetPct": 6.924253746161968,
       "order": "after"
      },
      "seq.release": {
@@ -2121,7 +2121,7 @@
       "handFrame": 313.581189364933,
       "legFrame": 313.3772269036809,
       "offsetMs": 6.798748708401035,
-      "offsetPct": 1.9633991740723296,
+      "offsetPct": 1.9633991740723309,
       "order": "together"
      }
     },
@@ -2194,7 +2194,7 @@
     "rise.knee_bend": 120.8702,
     "rise.back": 21.7538,
     "rise.hips_over_knees": -0.3881,
-    "setPoint.hold": 0.0257,
+    "setPoint.hold": 14.0809,
     "setPoint.knee_bend": 125.9425,
     "setPoint.back": 19.4621,
     "setPoint.hips_over_knees": -0.3203,
@@ -2241,7 +2241,7 @@
       "handFrame": 22.59609773066655,
       "legFrame": 34.500000000000014,
       "offsetMs": -396.79674231111585,
-      "offsetPct": -217.10656711651282,
+      "offsetPct": -217.10656711651296,
       "order": "before"
      },
      "seq.rise": {
@@ -2249,7 +2249,7 @@
       "handFrame": 40.38691528938321,
       "legFrame": 45.99096380365634,
       "offsetMs": -186.80161714243764,
-      "offsetPct": -102.20814211677475,
+      "offsetPct": -102.20814211677481,
       "order": "before"
      },
      "seq.set_point": {
@@ -2257,7 +2257,7 @@
       "handFrame": 44.24233999179462,
       "legFrame": 46.38877270710893,
       "offsetMs": -71.54775717714347,
-      "offsetPct": -39.14721641902025,
+      "offsetPct": -39.147216419020275,
       "order": "before"
      },
      "seq.release": {
@@ -2265,7 +2265,7 @@
       "handFrame": 48.649878048072225,
       "legFrame": 51.74257038787974,
       "offsetMs": -103.08974466025074,
-      "offsetPct": -56.40535362701214,
+      "offsetPct": -56.405353627012175,
       "order": "before"
      }
     },
@@ -2337,7 +2337,7 @@
     "rise.back": 17.4654,
     "rise.hips_over_knees": -0.3896,
     "setPoint.hand_height": 0.109,
-    "setPoint.hold": 0.0589,
+    "setPoint.hold": 13.9611,
     "setPoint.elbow_bend": 70.9576,
     "setPoint.knee_bend": 146.177,
     "setPoint.back": 15.8985,
@@ -2388,7 +2388,7 @@
       "handFrame": 132.5,
       "legFrame": 142.4185606383608,
       "offsetMs": -330.61868794536076,
-      "offsetPct": -78.35654357390777,
+      "offsetPct": -78.3565435739078,
       "order": "before"
      },
      "seq.rise": {
@@ -2396,7 +2396,7 @@
       "handFrame": 145.73017881668562,
       "legFrame": 148.21566474687825,
       "offsetMs": -82.84953100642088,
-      "offsetPct": -19.63531743086253,
+      "offsetPct": -19.635317430862536,
       "order": "before"
      },
      "seq.set_point": {
@@ -2404,7 +2404,7 @@
       "handFrame": 152.1728481278186,
       "legFrame": 152.86652045428988,
       "offsetMs": -23.122410882374425,
-      "offsetPct": -5.48000540168496,
+      "offsetPct": -5.480005401684961,
       "order": "before"
      },
      "seq.release": {
@@ -2412,7 +2412,7 @@
       "handFrame": 154.68393718170626,
       "legFrame": 155.28998847902383,
       "offsetMs": -20.201709910586942,
-      "offsetPct": -4.787800026409736,
+      "offsetPct": -4.787800026409737,
       "order": "before"
      }
     },
@@ -2488,7 +2488,7 @@
     "rise.back": 17.7473,
     "rise.hips_over_knees": -0.4576,
     "setPoint.hand_height": -0.0135,
-    "setPoint.hold": 0.0566,
+    "setPoint.hold": 52.8445,
     "setPoint.elbow_bend": 71.2259,
     "setPoint.knee_bend": 124.9453,
     "setPoint.back": 13.4532,
@@ -2534,7 +2534,7 @@
       "handFrame": 346.6174754967908,
       "legFrame": 352.3861938935216,
       "offsetMs": -192.290613224357,
-      "offsetPct": -179.5340287060202,
+      "offsetPct": -179.5340287060184,
       "order": "before"
      },
      "seq.rise": {
@@ -2542,7 +2542,7 @@
       "handFrame": 357.45321741981365,
       "legFrame": 363.72397858553376,
       "offsetMs": -209.02537219067017,
-      "offsetPct": -195.15860156616765,
+      "offsetPct": -195.15860156616571,
       "order": "before"
      },
      "seq.set_point": {
@@ -2550,7 +2550,7 @@
       "handFrame": 363.0751959766265,
       "legFrame": 364.18907684802974,
       "offsetMs": -37.129362380104794,
-      "offsetPct": -34.66619560679417,
+      "offsetPct": -34.66619560679382,
       "order": "before"
      },
      "seq.release": {
@@ -2558,7 +2558,7 @@
       "handFrame": 365.5512994460552,
       "legFrame": 366.64660607923867,
       "offsetMs": -36.51022110611484,
-      "offsetPct": -34.08812824617942,
+      "offsetPct": -34.08812824617908,
       "order": "before"
      }
     },
@@ -2631,7 +2631,7 @@
     "rise.back": 1.3059,
     "rise.hips_over_knees": -0.3694,
     "setPoint.hand_height": 0.1182,
-    "setPoint.hold": 0.0703,
+    "setPoint.hold": 21.0212,
     "setPoint.elbow_bend": 69.3232,
     "setPoint.knee_bend": 135.9439,
     "setPoint.back": -2.2451,
@@ -2680,7 +2680,7 @@
       "handFrame": 255.50000000000023,
       "legFrame": 262.83938334325575,
       "offsetMs": -244.64611144184892,
-      "offsetPct": -73.19357467017798,
+      "offsetPct": -73.19357467017778,
       "order": "before"
      },
      "seq.rise": {
@@ -2688,7 +2688,7 @@
       "handFrame": 267.2500570099984,
       "legFrame": 270.67896462697985,
       "offsetMs": -114.29692056605018,
-      "offsetPct": -34.195516702545675,
+      "offsetPct": -34.19551670254558,
       "order": "before"
      },
      "seq.set_point": {
@@ -2696,7 +2696,7 @@
       "handFrame": 271.9756742427784,
       "legFrame": 271.31120219243064,
       "offsetMs": 22.149068344921034,
-      "offsetPct": 6.626590049702044,
+      "offsetPct": 6.626590049702025,
       "order": "after"
      },
      "seq.release": {
@@ -2704,7 +2704,7 @@
       "handFrame": 275.93001448885815,
       "legFrame": 279.27719485808313,
       "offsetMs": -111.57267897416568,
-      "offsetPct": -33.38047419400126,
+      "offsetPct": -33.38047419400117,
       "order": "before"
      }
     },
@@ -2772,7 +2772,7 @@
     "rise.back": 3.5033,
     "rise.hips_over_knees": -0.3184,
     "setPoint.hand_height": 0.2508,
-    "setPoint.hold": 0.0764,
+    "setPoint.hold": 26.2046,
     "setPoint.elbow_bend": 77.6552,
     "setPoint.knee_bend": 157.3079,
     "setPoint.back": 3.9473,
@@ -2914,7 +2914,7 @@
     "rise.knee_bend": 159.7005,
     "rise.back": 6.8328,
     "rise.hips_over_knees": -0.2631,
-    "setPoint.hold": 0.0846,
+    "setPoint.hold": 24.2997,
     "setPoint.knee_bend": 169.8635,
     "setPoint.back": 3.4837,
     "setPoint.hips_over_knees": -0.1194,
@@ -2964,7 +2964,7 @@
       "handFrame": 386.5533432695195,
       "legFrame": 387.26385707199034,
       "offsetMs": -23.6837934156938,
-      "offsetPct": -6.805507020693631,
+      "offsetPct": -6.80550702069362,
       "order": "before"
      },
      "seq.rise": {
@@ -2972,7 +2972,7 @@
       "handFrame": 394.82744283320994,
       "legFrame": 398.63332700788504,
       "offsetMs": -126.8628058225022,
-      "offsetPct": -36.45386110815474,
+      "offsetPct": -36.45386110815468,
       "order": "before"
      },
      "seq.set_point": {
@@ -2980,7 +2980,7 @@
       "handFrame": 399.2779890385432,
       "legFrame": 398.9018412418931,
       "offsetMs": 12.538259888337052,
-      "offsetPct": 3.602852558273739,
+      "offsetPct": 3.6028525582737334,
       "order": "together"
      },
      "seq.release": {
@@ -2988,7 +2988,7 @@
       "handFrame": 404.00632530461655,
       "legFrame": 404.40077935700674,
       "offsetMs": -13.148468413008231,
-      "offsetPct": -3.778195178682893,
+      "offsetPct": -3.778195178682887,
       "order": "together"
      }
     },
@@ -3060,7 +3060,7 @@
     "rise.back": -2.9944,
     "rise.hips_over_knees": -0.3079,
     "setPoint.hand_height": -0.3533,
-    "setPoint.hold": 0.0176,
+    "setPoint.hold": 5.5077,
     "setPoint.elbow_bend": 58.5916,
     "setPoint.knee_bend": 128.2678,
     "setPoint.back": -2.8334,
@@ -3111,7 +3111,7 @@
       "handFrame": 6.595059114016483,
       "legFrame": 8.874190619965818,
       "offsetMs": -75.97105019831113,
-      "offsetPct": -23.803120050530886,
+      "offsetPct": -23.803120050530897,
       "order": "before"
      },
      "seq.rise": {
@@ -3119,7 +3119,7 @@
       "handFrame": 21.817606141482415,
       "legFrame": 21.849127415202016,
       "offsetMs": -1.050709123986735,
-      "offsetPct": -0.3292063931084157,
+      "offsetPct": -0.3292063931084158,
       "order": "together"
      },
      "seq.set_point": {
@@ -3127,7 +3127,7 @@
       "handFrame": 25.163403134852867,
       "legFrame": 22.57077736441912,
       "offsetMs": 86.42085901445842,
-      "offsetPct": 27.077236350181295,
+      "offsetPct": 27.077236350181305,
       "order": "after"
      },
      "seq.release": {
@@ -3135,7 +3135,7 @@
       "handFrame": 26.197766024561094,
       "legFrame": 28.998661437719203,
       "offsetMs": -93.36318043860354,
-      "offsetPct": -29.252392674293457,
+      "offsetPct": -29.252392674293468,
       "order": "before"
      }
     },
@@ -3203,7 +3203,7 @@
     "rise.back": -7.3763,
     "rise.hips_over_knees": 0.0069,
     "setPoint.hand_height": -0.2858,
-    "setPoint.hold": 0.0194,
+    "setPoint.hold": 6.2749,
     "setPoint.elbow_bend": 44.3545,
     "setPoint.knee_bend": 160.5955,
     "setPoint.back": -6.7971,
@@ -3254,7 +3254,7 @@
       "handFrame": 156.20552981537807,
       "legFrame": 157.08985762699774,
       "offsetMs": -29.477593720655022,
-      "offsetPct": -9.553686652281893,
+      "offsetPct": -9.553686652281872,
       "order": "before"
      },
      "seq.rise": {
@@ -3262,7 +3262,7 @@
       "handFrame": 176.54879508906544,
       "legFrame": 175.73404575656278,
       "offsetMs": 27.158311083422632,
-      "offsetPct": 8.802007265416938,
+      "offsetPct": 8.802007265416917,
       "order": "after"
      },
      "seq.set_point": {
@@ -3270,7 +3270,7 @@
       "handFrame": 180.65383119440293,
       "legFrame": 176.65704477380282,
       "offsetMs": 133.22621402000277,
-      "offsetPct": 43.178609308435384,
+      "offsetPct": 43.178609308435284,
       "order": "after"
      },
      "seq.release": {
@@ -3278,7 +3278,7 @@
       "handFrame": 181.52936998726167,
       "legFrame": 181.78078838076823,
       "offsetMs": -8.380613116885797,
-      "offsetPct": -2.7161562925208558,
+      "offsetPct": -2.716156292520849,
       "order": "together"
      }
     },
@@ -3346,7 +3346,7 @@
     "rise.back": -0.2515,
     "rise.hips_over_knees": -0.2284,
     "setPoint.hand_height": -0.2094,
-    "setPoint.hold": 0.0271,
+    "setPoint.hold": 8.16,
     "setPoint.elbow_bend": 58.12,
     "setPoint.knee_bend": 147.4862,
     "setPoint.back": -0.1228,
@@ -3397,7 +3397,7 @@
       "handFrame": 1920.575927745592,
       "legFrame": 1924.8248728140636,
       "offsetMs": -141.63150228241284,
-      "offsetPct": -42.65712255100314,
+      "offsetPct": -42.6571225510026,
       "order": "before"
      },
      "seq.rise": {
@@ -3405,7 +3405,7 @@
       "handFrame": 1932.076463613175,
       "legFrame": 1932.7701320251895,
       "offsetMs": -23.12228040048649,
-      "offsetPct": -6.9640576623657555,
+      "offsetPct": -6.964057662365668,
       "order": "before"
      },
      "seq.set_point": {
@@ -3413,7 +3413,7 @@
       "handFrame": 1936.9901712337958,
       "legFrame": 1933.3145849207503,
       "offsetMs": 122.51954376818321,
-      "offsetPct": 36.90090911406909,
+      "offsetPct": 36.90090911406862,
       "order": "after"
      },
      "seq.release": {
@@ -3421,7 +3421,7 @@
       "handFrame": 1938.393299023299,
       "legFrame": 1939.8632946786809,
       "offsetMs": -48.99985517939058,
-      "offsetPct": -14.75796552098156,
+      "offsetPct": -14.757965520981374,
       "order": "before"
      }
     },
@@ -3488,7 +3488,7 @@
     "rise.back": -2.9201,
     "rise.hips_over_knees": 0.04,
     "setPoint.hand_height": 0.2546,
-    "setPoint.hold": 0.122,
+    "setPoint.hold": 31.2405,
     "setPoint.elbow_bend": 77.0042,
     "setPoint.knee_bend": 168.021,
     "setPoint.back": -3.6036,
@@ -3538,7 +3538,7 @@
       "handFrame": 296.33735503223227,
       "legFrame": 322.99273925178915,
       "offsetMs": -888.5128073185606,
-      "offsetPct": -227.61169681217496,
+      "offsetPct": -227.61169681217476,
       "order": "before"
      },
      "seq.rise": {
@@ -3546,7 +3546,7 @@
       "handFrame": 316.38426169714035,
       "legFrame": 331.40428803320395,
       "offsetMs": -500.667544535454,
-      "offsetPct": -128.25677740584587,
+      "offsetPct": -128.25677740584575,
       "order": "before"
      },
      "seq.set_point": {
@@ -3554,7 +3554,7 @@
       "handFrame": 329.89638155957573,
       "legFrame": 332.5059167157342,
       "offsetMs": -86.9845052052824,
-      "offsetPct": -22.28295491416965,
+      "offsetPct": -22.28295491416963,
       "order": "before"
      },
      "seq.release": {
@@ -3562,7 +3562,7 @@
       "handFrame": 338.37745340984037,
       "legFrame": 338.4113509129623,
       "offsetMs": -1.1299167707275046,
-      "offsetPct": -0.28945252260118787,
+      "offsetPct": -0.28945252260118765,
       "order": "together"
      }
     },
@@ -3630,7 +3630,7 @@
     "rise.back": 3.6308,
     "rise.hips_over_knees": -0.3853,
     "setPoint.hand_height": 0.2786,
-    "setPoint.hold": 0.1134,
+    "setPoint.hold": 23.0139,
     "setPoint.elbow_bend": 87.7288,
     "setPoint.knee_bend": 157.9638,
     "setPoint.back": 0.4843,
@@ -3681,7 +3681,7 @@
       "handFrame": 820.5,
       "legFrame": 823.0019371556532,
       "offsetMs": -83.39790518844529,
-      "offsetPct": -16.922221155949583,
+      "offsetPct": -16.922221155949646,
       "order": "before"
      },
      "seq.rise": {
@@ -3689,7 +3689,7 @@
       "handFrame": 833.9257188934229,
       "legFrame": 844.0858657561456,
       "offsetMs": -338.6715620907562,
-      "offsetPct": -68.71965260974832,
+      "offsetPct": -68.71965260974856,
       "order": "before"
      },
      "seq.set_point": {
@@ -3697,7 +3697,7 @@
       "handFrame": 845.8544994555301,
       "legFrame": 847.8385994930069,
       "offsetMs": -66.1366679158964,
-      "offsetPct": -13.419753391425175,
+      "offsetPct": -13.419753391425225,
       "order": "before"
      },
      "seq.release": {
@@ -3705,7 +3705,7 @@
       "handFrame": 853.6556931133249,
       "legFrame": 854.5147626733407,
       "offsetMs": -28.635652000524715,
-      "offsetPct": -5.810443739596798,
+      "offsetPct": -5.81044373959682,
       "order": "before"
      }
     },
@@ -3773,7 +3773,7 @@
     "rise.back": 1.1521,
     "rise.hips_over_knees": -0.312,
     "setPoint.hand_height": 0.1363,
-    "setPoint.hold": 0.047,
+    "setPoint.hold": 14.9473,
     "setPoint.elbow_bend": 69.1496,
     "setPoint.knee_bend": 145.2087,
     "setPoint.back": 0.6532,
@@ -3824,7 +3824,7 @@
       "handFrame": 69.5,
       "legFrame": 82.2079754716764,
       "offsetMs": -423.5991823892132,
-      "offsetPct": -134.84570306465594,
+      "offsetPct": -134.8457030646561,
       "order": "before"
      },
      "seq.rise": {
@@ -3832,7 +3832,7 @@
       "handFrame": 89.11940264270152,
       "legFrame": 93.46651056423957,
       "offsetMs": -144.9035973846012,
-      "offsetPct": -46.127632626001876,
+      "offsetPct": -46.127632626001926,
       "order": "before"
      },
      "seq.set_point": {
@@ -3840,7 +3840,7 @@
       "handFrame": 94.208222681515,
       "legFrame": 93.88430671087843,
       "offsetMs": 10.797199021218603,
-      "offsetPct": 3.437107420588622,
+      "offsetPct": 3.4371074205886254,
       "order": "together"
      },
      "seq.release": {
@@ -3848,7 +3848,7 @@
       "handFrame": 97.6714140094069,
       "legFrame": 99.26970651977454,
       "offsetMs": -53.276417012255024,
-      "offsetPct": -16.959654804485446,
+      "offsetPct": -16.959654804485464,
       "order": "before"
      }
     },
@@ -3910,7 +3910,7 @@
     "rise.back": 4.8244,
     "rise.hips_over_knees": -0.2635,
     "setPoint.hand_height": 0.0545,
-    "setPoint.hold": 0.0359,
+    "setPoint.hold": 14.7169,
     "setPoint.elbow_bend": 72.5542,
     "setPoint.knee_bend": 149.1957,
     "setPoint.back": 5.0133,
@@ -3963,7 +3963,7 @@
       "handFrame": 16.21279039445539,
       "legFrame": 19.74812901901479,
       "offsetMs": -117.8446208186466,
-      "offsetPct": -48.24436855892596,
+      "offsetPct": -48.244368558925956,
       "order": "before"
      },
      "seq.set_point": {
@@ -3971,7 +3971,7 @@
       "handFrame": 21.24749730367861,
       "legFrame": 20.568595161194512,
       "offsetMs": 22.630071416136502,
-      "offsetPct": 9.264517110162005,
+      "offsetPct": 9.264517110162004,
       "order": "after"
      },
      "seq.release": {
@@ -3979,7 +3979,7 @@
       "handFrame": 23.411356322897458,
       "legFrame": 24.67114415387154,
       "offsetMs": -41.99292769913632,
-      "offsetPct": -17.19147014697595,
+      "offsetPct": -17.191470146975945,
       "order": "before"
      }
     },
@@ -4047,7 +4047,7 @@
     "rise.back": 0.3828,
     "rise.hips_over_knees": -0.2603,
     "setPoint.hand_height": 0.026,
-    "setPoint.hold": 0.0366,
+    "setPoint.hold": 12.3492,
     "setPoint.elbow_bend": 64.0323,
     "setPoint.knee_bend": 149.6075,
     "setPoint.back": -0.2329,
@@ -4098,7 +4098,7 @@
       "handFrame": 101.27771152435932,
       "legFrame": 119.47653341826056,
       "offsetMs": -606.6273964633742,
-      "offsetPct": -204.79617109611863,
+      "offsetPct": -204.79617109611806,
       "order": "before"
      },
      "seq.rise": {
@@ -4106,7 +4106,7 @@
       "handFrame": 125.58440071682453,
       "legFrame": 127.5439359314685,
       "offsetMs": -65.31784048813188,
-      "offsetPct": -22.051169654096032,
+      "offsetPct": -22.051169654095972,
       "order": "before"
      },
      "seq.set_point": {
@@ -4114,7 +4114,7 @@
       "handFrame": 128.98467060714285,
       "legFrame": 128.1480506519286,
       "offsetMs": 27.887331840473962,
-      "offsetPct": 9.414706319418205,
+      "offsetPct": 9.41470631941818,
       "order": "after"
      },
      "seq.release": {
@@ -4122,7 +4122,7 @@
       "handFrame": 131.8638301623945,
       "legFrame": 132.9029385677139,
       "offsetMs": -34.636946843980695,
-      "offsetPct": -11.693362570602785,
+      "offsetPct": -11.693362570602753,
       "order": "before"
      }
     },
@@ -4187,7 +4187,7 @@
     "rise.back": -2.696,
     "rise.hips_over_knees": 0.0633,
     "setPoint.hand_height": 0.5104,
-    "setPoint.hold": 0.0952,
+    "setPoint.hold": 24.5552,
     "setPoint.elbow_bend": 122.508,
     "setPoint.knee_bend": 169.1792,
     "setPoint.back": -4.3762,
@@ -4235,7 +4235,7 @@
       "handFrame": 270.5000000000002,
       "legFrame": 278.05859839126583,
       "offsetMs": -251.95327970885046,
-      "offsetPct": -65.00149166338188,
+      "offsetPct": -65.00149166338167,
       "order": "before"
      },
      "seq.rise": {
@@ -4243,7 +4243,7 @@
       "handFrame": 278.30537657114223,
       "legFrame": 281.7574065500105,
       "offsetMs": -115.06766596227862,
-      "offsetPct": -29.68633684155661,
+      "offsetPct": -29.686336841556514,
       "order": "before"
      },
      "seq.set_point": {
@@ -4251,7 +4251,7 @@
       "handFrame": 286.9795348842506,
       "legFrame": 282.13504684449714,
       "offsetMs": 161.48293465844472,
-      "offsetPct": 41.66102399265817,
+      "offsetPct": 41.66102399265804,
       "order": "after"
      },
      "seq.release": {
@@ -4259,7 +4259,7 @@
       "handFrame": 291.5000000000007,
       "legFrame": 287.8257392622016,
       "offsetMs": 122.47535792663439,
-      "offsetPct": 31.59744920342938,
+      "offsetPct": 31.597449203429278,
       "order": "after"
      }
     },
@@ -4324,7 +4324,6 @@
     "rise.back": 26.4712,
     "rise.hips_over_knees": -0.478,
     "setPoint.hand_height": -0.1742,
-    "setPoint.hold": 0.0392,
     "setPoint.elbow_bend": 86.8547,
     "setPoint.knee_bend": 116.233,
     "setPoint.back": 21.6398,
@@ -4348,7 +4347,6 @@
     "rise.back": 581,
     "rise.hips_over_knees": 581,
     "setPoint.hand_height": 582,
-    "setPoint.hold": 582,
     "setPoint.elbow_bend": 582,
     "setPoint.knee_bend": 582,
     "setPoint.back": 582,
@@ -4454,7 +4452,7 @@
     "rise.back": 0.3828,
     "rise.hips_over_knees": -0.056,
     "setPoint.hand_height": 0.2952,
-    "setPoint.hold": 0.0518,
+    "setPoint.hold": 13.8049,
     "setPoint.elbow_bend": 80.8024,
     "setPoint.knee_bend": 167.7581,
     "setPoint.back": -0.9657,
@@ -4505,7 +4503,7 @@
       "handFrame": 798.7181575468115,
       "legFrame": 800.6117462900463,
       "offsetMs": -63.11962477449197,
-      "offsetPct": -16.8214396615669,
+      "offsetPct": -16.821439661566934,
       "order": "before"
      },
      "seq.rise": {
@@ -4513,7 +4511,7 @@
       "handFrame": 801.4419042471122,
       "legFrame": 807.297440714814,
       "offsetMs": -195.18454892339287,
-      "offsetPct": -52.016866771867335,
+      "offsetPct": -52.01686677186744,
       "order": "before"
      },
      "seq.set_point": {
@@ -4521,7 +4519,7 @@
       "handFrame": 811.3122380868299,
       "legFrame": 808.4048337439355,
       "offsetMs": 96.91347809647777,
-      "offsetPct": 25.82753351302075,
+      "offsetPct": 25.827533513020803,
       "order": "after"
      },
      "seq.release": {
@@ -4529,7 +4527,7 @@
       "handFrame": 814.1744076831994,
       "legFrame": 813.8116884088015,
       "offsetMs": 12.090642479932285,
-      "offsetPct": 3.2221676486890276,
+      "offsetPct": 3.2221676486890347,
       "order": "together"
      }
     },
@@ -4591,7 +4589,7 @@
     "rise.back": -2.6441,
     "rise.hips_over_knees": -0.1357,
     "setPoint.hand_height": 0.3019,
-    "setPoint.hold": 0.0754,
+    "setPoint.hold": 19.106,
     "setPoint.elbow_bend": 92.6424,
     "setPoint.knee_bend": 172.6525,
     "setPoint.back": -4.489,
@@ -4644,7 +4642,7 @@
       "handFrame": 943.0823946338563,
       "legFrame": 948.5546621279619,
       "offsetMs": -182.40891647018725,
-      "offsetPct": -46.24013346888217,
+      "offsetPct": -46.2401334688822,
       "order": "before"
      },
      "seq.set_point": {
@@ -4652,7 +4650,7 @@
       "handFrame": 951.7612534958026,
       "legFrame": 949.2734162836618,
       "offsetMs": 82.92790707136373,
-      "offsetPct": 21.021984919808677,
+      "offsetPct": 21.021984919808688,
       "order": "after"
      },
      "seq.release": {
@@ -4660,7 +4658,7 @@
       "handFrame": 955.6639459365367,
       "legFrame": 954.7566112230516,
       "offsetMs": 30.244490449509613,
-      "offsetPct": 7.666890973020103,
+      "offsetPct": 7.666890973020108,
       "order": "after"
      }
     },
@@ -4728,7 +4726,7 @@
     "rise.back": -0.4888,
     "rise.hips_over_knees": -0.4478,
     "setPoint.hand_height": -0.1793,
-    "setPoint.hold": 0.0405,
+    "setPoint.hold": 13.8771,
     "setPoint.elbow_bend": 53.5388,
     "setPoint.knee_bend": 137.1085,
     "setPoint.back": -1.4566,
@@ -4871,7 +4869,7 @@
     "rise.back": -0.7892,
     "rise.hips_over_knees": -0.4361,
     "setPoint.hand_height": -0.1575,
-    "setPoint.hold": 0.0332,
+    "setPoint.hold": 12.1692,
     "setPoint.elbow_bend": 51.1648,
     "setPoint.knee_bend": 140.0236,
     "setPoint.back": -1.5776,
@@ -5013,7 +5011,7 @@
     "rise.back": -2.292,
     "rise.hips_over_knees": 0.0136,
     "setPoint.hand_height": 0.0772,
-    "setPoint.hold": 0.0495,
+    "setPoint.hold": 10.616,
     "setPoint.elbow_bend": 70.1537,
     "setPoint.knee_bend": 162.3018,
     "setPoint.back": -2.1075,
@@ -5071,7 +5069,7 @@
       "handFrame": 839.9740492326589,
       "legFrame": 838.9999999999993,
       "offsetMs": 32.468307755319984,
-      "offsetPct": 6.958079067735898,
+      "offsetPct": 6.958079067735908,
       "order": "after"
      },
      "seq.set_point": {
@@ -5079,7 +5077,7 @@
       "handFrame": 846.3413350088273,
       "legFrame": 839.4999999999993,
       "offsetMs": 228.04450029426516,
-      "offsetPct": 48.87078427269827,
+      "offsetPct": 48.870784272698344,
       "order": "after"
      },
      "seq.release": {
@@ -5087,7 +5085,7 @@
       "handFrame": 848.839247271892,
       "legFrame": 840.3909767981315,
       "offsetMs": 281.60901579201163,
-      "offsetPct": 60.34985909442859,
+      "offsetPct": 60.34985909442868,
       "order": "after"
      }
     },
@@ -5155,7 +5153,7 @@
     "rise.back": 1.5453,
     "rise.hips_over_knees": -0.4949,
     "setPoint.hand_height": 0.0529,
-    "setPoint.hold": 0.0469,
+    "setPoint.hold": 13.7951,
     "setPoint.elbow_bend": 53.382,
     "setPoint.knee_bend": 120.4983,
     "setPoint.back": 1.192,
@@ -5206,7 +5204,7 @@
       "handFrame": 9.866676077407345,
       "legFrame": 18.543150428088442,
       "offsetMs": -289.21581168936973,
-      "offsetPct": -85.13742695750952,
+      "offsetPct": -85.1374269575095,
       "order": "before"
      },
      "seq.rise": {
@@ -5214,7 +5212,7 @@
       "handFrame": 22.979145284043717,
       "legFrame": 29.373754737150687,
       "offsetMs": -213.15364843689918,
-      "offsetPct": -62.74675325847747,
+      "offsetPct": -62.746753258477455,
       "order": "before"
      },
      "seq.set_point": {
@@ -5222,7 +5220,7 @@
       "handFrame": 29.57566921536298,
       "legFrame": 30.143018456381895,
       "offsetMs": -18.911641367297193,
-      "offsetPct": -5.567083196973286,
+      "offsetPct": -5.567083196973285,
       "order": "before"
      },
      "seq.release": {
@@ -5230,7 +5228,7 @@
       "handFrame": 33.55453705044215,
       "legFrame": 36.26986333976236,
       "offsetMs": -90.51087631067344,
-      "offsetPct": -26.643989745057816,
+      "offsetPct": -26.643989745057812,
       "order": "before"
      }
     },
@@ -5298,7 +5296,7 @@
     "rise.back": -0.1858,
     "rise.hips_over_knees": -0.3779,
     "setPoint.hand_height": 0.1178,
-    "setPoint.hold": 0.0363,
+    "setPoint.hold": 10.5803,
     "setPoint.elbow_bend": 64.9195,
     "setPoint.knee_bend": 146.6129,
     "setPoint.back": -1.7997,
@@ -5349,7 +5347,7 @@
       "handFrame": 612.9585364627138,
       "legFrame": 624.0758243745302,
       "offsetMs": -370.5762637272164,
-      "offsetPct": -108.07329597795217,
+      "offsetPct": -108.0732959779519,
       "order": "before"
      },
      "seq.rise": {
@@ -5357,7 +5355,7 @@
       "handFrame": 628.6017850003175,
       "legFrame": 632.2829285069992,
       "offsetMs": -122.70478355605883,
-      "offsetPct": -35.78510468475685,
+      "offsetPct": -35.78510468475677,
       "order": "before"
      },
      "seq.set_point": {
@@ -5365,7 +5363,7 @@
       "handFrame": 631.8077784709651,
       "legFrame": 633.0229081693582,
       "offsetMs": -40.50432327976523,
-      "offsetPct": -11.812509722487205,
+      "offsetPct": -11.812509722487174,
       "order": "before"
      },
      "seq.release": {
@@ -5373,7 +5371,7 @@
       "handFrame": 637.6529859832608,
       "legFrame": 638.6297511508911,
       "offsetMs": -32.55883892100974,
-      "offsetPct": -9.495322231428514,
+      "offsetPct": -9.49532223142849,
       "order": "before"
      }
     },
@@ -5441,7 +5439,7 @@
     "rise.back": 1.9856,
     "rise.hips_over_knees": -0.5413,
     "setPoint.hand_height": 0.0782,
-    "setPoint.hold": 0.0419,
+    "setPoint.hold": 8.6848,
     "setPoint.elbow_bend": 63.9394,
     "setPoint.knee_bend": 134.4562,
     "setPoint.back": 0.6185,
@@ -5492,7 +5490,7 @@
       "handFrame": 746.2549926127964,
       "legFrame": 751.1045094982279,
       "offsetMs": -161.65056284771708,
-      "offsetPct": -33.46955142832779,
+      "offsetPct": -33.46955142832774,
       "order": "before"
      },
      "seq.rise": {
@@ -5500,7 +5498,7 @@
       "handFrame": 752.7362830669613,
       "legFrame": 759.5477702266369,
       "offsetMs": -227.04957198918783,
-      "offsetPct": -47.01033632422799,
+      "offsetPct": -47.01033632422792,
       "order": "before"
      },
      "seq.set_point": {
@@ -5508,7 +5506,7 @@
       "handFrame": 758.8193910589342,
       "legFrame": 760.2104043618575,
       "offsetMs": -46.36711009744249,
-      "offsetPct": -9.600253464327514,
+      "offsetPct": -9.600253464327498,
       "order": "before"
      },
      "seq.release": {
@@ -5516,7 +5514,7 @@
       "handFrame": 764.5336540271809,
       "legFrame": 766.7212371088391,
       "offsetMs": -72.91943605527194,
-      "offsetPct": -15.097880095077265,
+      "offsetPct": -15.097880095077242,
       "order": "before"
      }
     },
@@ -5584,7 +5582,7 @@
     "rise.back": -5.9214,
     "rise.hips_over_knees": -0.2618,
     "setPoint.hand_height": 0.0298,
-    "setPoint.hold": 0.0376,
+    "setPoint.hold": 8.143,
     "setPoint.elbow_bend": 48.8657,
     "setPoint.knee_bend": 139.4481,
     "setPoint.back": -5.745,
@@ -5635,7 +5633,7 @@
       "handFrame": 28.940087926665655,
       "legFrame": 28.691118245919085,
       "offsetMs": 8.298989358219046,
-      "offsetPct": 1.797680860663502,
+      "offsetPct": 1.7976808606635026,
       "order": "together"
      },
      "seq.rise": {
@@ -5643,7 +5641,7 @@
       "handFrame": 34.85415173484751,
       "legFrame": 33.999999999999964,
       "offsetMs": 28.47172449491859,
-      "offsetPct": 6.16738641120311,
+      "offsetPct": 6.167386411203112,
       "order": "after"
      },
      "seq.set_point": {
@@ -5651,7 +5649,7 @@
       "handFrame": 40.682226047332115,
       "legFrame": 34.49999999999996,
       "offsetMs": 206.07420157773845,
-      "offsetPct": 44.638645991987666,
+      "offsetPct": 44.63864599198768,
       "order": "after"
      },
      "seq.release": {
@@ -5659,7 +5657,7 @@
       "handFrame": 42.60416177276273,
       "legFrame": 44.93017066492008,
       "offsetMs": -77.53362973857816,
-      "offsetPct": -16.79490311682041,
+      "offsetPct": -16.794903116820418,
       "order": "before"
      }
     },
@@ -5727,7 +5725,7 @@
     "rise.back": -1.8178,
     "rise.hips_over_knees": -0.2049,
     "setPoint.hand_height": 0.0035,
-    "setPoint.hold": 0.0653,
+    "setPoint.hold": 19.3738,
     "setPoint.elbow_bend": 51.6375,
     "setPoint.knee_bend": 153.067,
     "setPoint.back": -1.9343,
@@ -5786,7 +5784,7 @@
       "handFrame": 285.95426225231427,
       "legFrame": 293.69413829809764,
       "offsetMs": -257.9958681927783,
-      "offsetPct": -76.56063772125913,
+      "offsetPct": -76.56063772125893,
       "order": "before"
      },
      "seq.set_point": {
@@ -5794,7 +5792,7 @@
       "handFrame": 295.537455233395,
       "legFrame": 294.0717508307275,
       "offsetMs": 48.856813422249616,
-      "offsetPct": 14.498328282688,
+      "offsetPct": 14.498328282687963,
       "order": "after"
      },
      "seq.release": {
@@ -5802,7 +5800,7 @@
       "handFrame": 298.83812444344915,
       "legFrame": 301.3858110693712,
       "offsetMs": -84.92288753073444,
-      "offsetPct": -25.2009866360557,
+      "offsetPct": -25.200986636055635,
       "order": "before"
      }
     },
@@ -5870,7 +5868,7 @@
     "rise.back": -4.3388,
     "rise.hips_over_knees": -0.474,
     "setPoint.hand_height": 0.1414,
-    "setPoint.hold": 0.0493,
+    "setPoint.hold": 9.897,
     "setPoint.elbow_bend": 81.7863,
     "setPoint.knee_bend": 133.397,
     "setPoint.back": -4.6261,
@@ -5921,7 +5919,7 @@
       "handFrame": 542.488314683467,
       "legFrame": 550.4999999999993,
       "offsetMs": -267.0561772177498,
-      "offsetPct": -53.58287694496408,
+      "offsetPct": -53.582876944964205,
       "order": "before"
      },
      "seq.rise": {
@@ -5929,7 +5927,7 @@
       "handFrame": 556.3980307438351,
       "legFrame": 554.9999999999992,
       "offsetMs": 46.60102479452689,
-      "offsetPct": 9.350156222143328,
+      "offsetPct": 9.350156222143351,
       "order": "after"
      },
      "seq.set_point": {
@@ -5937,7 +5935,7 @@
       "handFrame": 562.300599828514,
       "legFrame": 555.8922267916903,
       "offsetMs": 213.6124345607932,
-      "offsetPct": 42.859779220356565,
+      "offsetPct": 42.85977922035667,
       "order": "after"
      },
      "seq.release": {
@@ -5945,7 +5943,7 @@
       "handFrame": 564.6944740484149,
       "legFrame": 566.5741857142181,
       "offsetMs": -62.657055526775366,
-      "offsetPct": -12.5716818498735,
+      "offsetPct": -12.57168184987353,
       "order": "before"
      }
     },
@@ -6013,7 +6011,7 @@
     "rise.back": 3.1402,
     "rise.hips_over_knees": -0.4396,
     "setPoint.hand_height": -0.0415,
-    "setPoint.hold": 0.042,
+    "setPoint.hold": 12.5133,
     "setPoint.elbow_bend": 66.3928,
     "setPoint.knee_bend": 136.6577,
     "setPoint.back": 1.5383,
@@ -6064,7 +6062,7 @@
       "handFrame": 98.20718902805062,
       "legFrame": 99.64815008228351,
       "offsetMs": -48.03203514109646,
-      "offsetPct": -14.325262671696215,
+      "offsetPct": -14.325262671696214,
       "order": "before"
      },
      "seq.rise": {
@@ -6072,7 +6070,7 @@
       "handFrame": 106.25153299686886,
       "legFrame": 108.36198569841554,
       "offsetMs": -70.34842338488897,
-      "offsetPct": -20.98098988660147,
+      "offsetPct": -20.980989886601467,
       "order": "before"
      },
      "seq.set_point": {
@@ -6080,7 +6078,7 @@
       "handFrame": 111.92149789669855,
       "legFrame": 109.64752904946809,
       "offsetMs": 75.7989615743495,
-      "offsetPct": 22.60657978794062,
+      "offsetPct": 22.606579787940618,
       "order": "after"
      },
      "seq.release": {
@@ -6088,7 +6086,7 @@
       "handFrame": 114.08636121788913,
       "legFrame": 116.30853845731085,
       "offsetMs": -74.07257464738996,
-      "offsetPct": -22.091695375297483,
+      "offsetPct": -22.09169537529748,
       "order": "before"
      }
     },
@@ -6156,7 +6154,7 @@
     "rise.back": -3.6934,
     "rise.hips_over_knees": -0.4802,
     "setPoint.hand_height": 0.0151,
-    "setPoint.hold": 0.0359,
+    "setPoint.hold": 11.5523,
     "setPoint.elbow_bend": 68.1798,
     "setPoint.knee_bend": 134.7248,
     "setPoint.back": -5.6698,
@@ -6207,7 +6205,7 @@
       "handFrame": 422.99024713653625,
       "legFrame": 421.1306320083049,
       "offsetMs": 61.987170941045406,
-      "offsetPct": 19.944562692427724,
+      "offsetPct": 19.94456269242766,
       "order": "after"
      },
      "seq.rise": {
@@ -6215,7 +6213,7 @@
       "handFrame": 429.2749741864662,
       "legFrame": 431.51591012896716,
       "offsetMs": -74.69786475003639,
-      "offsetPct": -24.03426747632213,
+      "offsetPct": -24.03426747632205,
       "order": "before"
      },
      "seq.set_point": {
@@ -6223,7 +6221,7 @@
       "handFrame": 434.7821964817864,
       "legFrame": 432.142075540959,
       "offsetMs": 88.00403136091336,
-      "offsetPct": 28.315567463684456,
+      "offsetPct": 28.315567463684364,
       "order": "after"
      },
      "seq.release": {
@@ -6231,7 +6229,7 @@
       "handFrame": 436.7916018697964,
       "legFrame": 439.37280418981584,
       "offsetMs": -86.04007733398066,
-      "offsetPct": -27.683659221695823,
+      "offsetPct": -27.68365922169573,
       "order": "before"
      }
     },
@@ -6299,7 +6297,7 @@
     "rise.back": -4.3837,
     "rise.hips_over_knees": -0.3951,
     "setPoint.hand_height": 0.0094,
-    "setPoint.hold": 0.0403,
+    "setPoint.hold": 12.6718,
     "setPoint.elbow_bend": 65.0633,
     "setPoint.knee_bend": 147.1378,
     "setPoint.back": -5.5178,
@@ -6350,7 +6348,7 @@
       "handFrame": 644.1724629992326,
       "legFrame": 642.8247184584088,
       "offsetMs": 44.92481802745897,
-      "offsetPct": 14.11062789590018,
+      "offsetPct": 14.11062789590015,
       "order": "after"
      },
      "seq.rise": {
@@ -6358,7 +6356,7 @@
       "handFrame": 649.4308146231206,
       "legFrame": 652.2466844681658,
       "offsetMs": -93.86232816817574,
-      "offsetPct": -29.481619389408834,
+      "offsetPct": -29.48161938940877,
       "order": "before"
      },
      "seq.set_point": {
@@ -6366,7 +6364,7 @@
       "handFrame": 655.4471753329327,
       "legFrame": 652.9454622878894,
       "offsetMs": 83.39043483477872,
-      "offsetPct": 26.192457703705262,
+      "offsetPct": 26.192457703705205,
       "order": "after"
      },
      "seq.release": {
@@ -6374,7 +6372,7 @@
       "handFrame": 657.4729649311541,
       "legFrame": 658.9521112069218,
       "offsetMs": -49.30487585892479,
-      "offsetPct": -15.486378960368842,
+      "offsetPct": -15.48637896036881,
       "order": "before"
      }
     },
@@ -6442,7 +6440,7 @@
     "rise.back": 13.5725,
     "rise.hips_over_knees": -0.6252,
     "setPoint.hand_height": 0.0439,
-    "setPoint.hold": 0.0751,
+    "setPoint.hold": 18.5507,
     "setPoint.elbow_bend": 66.2169,
     "setPoint.knee_bend": 128.7737,
     "setPoint.back": 7.8964,
@@ -6493,7 +6491,7 @@
       "handFrame": 70.2215914982494,
       "legFrame": 75.15411249106255,
       "offsetMs": -164.41736642710475,
-      "offsetPct": -40.63024185586066,
+      "offsetPct": -40.630241855860646,
       "order": "before"
      },
      "seq.rise": {
@@ -6501,7 +6499,7 @@
       "handFrame": 83.64485193876789,
       "legFrame": 86.53107120425396,
       "offsetMs": -96.20730884953628,
-      "offsetPct": -23.774412106224705,
+      "offsetPct": -23.774412106224695,
       "order": "before"
      },
      "seq.set_point": {
@@ -6509,7 +6507,7 @@
       "handFrame": 90.11178656762219,
       "legFrame": 90.22543114636024,
       "offsetMs": -3.78815262460148,
-      "offsetPct": -0.9361149656457356,
+      "offsetPct": -0.9361149656457352,
       "order": "together"
      },
      "seq.release": {
@@ -6517,7 +6515,7 @@
       "handFrame": 95.01756185772145,
       "legFrame": 96.74331617786828,
       "offsetMs": -57.52514400489508,
-      "offsetPct": -14.215411452587256,
+      "offsetPct": -14.215411452587249,
       "order": "before"
      }
     },
@@ -6585,7 +6583,7 @@
     "rise.back": 2.4243,
     "rise.hips_over_knees": -0.3515,
     "setPoint.hand_height": -0.1519,
-    "setPoint.hold": 0.0367,
+    "setPoint.hold": 10.9653,
     "setPoint.elbow_bend": 54.7447,
     "setPoint.knee_bend": 143.8976,
     "setPoint.back": 0.7721,
@@ -6636,7 +6634,7 @@
       "handFrame": 41.6271323711066,
       "legFrame": 53.14903087260542,
       "offsetMs": -384.063283383294,
-      "offsetPct": -114.83319144821928,
+      "offsetPct": -114.83319144821935,
       "order": "before"
      },
      "seq.rise": {
@@ -6644,7 +6642,7 @@
       "handFrame": 62.130345169406624,
       "legFrame": 65.67235388937642,
       "offsetMs": -118.06695733232618,
-      "offsetPct": -35.301488326653974,
+      "offsetPct": -35.301488326653995,
       "order": "before"
      },
      "seq.set_point": {
@@ -6652,7 +6650,7 @@
       "handFrame": 67.00298427817722,
       "legFrame": 66.14004897260266,
       "offsetMs": 28.76451018581929,
-      "offsetPct": 8.600458955577734,
+      "offsetPct": 8.600458955577741,
       "order": "after"
      },
      "seq.release": {
@@ -6660,7 +6658,7 @@
       "handFrame": 69.79572755087214,
       "legFrame": 72.06675454677284,
       "offsetMs": -75.70089986335643,
-      "offsetPct": -22.634228011157532,
+      "offsetPct": -22.634228011157546,
       "order": "before"
      }
     },
@@ -6727,7 +6725,7 @@
     "rise.back": -10.3035,
     "rise.hips_over_knees": -0.1333,
     "setPoint.hand_height": -0.0859,
-    "setPoint.hold": 0.0743,
+    "setPoint.hold": 29.2008,
     "setPoint.elbow_bend": 52.6826,
     "setPoint.knee_bend": 172.0084,
     "setPoint.back": -9.845,
@@ -6777,7 +6775,7 @@
       "handFrame": 27.64614136989265,
       "legFrame": 34.73224683599848,
       "offsetMs": -236.20351553686112,
-      "offsetPct": -92.88205150634718,
+      "offsetPct": -92.88205150634721,
       "order": "before"
      },
      "seq.rise": {
@@ -6785,7 +6783,7 @@
       "handFrame": 34.28501495984712,
       "legFrame": 39.047154681913355,
       "offsetMs": -158.7379907355412,
-      "offsetPct": -62.420367444580705,
+      "offsetPct": -62.42036744458073,
       "order": "before"
      },
      "seq.set_point": {
@@ -6793,7 +6791,7 @@
       "handFrame": 39.5175612506662,
       "legFrame": 39.49999999999996,
       "offsetMs": 0.5853750222081544,
-      "offsetPct": 0.23018638329615376,
+      "offsetPct": 0.23018638329615385,
       "order": "together"
      },
      "seq.release": {
@@ -6801,7 +6799,7 @@
       "handFrame": 43.51111450083413,
       "legFrame": 43.11122754205571,
       "offsetMs": 13.329565292614006,
-      "offsetPct": 5.241570462030578,
+      "offsetPct": 5.241570462030579,
       "order": "together"
      }
     },
@@ -6868,7 +6866,7 @@
     "rise.back": -5.9626,
     "rise.hips_over_knees": -0.183,
     "setPoint.hand_height": -0.1412,
-    "setPoint.hold": 0.0218,
+    "setPoint.hold": 7.956,
     "setPoint.elbow_bend": 36.9077,
     "setPoint.knee_bend": 138.7452,
     "setPoint.back": -6.5633,
@@ -6918,7 +6916,7 @@
       "handFrame": 143.49999999999991,
       "legFrame": 148.7743786598744,
       "offsetMs": -175.8126219958167,
-      "offsetPct": -64.05051840137692,
+      "offsetPct": -64.05051840137699,
       "order": "before"
      },
      "seq.rise": {
@@ -6926,7 +6924,7 @@
       "handFrame": 153.3126279689242,
       "legFrame": 158.00398637420483,
       "offsetMs": -156.3786135093551,
-      "offsetPct": -56.9704902211235,
+      "offsetPct": -56.970490221123555,
       "order": "before"
      },
      "seq.set_point": {
@@ -6934,7 +6932,7 @@
       "handFrame": 159.09187263702418,
       "legFrame": 158.49999999999977,
       "offsetMs": 19.729087900814193,
-      "offsetPct": 7.187528934433102,
+      "offsetPct": 7.18752893443311,
       "order": "after"
      },
      "seq.release": {
@@ -6942,7 +6940,7 @@
       "handFrame": 160.49999999999977,
       "legFrame": 163.13026506921946,
       "offsetMs": -87.67550230732377,
-      "offsetPct": -31.94117299506986,
+      "offsetPct": -31.94117299506989,
       "order": "before"
      }
     },
@@ -7009,7 +7007,7 @@
     "rise.back": -4.1481,
     "rise.hips_over_knees": -0.0521,
     "setPoint.hand_height": -0.0722,
-    "setPoint.hold": 0.0542,
+    "setPoint.hold": 21.0489,
     "setPoint.elbow_bend": 55.1849,
     "setPoint.knee_bend": 158.9664,
     "setPoint.back": -3.2523,
@@ -7059,7 +7057,7 @@
       "handFrame": 238.7700491898758,
       "legFrame": 243.54240520118256,
       "offsetMs": -159.07853371022338,
-      "offsetPct": -61.809773169888544,
+      "offsetPct": -61.80977316988834,
       "order": "before"
      },
      "seq.rise": {
@@ -7067,7 +7065,7 @@
       "handFrame": 247.21900876442564,
       "legFrame": 253.23487951131258,
       "offsetMs": -200.52902489623375,
-      "offsetPct": -77.91531172517077,
+      "offsetPct": -77.91531172517051,
       "order": "before"
      },
      "seq.set_point": {
@@ -7075,7 +7073,7 @@
       "handFrame": 254.09001118244754,
       "legFrame": 253.95976462205132,
       "offsetMs": 4.341552013207547,
-      "offsetPct": 1.6869048191659664,
+      "offsetPct": 1.6869048191659606,
       "order": "together"
      },
      "seq.release": {
@@ -7083,7 +7081,7 @@
       "handFrame": 257.14076471794465,
       "legFrame": 260.2921120119207,
       "offsetMs": -105.04490979920229,
-      "offsetPct": -40.81507351059289,
+      "offsetPct": -40.815073510592754,
       "order": "before"
      }
     },
@@ -7150,7 +7148,7 @@
     "rise.back": -6.6984,
     "rise.hips_over_knees": -0.105,
     "setPoint.hand_height": 0.1193,
-    "setPoint.hold": 0.0584,
+    "setPoint.hold": 24.2617,
     "setPoint.elbow_bend": 61.0577,
     "setPoint.knee_bend": 159.781,
     "setPoint.back": -7.6543,
@@ -7200,7 +7198,7 @@
       "handFrame": 352.5000000000004,
       "legFrame": 355.12080690432504,
       "offsetMs": -87.36023014415696,
-      "offsetPct": -36.32211857371619,
+      "offsetPct": -36.322118573716175,
       "order": "before"
      },
      "seq.rise": {
@@ -7208,7 +7206,7 @@
       "handFrame": 354.6999249023797,
       "legFrame": 360.13378697537564,
       "offsetMs": -181.12873576653328,
-      "offsetPct": -75.3086319342688,
+      "offsetPct": -75.30863193426876,
       "order": "before"
      },
      "seq.set_point": {
@@ -7216,7 +7214,7 @@
       "handFrame": 361.2189669939922,
       "legFrame": 360.7887148381459,
       "offsetMs": 14.341738528206406,
-      "offsetPct": 5.962923020179207,
+      "offsetPct": 5.962923020179204,
       "order": "together"
      },
      "seq.release": {
@@ -7224,7 +7222,7 @@
       "handFrame": 363.77466726952633,
       "legFrame": 365.1485319359549,
       "offsetMs": -45.79548888095451,
-      "offsetPct": -19.04057686810691,
+      "offsetPct": -19.0405768681069,
       "order": "before"
      }
     },
@@ -7291,7 +7289,7 @@
     "rise.back": -5.5561,
     "rise.hips_over_knees": -0.13,
     "setPoint.hand_height": 0.0435,
-    "setPoint.hold": 0.0425,
+    "setPoint.hold": 17.1627,
     "setPoint.elbow_bend": 49.2682,
     "setPoint.knee_bend": 152.7233,
     "setPoint.back": -5.7433,
@@ -7341,7 +7339,7 @@
       "handFrame": 441.0772299808709,
       "legFrame": 448.58901904747654,
       "offsetMs": -250.39296888685203,
-      "offsetPct": -101.19965646336428,
+      "offsetPct": -101.19965646336397,
       "order": "before"
      },
      "seq.rise": {
@@ -7349,7 +7347,7 @@
       "handFrame": 448.99868948226253,
       "legFrame": 454.30504144464777,
       "offsetMs": -176.87839874617384,
-      "offsetPct": -71.4877628891866,
+      "offsetPct": -71.48776288918638,
       "order": "before"
      },
      "seq.set_point": {
@@ -7357,7 +7355,7 @@
       "handFrame": 455.37764871446234,
       "legFrame": 454.6995472433446,
       "offsetMs": 22.603382370591135,
-      "offsetPct": 9.135458319708434,
+      "offsetPct": 9.135458319708405,
       "order": "after"
      },
      "seq.release": {
@@ -7365,7 +7363,7 @@
       "handFrame": 457.47222609697064,
       "legFrame": 459.52485395106,
       "offsetMs": -68.42092846964624,
-      "offsetPct": -27.65323038747756,
+      "offsetPct": -27.653230387477475,
       "order": "before"
      }
     },
@@ -7433,7 +7431,7 @@
     "rise.back": -6.0422,
     "rise.hips_over_knees": -0.0851,
     "setPoint.hand_height": 0.0371,
-    "setPoint.hold": 0.0284,
+    "setPoint.hold": 12.9066,
     "setPoint.elbow_bend": 49.8237,
     "setPoint.knee_bend": 156.7973,
     "setPoint.back": -5.3283,
@@ -7484,7 +7482,7 @@
       "handFrame": 551.2852654520752,
       "legFrame": 553.4085120541665,
       "offsetMs": -70.77488673637708,
-      "offsetPct": -32.121844161400126,
+      "offsetPct": -32.12184416139962,
       "order": "before"
      },
      "seq.rise": {
@@ -7492,7 +7490,7 @@
       "handFrame": 559.914077776095,
       "legFrame": 564.2637872566294,
       "offsetMs": -144.99031601781098,
-      "offsetPct": -65.80521072939392,
+      "offsetPct": -65.80521072939288,
       "order": "before"
      },
      "seq.set_point": {
@@ -7500,7 +7498,7 @@
       "handFrame": 565.5755915595687,
       "legFrame": 564.4999999999987,
       "offsetMs": 35.85305198566493,
-      "offsetPct": 16.272242905648756,
+      "offsetPct": 16.2722429056485,
       "order": "after"
      },
      "seq.release": {
@@ -7508,7 +7506,7 @@
       "handFrame": 567.0253497143447,
       "legFrame": 568.4966582565307,
       "offsetMs": -49.04361807286841,
-      "offsetPct": -22.258904669333674,
+      "offsetPct": -22.258904669333326,
       "order": "before"
      }
     },
@@ -7575,7 +7573,7 @@
     "rise.back": -5.5476,
     "rise.hips_over_knees": -0.0716,
     "setPoint.hand_height": 0.2193,
-    "setPoint.hold": 0.0499,
+    "setPoint.hold": 12.1171,
     "setPoint.elbow_bend": 75.1289,
     "setPoint.knee_bend": 167.0368,
     "setPoint.back": -5.5323,
@@ -7625,7 +7623,7 @@
       "handFrame": 639.5,
       "legFrame": 649.0011377790294,
       "offsetMs": -316.7045926343126,
-      "offsetPct": -76.90517862719705,
+      "offsetPct": -76.90517862719697,
       "order": "before"
      },
      "seq.rise": {
@@ -7633,7 +7631,7 @@
       "handFrame": 652.2448730879105,
       "legFrame": 651.8349487777135,
       "offsetMs": 13.66414367323523,
-      "offsetPct": 3.3180554826724946,
+      "offsetPct": 3.318055482672492,
       "order": "together"
      },
      "seq.set_point": {
@@ -7641,7 +7639,7 @@
       "handFrame": 658.2803796005526,
       "legFrame": 651.9679590221707,
       "offsetMs": 210.4140192793966,
-      "offsetPct": 51.09470501753402,
+      "offsetPct": 51.094705017533975,
       "order": "after"
      },
      "seq.release": {
@@ -7649,7 +7647,7 @@
       "handFrame": 661.1175319663919,
       "legFrame": 653.3293605432292,
       "offsetMs": 259.6057141054225,
-      "offsetPct": 63.039893579855544,
+      "offsetPct": 63.039893579855494,
       "order": "after"
      }
     },
@@ -7717,7 +7715,7 @@
     "rise.back": 4.1151,
     "rise.hips_over_knees": -0.3072,
     "setPoint.hand_height": 0.1717,
-    "setPoint.hold": 0.0856,
+    "setPoint.hold": 25.8175,
     "setPoint.elbow_bend": 70.63,
     "setPoint.knee_bend": 152.9096,
     "setPoint.back": 0.147,
@@ -7768,7 +7766,7 @@
       "handFrame": 101.79599607041723,
       "legFrame": 92.9109612675956,
       "offsetMs": 296.1678267607208,
-      "offsetPct": 89.35223742524185,
+      "offsetPct": 89.35223742524197,
       "order": "after"
      },
      "seq.rise": {
@@ -7776,7 +7774,7 @@
       "handFrame": 110.85508650329365,
       "legFrame": 116.03269423127347,
       "offsetMs": -172.58692426599464,
-      "offsetPct": -52.068545061669745,
+      "offsetPct": -52.0685450616698,
       "order": "before"
      },
      "seq.set_point": {
@@ -7784,7 +7782,7 @@
       "handFrame": 117.60528471964875,
       "legFrame": 116.84043316250235,
       "offsetMs": 25.4950519048798,
-      "offsetPct": 7.691719778914924,
+      "offsetPct": 7.6917197789149325,
       "order": "after"
      },
      "seq.release": {
@@ -7792,7 +7790,7 @@
       "handFrame": 121.94654975868902,
       "legFrame": 122.68019160296562,
       "offsetMs": -24.454728142553904,
-      "offsetPct": -7.377859705634362,
+      "offsetPct": -7.37785970563437,
       "order": "before"
      }
     },
@@ -7860,7 +7858,7 @@
     "rise.back": -2.3952,
     "rise.hips_over_knees": -0.1516,
     "setPoint.hand_height": 0.1455,
-    "setPoint.hold": 0.0673,
+    "setPoint.hold": 21.1545,
     "setPoint.elbow_bend": 64.5675,
     "setPoint.knee_bend": 166.2692,
     "setPoint.back": -4.1862,
@@ -7911,7 +7909,7 @@
       "handFrame": 230.24478810641813,
       "legFrame": 245.23499748363005,
       "offsetMs": -499.67364590706256,
-      "offsetPct": -156.9528128511125,
+      "offsetPct": -156.95281285111204,
       "order": "before"
      },
      "seq.rise": {
@@ -7919,7 +7917,7 @@
       "handFrame": 243.96935751898937,
       "legFrame": 249.11698741550967,
       "offsetMs": -171.58766321734493,
-      "offsetPct": -53.89751213239042,
+      "offsetPct": -53.89751213239026,
       "order": "before"
      },
      "seq.set_point": {
@@ -7927,7 +7925,7 @@
       "handFrame": 250.76032265652034,
       "legFrame": 249.51104844317751,
       "offsetMs": 41.642473778096246,
-      "offsetPct": 13.080344434988579,
+      "offsetPct": 13.080344434988541,
       "order": "after"
      },
      "seq.release": {
@@ -7935,7 +7933,7 @@
       "handFrame": 255.00700535380878,
       "legFrame": 255.4139981235398,
       "offsetMs": -13.566425657701984,
-      "offsetPct": -4.261358758368197,
+      "offsetPct": -4.261358758368185,
       "order": "together"
      }
     },
@@ -8002,7 +8000,7 @@
     "rise.back": 2.1139,
     "rise.hips_over_knees": -0.3243,
     "setPoint.hand_height": 0.0737,
-    "setPoint.hold": 0.0423,
+    "setPoint.hold": 13.989,
     "setPoint.elbow_bend": 62.84,
     "setPoint.knee_bend": 135.6381,
     "setPoint.back": 1.6457,
@@ -8060,7 +8058,7 @@
       "handFrame": 678.1927615667587,
       "legFrame": 682.7940807352372,
       "offsetMs": -153.37730561595163,
-      "offsetPct": -50.70257625335306,
+      "offsetPct": -50.702576253353094,
       "order": "before"
      },
      "seq.set_point": {
@@ -8068,7 +8066,7 @@
       "handFrame": 684.4748351510365,
       "legFrame": 683.1216294369093,
       "offsetMs": 45.1068571375763,
-      "offsetPct": 14.911162080873114,
+      "offsetPct": 14.911162080873126,
       "order": "after"
      },
      "seq.release": {
@@ -8076,7 +8074,7 @@
       "handFrame": 686.7689864695867,
       "legFrame": 688.6397829836909,
       "offsetMs": -62.35988380347408,
-      "offsetPct": -20.614567135589613,
+      "offsetPct": -20.614567135589628,
       "order": "before"
      }
     },
@@ -8144,7 +8142,7 @@
     "rise.back": -3.7535,
     "rise.hips_over_knees": -0.2496,
     "setPoint.hand_height": -0.0028,
-    "setPoint.hold": 0.0586,
+    "setPoint.hold": 18.727,
     "setPoint.elbow_bend": 56.29,
     "setPoint.knee_bend": 154.0818,
     "setPoint.back": -2.1172,
@@ -8195,7 +8193,7 @@
       "handFrame": 769.6893884365026,
       "legFrame": 784.8141835666045,
       "offsetMs": -504.159837670064,
-      "offsetPct": -161.19285704965228,
+      "offsetPct": -161.1928570496527,
       "order": "before"
      },
      "seq.rise": {
@@ -8203,7 +8201,7 @@
       "handFrame": 784.4999999999993,
       "legFrame": 788.4238736826906,
       "offsetMs": -130.79578942303488,
-      "offsetPct": -41.818775340373705,
+      "offsetPct": -41.81877534037381,
       "order": "before"
      },
      "seq.set_point": {
@@ -8211,7 +8209,7 @@
       "handFrame": 789.6294389060201,
       "legFrame": 789.9440383753146,
       "offsetMs": -10.486648976482684,
-      "offsetPct": -3.3528511854652767,
+      "offsetPct": -3.3528511854652856,
       "order": "together"
      },
      "seq.release": {
@@ -8219,7 +8217,7 @@
       "handFrame": 793.6907415649545,
       "legFrame": 794.5939528216417,
       "offsetMs": -30.107041889576067,
-      "offsetPct": -9.62599504538537,
+      "offsetPct": -9.625995045385393,
       "order": "before"
      }
     },

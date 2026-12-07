@@ -363,6 +363,7 @@ export {
   checkSequencingZones,
   zoneValue,
   setPointArrived,
+  shotSpanMs,
   SET_POINT_ARRIVAL_FRACTION,
   RED_SCORE,
 } from "./metrics/sequencing";

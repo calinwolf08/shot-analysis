@@ -42,7 +42,7 @@ const SELF = "clip-7";
 
 const METRICS: { id: string; label: string; unit: string; fmt: (v: number) => string }[] = [
   { id: "seq.set_point", label: "Set point vs leg drive", unit: "% of shot", fmt: (v) => v.toFixed(0) },
-  { id: "seq.release", label: "Release vs legs straight", unit: "ms", fmt: (v) => v.toFixed(0) },
+  { id: "seq.release", label: "Release vs legs straight", unit: "% of shot", fmt: (v) => v.toFixed(0) },
   { id: "load.load_depth", label: "Load depth", unit: "ratio", fmt: (v) => v.toFixed(3) },
   { id: "load.hips_over_knees", label: "Hips over knees at load", unit: "torso", fmt: (v) => v.toFixed(2) },
   { id: "rise.ball_path", label: "Ball path at rise", unit: "torso", fmt: (v) => v.toFixed(3) },

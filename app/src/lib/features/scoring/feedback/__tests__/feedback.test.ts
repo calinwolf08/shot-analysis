@@ -162,8 +162,10 @@ describe("readback per fixture (Auto focus)", () => {
       `Release out of sequence, starts after legs straight. ${HIPS}`,
     ],
     [
+      // The early hands shorten the shot (deepest knee bend → arm extended),
+      // so its release reads early too (open question 26).
       "seq-set-point-early",
-      `Set point vs leg drive, early by 3. Head, at release, drifted forward. ${HIPS}`,
+      "Set point vs leg drive, early by 3. Release vs legs straight, early by 1. Head, at release, drifted forward.",
     ],
     [
       "style-set-and-hold",

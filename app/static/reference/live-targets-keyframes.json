@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 7 pros, 21 reviewed shots",
   "shootingHand": "right",
   "shots": 21,
-  "generatedAt": "2026-12-05T00:53:18.359Z",
+  "generatedAt": "2026-12-07T22:14:59.466Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -388,17 +388,17 @@
     "setPoint.hold": {
       "keyframe": "setPoint",
       "check": "hold",
-      "unit": "s",
-      "scored": true,
-      "ideal": 0.058308254242660514,
-      "sd": 0.04458500721101457,
-      "passMin": 0.03845281679788578,
-      "passMax": 0.12466097037735607,
-      "rampSd": 0.05,
+      "unit": "pct",
+      "scored": false,
+      "ideal": 17.822333716471384,
+      "sd": 14.304472623876396,
+      "passMin": 13.23290779366194,
+      "passMax": 31.756444267060086,
+      "rampSd": 12.03265331238617,
       "n": 17,
       "players": 4,
-      "style": false,
-      "styleRatio": 1.8187173585371241,
+      "style": true,
+      "styleRatio": 3.1537352011455884,
       "override": {
         "scored": false
       }
@@ -594,26 +594,26 @@
       "scored": true
     },
     "seq.release": {
-      "passMin": -400,
-      "passMax": 30,
-      "ramp": 40,
-      "unit": "ms",
+      "passMin": -115,
+      "passMax": 8,
+      "ramp": 12,
+      "unit": "pct",
       "order": "before",
       "scored": true
     },
     "seq.dip": {
-      "passMin": -300,
-      "passMax": 100,
-      "ramp": 100,
-      "unit": "ms",
+      "passMin": -86,
+      "passMax": 28,
+      "ramp": 29,
+      "unit": "pct",
       "order": "either",
       "scored": false
     },
     "seq.rise": {
-      "passMin": -250,
-      "passMax": 30,
-      "ramp": 50,
-      "unit": "ms",
+      "passMin": -72,
+      "passMax": 8,
+      "ramp": 14,
+      "unit": "pct",
       "order": "either",
       "scored": false
     }

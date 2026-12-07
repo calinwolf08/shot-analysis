@@ -49,7 +49,7 @@ example Ball path −3 to 0.72).
 
 ## Sequencing zones
 
-Offset = hand event − leg event (ms, or for Set point % of the shot, deepest knee bend → release; + = the hand event later). Zones are
+Offset = hand event − leg event (% of the shot, deepest knee bend → arm extended, so shot speed doesn't matter; + = the hand event later). Zones are
 stored in `coach-targets.json` (`sequencing`) and shipped in the targets file.
 Scoring (`scoreSequencingCheck`): 0 inside the zone, +1 per ramp outside. If the
 zone has an ideal order and the shot reverses it outside the zone, the check is
@@ -58,9 +58,9 @@ zone has an ideal order and the shot reverses it outside the zone, the check is
 | Check              | Zone            | Ramp  | Order  | Reference values                   | Why                                                                                                                                                                                                                                                                                                                  |
 | ------------------ | --------------- | ----- | ------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Set point (scored) | −42 to +45 % of the shot | 12 % | either | pros −39 to +18 %; youth +27 to +43 %; Lillard #2 +53 % | Timed against the body (wrist height above the shoulder), as a % of deepest knee bend → release (D15). The set-point-early fault clip reads −76 and −44 %: the hands reach set point while the knees are still bending. Lillard #2 has the ball at his waist as the legs drive. |
-| Release (scored)   | −400 to +30 ms  | 40 ms | before | −335 to +21 ms                     | Every reference shot starts the release before or as the legs straighten (Buddy releases during his leg drive; Robinson and Lillard are effectively together). The release-late fixture (+44) and set and hold (+145) are out of sequence.                                                                           |
-| Dip (style)        | −300 to +100 ms | –     | –      | −620 to +296 ms                    | Display only. A catch or pick-up reads as hands dropping early (D6).                                                                                                                                                                                                                                                 |
-| Rise (style)       | −250 to +30 ms  | –     | –      | −350 to +47 ms                     | Display only.                                                                                                                                                                                                                                                                                                        |
+| Release (scored)   | −115 to +8 % of the shot | 12 % | before | pros −138 to +7 % (Buddy #2, #4 early); was −400 to +30 ms | Converted from ms at the pros' typical span (346 ms), edges rounded inward. A release after the legs are straight, outside the zone, is out of sequence: the release-late fixture (+8.7 %), set and hold, fault clips 2 and 3 (+14 to +26 %). |
+| Dip (style)        | −86 to +28 % of the shot | 29 % | –      | was −300 to +100 ms | Display only. Converted from ms (346 ms span). A catch or pick-up reads as hands dropping early (D6). |
+| Rise (style)       | −72 to +8 % of the shot | 14 % | –      | was −250 to +30 ms | Display only. Converted from ms (346 ms span). |
 
 Sheets: `review-to-confirm/coach-seq-set-point.png` (frame = leg drive
 start: where is the ball?) and `coach-seq-release.png` (frame = release start:

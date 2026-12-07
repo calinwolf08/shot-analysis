@@ -215,7 +215,7 @@ describe("form rows", () => {
   it("plain values", () => {
     expect(plainValue(152.4, "deg")).toBe("152°");
     expect(plainValue(0.4213, "torso")).toBe("0.42 torso");
-    expect(plainValue(0.31, "s")).toBe("0.31 s");
+    expect(plainValue(17.6, "pct")).toBe("18% of the shot");
     expect(plainValue(null, "deg")).toBe("not measured");
   });
 });

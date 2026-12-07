@@ -11,7 +11,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | Shots | Sequencing | Form | Shots with a fault |
 |---|---|---|---|---|
 | Anthony Edwards | 1 | 100 (100–100) | 87 (87–87) | 0 |
-| Buddy Hield | 8 | 100 (100–100) | 100 (100–100) | 0 |
+| Buddy Hield | 8 | 98 (90–100) | 100 (100–100) | 0 |
 | Damian Lillard | 3 | 98 (95–100) | 98 (97–99) | 0 |
 | Duncan Robinson | 3 | 100 (100–100) | 100 (99–100) | 0 |
 | JJ Redick | 3 | 83 (50–100) | 97 (93–100) | 0 |
@@ -34,19 +34,19 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Youth (uploaded clip) | 3 | 36 (27–43) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -2 (-20–13) | 0 |
 
-## Release vs legs straight (ms; zone -400 to 30)
+## Release vs legs straight (% of shot; zone -115 to 8)
 
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
-| Anthony Edwards | 1 | -68 (-68–-68) | 0 |
-| Buddy Hield | 8 | -253 (-335–-148) | 0 |
-| Damian Lillard | 3 | -24 (-91–14) | 0 |
-| Duncan Robinson | 3 | 15 (7–21) | 0 |
-| JJ Redick | 3 | -352 (-837–-20) | 1 |
-| Kevin Durant | 1 | -112 (-112–-112) | 0 |
-| Klay Thompson | 2 | -8 (-13–-3) | 0 |
-| Youth (uploaded clip) | 3 | -50 (-93–-8) | 0 |
-| Me (fault clip 7, low arc: hidden) | 4 | -84 (-111–-28) | 0 |
+| Anthony Edwards | 1 | -19 (-19–-19) | 0 |
+| Buddy Hield | 8 | -93 (-138–-49) | 2 |
+| Damian Lillard | 3 | -10 (-34–3) | 0 |
+| Duncan Robinson | 3 | 4 (2–7) | 0 |
+| JJ Redick | 3 | -173 (-465–-5) | 1 |
+| Kevin Durant | 1 | -33 (-33–-33) | 0 |
+| Klay Thompson | 2 | -2 (-4–-1) | 0 |
+| Youth (uploaded clip) | 3 | -16 (-29–-3) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | -18 (-26–-6) | 0 |
 
 ## Load depth (ratio; zone 0.66 to 0.88)
 
@@ -152,9 +152,9 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 |---|---|---|---|
 | anthony-edwards #2 | 100 | 87.1 | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
 | buddy-hield #1 | 100 | 100 | all in zone |
-| buddy-hield #2 | 100 | 100 | all in zone |
+| buddy-hield #2 | 90 | 100 | seq.release early |
 | buddy-hield #3 | 100 | 100 | all in zone |
-| buddy-hield #4 | 100 | 100 | all in zone |
+| buddy-hield #4 | 90 | 100 | seq.release early |
 | buddy-hield #5 | 100 | 100 | all in zone |
 | buddy-hield #6 | 100 | 100 | all in zone |
 | buddy-hield #7 | 100 | 100 | all in zone |

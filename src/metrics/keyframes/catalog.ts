@@ -30,7 +30,8 @@ export const CHECKS = [
 export type CheckId = (typeof CHECKS)[number];
 
 /** `ratio`: a share of the same distance elsewhere in the shot (0–1). */
-export type CheckUnit = "deg" | "torso" | "thigh" | "s" | "ratio";
+/** `pct`: % of the shot (deepest knee bend → arm extended), so shot speed doesn't matter. */
+export type CheckUnit = "deg" | "torso" | "thigh" | "pct" | "ratio";
 
 export const BODY_PARTS = ["hands", "elbow", "knees", "back", "hips"] as const;
 export type BodyPart = (typeof BODY_PARTS)[number];
@@ -95,9 +96,9 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     id: "hold",
     name: "Hold at set point",
     part: "hands",
-    unit: "s",
+    unit: "pct",
     keyframes: ["setPoint"],
-    help: "Time between the ball reaching set point and the release starting.",
+    help: "Time between the ball reaching set point and the release starting, as a % of the shot.",
     low: "Hold too short",
     high: "Hold too long",
   },

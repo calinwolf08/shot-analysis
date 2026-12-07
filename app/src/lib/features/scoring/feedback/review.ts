@@ -351,14 +351,14 @@ export function standardValue(r: CheckResult): string {
   return `${rest} by ${shown}`;
 }
 
-/** A plain value with its unit: "152°", "0.42 torso", "0.31 s". */
+/** A plain value with its unit: "152°", "0.42 torso", "18% of the shot". */
 export function plainValue(value: number | null, unit: CheckUnit): string {
   if (value === null) return "not measured";
   switch (unit) {
     case "deg":
       return `${Math.round(value)}°`;
-    case "s":
-      return `${value.toFixed(2)} s`;
+    case "pct":
+      return `${Math.round(value)}% of the shot`;
     case "ratio":
       return value.toFixed(2);
     default:
