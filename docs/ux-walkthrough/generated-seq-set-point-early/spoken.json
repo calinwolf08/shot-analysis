@@ -1,0 +1,15 @@
+{
+  "spoken": [
+    "Shot captured",
+    "Analyzing",
+    "Set point vs leg drive, early by 3. Release vs legs straight, early by 2. Head, at release, drifted forward."
+  ],
+  "sequencing": "75.0",
+  "form": "92.5",
+  "chips": [
+    "seq.dip",
+    "seq.rise",
+    "seq.set_point",
+    "seq.release"
+  ]
+}

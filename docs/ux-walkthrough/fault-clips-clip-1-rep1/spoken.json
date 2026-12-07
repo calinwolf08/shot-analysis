@@ -1,0 +1,15 @@
+{
+  "spoken": [
+    "Shot captured",
+    "Analyzing",
+    "Elbow, at release, too bent by 8. Hips, at load, too far forward by 4."
+  ],
+  "sequencing": "–",
+  "form": "82.9",
+  "chips": [
+    "seq.dip",
+    "seq.rise",
+    "seq.set_point",
+    "seq.release"
+  ]
+}

@@ -1,0 +1,2352 @@
+{
+ "id": "e5f2fe24-b83d-4983-8c8e-68c3a8819820",
+ "playerId": "ee42b16a-893a-48dd-9e58-82169a593445",
+ "sessionId": null,
+ "videoId": null,
+ "shotIndex": 0,
+ "orientation": "side-right",
+ "startFrame": 43,
+ "endFrame": 61,
+ "overallConfidence": 0.6676244444444447,
+ "excluded": false,
+ "analysis": {
+  "shotIndex": 0,
+  "frameRange": {
+   "start": 43,
+   "end": 61
+  },
+  "orientation": "side-right",
+  "overallConfidence": 0.6676244444444447,
+  "metrics": {
+   "shootingElbowFlare": {
+    "value": 52.9,
+    "unit": "degrees",
+    "frame": 50,
+    "confidence": 0.9771
+   },
+   "shootingElbowAngle": {
+    "value": 91.7,
+    "unit": "degrees",
+    "frame": 49,
+    "confidence": 0.9477
+   },
+   "maxArmExtension": {
+    "value": 164.2,
+    "unit": "degrees",
+    "frame": 57,
+    "confidence": 0.9929
+   },
+   "wristSnapAngle": {
+    "value": 5.8,
+    "unit": "degrees",
+    "frame": 50,
+    "confidence": 0.9281
+   },
+   "followThroughHold": {
+    "value": 5.3,
+    "unit": "percent",
+    "frame": 57,
+    "confidence": 0.9869
+   },
+   "guideElbowFlare": {
+    "value": 28.8,
+    "unit": "degrees",
+    "frame": 49,
+    "confidence": 0.2515
+   },
+   "guideHandPosition": {
+    "value": "front",
+    "unit": "category",
+    "frame": 49,
+    "confidence": 0.2537
+   },
+   "guideHandRelease": {
+    "value": 100,
+    "unit": "percent",
+    "frame": 61,
+    "confidence": 0.5
+   },
+   "ballDip": {
+    "value": 0,
+    "unit": "normalized",
+    "frame": 43,
+    "confidence": 0.5
+   },
+   "ballPath": {
+    "value": 0,
+    "unit": "deviation",
+    "frame": 43,
+    "confidence": 0.5
+   },
+   "setPointHeight": {
+    "value": 0,
+    "unit": "normalized",
+    "frame": 49,
+    "confidence": 0.7581600000000001
+   },
+   "setPointDuration": {
+    "value": 67,
+    "unit": "ms",
+    "frame": 48,
+    "confidence": 0.614
+   },
+   "releasePoint": {
+    "value": 0.04,
+    "unit": "normalized",
+    "frame": 50,
+    "confidence": 0.7796000000000001
+   },
+   "releaseAngle": {
+    "value": 31.6,
+    "unit": "degrees",
+    "frame": 50,
+    "confidence": 0.7796000000000001
+   },
+   "ballBehindHead": {
+    "value": 0,
+    "unit": "normalized",
+    "frame": 43,
+    "confidence": 0.5
+   },
+   "hipDrop": {
+    "value": 0.03,
+    "unit": "ratio",
+    "frame": 46,
+    "confidence": 0.9996
+   },
+   "kneeFlexion": {
+    "value": 62,
+    "unit": "degrees",
+    "frame": 43,
+    "confidence": 0.5068
+   },
+   "legExtensionStart": {
+    "value": 5.3,
+    "unit": "percent",
+    "frame": 44,
+    "confidence": 0.2719
+   },
+   "backPosture": {
+    "value": 36.3,
+    "unit": "degrees",
+    "frame": 50,
+    "confidence": 0.9979
+   },
+   "headTilt": {
+    "value": 9.9,
+    "unit": "degrees",
+    "frame": 50,
+    "confidence": 0.9991
+   },
+   "shoulderAlignment": {
+    "value": -81.1,
+    "unit": "degrees",
+    "frame": 49,
+    "confidence": 0.9933
+   },
+   "handCupVsHinge": {
+    "value": "cup",
+    "unit": "category",
+    "frame": 49,
+    "confidence": 0.9281
+   },
+   "ballRiseStart": {
+    "value": 5.3,
+    "unit": "percent",
+    "frame": 44,
+    "confidence": 0.0366
+   },
+   "legRiseStart": {
+    "value": 5.3,
+    "unit": "percent",
+    "frame": 44,
+    "confidence": 0.2952
+   },
+   "ballLegSync": {
+    "value": 0,
+    "unit": "percent",
+    "frame": 44,
+    "confidence": 0.16590000000000002
+   },
+   "releaseStart": {
+    "value": 36.8,
+    "unit": "percent",
+    "frame": 50,
+    "confidence": 0.7618
+   },
+   "totalShotDuration": {
+    "value": 600,
+    "unit": "ms",
+    "frame": 43,
+    "confidence": 0.8004
+   }
+  },
+  "phases": {
+   "rise": {
+    "startFrame": 43,
+    "endFrame": 48
+   },
+   "setPoint": {
+    "startFrame": 49,
+    "endFrame": 49
+   },
+   "release": {
+    "startFrame": 50,
+    "endFrame": 56
+   },
+   "followThrough": {
+    "startFrame": 57,
+    "endFrame": 61
+   },
+   "load": {
+    "startFrame": 43,
+    "endFrame": 46
+   }
+  },
+  "keyFramePoses": {
+   "rise": {
+    "frameIndex": 43,
+    "landmarks": [
+     {
+      "x": 0.44191,
+      "y": 0.41127,
+      "visibility": 0.9992
+     },
+     {
+      "x": 0.43578,
+      "y": 0.40456,
+      "visibility": 0.999
+     },
+     {
+      "x": 0.43538,
+      "y": 0.40473,
+      "visibility": 0.9992
+     },
+     {
+      "x": 0.43488,
+      "y": 0.4048,
+      "visibility": 0.9994
+     },
+     {
+      "x": 0.43237,
+      "y": 0.4043,
+      "visibility": 0.9988
+     },
+     {
+      "x": 0.42957,
+      "y": 0.40438,
+      "visibility": 0.9988
+     },
+     {
+      "x": 0.42671,
+      "y": 0.40448,
+      "visibility": 0.999
+     },
+     {
+      "x": 0.4198,
+      "y": 0.4083,
+      "visibility": 0.9993
+     },
+     {
+      "x": 0.41165,
+      "y": 0.4089,
+      "visibility": 0.9986
+     },
+     {
+      "x": 0.43864,
+      "y": 0.41921,
+      "visibility": 0.9983
+     },
+     {
+      "x": 0.43388,
+      "y": 0.4189,
+      "visibility": 0.9986
+     },
+     {
+      "x": 0.39105,
+      "y": 0.44526,
+      "visibility": 0.9981
+     },
+     {
+      "x": 0.40377,
+      "y": 0.44805,
+      "visibility": 0.9994
+     },
+     {
+      "x": 0.40039,
+      "y": 0.49747,
+      "visibility": 0.0488
+     },
+     {
+      "x": 0.41886,
+      "y": 0.50807,
+      "visibility": 0.9328
+     },
+     {
+      "x": 0.43808,
+      "y": 0.5305,
+      "visibility": 0.0366
+     },
+     {
+      "x": 0.45123,
+      "y": 0.53496,
+      "visibility": 0.6981
+     },
+     {
+      "x": 0.44883,
+      "y": 0.53918,
+      "visibility": 0.0522
+     },
+     {
+      "x": 0.45994,
+      "y": 0.54141,
+      "visibility": 0.6664
+     },
+     {
+      "x": 0.45159,
+      "y": 0.53724,
+      "visibility": 0.0517
+     },
+     {
+      "x": 0.46165,
+      "y": 0.53696,
+      "visibility": 0.6541
+     },
+     {
+      "x": 0.44636,
+      "y": 0.53409,
+      "visibility": 0.0582
+     },
+     {
+      "x": 0.46092,
+      "y": 0.53174,
+      "visibility": 0.6117
+     },
+     {
+      "x": 0.32387,
+      "y": 0.53272,
+      "visibility": 0.9961
+     },
+     {
+      "x": 0.31368,
+      "y": 0.5362,
+      "visibility": 0.9955
+     },
+     {
+      "x": 0.43514,
+      "y": 0.5726,
+      "visibility": 0.5068
+     },
+     {
+      "x": 0.42353,
+      "y": 0.59024,
+      "visibility": 0.9797
+     },
+     {
+      "x": 0.34766,
+      "y": 0.63786,
+      "visibility": 0.6174
+     },
+     {
+      "x": 0.33756,
+      "y": 0.65908,
+      "visibility": 0.9617
+     },
+     {
+      "x": 0.33326,
+      "y": 0.6397,
+      "visibility": 0.5555
+     },
+     {
+      "x": 0.31272,
+      "y": 0.67079,
+      "visibility": 0.8955
+     },
+     {
+      "x": 0.39542,
+      "y": 0.65673,
+      "visibility": 0.6977
+     },
+     {
+      "x": 0.38531,
+      "y": 0.67462,
+      "visibility": 0.9461
+     }
+    ]
+   },
+   "setPoint": {
+    "frameIndex": 49,
+    "landmarks": [
+     {
+      "x": 0.42108,
+      "y": 0.40129,
+      "visibility": 0.9981
+     },
+     {
+      "x": 0.41265,
+      "y": 0.3954,
+      "visibility": 0.9976
+     },
+     {
+      "x": 0.41033,
+      "y": 0.39538,
+      "visibility": 0.9978
+     },
+     {
+      "x": 0.40804,
+      "y": 0.39535,
+      "visibility": 0.9982
+     },
+     {
+      "x": 0.41652,
+      "y": 0.39631,
+      "visibility": 0.998
+     },
+     {
+      "x": 0.41692,
+      "y": 0.39689,
+      "visibility": 0.9985
+     },
+     {
+      "x": 0.41751,
+      "y": 0.39749,
+      "visibility": 0.9987
+     },
+     {
+      "x": 0.39529,
+      "y": 0.40004,
+      "visibility": 0.9983
+     },
+     {
+      "x": 0.40747,
+      "y": 0.402,
+      "visibility": 0.9977
+     },
+     {
+      "x": 0.41717,
+      "y": 0.4089,
+      "visibility": 0.9936
+     },
+     {
+      "x": 0.42159,
+      "y": 0.4104,
+      "visibility": 0.9944
+     },
+     {
+      "x": 0.36124,
+      "y": 0.43749,
+      "visibility": 0.9933
+     },
+     {
+      "x": 0.4246,
+      "y": 0.4401,
+      "visibility": 0.9992
+     },
+     {
+      "x": 0.4505,
+      "y": 0.43021,
+      "visibility": 0.2515
+     },
+     {
+      "x": 0.53686,
+      "y": 0.43989,
+      "visibility": 0.9632
+     },
+     {
+      "x": 0.455,
+      "y": 0.3983,
+      "visibility": 0.2537
+     },
+     {
+      "x": 0.50541,
+      "y": 0.39952,
+      "visibility": 0.9477
+     },
+     {
+      "x": 0.44419,
+      "y": 0.38304,
+      "visibility": 0.257
+     },
+     {
+      "x": 0.49783,
+      "y": 0.38519,
+      "visibility": 0.9321
+     },
+     {
+      "x": 0.44085,
+      "y": 0.38242,
+      "visibility": 0.2642
+     },
+     {
+      "x": 0.48646,
+      "y": 0.38756,
+      "visibility": 0.9281
+     },
+     {
+      "x": 0.44428,
+      "y": 0.38855,
+      "visibility": 0.2764
+     },
+     {
+      "x": 0.48581,
+      "y": 0.39261,
+      "visibility": 0.9163
+     },
+     {
+      "x": 0.31219,
+      "y": 0.5342,
+      "visibility": 0.9997
+     },
+     {
+      "x": 0.3343,
+      "y": 0.53985,
+      "visibility": 0.9998
+     },
+     {
+      "x": 0.4045,
+      "y": 0.57026,
+      "visibility": 0.2075
+     },
+     {
+      "x": 0.44406,
+      "y": 0.58748,
+      "visibility": 0.9803
+     },
+     {
+      "x": 0.33502,
+      "y": 0.63287,
+      "visibility": 0.6091
+     },
+     {
+      "x": 0.34865,
+      "y": 0.64557,
+      "visibility": 0.9706
+     },
+     {
+      "x": 0.30855,
+      "y": 0.64033,
+      "visibility": 0.6457
+     },
+     {
+      "x": 0.32173,
+      "y": 0.65529,
+      "visibility": 0.9355
+     },
+     {
+      "x": 0.37324,
+      "y": 0.64512,
+      "visibility": 0.7682
+     },
+     {
+      "x": 0.39488,
+      "y": 0.66343,
+      "visibility": 0.9667
+     }
+    ]
+   },
+   "release": {
+    "frameIndex": 50,
+    "landmarks": [
+     {
+      "x": 0.43399,
+      "y": 0.39805,
+      "visibility": 0.9993
+     },
+     {
+      "x": 0.4225,
+      "y": 0.38953,
+      "visibility": 0.9991
+     },
+     {
+      "x": 0.42053,
+      "y": 0.38956,
+      "visibility": 0.9991
+     },
+     {
+      "x": 0.41894,
+      "y": 0.38924,
+      "visibility": 0.9993
+     },
+     {
+      "x": 0.42474,
+      "y": 0.39012,
+      "visibility": 0.9993
+     },
+     {
+      "x": 0.42472,
+      "y": 0.39029,
+      "visibility": 0.9994
+     },
+     {
+      "x": 0.42464,
+      "y": 0.39026,
+      "visibility": 0.9995
+     },
+     {
+      "x": 0.40562,
+      "y": 0.39246,
+      "visibility": 0.9995
+     },
+     {
+      "x": 0.41387,
+      "y": 0.3936,
+      "visibility": 0.9991
+     },
+     {
+      "x": 0.43029,
+      "y": 0.40422,
+      "visibility": 0.9981
+     },
+     {
+      "x": 0.43238,
+      "y": 0.40522,
+      "visibility": 0.9983
+     },
+     {
+      "x": 0.37432,
+      "y": 0.42784,
+      "visibility": 0.9979
+     },
+     {
+      "x": 0.42027,
+      "y": 0.43026,
+      "visibility": 0.9996
+     },
+     {
+      "x": 0.46016,
+      "y": 0.41727,
+      "visibility": 0.3511
+     },
+     {
+      "x": 0.53031,
+      "y": 0.42438,
+      "visibility": 0.9771
+     },
+     {
+      "x": 0.46818,
+      "y": 0.38086,
+      "visibility": 0.4146
+     },
+     {
+      "x": 0.50299,
+      "y": 0.37943,
+      "visibility": 0.9745
+     },
+     {
+      "x": 0.45998,
+      "y": 0.36462,
+      "visibility": 0.3892
+     },
+     {
+      "x": 0.49513,
+      "y": 0.36812,
+      "visibility": 0.9647
+     },
+     {
+      "x": 0.45274,
+      "y": 0.36557,
+      "visibility": 0.3949
+     },
+     {
+      "x": 0.48227,
+      "y": 0.3681,
+      "visibility": 0.9617
+     },
+     {
+      "x": 0.45083,
+      "y": 0.37326,
+      "visibility": 0.4146
+     },
+     {
+      "x": 0.48126,
+      "y": 0.3735,
+      "visibility": 0.9528
+     },
+     {
+      "x": 0.32004,
+      "y": 0.5279,
+      "visibility": 0.9999
+     },
+     {
+      "x": 0.33103,
+      "y": 0.53555,
+      "visibility": 0.9999
+     },
+     {
+      "x": 0.41886,
+      "y": 0.56824,
+      "visibility": 0.2237
+     },
+     {
+      "x": 0.44742,
+      "y": 0.58845,
+      "visibility": 0.9815
+     },
+     {
+      "x": 0.33254,
+      "y": 0.62702,
+      "visibility": 0.5607
+     },
+     {
+      "x": 0.34307,
+      "y": 0.6427,
+      "visibility": 0.9755
+     },
+     {
+      "x": 0.30715,
+      "y": 0.63636,
+      "visibility": 0.6066
+     },
+     {
+      "x": 0.313,
+      "y": 0.65324,
+      "visibility": 0.9528
+     },
+     {
+      "x": 0.36337,
+      "y": 0.6421,
+      "visibility": 0.7039
+     },
+     {
+      "x": 0.38807,
+      "y": 0.66128,
+      "visibility": 0.9711
+     }
+    ]
+   },
+   "followThrough": {
+    "frameIndex": 57,
+    "landmarks": [
+     {
+      "x": 0.4142,
+      "y": 0.30798,
+      "visibility": 0.9997
+     },
+     {
+      "x": 0.40365,
+      "y": 0.30178,
+      "visibility": 0.9997
+     },
+     {
+      "x": 0.40259,
+      "y": 0.30175,
+      "visibility": 0.9995
+     },
+     {
+      "x": 0.40161,
+      "y": 0.30163,
+      "visibility": 0.9997
+     },
+     {
+      "x": 0.40326,
+      "y": 0.3023,
+      "visibility": 0.9998
+     },
+     {
+      "x": 0.40167,
+      "y": 0.3027,
+      "visibility": 0.9998
+     },
+     {
+      "x": 0.40027,
+      "y": 0.30298,
+      "visibility": 0.9998
+     },
+     {
+      "x": 0.38797,
+      "y": 0.30692,
+      "visibility": 0.9996
+     },
+     {
+      "x": 0.38706,
+      "y": 0.30783,
+      "visibility": 0.9998
+     },
+     {
+      "x": 0.41365,
+      "y": 0.31559,
+      "visibility": 0.9996
+     },
+     {
+      "x": 0.41327,
+      "y": 0.3166,
+      "visibility": 0.9996
+     },
+     {
+      "x": 0.3824,
+      "y": 0.34597,
+      "visibility": 0.997
+     },
+     {
+      "x": 0.39999,
+      "y": 0.34609,
+      "visibility": 0.9995
+     },
+     {
+      "x": 0.43117,
+      "y": 0.299,
+      "visibility": 0.2041
+     },
+     {
+      "x": 0.46144,
+      "y": 0.29669,
+      "visibility": 0.9961
+     },
+     {
+      "x": 0.47193,
+      "y": 0.25199,
+      "visibility": 0.538
+     },
+     {
+      "x": 0.50341,
+      "y": 0.24664,
+      "visibility": 0.9929
+     },
+     {
+      "x": 0.47813,
+      "y": 0.24402,
+      "visibility": 0.6155
+     },
+     {
+      "x": 0.51515,
+      "y": 0.23996,
+      "visibility": 0.9888
+     },
+     {
+      "x": 0.47889,
+      "y": 0.24288,
+      "visibility": 0.636
+     },
+     {
+      "x": 0.51339,
+      "y": 0.23929,
+      "visibility": 0.9861
+     },
+     {
+      "x": 0.47674,
+      "y": 0.24537,
+      "visibility": 0.6395
+     },
+     {
+      "x": 0.50816,
+      "y": 0.24219,
+      "visibility": 0.9778
+     },
+     {
+      "x": 0.36427,
+      "y": 0.46331,
+      "visibility": 0.9997
+     },
+     {
+      "x": 0.37169,
+      "y": 0.46719,
+      "visibility": 0.9997
+     },
+     {
+      "x": 0.37941,
+      "y": 0.54063,
+      "visibility": 0.2542
+     },
+     {
+      "x": 0.38639,
+      "y": 0.54848,
+      "visibility": 0.9081
+     },
+     {
+      "x": 0.34648,
+      "y": 0.61581,
+      "visibility": 0.4513
+     },
+     {
+      "x": 0.35845,
+      "y": 0.63175,
+      "visibility": 0.9294
+     },
+     {
+      "x": 0.32539,
+      "y": 0.62451,
+      "visibility": 0.5767
+     },
+     {
+      "x": 0.33853,
+      "y": 0.64202,
+      "visibility": 0.9152
+     },
+     {
+      "x": 0.39182,
+      "y": 0.63731,
+      "visibility": 0.636
+     },
+     {
+      "x": 0.40924,
+      "y": 0.65463,
+      "visibility": 0.9243
+     }
+    ]
+   },
+   "load": {
+    "frameIndex": 43,
+    "landmarks": [
+     {
+      "x": 0.44191,
+      "y": 0.41127,
+      "visibility": 0.9992
+     },
+     {
+      "x": 0.43578,
+      "y": 0.40456,
+      "visibility": 0.999
+     },
+     {
+      "x": 0.43538,
+      "y": 0.40473,
+      "visibility": 0.9992
+     },
+     {
+      "x": 0.43488,
+      "y": 0.4048,
+      "visibility": 0.9994
+     },
+     {
+      "x": 0.43237,
+      "y": 0.4043,
+      "visibility": 0.9988
+     },
+     {
+      "x": 0.42957,
+      "y": 0.40438,
+      "visibility": 0.9988
+     },
+     {
+      "x": 0.42671,
+      "y": 0.40448,
+      "visibility": 0.999
+     },
+     {
+      "x": 0.4198,
+      "y": 0.4083,
+      "visibility": 0.9993
+     },
+     {
+      "x": 0.41165,
+      "y": 0.4089,
+      "visibility": 0.9986
+     },
+     {
+      "x": 0.43864,
+      "y": 0.41921,
+      "visibility": 0.9983
+     },
+     {
+      "x": 0.43388,
+      "y": 0.4189,
+      "visibility": 0.9986
+     },
+     {
+      "x": 0.39105,
+      "y": 0.44526,
+      "visibility": 0.9981
+     },
+     {
+      "x": 0.40377,
+      "y": 0.44805,
+      "visibility": 0.9994
+     },
+     {
+      "x": 0.40039,
+      "y": 0.49747,
+      "visibility": 0.0488
+     },
+     {
+      "x": 0.41886,
+      "y": 0.50807,
+      "visibility": 0.9328
+     },
+     {
+      "x": 0.43808,
+      "y": 0.5305,
+      "visibility": 0.0366
+     },
+     {
+      "x": 0.45123,
+      "y": 0.53496,
+      "visibility": 0.6981
+     },
+     {
+      "x": 0.44883,
+      "y": 0.53918,
+      "visibility": 0.0522
+     },
+     {
+      "x": 0.45994,
+      "y": 0.54141,
+      "visibility": 0.6664
+     },
+     {
+      "x": 0.45159,
+      "y": 0.53724,
+      "visibility": 0.0517
+     },
+     {
+      "x": 0.46165,
+      "y": 0.53696,
+      "visibility": 0.6541
+     },
+     {
+      "x": 0.44636,
+      "y": 0.53409,
+      "visibility": 0.0582
+     },
+     {
+      "x": 0.46092,
+      "y": 0.53174,
+      "visibility": 0.6117
+     },
+     {
+      "x": 0.32387,
+      "y": 0.53272,
+      "visibility": 0.9961
+     },
+     {
+      "x": 0.31368,
+      "y": 0.5362,
+      "visibility": 0.9955
+     },
+     {
+      "x": 0.43514,
+      "y": 0.5726,
+      "visibility": 0.5068
+     },
+     {
+      "x": 0.42353,
+      "y": 0.59024,
+      "visibility": 0.9797
+     },
+     {
+      "x": 0.34766,
+      "y": 0.63786,
+      "visibility": 0.6174
+     },
+     {
+      "x": 0.33756,
+      "y": 0.65908,
+      "visibility": 0.9617
+     },
+     {
+      "x": 0.33326,
+      "y": 0.6397,
+      "visibility": 0.5555
+     },
+     {
+      "x": 0.31272,
+      "y": 0.67079,
+      "visibility": 0.8955
+     },
+     {
+      "x": 0.39542,
+      "y": 0.65673,
+      "visibility": 0.6977
+     },
+     {
+      "x": 0.38531,
+      "y": 0.67462,
+      "visibility": 0.9461
+     }
+    ]
+   }
+  },
+  "v2Metrics": {
+   "schemaVersion": 1,
+   "shot": {
+    "startFrame": 43,
+    "endFrame": 61,
+    "fps": 30,
+    "cameraOrientation": "side-right"
+   },
+   "reliability": {
+    "poseConfidence": 0.8043315789473683,
+    "sideView": true
+   },
+   "sequencing": {
+    "events": [
+     {
+      "id": "ball_low",
+      "label": "Ball low point",
+      "frame": 43,
+      "t": 0
+     },
+     {
+      "id": "ball_rise",
+      "label": "Ball starts rising",
+      "frame": 43,
+      "t": 0
+     },
+     {
+      "id": "leg_low",
+      "label": "Leg low point",
+      "frame": 46,
+      "t": 0.16666666666666666
+     },
+     {
+      "id": "legs_rise",
+      "label": "Legs start rising",
+      "frame": 47,
+      "t": 0.2222222222222222
+     },
+     {
+      "id": "set_point",
+      "label": "Set point reached",
+      "frame": 49,
+      "t": 0.3333333333333333
+     },
+     {
+      "id": "legs_extend",
+      "label": "Legs extend",
+      "frame": 57,
+      "t": 0.7777777777777778
+     },
+     {
+      "id": "release",
+      "label": "Release",
+      "frame": 51,
+      "t": 0.4444444444444444
+     },
+     {
+      "id": "arm_extension",
+      "label": "Arm extension",
+      "frame": 56,
+      "t": 0.7222222222222222
+     }
+    ],
+    "gaps": [
+     {
+      "from": "ball_low",
+      "to": "ball_rise",
+      "gap": {
+       "value": 0,
+       "frames": [
+        43,
+        43
+       ],
+       "reliable": true
+      }
+     },
+     {
+      "from": "ball_rise",
+      "to": "leg_low",
+      "gap": {
+       "value": 0.16666666666666666,
+       "frames": [
+        43,
+        46
+       ],
+       "reliable": true
+      }
+     },
+     {
+      "from": "leg_low",
+      "to": "legs_rise",
+      "gap": {
+       "value": 0.05555555555555555,
+       "frames": [
+        46,
+        47
+       ],
+       "reliable": true
+      }
+     },
+     {
+      "from": "legs_rise",
+      "to": "set_point",
+      "gap": {
+       "value": 0.1111111111111111,
+       "frames": [
+        47,
+        49
+       ],
+       "reliable": true
+      }
+     },
+     {
+      "from": "set_point",
+      "to": "legs_extend",
+      "gap": {
+       "value": 0.4444444444444445,
+       "frames": [
+        49,
+        57
+       ],
+       "reliable": true
+      }
+     },
+     {
+      "from": "legs_extend",
+      "to": "release",
+      "gap": {
+       "value": -0.33333333333333337,
+       "frames": [
+        57,
+        51
+       ],
+       "reliable": true
+      }
+     },
+     {
+      "from": "release",
+      "to": "arm_extension",
+      "gap": {
+       "value": 0.2777777777777778,
+       "frames": [
+        51,
+        56
+       ],
+       "reliable": true
+      }
+     }
+    ],
+    "coverage": 1
+   },
+   "structure": {
+    "gather": {
+     "head": {
+      "value": -0.4186340640809444,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "shoulders": {
+      "value": -0.23102866779089387,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "hips": {
+      "value": 0.1004848229342327,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "knees": {
+      "value": -0.3656197301854975,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "ankles": {
+      "value": 0,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "ball_height": {
+      "value": null,
+      "frames": [],
+      "reliable": false,
+      "note": "ball not tracked at gather"
+     }
+    },
+    "load": {
+     "head_start": {
+      "value": -0.4186340640809444,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "head_end": {
+      "value": -0.391953583556345,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "head_delta": {
+      "value": 0.02668048052459937,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "shoulders_start": {
+      "value": -0.23102866779089387,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "shoulders_end": {
+      "value": -0.20552319697753407,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "shoulders_delta": {
+      "value": 0.0255054708133598,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "hips_start": {
+      "value": 0.1004848229342327,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "hips_end": {
+      "value": 0.06305799806598165,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "hips_delta": {
+      "value": -0.03742682486825105,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "knees_start": {
+      "value": -0.3656197301854975,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "knees_end": {
+      "value": -0.4480401196392831,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "knees_delta": {
+      "value": -0.0824203894537856,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "ankles_start": {
+      "value": 0,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "ankles_end": {
+      "value": 0,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "ankles_delta": {
+      "value": 0,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "start_height": {
+      "value": 0.48798482293423284,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "hip_depth": {
+      "value": 0.4426428587491849,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "depth_drop": {
+      "value": 0.045341964185047934,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "ball_low_height": {
+      "value": null,
+      "frames": [],
+      "reliable": false,
+      "note": "ball not tracked in load"
+     },
+     "wrist_cock_start": {
+      "value": 59.44679375256011,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "wrist_cock_end": {
+      "value": 76.25512510650485,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "wrist_cock_delta": {
+      "value": 16.808331353944737,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "wrist_dist_start": {
+      "value": 0.5584146025015688,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "wrist_dist_end": {
+      "value": 0.8450867828084807,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "wrist_dist_delta": {
+      "value": 0.2866721803069119,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     },
+     "wrist_height_start": {
+      "value": 0.4785413153456999,
+      "frames": [
+       43
+      ],
+      "reliable": true
+     },
+     "wrist_height_end": {
+      "value": 0.923178986664268,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "wrist_height_delta": {
+      "value": 0.44463767131856813,
+      "frames": [
+       43,
+       46
+      ],
+      "reliable": true
+     }
+    },
+    "rise": {
+     "head_start": {
+      "value": -0.391953583556345,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "head_end": {
+      "value": -0.3330601437397554,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "head_delta": {
+      "value": 0.05889343981658962,
+      "frames": [
+       46,
+       49
+      ],
+      "reliable": true
+     },
+     "shoulders_start": {
+      "value": -0.20552319697753407,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "shoulders_end": {
+      "value": -0.21470600596814182,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "shoulders_delta": {
+      "value": -0.00918280899060775,
+      "frames": [
+       46,
+       49
+      ],
+      "reliable": true
+     },
+     "hips_start": {
+      "value": 0.06305799806598165,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "hips_end": {
+      "value": 0.0781322237632917,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "hips_delta": {
+      "value": 0.01507422569731004,
+      "frames": [
+       46,
+       49
+      ],
+      "reliable": true
+     },
+     "knees_start": {
+      "value": -0.4480401196392831,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "knees_end": {
+      "value": -0.429643172361619,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "knees_delta": {
+      "value": 0.01839694727766411,
+      "frames": [
+       46,
+       49
+      ],
+      "reliable": true
+     },
+     "ankles_start": {
+      "value": 0,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "ankles_end": {
+      "value": 0,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "ankles_delta": {
+      "value": 0,
+      "frames": [
+       46,
+       49
+      ],
+      "reliable": true
+     },
+     "wrist_cock_start": {
+      "value": 76.25512510650485,
+      "frames": [
+       46
+      ],
+      "reliable": true
+     },
+     "wrist_cock_peak": {
+      "value": 60.731586204748474,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "wrist_cock_peak_t": {
+      "value": 0.3333333333333333,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "wrist_path_deviation": {
+      "value": 0.04744542595732243,
+      "frames": [
+       48
+      ],
+      "reliable": true
+     }
+    },
+    "setPoint": {
+     "head": {
+      "value": -0.3330601437397554,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "shoulders": {
+      "value": -0.21470600596814182,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "hips": {
+      "value": 0.0781322237632917,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "knees": {
+      "value": -0.429643172361619,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "ankles": {
+      "value": 0,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "wrist_height_vs_head": {
+      "value": 0.007439162778968577,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "wrist_cock": {
+      "value": 60.731586204748474,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "elbow_angle": {
+      "value": 91.67341143441844,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "elbow_flare": {
+      "value": 120.4594728770877,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     }
+    },
+    "release": {
+     "head_start": {
+      "value": -0.3330601437397554,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "head_end": {
+      "value": -0.23495787707083643,
+      "frames": [
+       56
+      ],
+      "reliable": true
+     },
+     "head_delta": {
+      "value": 0.09810226666891897,
+      "frames": [
+       49,
+       56
+      ],
+      "reliable": true
+     },
+     "shoulders_start": {
+      "value": -0.21470600596814182,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "shoulders_end": {
+      "value": -0.16109735630846958,
+      "frames": [
+       56
+      ],
+      "reliable": true
+     },
+     "shoulders_delta": {
+      "value": 0.05360864965967224,
+      "frames": [
+       49,
+       56
+      ],
+      "reliable": true
+     },
+     "hips_start": {
+      "value": 0.0781322237632917,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "hips_end": {
+      "value": -0.08474435453049972,
+      "frames": [
+       56
+      ],
+      "reliable": true
+     },
+     "hips_delta": {
+      "value": -0.16287657829379143,
+      "frames": [
+       49,
+       56
+      ],
+      "reliable": true
+     },
+     "knees_start": {
+      "value": -0.429643172361619,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "knees_end": {
+      "value": -0.21139562320333657,
+      "frames": [
+       56
+      ],
+      "reliable": true
+     },
+     "knees_delta": {
+      "value": 0.2182475491582824,
+      "frames": [
+       49,
+       56
+      ],
+      "reliable": true
+     },
+     "ankles_start": {
+      "value": 0,
+      "frames": [
+       49
+      ],
+      "reliable": true
+     },
+     "ankles_end": {
+      "value": 0,
+      "frames": [
+       56
+      ],
+      "reliable": true
+     },
+     "ankles_delta": {
+      "value": 0,
+      "frames": [
+       49,
+       56
+      ],
+      "reliable": true
+     },
+     "guide_hand_duration": {
+      "value": 0.1111111111111111,
+      "frames": [
+       49,
+       51
+      ],
+      "reliable": true
+     },
+     "elbow_height_vs_head": {
+      "value": 0.0665900463204821,
+      "frames": [
+       55
+      ],
+      "reliable": true
+     }
+    },
+    "followThrough": {
+     "wrist_snap_angle": {
+      "value": 43.44003641480591,
+      "frames": [
+       51
+      ],
+      "reliable": true
+     },
+     "elbow_extension_angle": {
+      "value": 164.2371003974945,
+      "frames": [
+       57
+      ],
+      "reliable": true
+     }
+    }
+   }
+  },
+  "keyframes": {
+   "schemaVersion": 11,
+   "keyframes": {
+    "setup": 30.51288447565993,
+    "load": 42.8606758462421,
+    "rise": 47.11769700497268,
+    "setPoint": 49.02090649609557,
+    "release": 52.63198595677771
+   },
+   "checks": {
+    "setup.hand_height": {
+     "keyframe": "setup",
+     "check": "hand_height",
+     "unit": "torso",
+     "value": 0.3351666567006662,
+     "reliable": true,
+     "frame": 31
+    },
+    "setup.ball_close": {
+     "keyframe": "setup",
+     "check": "ball_close",
+     "unit": "torso",
+     "value": 0.610385459824098,
+     "reliable": true,
+     "frame": 31
+    },
+    "setup.elbow_bend": {
+     "keyframe": "setup",
+     "check": "elbow_bend",
+     "unit": "deg",
+     "value": 85.96258969634069,
+     "reliable": true,
+     "frame": 31
+    },
+    "setup.knee_bend": {
+     "keyframe": "setup",
+     "check": "knee_bend",
+     "unit": "deg",
+     "value": 141.5290809346052,
+     "reliable": true,
+     "frame": 31
+    },
+    "setup.back": {
+     "keyframe": "setup",
+     "check": "back",
+     "unit": "deg",
+     "value": 16.857610281009368,
+     "reliable": true,
+     "frame": 31
+    },
+    "setup.hips_over_knees": {
+     "keyframe": "setup",
+     "check": "hips_over_knees",
+     "unit": "thigh",
+     "value": -0.27307016210342294,
+     "reliable": true,
+     "frame": 31
+    },
+    "load.hand_height": {
+     "keyframe": "load",
+     "check": "hand_height",
+     "unit": "torso",
+     "value": 0.024865776159566606,
+     "reliable": true,
+     "frame": 43
+    },
+    "load.ball_close": {
+     "keyframe": "load",
+     "check": "ball_close",
+     "unit": "torso",
+     "value": 0.7369788870569036,
+     "reliable": true,
+     "frame": 43
+    },
+    "load.elbow_bend": {
+     "keyframe": "load",
+     "check": "elbow_bend",
+     "unit": "deg",
+     "value": 140.0309842628102,
+     "reliable": true,
+     "frame": 43
+    },
+    "load.knee_bend": {
+     "keyframe": "load",
+     "check": "knee_bend",
+     "unit": "deg",
+     "value": 95.03074226732771,
+     "reliable": true,
+     "frame": 43
+    },
+    "load.load_depth": {
+     "keyframe": "load",
+     "check": "load_depth",
+     "unit": "ratio",
+     "value": 0.6403962166066686,
+     "reliable": true,
+     "frame": 47
+    },
+    "load.back": {
+     "keyframe": "load",
+     "check": "back",
+     "unit": "deg",
+     "value": 28.352048897135454,
+     "reliable": true,
+     "frame": 43
+    },
+    "load.hips_over_knees": {
+     "keyframe": "load",
+     "check": "hips_over_knees",
+     "unit": "thigh",
+     "value": -0.7839004043586456,
+     "reliable": true,
+     "frame": 43
+    },
+    "rise.hand_height": {
+     "keyframe": "rise",
+     "check": "hand_height",
+     "unit": "torso",
+     "value": -0.10490488232226522,
+     "reliable": true,
+     "frame": 47
+    },
+    "rise.ball_path": {
+     "keyframe": "rise",
+     "check": "ball_path",
+     "unit": "torso",
+     "value": 0.7386266389164474,
+     "reliable": true,
+     "frame": 44
+    },
+    "rise.elbow_bend": {
+     "keyframe": "rise",
+     "check": "elbow_bend",
+     "unit": "deg",
+     "value": 59.12619191933639,
+     "reliable": true,
+     "frame": 47
+    },
+    "rise.knee_bend": {
+     "keyframe": "rise",
+     "check": "knee_bend",
+     "unit": "deg",
+     "value": 80.34417244222745,
+     "reliable": true,
+     "frame": 47
+    },
+    "rise.back": {
+     "keyframe": "rise",
+     "check": "back",
+     "unit": "deg",
+     "value": 23.88914509007134,
+     "reliable": true,
+     "frame": 47
+    },
+    "rise.hips_over_knees": {
+     "keyframe": "rise",
+     "check": "hips_over_knees",
+     "unit": "thigh",
+     "value": -0.7844259453465023,
+     "reliable": true,
+     "frame": 47
+    },
+    "setPoint.hand_height": {
+     "keyframe": "setPoint",
+     "check": "hand_height",
+     "unit": "torso",
+     "value": 0.02855513815329339,
+     "reliable": true,
+     "frame": 49
+    },
+    "setPoint.hold": {
+     "keyframe": "setPoint",
+     "check": "hold",
+     "unit": "pct",
+     "value": 31.201480971058594,
+     "reliable": true,
+     "frame": 49
+    },
+    "setPoint.elbow_bend": {
+     "keyframe": "setPoint",
+     "check": "elbow_bend",
+     "unit": "deg",
+     "value": 66.25680086959359,
+     "reliable": true,
+     "frame": 49
+    },
+    "setPoint.knee_bend": {
+     "keyframe": "setPoint",
+     "check": "knee_bend",
+     "unit": "deg",
+     "value": 83.5032837057527,
+     "reliable": true,
+     "frame": 49
+    },
+    "setPoint.back": {
+     "keyframe": "setPoint",
+     "check": "back",
+     "unit": "deg",
+     "value": 22.31983992538844,
+     "reliable": true,
+     "frame": 49
+    },
+    "setPoint.hips_over_knees": {
+     "keyframe": "setPoint",
+     "check": "hips_over_knees",
+     "unit": "thigh",
+     "value": -0.7774722398205722,
+     "reliable": true,
+     "frame": 49
+    },
+    "release.hand_height": {
+     "keyframe": "release",
+     "check": "hand_height",
+     "unit": "torso",
+     "value": 0.4758080577006557,
+     "reliable": true,
+     "frame": 53
+    },
+    "release.elbow_bend": {
+     "keyframe": "release",
+     "check": "elbow_bend",
+     "unit": "deg",
+     "value": 161.12268327736368,
+     "reliable": true,
+     "frame": 53
+    },
+    "release.knee_bend": {
+     "keyframe": "release",
+     "check": "knee_bend",
+     "unit": "deg",
+     "value": 101.48519303838194,
+     "reliable": true,
+     "frame": 53
+    },
+    "release.back": {
+     "keyframe": "release",
+     "check": "back",
+     "unit": "deg",
+     "value": 13.901748491756218,
+     "reliable": true,
+     "frame": 53
+    },
+    "release.hips_over_knees": {
+     "keyframe": "release",
+     "check": "hips_over_knees",
+     "unit": "thigh",
+     "value": -0.6323588782400041,
+     "reliable": true,
+     "frame": 53
+    }
+   },
+   "facing": 1,
+   "nearSide": "right",
+   "shootingSide": "right",
+   "xScale": 0.5625,
+   "lengths": {
+    "torso": 0.10803089332767754,
+    "thigh": 0.08177277589555436,
+    "leg": 0.15431475811210807
+   },
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 30.51288447565993,
+      "legFrame": 35.15313200203109,
+      "offsetMs": -154.67491754570528,
+      "offsetPct": -76.07286300871128,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 42.8606758462421,
+      "legFrame": 46.532245073041295,
+      "offsetMs": -122.38564089330657,
+      "offsetPct": -60.192216305263216,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 45.87073566293387,
+      "legFrame": 50.225177545023605,
+      "offsetMs": -145.1480627363244,
+      "offsetPct": -71.38732554525176,
+      "order": "before"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 49.02090649609557,
+      "legFrame": 56.865169776171996,
+      "offsetMs": -261.47544266921386,
+      "offsetPct": -128.59994267939112,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "id": "shoulder_shrug",
+     "value": 0.05281549690590381,
+     "unit": "torso",
+     "from": 30.51288447565993,
+     "to": 42.8606758462421
+    },
+    "elbow_hitch": {
+     "id": "elbow_hitch",
+     "value": 0,
+     "unit": "deg",
+     "from": 42.69273666092943,
+     "to": 49.02090649609557
+    },
+    "head_drift": {
+     "id": "head_drift",
+     "value": 0.15760885961701432,
+     "unit": "torso",
+     "from": 42.8606758462421,
+     "to": 52.63198595677771
+    }
+   },
+   "centreLine": true,
+   "points": {
+    "setup": {
+     "wrist": {
+      "x": 0.2496522317393523,
+      "y": 0.45921129822509765
+     },
+     "elbow": {
+      "x": 0.2091312284762826,
+      "y": 0.4562624113552226
+     },
+     "shoulder": {
+      "x": 0.2179839697090266,
+      "y": 0.3948266059232604
+     },
+     "index": {
+      "x": 0.2609325154875792,
+      "y": 0.45679233945265196
+     },
+     "hip": {
+      "x": 0.18301710395979662,
+      "y": 0.49750344611978004
+     },
+     "knee": {
+      "x": 0.20534680912924252,
+      "y": 0.5773461867003423
+     },
+     "ankle": {
+      "x": 0.1741423217455799,
+      "y": 0.6514116751202297
+     },
+     "head": {
+      "x": 0.22116465742267227,
+      "y": 0.3496278418572466
+     },
+     "hipCentre": {
+      "x": 0.18371174524032977,
+      "y": 0.49541965156212164
+     },
+     "shoulderCentre": {
+      "x": 0.2147448129355083,
+      "y": 0.39300545010552534
+     }
+    },
+    "load": {
+     "wrist": {
+      "x": 0.256764450164679,
+      "y": 0.5312433634826637
+     },
+     "elbow": {
+      "x": 0.23618943626223324,
+      "y": 0.510411163722973
+     },
+     "shoulder": {
+      "x": 0.23125506837742835,
+      "y": 0.4500724087045323
+     },
+     "index": {
+      "x": 0.26382336676696544,
+      "y": 0.5315000508069813
+     },
+     "hip": {
+      "x": 0.175987603181891,
+      "y": 0.5370979711000738
+     },
+     "knee": {
+      "x": 0.24008931527194496,
+      "y": 0.5902894896654373
+     },
+     "ankle": {
+      "x": 0.1935194659779935,
+      "y": 0.6576576265322513
+     },
+     "head": {
+      "x": 0.23153695315773304,
+      "y": 0.40871997454798775
+     },
+     "hipCentre": {
+      "x": 0.17714796263228416,
+      "y": 0.5339296354944677
+     },
+     "shoulderCentre": {
+      "x": 0.22438481577228292,
+      "y": 0.4463918774839765
+     }
+    },
+    "rise": {
+     "wrist": {
+      "x": 0.26646395840504866,
+      "y": 0.42538340858858675
+     },
+     "elbow": {
+      "x": 0.2825757575171151,
+      "y": 0.4622830865314989
+     },
+     "shoulder": {
+      "x": 0.23156420605519704,
+      "y": 0.45576111426062493
+     },
+     "index": {
+      "x": 0.25635138212685404,
+      "y": 0.41334939606668664
+     },
+     "hip": {
+      "x": 0.1827972351973295,
+      "y": 0.5484880835856311
+     },
+     "knee": {
+      "x": 0.2469419222328074,
+      "y": 0.592463991090339
+     },
+     "ankle": {
+      "x": 0.19347511379058485,
+      "y": 0.647658009564218
+     },
+     "head": {
+      "x": 0.2280431084153905,
+      "y": 0.41405044043687755
+     },
+     "hipCentre": {
+      "x": 0.17931202194519977,
+      "y": 0.5438934339051041
+     },
+     "shoulderCentre": {
+      "x": 0.22034466831194083,
+      "y": 0.45125062330398397
+     }
+    },
+    "setPoint": {
+     "wrist": {
+      "x": 0.2784895553082732,
+      "y": 0.3991199109004744
+     },
+     "elbow": {
+      "x": 0.29697120368991825,
+      "y": 0.4397194027613621
+     },
+     "shoulder": {
+      "x": 0.23656594408984277,
+      "y": 0.4404919269800121
+     },
+     "index": {
+      "x": 0.2674652500996915,
+      "y": 0.38757713948428274
+     },
+     "hip": {
+      "x": 0.18659093872230834,
+      "y": 0.5402873699402184
+     },
+     "knee": {
+      "x": 0.2501670019541707,
+      "y": 0.5884066689780079
+     },
+     "ankle": {
+      "x": 0.19545550129427255,
+      "y": 0.6458233152541147
+     },
+     "head": {
+      "x": 0.22819380230058364,
+      "y": 0.4022047479842699
+     },
+     "hipCentre": {
+      "x": 0.18152207722183206,
+      "y": 0.5372856475100902
+     },
+     "shoulderCentre": {
+      "x": 0.22192678657154924,
+      "y": 0.43886587310303676
+     }
+    },
+    "release": {
+     "wrist": {
+      "x": 0.2967700535874144,
+      "y": 0.3160612554768899
+     },
+     "elbow": {
+      "x": 0.2720664712791787,
+      "y": 0.36292182201183415
+     },
+     "shoulder": {
+      "x": 0.2298721126863074,
+      "y": 0.40271957387040297
+     },
+     "index": {
+      "x": 0.29978265968489065,
+      "y": 0.30404972772249583
+     },
+     "hip": {
+      "x": 0.1944347422985735,
+      "y": 0.514620800050113
+     },
+     "knee": {
+      "x": 0.2461444831344575,
+      "y": 0.5783412912317001
+     },
+     "ankle": {
+      "x": 0.1925926098496811,
+      "y": 0.6434085628888914
+     },
+     "head": {
+      "x": 0.24355735264456985,
+      "y": 0.3674632250027989
+     },
+     "hipCentre": {
+      "x": 0.1914288189539195,
+      "y": 0.512003089986772
+     },
+     "shoulderCentre": {
+      "x": 0.21937858935833715,
+      "y": 0.39907808590723354
+     }
+    }
+   },
+   "view": {
+    "accepted": true,
+    "reason": null,
+    "angle": 7.948188104623874,
+    "shootingArm": 0.88685,
+    "guideArm": 0.1048909090909091
+   }
+  }
+ },
+ "createdAt": 1796683229065
+}
