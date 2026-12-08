@@ -20,7 +20,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, it } from "vitest";
 import type { KeyframeTargets } from "basketball-shot-analysis";
-import { scoreShot, type ShotScore } from "$lib/features/scoring/feedback/score";
+import {
+  scoreShot,
+  type ShotScore,
+} from "$lib/features/scoring/feedback/score";
 import { SCORE_CAP, wholeScore } from "$lib/features/scoring/keyframes/score";
 
 /** The old item points (before the graded score): 10 − shown score. */

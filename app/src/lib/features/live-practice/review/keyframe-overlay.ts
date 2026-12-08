@@ -89,6 +89,9 @@ export interface OverlayCheck {
 
 /** Smallest half-size of a box, frame heights (so it's always visible). */
 export const MIN_HALF = 0.012;
+
+/** Half the thickness of a limit line (leg drive), frame heights. */
+export const LINE_HALF = 0.004;
 const VIS = 0.3;
 
 const LM = {
@@ -417,9 +420,9 @@ export function checkGeometry(
             zone = {
               kind: "band",
               x: hp.x - half,
-              y: y - MIN_HALF,
+              y: y - LINE_HALF,
               w: 2 * half,
-              h: 2 * MIN_HALF,
+              h: 2 * LINE_HALF,
             };
           }
         }
