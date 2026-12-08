@@ -18,7 +18,7 @@ import {
   resolveFocus,
   scoreBand,
   scoreShot,
-  tabScore,
+  shotScore,
   type FeedbackFocus,
 } from "..";
 
@@ -63,12 +63,26 @@ const spoken = (id: string, focus: FeedbackFocus = DEFAULT_FOCUS) =>
 
 describe("scores /100", () => {
   it("item points, tab score and bands", () => {
-    expect(itemPoints(0)).toBe(10);
-    expect(itemPoints(2.1)).toBe(7); // shown 3
-    expect(itemPoints(14)).toBe(0);
-    expect(tabScore([10, 6])).toBe(80);
-    expect(tabScore([10, 10, 9])).toBe(96.7);
-    expect(tabScore([])).toBeNull();
+    const item = (id: string, value: number, score = 0) => ({
+      id,
+      value,
+      score,
+      passMin: -5,
+      passMax: 97,
+    });
+    // setPoint.leg_drive: ideal 37–90, zone −5 to 97.
+    expect(itemPoints(item("setPoint.leg_drive", 60))).toBe(100);
+    expect(itemPoints(item("setPoint.leg_drive", 97))).toBeCloseTo(80);
+    expect(itemPoints(item("setPoint.leg_drive", 93.5))).toBeCloseTo(90);
+    expect(itemPoints(item("setPoint.leg_drive", 16))).toBeCloseTo(90);
+    expect(itemPoints(item("setPoint.leg_drive", 100, 6))).toBeCloseTo(20);
+    expect(itemPoints(item("setPoint.leg_drive", 120, 46))).toBe(0);
+    // No ideal band: 100 anywhere in the zone.
+    expect(itemPoints(item("load.hand_height", 50))).toBe(100);
+    // ¾ mean + ¼ worst.
+    expect(shotScore([100, 60])).toBe(75);
+    expect(shotScore([100, 100, 90])).toBe(95);
+    expect(shotScore([])).toBeNull();
     expect(scoreBand(80)).toBe("green");
     expect(scoreBand(79.9)).toBe("yellow");
     expect(scoreBand(60)).toBe("yellow");
@@ -81,11 +95,11 @@ describe("scores /100", () => {
   });
 
   // The fixtures' base shot dips to 0.640 load depth: just past the 0.66
-  // limit (too deep, 1 point; release hands are hidden). Arrival is in
-  // zone, so it isn't shown or counted.
-  it("the base shot: (8 × 10 + 9) / 9", () => {
+  // limit (73.5 points; release hands are hidden), the other items in or
+  // near their ideal bands. Arrival is in zone, so it isn't shown or counted.
+  it("the base shot: ¾ mean + ¼ worst (the load depth)", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.score).toBe(98.9);
+    expect(s.score).toBe(89.8);
     expect(s.form.standards).toHaveLength(9);
     expect(s.arrival).toBe(false);
     expect(s.keyframes).not.toContain("arrival");
@@ -106,7 +120,7 @@ describe("scores /100", () => {
     ).toBeGreaterThan(0);
     expect(s.arrival).toBe(true);
     expect(s.keyframes).toContain("arrival");
-    expect(s.score).toBe(91);
+    expect(s.score).toBe(69.7);
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -117,12 +131,12 @@ describe("scores /100", () => {
     expect(s.arrival).toBe(true);
   });
 
-  it("a failing fault counts as red: (8 × 10 + 9 + 6) / 10", () => {
+  it("a failing fault counts 40 points (and is the worst item)", () => {
     const s = scoreShot(fixture("fault-shoulder-shrug"), targets);
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(95);
+    expect(s.score).toBe(77.3);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -196,7 +210,7 @@ describe("readback focus", () => {
       form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
     };
     expect(spoken("seq-set-point-late", focus)).toBe(HIPS);
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(92.2);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(69.3);
   });
   it("faults off", () => {
     expect(

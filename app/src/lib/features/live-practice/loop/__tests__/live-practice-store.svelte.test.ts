@@ -100,16 +100,6 @@ const targets: KeyframeTargets = {
   ),
 };
 
-/**
- * Scored standards: all 11 (these targets score release hands too) but
- * Arrival's, which is hidden while in zone. Off by 3 → 7 points.
- */
-const SHOWN = 10;
-const scoreWith = (off: number) =>
-  Math.round((((SHOWN - off) * 10 + off * 7) * 100) / SHOWN) / 10;
-const SCORE_TWO_OFF = scoreWith(2);
-const SCORE_THREE_OFF = scoreWith(3);
-
 /** Stored keyframe checks: every check in range except `offs` (score 3 each). */
 function keyframes(offs: readonly string[]): ShotKeyframes {
   return {
@@ -235,8 +225,14 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "earcon:ready",
     ]);
     expect(store.shots).toHaveLength(1);
-    // The shown standards at 10 points, 2 at 7 → 94.
-    expect(store.feedback?.score).toBe(SCORE_TWO_OFF);
+    // The shot's score (score.ts), carried to the card.
+    expect(store.feedback?.score).toBe(
+      scoreShot(
+        keyframes(["setPoint.elbow_bend", "setPoint.hand_height"]),
+        targets,
+      ).score,
+    );
+    expect(store.feedback?.score).toBeLessThan(100);
     expect(store.feedback?.items.map((i) => i.band)).toEqual([
       "yellow",
       "yellow",
@@ -297,8 +293,10 @@ describe("LivePracticeStore — per-shot cycle", () => {
     await vi.waitFor(() => expect(unfiltered.store.cycle).toBe("tracking"));
     expect(unfiltered.store.feedback?.items).toHaveLength(3);
     // Unchecked checks still count: the same Form score either way.
-    expect(focused.store.feedback?.score).toBe(SCORE_THREE_OFF);
-    expect(unfiltered.store.feedback?.score).toBe(SCORE_THREE_OFF);
+    const score = scoreShot(keyframes(offs), targets).score;
+    expect(score).toBeLessThan(100);
+    expect(focused.store.feedback?.score).toBe(score);
+    expect(unfiltered.store.feedback?.score).toBe(score);
   });
 
   it("holds shot detection until the readback has FINISHED", async () => {

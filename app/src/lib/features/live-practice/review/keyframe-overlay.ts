@@ -399,42 +399,37 @@ export function checkGeometry(
         break;
       }
       case "leg_drive": {
-        // Where the hips should be on their climb: hip heights for drive
-        // in [max(passMin, 0), passMax], on this frame's leg length (ratio
-        // signal) or as screen heights (hip signal, ankles untracked).
+        // A thin line at the limit that matters: where the hips are when the
+        // legs are (almost) straight (passMax), or, while the hips are still
+        // going down, the bottom limit (passMin). On this frame's leg length
+        // (ratio signal) or as a screen height (hip signal, ankles untracked).
         let zone: Zone | null = null;
         const hp = J.hip;
         const sc = shot.legDrive ?? null;
+        const down = c.value !== undefined && c.value !== null && c.value < 0;
         if (hp && sc && thigh) {
           const leg = an && kn ? len(sub(hp, kn)) + len(sub(kn, an)) : null;
-          const hipY = (d: number): number | null => {
-            const r = legHeightAt(sc, d);
-            if (sc.signal === "hip") return -r;
-            return an && leg ? an.y - r * leg : null;
-          };
-          const yA = hipY(Math.max(c.passMin, 0));
-          const yB = hipY(c.passMax);
-          if (yA !== null && yB !== null) {
-            const [y0, y1] = pad(Math.min(yA, yB), Math.max(yA, yB), hp.y);
+          const r = legHeightAt(sc, down ? c.passMin : c.passMax);
+          const y =
+            sc.signal === "hip" ? -r : an && leg ? an.y - r * leg : null;
+          if (y !== null) {
             const half = 0.6 * thigh;
             zone = {
               kind: "band",
               x: hp.x - half,
-              y: y0,
+              y: y - MIN_HALF,
               w: 2 * half,
-              h: y1 - y0,
+              h: 2 * MIN_HALF,
             };
           }
         }
-        const dipping =
-          c.value !== undefined && c.value !== null && c.value < 0;
         put(
           c,
           "hip",
           hp,
           zone,
           [hp, kn, an],
-          dipping ? "still going down" : undefined,
+          down ? "still going down" : undefined,
         );
         break;
       }

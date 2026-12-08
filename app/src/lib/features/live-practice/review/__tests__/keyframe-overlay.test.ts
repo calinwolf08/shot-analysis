@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   checkGeometry,
   dotStacks,
+  MIN_HALF,
   endAt,
   jointAt,
   nearestOnZone,
@@ -153,6 +154,37 @@ describe("checkGeometry", () => {
         "load.load_depth"
       ]!.zone,
     ).toBeNull();
+  });
+
+  it("leg drive: a thin line at the legs-straight limit, or the bottom one while going down", () => {
+    // Hip 0.30 above the ankle; leg length ≈ 0.18 + 0.16 = 0.34.
+    const leg =
+      Math.hypot(lm[24]!.x - lm[26]!.x, lm[24]!.y - lm[26]!.y) +
+      Math.hypot(lm[26]!.x - lm[28]!.x, lm[26]!.y - lm[28]!.y);
+    const legDrive = {
+      signal: "ratio" as const,
+      low: 0.6,
+      top: 0.95,
+      pre: 0.9,
+    };
+    const at = (value: number) =>
+      checkGeometry(lm, { ...shot, legDrive }, [
+        { ...check("setPoint.leg_drive", -5, 97), value },
+      ])["setPoint.leg_drive"]!;
+    const top = at(60);
+    expect(top.zone!.kind).toBe("band");
+    if (top.zone!.kind !== "band") return;
+    // Thin: a line, not the whole climb from the dip.
+    expect(top.zone!.h).toBeCloseTo(2 * MIN_HALF, 9);
+    const yTop = lm[28]!.y - (0.6 + 0.97 * (0.95 - 0.6)) * leg;
+    expect(top.zone!.y + top.zone!.h / 2).toBeCloseTo(yTop, 9);
+    expect(top.label).toBeUndefined();
+    // Still going down: the line moves to the bottom limit (−5, toward pre).
+    const down = at(-20);
+    expect(down.label).toBe("still going down");
+    if (down.zone!.kind !== "band") return;
+    const yLow = lm[28]!.y - (0.6 + 0.05 * (0.9 - 0.6)) * leg;
+    expect(down.zone!.y + down.zone!.h / 2).toBeCloseTo(yLow, 9);
   });
 
   it("hand height and ball close each get their own box at the wrist", () => {

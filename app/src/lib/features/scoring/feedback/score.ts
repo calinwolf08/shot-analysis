@@ -10,10 +10,12 @@
  * - Arrival (the ball slowing down at set point) is shown only when one of
  *   its checks or the hold fails; otherwise its checks are neither shown nor
  *   scored (with no pause it is the set point).
- * - Score /100: each item 10 − min(shown score, 10); mean × 10, one decimal.
- *   Measured standards plus FAILING faults (as red, 4). Unmeasured items are
- *   left out; no measured item → null. Every item counts, whatever the
- *   player's feedback focus: the focus only chooses what is spoken and
+ * - Score /100 (graded, docs/scoring-simulation.md): each item 0–100 — 100
+ *   inside its ideal band (the pros' 20th–80th percentile), falling to 80 at
+ *   the zone edge, then −10 per ramp outside the zone (floor 0); a FAILING
+ *   fault 40. The shot: ¾ × mean + ¼ × worst item, one decimal. Unmeasured
+ *   items are left out; no measured item → null. Every item counts, whatever
+ *   the player's feedback focus: the focus only chooses what is spoken and
  *   highlighted.
  *
  * Pure.
@@ -23,7 +25,6 @@ import {
   ALL_CHECK_KEYS,
   FAULTS,
   KEYFRAMES,
-  RED_SCORE,
   faultFails,
   releaseHandsMin,
   type FaultId,
@@ -32,12 +33,7 @@ import {
   type ShotKeyframes,
   type ShotStyle,
 } from "basketball-shot-analysis";
-import {
-  scoreOne,
-  wholeScore,
-  SCORE_CAP,
-  type CheckResult,
-} from "../keyframes/score";
+import { scoreOne, type CheckResult } from "../keyframes/score";
 
 /** Tab colors on the /100 score: green ≥ 80, yellow 60–80, red < 60. */
 export const SCORE_GREEN = 80;
@@ -52,16 +48,62 @@ export function scoreBand(score: number | null): ScoreBand | null {
       : "red";
 }
 
-/** Points out of 10 for an item's (unrounded) score: 10 − shown score. */
-export function itemPoints(score: number): number {
-  return SCORE_CAP - Math.min(wholeScore(score), SCORE_CAP);
+/**
+ * Ideal bands: the pros' 20th–80th percentile, each pro weighted equally
+ * (docs/scoring-simulation.md). Ball path is one-sided (closer to the body
+ * is never worse), so its ideal is the whole zone. Clamped to the zone.
+ */
+export const IDEAL: Readonly<Record<string, readonly [number, number]>> = {
+  "load.load_depth": [0.76, 0.86],
+  "load.hips_over_knees": [-0.64, -0.39],
+  "rise.ball_path": [-3, 0.72],
+  "arrival.leg_drive": [10, 38],
+  "setPoint.hand_height": [0, 0.22],
+  "setPoint.hold": [0, 40],
+  "setPoint.leg_drive": [37, 90],
+  "setPoint.elbow_bend": [62, 82],
+  "release.elbow_bend": [151, 164],
+  "release.back": [-4.9, 4.6],
+};
+
+/** An item at its zone edge. */
+export const EDGE_POINTS = 80;
+/** Lost per ramp outside the zone. */
+export const PER_RAMP = 10;
+/** A failing fault. */
+export const FAULT_POINTS = 40;
+/** Share of the shot score that is the worst item. */
+export const WORST_WEIGHT = 0.25;
+
+/** An item's points, 0–100 (see the file comment). */
+export function itemPoints(r: {
+  readonly id: string;
+  readonly value: number | null;
+  readonly score: number | null;
+  readonly passMin: number;
+  readonly passMax: number;
+}): number {
+  const s = r.score ?? 0;
+  if (s > 0) return Math.max(0, EDGE_POINTS - PER_RAMP * s);
+  const ideal = IDEAL[r.id];
+  const v = r.value;
+  if (!ideal || v === null) return 100;
+  const lo = Math.min(Math.max(ideal[0], r.passMin), r.passMax);
+  const hi = Math.max(Math.min(ideal[1], r.passMax), r.passMin);
+  const span = 100 - EDGE_POINTS;
+  if (v < lo && lo > r.passMin)
+    return 100 - (span * (lo - Math.max(v, r.passMin))) / (lo - r.passMin);
+  if (v > hi && r.passMax > hi)
+    return 100 - (span * (Math.min(v, r.passMax) - hi)) / (r.passMax - hi);
+  return 100;
 }
 
-/** Mean of the items' points × 10, one decimal (null: no item). */
-export function tabScore(points: readonly number[]): number | null {
+/** ¾ × mean + ¼ × worst item, one decimal (null: no item). */
+export function shotScore(points: readonly number[]): number | null {
   if (points.length === 0) return null;
   const mean = points.reduce((a, b) => a + b, 0) / points.length;
-  return Math.round(mean * 100) / 10;
+  const s = (1 - WORST_WEIGHT) * mean + WORST_WEIGHT * Math.min(...points);
+  return Math.round(s * 10) / 10;
 }
 
 // ---- faults -------------------------------------------------------------------
@@ -223,14 +265,12 @@ export function scoreShot(
   const faults = faultResults(shot, targets);
   const rel = standards.find((r) => r.id === "release.hand_height");
   const points = [
-    ...standards
-      .filter((r) => r.score !== null)
-      .map((r) => itemPoints(r.score!)),
-    ...faults.filter((f) => f.fails).map(() => itemPoints(RED_SCORE)),
+    ...standards.filter((r) => r.score !== null).map(itemPoints),
+    ...faults.filter((f) => f.fails).map(() => FAULT_POINTS),
   ];
   return {
     style: shot.sequencing?.style ?? null,
-    score: tabScore(points),
+    score: shotScore(points),
     arrival,
     keyframes: KEYFRAMES.filter((k) => arrival || k !== "arrival"),
     form: {

@@ -10,15 +10,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 
 | Player | Shots | Score | Shots with a fault |
 |---|---|---|---|
-| Anthony Edwards | 1 | 90 (90–90) | 0 |
-| Buddy Hield | 8 | 100 (100–100) | 0 |
-| Damian Lillard | 3 | 98 (98–99) | 0 |
-| Duncan Robinson | 3 | 100 (99–100) | 0 |
-| JJ Redick | 3 | 98 (94–100) | 0 |
-| Kevin Durant | 1 | 96 (96–96) | 0 |
-| Klay Thompson | 2 | 94 (93–94) | 0 |
-| Youth (uploaded clip) | 3 | 100 (100–100) | 0 |
-| Me (fault clip 7, low arc: hidden) | 4 | 100 (98–100) | 0 |
+| Anthony Edwards | 1 | 72 (72–72) | 0 |
+| Buddy Hield | 8 | 95 (91–99) | 0 |
+| Damian Lillard | 3 | 88 (86–93) | 0 |
+| Duncan Robinson | 3 | 92 (89–94) | 0 |
+| JJ Redick | 3 | 89 (77–100) | 0 |
+| Kevin Durant | 1 | 82 (82–82) | 0 |
+| Klay Thompson | 2 | 79 (78–80) | 0 |
+| Youth (uploaded clip) | 3 | 96 (94–97) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | 96 (88–99) | 0 |
 
 ## Legs when the ball arrives (% up; zone -5 to 90)
 
@@ -164,31 +164,31 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 
 | Shot | Score | Arrival shown | Readback items |
 |---|---|---|---|
-| anthony-edwards #2 | 90 |  | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
-| buddy-hield #1 | 100 |  | all in zone |
-| buddy-hield #2 | 100 |  | all in zone |
-| buddy-hield #3 | 100 |  | all in zone |
-| buddy-hield #4 | 100 |  | all in zone |
-| buddy-hield #5 | 100 |  | all in zone |
-| buddy-hield #6 | 100 |  | all in zone |
-| buddy-hield #7 | 100 |  | all in zone |
-| buddy-hield #8 | 100 |  | all in zone |
-| damian-lillard #2 | 97.8 |  | load.load_depth low 1; rise.ball_path high 1 |
-| damian-lillard #3 | 97.8 |  | rise.ball_path high 1; setPoint.hand_height low 1 (flagged: wrong value) |
-| damian-lillard #4 | 98.9 |  | rise.ball_path high 1 |
-| duncan-robinson #1 | 98.9 |  | load.load_depth low 1 |
-| duncan-robinson #2 | 100 |  | all in zone |
-| duncan-robinson #3 | 100 |  | all in zone |
-| jj-redick #1 | 94.4 |  | release.elbow_bend low 5 (flagged: wrong value) |
-| jj-redick #2 | 98.9 |  | rise.ball_path high 1 |
-| jj-redick #4 | 100 |  | all in zone |
-| kevin-durant #4 | 95.6 |  | rise.ball_path high 4 |
-| klay-thompson #2 | 94.4 |  | load.load_depth high 2; rise.ball_path high 3 |
-| klay-thompson #4 | 93.3 |  | load.load_depth high 3; rise.ball_path high 3 |
-| youth #1 | 100 |  | all in zone |
-| youth #2 | 100 |  | all in zone |
-| youth #8 | 100 |  | all in zone |
-| me #1 | 100 |  | all in zone |
-| me #2 | 100 |  | all in zone |
-| me #3 | 98 | yes | setPoint.hold high 2 |
-| me #4 | 100 |  | all in zone |
+| anthony-edwards #2 | 72.4 |  | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
+| buddy-hield #1 | 92.5 |  | all in zone |
+| buddy-hield #2 | 92.9 |  | all in zone |
+| buddy-hield #3 | 96.2 |  | all in zone |
+| buddy-hield #4 | 91.4 |  | all in zone |
+| buddy-hield #5 | 91.9 |  | all in zone |
+| buddy-hield #6 | 98.9 |  | all in zone |
+| buddy-hield #7 | 96.9 |  | all in zone |
+| buddy-hield #8 | 98.8 |  | all in zone |
+| damian-lillard #2 | 86.5 |  | load.load_depth low 1; rise.ball_path high 1 |
+| damian-lillard #3 | 86.3 |  | rise.ball_path high 1; setPoint.hand_height low 1 (flagged: wrong value) |
+| damian-lillard #4 | 92.5 |  | rise.ball_path high 1 |
+| duncan-robinson #1 | 88.9 |  | load.load_depth low 1 |
+| duncan-robinson #2 | 94.2 |  | all in zone |
+| duncan-robinson #3 | 93.9 |  | all in zone |
+| jj-redick #1 | 77.3 |  | release.elbow_bend low 5 (flagged: wrong value) |
+| jj-redick #2 | 91.1 |  | rise.ball_path high 1 |
+| jj-redick #4 | 99.6 |  | all in zone |
+| kevin-durant #4 | 81.9 |  | rise.ball_path high 4 |
+| klay-thompson #2 | 79.8 |  | load.load_depth high 2; rise.ball_path high 3 |
+| klay-thompson #4 | 78.4 |  | load.load_depth high 3; rise.ball_path high 3 |
+| youth #1 | 94.4 |  | all in zone |
+| youth #2 | 95.3 |  | all in zone |
+| youth #8 | 96.8 |  | all in zone |
+| me #1 | 98.6 |  | all in zone |
+| me #2 | 98.4 |  | all in zone |
+| me #3 | 87.9 | yes | setPoint.hold high 2 |
+| me #4 | 97.5 |  | all in zone |
