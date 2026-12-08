@@ -43,6 +43,7 @@ export const MIN_RAMP: Readonly<Record<CheckUnit, number>> = {
   thigh: 0.04,
   pct: 2,
   ratio: 0.02,
+  drive: 2,
 };
 
 export interface KeyframeTarget {

@@ -1,10 +1,10 @@
 <script lang="ts">
   /**
-   * Progress (docs/feedback-v2-plan.md, Phase 6): Sequencing and Form over a
-   * range (Today · 7 days · Last 20 · All time): averages and their change, a
-   * trend chart, the least consistent and most improved checks, recurring
-   * faults and the style mix (information only). Each shot is scored from its
-   * stored keyframes (older shots are backfilled on read).
+   * Progress (docs/feedback-v2-plan.md, Phase 6): the score over a range
+   * (Today · 7 days · Last 20 · All time): its average and change, a trend
+   * chart, the least consistent and most improved checks, and recurring
+   * faults. Each shot is scored from its stored keyframes (older shots are
+   * backfilled on read).
    */
   import { useAppServices } from "$lib/shared/config/services-context";
   import { loadKeyframeTargets } from "$lib/features/scoring/keyframes";
@@ -57,12 +57,8 @@
   );
 
   const COLOR = { green: "#3ddc84", yellow: "#ffc24b", red: "#ff5c5c" };
-  const SEQ = "#ff7a29";
-  const FORM = "#60a5fa";
-  const STYLE_COLOR = ["#ff7a29", "#60a5fa", "#98a2b3"];
+  const LINE = "#60a5fa";
   const pct = (n: number) => `${Math.round(n * 100)}%`;
-  const styleText = (label: string, share: number) =>
-    `${label.charAt(0).toUpperCase()}${label.slice(1)} ${pct(share)}`;
   const shareColor = (n: number) =>
     n >= 0.8 ? COLOR.green : n >= 0.6 ? COLOR.yellow : COLOR.red;
 
@@ -75,7 +71,7 @@
   const chart = $derived.by(() => {
     if (!p || p.trend.length === 0) return null;
     const vals = p.trend
-      .flatMap((t) => [t.sequencing, t.form])
+      .map((t) => t.score)
       .filter((n): n is number => n !== null);
     const lo = Math.min(60, Math.floor((Math.min(...vals) - 5) / 10) * 10);
     const y = (v: number) => BOTTOM - ((v - lo) / (100 - lo)) * (BOTTOM - TOP);
@@ -91,8 +87,7 @@
     const grid = [100, 80, 60, 40, 20, 0].filter((g) => g >= lo);
     return {
       grid: grid.map((g) => ({ v: g, y: y(g) })),
-      seq: line((t) => t.sequencing),
-      form: line((t) => t.form),
+      score: line((t) => t.score),
     };
   });
   const pts = (l: { x: number; y: number }[]) =>
@@ -129,7 +124,7 @@
     </p>
 
     <section class="avgs" aria-label="Averages">
-      {#each [["sequencing", "Sequencing", p.sequencing, p.change.sequencing], ["form", "Form", p.form, p.change.form]] as const as [id, name, v, d] (id)}
+      {#each [["score", "Score", p.score, p.change]] as const as [id, name, v, d] (id)}
         <div class="card avg">
           <p class="lbl">{name}</p>
           <div class="val">
@@ -177,19 +172,17 @@
               >{g.v}</text
             >
           {/each}
-          {#each [[chart.form, FORM], [chart.seq, SEQ]] as const as [l, c], i (i)}
-            {#if l.length > 1}
-              <polyline
-                points={pts(l)}
-                fill="none"
-                stroke={c}
-                stroke-width="2.5"
-                stroke-linejoin="round"
-              />
-            {/if}
-            {#each l as q, j (j)}
-              <circle cx={q.x} cy={q.y} r="3" fill={c} />
-            {/each}
+          {#if chart.score.length > 1}
+            <polyline
+              points={pts(chart.score)}
+              fill="none"
+              stroke={LINE}
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          {/if}
+          {#each chart.score as q, j (j)}
+            <circle cx={q.x} cy={q.y} r="3" fill={LINE} />
           {/each}
           <text x={X0} y={H - 4} class="axis">{p.trend[0]!.label}</text>
           {#if p.trend.length > 1}
@@ -198,10 +191,6 @@
             >
           {/if}
         </svg>
-        <div class="legend">
-          <span><i style="color:{SEQ}">■</i> Sequencing</span>
-          <span><i style="color:{FORM}">■</i> Form</span>
-        </div>
       </section>
     {/if}
 
@@ -276,34 +265,6 @@
         <p class="sub">No faults in this range.</p>
       {/each}
     </section>
-
-    <section class="card" aria-label="Style mix" data-testid="progress-styles">
-      <p class="lbl">Style mix</p>
-      {#if p.styles.length}
-        <div
-          class="mix"
-          role="img"
-          aria-label={p.styles
-            .map((s) => `${s.label} ${pct(s.share)}`)
-            .join(", ")}
-        >
-          {#each p.styles as s, i (s.style)}
-            <div style="width:{pct(s.share)};background:{STYLE_COLOR[i]}"></div>
-          {/each}
-        </div>
-        <div class="legend">
-          {#each p.styles as s, i (s.style)}
-            <span data-testid="progress-style-{s.style}"
-              ><i style="color:{STYLE_COLOR[i]}">■</i>
-              {styleText(s.label, s.share)}</span
-            >
-          {/each}
-        </div>
-      {:else}
-        <p class="sub">Style not measured.</p>
-      {/if}
-      <p class="sub">Sequencing is graded for one-motion.</p>
-    </section>
   {/if}
 </main>
 
@@ -368,7 +329,7 @@
   }
   .avgs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   .avg {
@@ -406,15 +367,6 @@
     fill: var(--sc-text-dim);
     font-size: 10px;
   }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    font-size: 13px;
-  }
-  .legend i {
-    font-style: normal;
-  }
   .row {
     display: flex;
     align-items: center;
@@ -451,12 +403,5 @@
   }
   .rate {
     font-weight: 700;
-  }
-  .mix {
-    display: flex;
-    height: 14px;
-    border-radius: 7px;
-    overflow: hidden;
-    gap: 2px;
   }
 </style>

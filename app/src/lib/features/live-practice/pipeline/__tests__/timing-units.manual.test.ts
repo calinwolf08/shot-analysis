@@ -87,7 +87,10 @@ function timings(shot: CachedShot): ShotTiming {
     t[id] = {
       ms: x.offsetMs,
       pctA: x.offsetPct,
-      pctB: x.offsetMs === null || spanB === null ? null : (100 * x.offsetMs) / spanB,
+      pctB:
+        x.offsetMs === null || spanB === null
+          ? null
+          : (100 * x.offsetMs) / spanB,
       check: x,
     };
   }
@@ -107,7 +110,11 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 };
 
-function verdict(check: SequencingCheck, zone: SequencingZone, value: number | null): string {
+function verdict(
+  check: SequencingCheck,
+  zone: SequencingZone,
+  value: number | null,
+): string {
   if (value === null) return "–";
   // Score the value in the zone's unit (offsetPct carries the ruler's %).
   const s = scoreSequencingCheck(
@@ -195,7 +202,9 @@ it.skipIf(!OUT)("timing units report", () => {
     "|---|---|---|---|",
   );
   const groupOf = (r: ShotTiming) =>
-    r.shot.group === "fault-clip" ? `${r.shot.player}: ${r.shot.fault}` : r.shot.player;
+    r.shot.group === "fault-clip"
+      ? `${r.shot.player}: ${r.shot.fault}`
+      : r.shot.player;
   const span = (xs: (number | null)[]) => {
     const v = xs.filter((x): x is number => x !== null);
     return v.length
@@ -204,7 +213,9 @@ it.skipIf(!OUT)("timing units report", () => {
   };
   for (const g of [...new Set(rows.map(groupOf))]) {
     const gr = rows.filter((r) => groupOf(r) === g);
-    L.push(`| ${g} | ${gr.length} | ${span(gr.map((r) => r.spanA))} | ${span(gr.map((r) => r.spanB))} |`);
+    L.push(
+      `| ${g} | ${gr.length} | ${span(gr.map((r) => r.spanA))} | ${span(gr.map((r) => r.spanB))} |`,
+    );
   }
 
   // Verdict changes.
@@ -213,7 +224,9 @@ it.skipIf(!OUT)("timing units report", () => {
     for (const r of rows) {
       const x = r.t[id];
       const m = zoneMs(id);
-      const before = m ? verdict(x.check, m, x.ms) : verdict(x.check, zoneA(id), x.pctA);
+      const before = m
+        ? verdict(x.check, m, x.ms)
+        : verdict(x.check, zoneA(id), x.pctA);
       const a = verdict(x.check, zoneA(id), x.pctA);
       const b = verdict(x.check, zoneB(id), x.pctB);
       if (before !== a || a !== b)
@@ -250,7 +263,9 @@ it.skipIf(!OUT)("timing units report", () => {
       return `${n0(x.ms)} / ${n0(x.pctA)} / ${n0(x.pctB)}${v !== "in" && v !== "–" ? ` ${v}` : ""}`;
     };
     const holdS =
-      r.holdPct === null || r.spanA === null ? null : (r.holdPct * r.spanA) / 100 / 1000;
+      r.holdPct === null || r.spanA === null
+        ? null
+        : (r.holdPct * r.spanA) / 100 / 1000;
     L.push(
       `| ${r.shot.id} | ${n0(r.spanA)} | ${n0(r.spanB)} | ${cell("seq.set_point")} | ${cell("seq.release")} | ${cell("seq.dip")} | ${cell("seq.rise")} | ${r.holdPct === null ? "–" : `${r.holdPct.toFixed(0)} % (${holdS!.toFixed(2)} s)`} |`,
     );

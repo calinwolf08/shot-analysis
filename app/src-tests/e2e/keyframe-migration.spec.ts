@@ -62,7 +62,7 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
     (await apiGet<ShotJson>(page, `/api/shots/${id}`)).analysis.keyframes,
   ).toBeUndefined();
 
-  // Reading the Shots list re-analyzes it: the row shows both scores and the
+  // Reading the Shots list re-analyzes it: the row shows the score and the
   // first thing its readback says (or "All in zone."), never "Re-analysis
   // unavailable".
   await page.reload();
@@ -76,10 +76,7 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await expect(listed.getByTestId("shot-note")).toHaveText(
     /^(.+, (at .+, .+ by \d+|.+ by \d+|out of sequence, .+)\.|.+, at .+, .+\.|All in zone\.)$/,
   );
-  await expect(listed.getByTestId("shot-score-sequencing")).toHaveText(
-    /^Seq(\d{1,3}|–)$/,
-  );
-  await expect(listed.getByTestId("shot-score-form")).toHaveText(/^Form\d{1,3}$/);
+  await expect(listed.getByTestId("shot-score")).toHaveText(/^\d{1,3}$/);
   // …and saves the result.
   await expect
     .poll(
@@ -92,7 +89,6 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   // Review draws the checks at each keyframe.
   await page.getByTestId(`shot-row-${id}`).click();
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
-  await page.getByTestId("review-tab-form").click();
   await page.getByTestId("review-icon-release").click();
   await expect(page.getByTestId("review-badge")).toHaveText("Release");
   await expect(page.getByTestId("review-rows")).toBeVisible();
@@ -104,8 +100,6 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await expect(page.getByTestId("progress-count")).toHaveText(
     /^\d+ shots? over /,
   );
-  await expect(page.getByTestId("progress-avg-sequencing")).toHaveText(
-    /^\d+\.\d$/,
-  );
+  await expect(page.getByTestId("progress-avg-score")).toHaveText(/^\d+\.\d$/);
   await page.screenshot({ path: screenPath("keyframes", "insights") });
 });

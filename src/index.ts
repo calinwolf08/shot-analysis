@@ -299,7 +299,7 @@ export type {
   Proportions,
 } from "./metrics/v3";
 
-// Keyframe checks (docs/keyframe-review-plan.md): positions at five keyframes.
+// Keyframe checks (docs/keyframe-review-plan.md): positions at six keyframes.
 export {
   KEYFRAMES,
   CHECKS,
@@ -316,10 +316,12 @@ export {
   computeShotKeyframes,
   keyframesFromSignals,
   keyframeSamples,
-  setPointReached,
+  riseMoment,
+  ballPathAt,
+  resampleUniform,
   KEYFRAME_SCHEMA_VERSION,
   KEYFRAME_JOINTS,
-  ARRIVAL_HEIGHT_FRACTION,
+  RISE_HEIGHT,
   buildKeyframeTargets,
   scoreCheck,
   KEYFRAME_TARGETS_VERSION,
@@ -362,14 +364,21 @@ export {
   scoreSequencingCheck,
   checkSequencingZones,
   zoneValue,
-  setPointArrived,
+  ballArrival,
+  legDriveAt,
+  legDrive,
+  legHeightAt,
+  hipsLowest,
+  legHeightSeries,
   shotSpanMs,
-  SET_POINT_ARRIVAL_FRACTION,
+  SLOWDOWN_FRACTION,
   RED_SCORE,
 } from "./metrics/sequencing";
 export type {
   SequencingCheckId,
   SequencingCheckDef,
+  LegDriveScale,
+  LegDrive,
   SequencingCheck,
   SequencingOrder,
   ShotStyle,

@@ -37,12 +37,12 @@ test("mixed-angle session: wrong-angle shots are announced and never stored", as
   // Labeled shots in this fixture: side-left, behind-left ×2, behind,
   // behind-right, side-right ×2. No fake camera → no positioning gate, so
   // every motion reaches analysis and the per-shot orientation check decides.
-  // 3× playback: at the default 4× the feedback pause after each rejection
+  // 2.5× playback: at 3× and 4× the feedback pause after each rejection
   // (the spoken line, ~2.5 s) lines up with the side-on shots on every pass
   // of the looping replay, and they're never seen.
   await onboard(
     page,
-    "?e2e=replay&replayFixture=20190804_140654&replaySpeed=3",
+    "?e2e=replay&replayFixture=20190804_140654&replaySpeed=2.5",
     "Mixed",
   );
   await startLiveLoop(page);
@@ -59,7 +59,7 @@ test("mixed-angle session: wrong-angle shots are announced and never stored", as
 
   // Let the rest of the fixture play through once, then stop practicing so
   // nothing new is recorded while we count.
-  // The clip is 26 s (about 9 s at 3×, plus the feedback pauses); its side-on
+  // The clip is 26 s (about 10 s at 2.5×, plus the feedback pauses); its side-on
   // shots come last.
   await page.waitForTimeout(25_000);
   await page.getByTestId("tab-shots").click();

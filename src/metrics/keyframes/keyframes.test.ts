@@ -45,8 +45,9 @@ const measure = (frames: F[], aspect = P.width / P.height) =>
 const shots: ShotKeyframes[] = L.shots.map((s) => measure(windowOf(s)));
 
 describe("keyframe catalog", () => {
-  it("has the agreed 30 checks, every one with a name, help and both phrases", () => {
-    expect(ALL_CHECK_KEYS).toHaveLength(30);
+  it("has the agreed 39 checks, every one with a name, help and both phrases", () => {
+    // 30 form checks (five at Arrival too), leg drive at four keyframes.
+    expect(ALL_CHECK_KEYS).toHaveLength(39);
     for (const c of CHECKS) {
       const d = CHECK_DEFS[c];
       expect(d.name, c).toBeTruthy();
@@ -59,18 +60,28 @@ describe("keyframe catalog", () => {
     expect(CHECK_DEFS.hold.keyframes).toEqual(["setPoint"]);
     expect(CHECK_DEFS.ball_path.keyframes).toEqual(["rise"]);
     expect(CHECK_DEFS.load_depth.keyframes).toEqual(["load"]);
+    expect(CHECK_DEFS.leg_drive.keyframes).toEqual([
+      "setup",
+      "load",
+      "arrival",
+      "setPoint",
+    ]);
     // Wrist hinge is gone: the pose model doesn't see the hand well enough.
     expect(CHECKS as readonly string[]).not.toContain("wrist_hinge");
   });
 
-  it("8 scored standards, all real checks; the rest are style", () => {
-    expect(STANDARD_CHECK_KEYS).toHaveLength(8);
+  it("11 scored standards, all real checks; the rest are style", () => {
+    // The 8 form standards plus sequencing as positions: the legs when the
+    // ball arrives and when the release starts, and the hold.
+    expect(STANDARD_CHECK_KEYS).toHaveLength(11);
     for (const k of STANDARD_CHECK_KEYS) {
       expect(ALL_CHECK_KEYS, k).toContain(k);
       expect(checkKind(k)).toBe("standard");
     }
     expect(checkKind("load.knee_bend")).toBe("style");
-    expect(checkKind("setPoint.hold")).toBe("style");
+    expect(checkKind("setPoint.hold")).toBe("standard");
+    expect(checkKind("arrival.leg_drive")).toBe("standard");
+    expect(checkKind("load.leg_drive")).toBe("style");
   });
 
   it("parses only check ids that exist at that keyframe", () => {
@@ -89,7 +100,7 @@ describe("keyframe catalog", () => {
 });
 
 describe("keyframe detection (Curry reference shots)", () => {
-  it("finds all five keyframes, in shot order", () => {
+  it("finds all six keyframes, in shot order", () => {
     for (const s of shots) {
       const kf = KEYFRAMES.map((k) => s.keyframes[k]);
       expect(kf.every((x) => x !== null)).toBe(true);
@@ -124,7 +135,7 @@ describe("keyframe detection (Curry reference shots)", () => {
       expect(Object.keys(s.checks).sort()).toEqual([...ALL_CHECK_KEYS].sort());
       const reliable = Object.values(s.checks).filter((c) => c.reliable).length;
       // The shooting elbow / wrist can be hidden at Setup (ball in front of the body).
-      expect(reliable).toBeGreaterThanOrEqual(27);
+      expect(reliable).toBeGreaterThanOrEqual(35);
       expect(s.checks["setPoint.hold"]!.value).toBeGreaterThanOrEqual(0);
     }
   });
@@ -179,6 +190,59 @@ describe("keyframe detection (Curry reference shots)", () => {
         expect(Math.abs(d.value - c.value), id).toBeLessThan(
           1e-6 * Math.max(1, Math.abs(c.value)),
         );
+    }
+  });
+});
+
+describe("sequencing as positions (generated fixtures)", () => {
+  const GEN = path.resolve(
+    __dirname,
+    "../../../app/src-tests/fixtures/poses/generated",
+  );
+  const gen = (id: string) => {
+    const p = JSON.parse(
+      fs.readFileSync(path.join(GEN, `${id}.json`), "utf8"),
+    ) as { width: number; height: number; frames: F[] };
+    return computeShotKeyframes(p.frames as SignalFrame[], {
+      aspect: p.width / p.height,
+      shootingHand: "right",
+    });
+  };
+  const v = (k: ShotKeyframes, id: string) => k.checks[id]!.value;
+
+  it("Rise is where the wrist passes chest height, where ball path is read", () => {
+    for (const s of shots) {
+      expect(s.checks["rise.ball_path"]!.frame).toBe(
+        Math.round(s.keyframes.rise!),
+      );
+    }
+  });
+
+  it("leg drive: 0 at the hips' lowest, up to 100; before the dip negative", () => {
+    const b = gen("seq-base");
+    expect(v(b, "setup.leg_drive")).toBeLessThan(-50);
+    expect(v(b, "setPoint.leg_drive")).toBeGreaterThan(
+      v(b, "arrival.leg_drive"),
+    );
+    expect(v(b, "setPoint.leg_drive")).toBeLessThan(97);
+  });
+
+  it("a release after the legs are straight reads ~100 at Set point, with a long hold", () => {
+    for (const id of ["seq-release-late", "style-set-and-hold"]) {
+      const k = gen(id);
+      expect(v(k, "setPoint.leg_drive"), id).toBeGreaterThan(98);
+      expect(v(k, "setPoint.hold"), id).toBeGreaterThan(
+        v(gen("seq-base"), "setPoint.hold"),
+      );
+    }
+  });
+
+  it("the hold runs from Arrival (the ball slowing down) to Set point", () => {
+    for (const s of shots) {
+      const { arrival, setPoint, rise } = s.keyframes;
+      expect(arrival!).toBeLessThanOrEqual(setPoint!);
+      expect(arrival!).toBeGreaterThanOrEqual(rise!);
+      expect(v(s, "setPoint.hold") > 0).toBe(arrival! < setPoint!);
     }
   });
 });

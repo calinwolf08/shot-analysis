@@ -8,45 +8,59 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 
 ## Scores
 
-| Player | Shots | Sequencing | Form | Shots with a fault |
-|---|---|---|---|---|
-| Anthony Edwards | 1 | 100 (100–100) | 87 (87–87) | 0 |
-| Buddy Hield | 8 | 98 (90–100) | 100 (100–100) | 0 |
-| Damian Lillard | 3 | 98 (95–100) | 98 (97–99) | 0 |
-| Duncan Robinson | 3 | 100 (100–100) | 100 (99–100) | 0 |
-| JJ Redick | 3 | 83 (50–100) | 97 (93–100) | 0 |
-| Kevin Durant | 1 | 100 (100–100) | 94 (94–94) | 0 |
-| Klay Thompson | 2 | 100 (100–100) | 92 (91–93) | 0 |
-| Youth (uploaded clip) | 3 | 100 (100–100) | 100 (100–100) | 0 |
-| Me (fault clip 7, low arc: hidden) | 4 | 100 (100–100) | 100 (100–100) | 0 |
+| Player | Shots | Score | Shots with a fault |
+|---|---|---|---|
+| Anthony Edwards | 1 | 90 (90–90) | 0 |
+| Buddy Hield | 8 | 100 (100–100) | 0 |
+| Damian Lillard | 3 | 98 (98–99) | 0 |
+| Duncan Robinson | 3 | 100 (99–100) | 0 |
+| JJ Redick | 3 | 98 (94–100) | 0 |
+| Kevin Durant | 1 | 96 (96–96) | 0 |
+| Klay Thompson | 2 | 94 (93–94) | 0 |
+| Youth (uploaded clip) | 3 | 100 (100–100) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | 100 (98–100) | 0 |
 
-## Set point vs leg drive (% of shot; zone -42 to 45)
+## Legs when the ball arrives (% up; zone -5 to 90)
 
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
-| Anthony Edwards | 1 | 6 (6–6) | 0 |
-| Buddy Hield | 8 | -6 (-25–11) | 0 |
-| Damian Lillard | 3 | -1 (-33–53) | 1 |
-| Duncan Robinson | 3 | 2 (-18–18) | 0 |
-| JJ Redick | 3 | -18 (-41–-5) | 0 |
-| Kevin Durant | 1 | 7 (7–7) | 0 |
-| Klay Thompson | 2 | -0 (-4–4) | 0 |
-| Youth (uploaded clip) | 3 | 36 (27–43) | 0 |
-| Me (fault clip 7, low arc: hidden) | 4 | -2 (-20–13) | 0 |
+| Anthony Edwards | 1 | 19 (19–19) | 0 |
+| Buddy Hield | 8 | 19 (-2–45) | 0 |
+| Damian Lillard | 3 | 13 (3–32) | 0 |
+| Duncan Robinson | 3 | 52 (42–57) | 0 |
+| JJ Redick | 3 | 36 (32–39) | 0 |
+| Kevin Durant | 1 | 15 (15–15) | 0 |
+| Klay Thompson | 2 | 30 (30–31) | 0 |
+| Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | 27 (4–52) | 0 |
 
-## Release vs legs straight (% of shot; zone -115 to 8)
+## Hold at set point (% of shot; zone 0 to 47)
 
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
-| Anthony Edwards | 1 | -19 (-19–-19) | 0 |
-| Buddy Hield | 8 | -93 (-138–-49) | 2 |
-| Damian Lillard | 3 | -10 (-34–3) | 0 |
-| Duncan Robinson | 3 | 4 (2–7) | 0 |
-| JJ Redick | 3 | -173 (-465–-5) | 1 |
-| Kevin Durant | 1 | -33 (-33–-33) | 0 |
-| Klay Thompson | 2 | -2 (-4–-1) | 0 |
-| Youth (uploaded clip) | 3 | -16 (-29–-3) | 0 |
-| Me (fault clip 7, low arc: hidden) | 4 | -18 (-26–-6) | 0 |
+| Anthony Edwards | 1 | 47 (47–47) | 0 |
+| Buddy Hield | 8 | 0 (0–0) | 0 |
+| Damian Lillard | 3 | 27 (0–43) | 0 |
+| Duncan Robinson | 3 | 26 (24–29) | 0 |
+| JJ Redick | 3 | 3 (0–9) | 0 |
+| Kevin Durant | 1 | 30 (30–30) | 0 |
+| Klay Thompson | 2 | 30 (27–33) | 0 |
+| Youth (uploaded clip) | 3 | 0 (0–0) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | 35 (15–52) | 1 |
+
+## Legs when the release starts (% up; zone -5 to 97)
+
+| Player | n | mean (min–max) | out |
+|---|---|---|---|
+| Anthony Edwards | 1 | 84 (84–84) | 0 |
+| Buddy Hield | 8 | 19 (-2–45) | 0 |
+| Damian Lillard | 3 | 68 (32–91) | 0 |
+| Duncan Robinson | 3 | 94 (92–96) | 0 |
+| JJ Redick | 3 | 45 (35–61) | 0 |
+| Kevin Durant | 1 | 56 (56–56) | 0 |
+| Klay Thompson | 2 | 85 (81–89) | 0 |
+| Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | 79 (74–87) | 0 |
 
 ## Load depth (ratio; zone 0.66 to 0.88)
 
@@ -73,7 +87,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | JJ Redick | 3 | -0.48 (-0.54–-0.43) | 0 |
 | Kevin Durant | 1 | -0.57 (-0.57–-0.57) | 0 |
 | Klay Thompson | 2 | -0.27 (-0.30–-0.25) | 0 |
-| Youth (uploaded clip) | 3 | -0.46 (-0.55–-0.37) | 0 |
+| Youth (uploaded clip) | 3 | -0.47 (-0.53–-0.42) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -0.36 (-0.49–-0.27) | 0 |
 
 ## Ball path at rise (torso; zone -3 to 0.72)
@@ -148,33 +162,33 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 
 ## Per shot
 
-| Shot | Sequencing | Form | Readback items |
+| Shot | Score | Arrival shown | Readback items |
 |---|---|---|---|
-| anthony-edwards #2 | 100 | 87.1 | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
-| buddy-hield #1 | 100 | 100 | all in zone |
-| buddy-hield #2 | 90 | 100 | seq.release early |
-| buddy-hield #3 | 100 | 100 | all in zone |
-| buddy-hield #4 | 90 | 100 | seq.release early |
-| buddy-hield #5 | 100 | 100 | all in zone |
-| buddy-hield #6 | 100 | 100 | all in zone |
-| buddy-hield #7 | 100 | 100 | all in zone |
-| buddy-hield #8 | 100 | 100 | all in zone |
-| damian-lillard #2 | 95 | 97.1 | seq.set_point late; load.load_depth low 1; rise.ball_path high 1 |
-| damian-lillard #3 | 100 | 97.1 | rise.ball_path high 1; setPoint.hand_height low 1 (flagged: wrong value) |
-| damian-lillard #4 | 100 | 98.6 | rise.ball_path high 1 |
-| duncan-robinson #1 | 100 | 98.6 | load.load_depth low 1 |
-| duncan-robinson #2 | 100 | 100 | all in zone |
-| duncan-robinson #3 | 100 | 100 | all in zone |
-| jj-redick #1 | 50 | 92.9 | seq.release early; release.elbow_bend low 5 (flagged: wrong value) |
-| jj-redick #2 | 100 | 98.6 | rise.ball_path high 1 |
-| jj-redick #4 | 100 | 100 | all in zone |
-| kevin-durant #4 | 100 | 94.3 | rise.ball_path high 4 |
-| klay-thompson #2 | 100 | 92.9 | load.load_depth high 2; rise.ball_path high 3 |
-| klay-thompson #4 | 100 | 91.4 | load.load_depth high 3; rise.ball_path high 3 |
-| youth #1 | 100 | 100 | all in zone |
-| youth #2 | 100 | 100 | all in zone |
-| youth #8 | 100 | 100 | all in zone |
-| me #1 | 100 | 100 | all in zone |
-| me #2 | 100 | 100 | all in zone |
-| me #3 | 100 | 100 | all in zone |
-| me #4 | 100 | 100 | all in zone |
+| anthony-edwards #2 | 90 |  | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
+| buddy-hield #1 | 100 |  | all in zone |
+| buddy-hield #2 | 100 |  | all in zone |
+| buddy-hield #3 | 100 |  | all in zone |
+| buddy-hield #4 | 100 |  | all in zone |
+| buddy-hield #5 | 100 |  | all in zone |
+| buddy-hield #6 | 100 |  | all in zone |
+| buddy-hield #7 | 100 |  | all in zone |
+| buddy-hield #8 | 100 |  | all in zone |
+| damian-lillard #2 | 97.8 |  | load.load_depth low 1; rise.ball_path high 1 |
+| damian-lillard #3 | 97.8 |  | rise.ball_path high 1; setPoint.hand_height low 1 (flagged: wrong value) |
+| damian-lillard #4 | 98.9 |  | rise.ball_path high 1 |
+| duncan-robinson #1 | 98.9 |  | load.load_depth low 1 |
+| duncan-robinson #2 | 100 |  | all in zone |
+| duncan-robinson #3 | 100 |  | all in zone |
+| jj-redick #1 | 94.4 |  | release.elbow_bend low 5 (flagged: wrong value) |
+| jj-redick #2 | 98.9 |  | rise.ball_path high 1 |
+| jj-redick #4 | 100 |  | all in zone |
+| kevin-durant #4 | 95.6 |  | rise.ball_path high 4 |
+| klay-thompson #2 | 94.4 |  | load.load_depth high 2; rise.ball_path high 3 |
+| klay-thompson #4 | 93.3 |  | load.load_depth high 3; rise.ball_path high 3 |
+| youth #1 | 100 |  | all in zone |
+| youth #2 | 100 |  | all in zone |
+| youth #8 | 100 |  | all in zone |
+| me #1 | 100 |  | all in zone |
+| me #2 | 100 |  | all in zone |
+| me #3 | 98 | yes | setPoint.hold high 2 |
+| me #4 | 100 |  | all in zone |

@@ -110,14 +110,9 @@
     {#if current && fb}
       <p class="scores">
         <span
-          data-testid="replay-score-sequencing"
-          data-band={scoreBand(current.score.sequencing.score) ?? "none"}
-          >Sequencing {fmt(current.score.sequencing.score)}</span
-        >
-        <span
-          data-testid="replay-score-form"
-          data-band={scoreBand(current.score.form.score) ?? "none"}
-          >Form {fmt(current.score.form.score)}</span
+          data-testid="replay-score"
+          data-band={scoreBand(current.score.score) ?? "none"}
+          >Score {fmt(current.score.score)}</span
         >
       </p>
       <p class="readback" data-testid="replay-readback">🔊 “{fb.spoken}”</p>

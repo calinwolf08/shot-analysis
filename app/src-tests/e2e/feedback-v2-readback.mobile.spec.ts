@@ -5,7 +5,7 @@ import { onboard, practiceShots, screen } from "./helpers";
  * Feedback v2, Phase 3 (docs/feedback-v2-plan.md): practice each generated
  * fixture through the replay practice loop and check the readback the player
  * hears, word for word, and the post-shot card: the items in the same words,
- * each item's color, and the Sequencing / Form scores.
+ * each item's color, and the score.
  */
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -37,26 +37,34 @@ const CASES: Case[] = [
     bands: [],
     screenshot: "practice-card-in-zone",
   },
-  { fixture: "generated/seq-base", line: `${HIPS} ${BP}`, bands: ["yellow", "yellow"] },
-  { fixture: "generated/seq-dip-late", line: `${HIPS} ${BP}`, bands: ["yellow", "yellow"] },
   {
-    fixture: "generated/seq-release-late",
-    line: `Release out of sequence, starts after legs straight. ${HIPS} ${BP}`,
-    bands: ["red", "yellow", "yellow"],
-    screenshot: "practice-card-sequencing",
+    fixture: "generated/seq-base",
+    line: `${HIPS} ${BP}`,
+    bands: ["yellow", "yellow"],
   },
   {
-    // Set point +12% of the shot after leg drive: in zone (open question 25).
+    fixture: "generated/seq-dip-late",
+    line: `${HIPS} ${BP}`,
+    bands: ["yellow", "yellow"],
+  },
+  {
+    fixture: "generated/seq-release-late",
+    line: `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. ${HIPS}`,
+    bands: ["red", "yellow", "yellow"],
+    screenshot: "practice-card-timing",
+  },
+  {
+    // Set point 4 frames late: the legs are straight as the release starts.
     fixture: "generated/seq-set-point-late",
-    line: `Release out of sequence, starts after legs straight. ${HIPS}`,
+    line: `Legs, at set point, too far ahead by 6. ${HIPS}`,
     bands: ["red", "yellow"],
   },
   {
-    // The early hands shorten the shot, so its release reads early too
-    // (open question 26).
+    // Set point early: in zone since the redesign (a short hold, legs low);
+    // the head drift is a fixture artifact (open question 18).
     fixture: "generated/seq-set-point-early",
-    line: "Set point vs leg drive, early by 3. Release vs legs straight, early by 2. Head, at release, drifted forward.",
-    bands: ["yellow", "yellow", "red"],
+    line: `Head, at release, drifted forward. ${HIPS} ${BP}`,
+    bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",
@@ -66,7 +74,7 @@ const CASES: Case[] = [
   },
   {
     fixture: "generated/fault-elbow-hitch",
-    line: `Elbow, at rise, hitched. ${HIPS} ${BP}`,
+    line: `Elbow, at rise, hitched. Hold, at set point, too long by 3. ${HIPS}`,
     bands: ["red", "yellow", "yellow"],
   },
   {
@@ -80,7 +88,11 @@ const CASES: Case[] = [
     bands: ["yellow", "yellow", "yellow"],
     screenshot: "practice-card-form",
   },
-  { fixture: "generated/seq-rise-early", line: `${BP} ${HIPS}`, bands: ["yellow", "yellow"] },
+  {
+    fixture: "generated/seq-rise-early",
+    line: `Hold, at set point, too long by 5. ${HIPS}`,
+    bands: ["red", "yellow"],
+  },
 ];
 
 for (const c of CASES) {
@@ -109,14 +121,12 @@ for (const c of CASES) {
         ),
       ).toEqual(c.bands);
     }
-    // Both scores out of 100, colored by band.
-    for (const id of ["rep-score-sequencing", "rep-score-form"]) {
-      const s = page.getByTestId(id);
-      await expect(s).toHaveText(/\d+\.\d$/);
-      const score = Number((await s.textContent())!.match(/[\d.]+$/)![0]);
-      const band = score >= 80 ? "green" : score >= 60 ? "yellow" : "red";
-      await expect(s).toHaveAttribute("data-band", band);
-    }
+    // The score out of 100, colored by band.
+    const s = page.getByTestId("rep-score");
+    await expect(s).toHaveText(/\d+\.\d$/);
+    const score = Number((await s.textContent())!.match(/[\d.]+$/)![0]);
+    const band = score >= 80 ? "green" : score >= 60 ? "yellow" : "red";
+    await expect(s).toHaveAttribute("data-band", band);
     if (c.screenshot) await screen(page, "phase3", c.screenshot);
   });
 }

@@ -1,18 +1,20 @@
 /**
- * Feedback v2 shot score (docs/feedback-v2-plan.md, Scores): one shot's
- * Sequencing and Form against the coach-set targets.
+ * Feedback v2 shot score (docs/feedback-v2-plan.md, Scores): one shot against
+ * the coach-set targets, as ONE Form page and one score
+ * (docs/sequencing-redesign-confirmation.md).
  *
- * - Sequencing: the four hand-vs-leg checks. Set point and Release are
- *   standards (scored against their zone; out of sequence = red); Dip and Rise
- *   are style (shown with their zone, never scored).
- * - Form: the 8 standards (Release hands against a window that depends on
- *   the set point height), the style checks as plain values, and the faults
- *   (pass / fail).
- * - Scores /100: each item 10 − min(shown score, 10); a tab = mean × 10, one
- *   decimal. Form counts its measured standards plus its FAILING faults (as
- *   red, 4). Unmeasured items are left out; no measured item → null.
- *   Every item counts, whatever the player's feedback focus: the focus only
- *   chooses what is spoken and highlighted.
+ * - Items: the scored standards (Release hands against a window that depends
+ *   on the set point height) and the faults (pass / fail). Sequencing is part
+ *   of Form, as positions: the legs when the ball arrives at set point and
+ *   when the release starts, and the hold at set point.
+ * - Arrival (the ball slowing down at set point) is shown only when one of
+ *   its checks or the hold fails; otherwise its checks are neither shown nor
+ *   scored (with no pause it is the set point).
+ * - Score /100: each item 10 − min(shown score, 10); mean × 10, one decimal.
+ *   Measured standards plus FAILING faults (as red, 4). Unmeasured items are
+ *   left out; no measured item → null. Every item counts, whatever the
+ *   player's feedback focus: the focus only chooses what is spoken and
+ *   highlighted.
  *
  * Pure.
  */
@@ -20,19 +22,13 @@ import {
   STANDARD_CHECK_KEYS,
   ALL_CHECK_KEYS,
   FAULTS,
+  KEYFRAMES,
   RED_SCORE,
-  SEQUENCING_CHECKS,
-  SEQUENCING_DEFS,
   faultFails,
   releaseHandsMin,
-  scoreSequencingCheck,
-  zoneValue,
   type FaultId,
   type Keyframe,
   type KeyframeTargets,
-  type SequencingCheckId,
-  type SequencingOrder,
-  type SequencingZone,
   type ShotKeyframes,
   type ShotStyle,
 } from "basketball-shot-analysis";
@@ -66,82 +62,6 @@ export function tabScore(points: readonly number[]): number | null {
   if (points.length === 0) return null;
   const mean = points.reduce((a, b) => a + b, 0) / points.length;
   return Math.round(mean * 100) / 10;
-}
-
-// ---- sequencing ---------------------------------------------------------------
-
-/** Words for each sequencing check: its hand event and its leg event. */
-export const SEQUENCING_WORDS: Readonly<
-  Record<SequencingCheckId, { hand: string; leg: string }>
-> = {
-  "seq.dip": { hand: "Hands dip", leg: "knee bend" },
-  "seq.rise": { hand: "Hands rise", leg: "deepest knee bend" },
-  "seq.set_point": { hand: "Set point", leg: "leg drive" },
-  "seq.release": { hand: "Release", leg: "legs straight" },
-};
-
-export interface SequencingResult {
-  readonly id: SequencingCheckId;
-  readonly name: string;
-  readonly kind: "standard" | "style";
-  /** Hand − leg (ms; + = hand later); null: an event wasn't detected. */
-  readonly offsetMs: number | null;
-  /** The same offset as a % of the shot's duration; null: not measured. */
-  readonly offsetPct: number | null;
-  /** The offset in the zone's unit (ms or %); null: not measured / no zone. */
-  readonly value: number | null;
-  readonly order: SequencingOrder | null;
-  readonly zone: SequencingZone | null;
-  /** 0 in zone, +1 per ramp outside (unrounded); null: style or unmeasured. */
-  readonly score: number | null;
-  readonly outOfSequence: boolean;
-  /** Outside the zone: the hand event is too early or too late. */
-  readonly direction: "early" | "late" | null;
-  readonly handFrame: number | null;
-  readonly legFrame: number | null;
-}
-
-function sequencingResults(
-  shot: ShotKeyframes,
-  targets: KeyframeTargets,
-): SequencingResult[] {
-  return SEQUENCING_CHECKS.map((id) => {
-    const def = SEQUENCING_DEFS[id];
-    const c = shot.sequencing?.checks[id];
-    const zone = targets.sequencing?.[id] ?? null;
-    const offsetMs = c?.offsetMs ?? null;
-    const offsetPct = c?.offsetPct ?? null;
-    const value = zone && c ? zoneValue(c, zone) : null;
-    const base = {
-      id,
-      name: def.name,
-      kind: def.kind,
-      offsetMs,
-      offsetPct,
-      value,
-      order: c?.order ?? null,
-      zone,
-      handFrame: c?.handFrame ?? null,
-      legFrame: c?.legFrame ?? null,
-    };
-    const direction =
-      zone && value !== null
-        ? value < zone.passMin
-          ? "early"
-          : value > zone.passMax
-            ? "late"
-            : null
-        : null;
-    if (!c || !zone || !zone.scored)
-      return { ...base, score: null, outOfSequence: false, direction };
-    const s = scoreSequencingCheck(c, zone);
-    return {
-      ...base,
-      score: s.score,
-      outOfSequence: s.outOfSequence,
-      direction: s.score !== null && s.score > 0 ? direction : null,
-    };
-  });
 }
 
 // ---- faults -------------------------------------------------------------------
@@ -248,16 +168,32 @@ function withReleaseWindow(
 
 // ---- the shot -----------------------------------------------------------------
 
+/**
+ * Whether the review shows Arrival as its own keyframe: the hold or one of
+ * Arrival's standards fails (scored above 0).
+ */
+export function showsArrival(results: readonly CheckResult[]): boolean {
+  return results.some(
+    (r) =>
+      STANDARD_CHECK_KEYS.includes(r.id) &&
+      r.scored &&
+      r.score !== null &&
+      r.score > 0 &&
+      (r.keyframe === "arrival" || r.id === "setPoint.hold"),
+  );
+}
+
 export interface ShotScore {
   /** Shot style (information only). */
   readonly style: ShotStyle | null;
-  readonly sequencing: {
-    readonly score: number | null;
-    readonly items: readonly SequencingResult[];
-  };
+  /** The shot's score /100 (null: nothing measured). */
+  readonly score: number | null;
+  /** Arrival shown (and scored) as its own keyframe. */
+  readonly arrival: boolean;
+  /** The keyframes the review shows, in shot order. */
+  readonly keyframes: readonly Keyframe[];
   readonly form: {
-    readonly score: number | null;
-    /** The scored standards (of the 8), catalog order. */
+    /** The scored standards, catalog order. */
     readonly standards: readonly CheckResult[];
     /** Every other check: value only. */
     readonly style: readonly CheckResult[];
@@ -271,11 +207,13 @@ export function scoreShot(
   shot: ShotKeyframes,
   targets: KeyframeTargets,
 ): ShotScore {
-  const sequencing = sequencingResults(shot, targets);
   const t = withReleaseWindow(shot, targets);
-  const results = ALL_CHECK_KEYS.map((id) => scoreOne(id, shot, t)).filter(
+  const all = ALL_CHECK_KEYS.map((id) => scoreOne(id, shot, t)).filter(
     (r): r is CheckResult => r !== null,
   );
+  const arrival = showsArrival(all);
+  // Arrival's checks only when it's shown (with no pause it's the set point).
+  const results = all.filter((r) => arrival || r.keyframe !== "arrival");
   // A standard the coach targets hide (not scored) is left out entirely: not
   // scored, spoken or shown (release hands, the arc, for now).
   const standards = results.filter(
@@ -284,10 +222,7 @@ export function scoreShot(
   const style = results.filter((r) => !STANDARD_CHECK_KEYS.includes(r.id));
   const faults = faultResults(shot, targets);
   const rel = standards.find((r) => r.id === "release.hand_height");
-  const seqPoints = sequencing
-    .filter((s) => s.score !== null)
-    .map((s) => itemPoints(s.score!));
-  const formPoints = [
+  const points = [
     ...standards
       .filter((r) => r.score !== null)
       .map((r) => itemPoints(r.score!)),
@@ -295,9 +230,10 @@ export function scoreShot(
   ];
   return {
     style: shot.sequencing?.style ?? null,
-    sequencing: { score: tabScore(seqPoints), items: sequencing },
+    score: tabScore(points),
+    arrival,
+    keyframes: KEYFRAMES.filter((k) => arrival || k !== "arrival"),
     form: {
-      score: tabScore(formPoints),
       standards,
       style,
       faults,

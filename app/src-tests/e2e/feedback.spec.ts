@@ -21,38 +21,30 @@ async function lastReadback(page: Page): Promise<string | null> {
   return i >= 0 ? (said[i + 1] ?? null) : null;
 }
 
-/** Opens the focus sheet from practice and picks Form + a Form area. */
+/** Opens the focus sheet from practice and picks a focus area. */
 async function formArea(page: Page, preset: string) {
   await page.getByTestId("practice-feedback").click();
   await expect(page.getByTestId("feedback-sheet")).toBeVisible();
-  await page.getByTestId("focus-lead-form").click();
-  await page.getByTestId("focus-tab-form").click();
   await page.getByTestId(`feedback-preset-${preset}`).click();
   await page.getByTestId("feedback-done").click();
 }
 
-test("the Focus pill picks a lead and an area, and it persists", async ({
-  page,
-}) => {
+test("the Focus pill picks an area, and it persists", async ({ page }) => {
   await onboard(page, "?e2e=replay", "Feedback");
   await startLiveLoop(page);
   const pill = page.getByTestId("practice-feedback");
-  await expect(pill).toContainText("Focus: Auto");
+  await expect(pill).toContainText("Focus: All");
 
   await formArea(page, "set-point");
-  await expect(pill).toContainText("Focus: Form");
+  await expect(pill).toContainText("Focus: Set point");
 
   // Survives a reload (stored in settings, shared with shot review).
   await page.reload();
   await startLiveLoop(page);
   await expect(page.getByTestId("practice-feedback")).toContainText(
-    "Focus: Form",
+    "Focus: Set point",
   );
   await page.getByTestId("practice-feedback").click();
-  await expect(page.getByTestId("focus-tab-form")).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
   await expect(
     page.getByTestId("feedback-preset-set-point").locator("input"),
   ).toBeChecked();
@@ -65,7 +57,7 @@ test("the Focus pill picks a lead and an area, and it persists", async ({
   await page.getByTestId("feedback-done").click();
 });
 
-test("Form → Leg drive: the card and the voice only cover the legs' standards", async ({
+test("Legs: the card and the voice only cover the legs' standards", async ({
   page,
 }) => {
   test.setTimeout(90_000);
@@ -76,11 +68,14 @@ test("Form → Leg drive: the card and the voice only cover the legs' standards"
   await expect(page.getByTestId("rep-feedback")).toBeVisible({
     timeout: 60_000,
   });
-  // Leg drive's standards are Load depth and Hips over knees.
+  // The legs' standards: Load depth, Hips over knees and the leg drive at
+  // arrival and set point.
   for (const t of await page.getByTestId("feedback-item").allTextContents()) {
-    expect(t.trim()).toMatch(/^Hips, at load, too /);
+    expect(t.trim()).toMatch(/^(Hips, at load|Legs, at [a-z ]+), too /);
   }
   await expect
     .poll(() => lastReadback(page))
-    .toMatch(/^Hips, at load, too [^.]+ by \d+\.$|^All in zone\.$/);
+    .toMatch(
+      /^((Hips, at load|Legs, at [a-z ]+), too [^.]+ by \d+\. ?)+$|^All in zone\.$/,
+    );
 });

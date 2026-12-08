@@ -16,6 +16,12 @@ plan wins:
 - Only Set point and Release are scored in Sequencing (Dip and Rise are
   shown as style).
 - Form shows scored standards with colors, and style checks as plain values.
+- **Since the sequencing redesign (open questions D21–D25) the review is one
+  Form page with one score:** no Sequencing tab, timeline, chips or style
+  chip; sequencing is read as where the legs are at Arrival and Set point and
+  the hold, drawn on the body; the Arrival keyframe shows only when it fails.
+  The focus sheet has no lead and no Sequencing tab. The Phase 4 and 5 rows
+  for those screens are retired; the new rows are marked "new".
 
 Statuses: **todo**, **match**, **agreed** (difference accepted), **fix**
 (difference to fix).
@@ -38,30 +44,33 @@ mock: these are the current app.
 
 ## Phase 3: practice post-shot card
 
-| Screen and state                 | Mock artboard            | Screenshot                        | Status |
-| -------------------------------- | ------------------------ | --------------------------------- | ------ |
-| Post-shot card, in-zone shot     | Spoken feedback examples | `phase3/practice-card-in-zone`    | taken  |
-| Post-shot card, sequencing issue | Spoken feedback examples | `phase3/practice-card-sequencing` | taken  |
-| Post-shot card, fault            | Spoken feedback examples | `phase3/practice-card-fault`      | taken  |
-| Post-shot card, form issue       | Spoken feedback examples | `phase3/practice-card-form`       | taken  |
-| Post-shot card, view rejected    | none (plan: camera view) | `phase3/practice-move-camera`     | taken  |
+| Screen and state              | Mock artboard            | Screenshot                        | Status                                  |
+| ----------------------------- | ------------------------ | --------------------------------- | --------------------------------------- |
+| Post-shot card, in-zone shot  | Spoken feedback examples | `phase3/practice-card-in-zone`    | taken                                   |
+| Post-shot card, timing issue  | Spoken feedback examples | `phase3/practice-card-sequencing` | taken (late release, legs at set point) |
+| Post-shot card, fault         | Spoken feedback examples | `phase3/practice-card-fault`      | taken                                   |
+| Post-shot card, form issue    | Spoken feedback examples | `phase3/practice-card-form`       | taken                                   |
+| Post-shot card, view rejected | none (plan: camera view) | `phase3/practice-move-camera`     | taken                                   |
 
 ## Phase 4: shot review
 
-| Screen and state                       | Mock artboard                    | Screenshot                     | Status |
-| -------------------------------------- | -------------------------------- | ------------------------------ | ------ |
-| Sequencing tab, Dip chip               | Shot review · Sequencing tab     | `phase4/seq-dip`               | taken  |
-| Sequencing tab, Rise chip              | Shot review · Sequencing tab     | `phase4/seq-rise`              | taken  |
-| Sequencing tab, Set point chip         | Shot review · Sequencing tab     | `phase4/seq-set-point`         | taken  |
-| Sequencing tab, Release chip           | Shot review · Sequencing tab     | `phase4/seq-release`           | taken  |
-| Sequencing tab, out-of-sequence shot   | Shot review · Sequencing tab     | `phase4/seq-out-of-sequence`   | taken  |
-| Form tab at Setup                      | Shot review · Form tab (Release) | `phase4/form-setup`            | taken  |
-| Form tab at Load                       | Shot review · Form tab (Release) | `phase4/form-load`             | taken  |
-| Form tab at Rise                       | Shot review · Form tab (Release) | `phase4/form-rise`             | taken  |
-| Form tab at Set point                  | Shot review · Form tab (Release) | `phase4/form-set-point`        | taken  |
-| Form tab at Release, with the arc hint | Shot review · Form tab (Release) | `phase4/form-release-arc-hint` | retired: arc hidden (D17) |
-| Form tab, Load with a fault            | Form tab · Load with a fault     | `phase4/form-load-fault`       | taken  |
-| Style (i) info open                    | Shot review · Sequencing tab     | `phase4/style-info`            | taken  |
+| Screen and state                       | Mock artboard                    | Screenshot                        | Status                    |
+| -------------------------------------- | -------------------------------- | --------------------------------- | ------------------------- |
+| Sequencing tab, Dip chip               | Shot review · Sequencing tab     | `phase4/seq-dip`                  | retired: one page (D22)   |
+| Sequencing tab, Rise chip              | Shot review · Sequencing tab     | `phase4/seq-rise`                 | retired: one page (D22)   |
+| Sequencing tab, Set point chip         | Shot review · Sequencing tab     | `phase4/seq-set-point`            | retired: one page (D22)   |
+| Sequencing tab, Release chip           | Shot review · Sequencing tab     | `phase4/seq-release`              | retired: one page (D22)   |
+| Sequencing tab, out-of-sequence shot   | Shot review · Sequencing tab     | `phase4/seq-out-of-sequence`      | retired: one page (D22)   |
+| Form tab at Setup                      | Shot review · Form tab (Release) | `phase4/form-setup`               | taken                     |
+| Form tab at Load                       | Shot review · Form tab (Release) | `phase4/form-load`                | taken                     |
+| Form tab at Rise                       | Shot review · Form tab (Release) | `phase4/form-rise`                | taken                     |
+| Form tab at Set point                  | Shot review · Form tab (Release) | `phase4/form-set-point`           | taken                     |
+| Form tab at Release, with the arc hint | Shot review · Form tab (Release) | `phase4/form-release-arc-hint`    | retired: arc hidden (D17) |
+| Form tab, Load with a fault            | Form tab · Load with a fault     | `phase4/form-load-fault`          | taken                     |
+| Legs at set point (late release), band | none (redesign)                  | `phase4/timing-legs-at-set-point` | new                       |
+| Arrival keyframe (hold fails)          | none (redesign)                  | `phase4/timing-arrival`           | new                       |
+| Hips still going down at Arrival       | none (redesign)                  | `phase4/timing-still-going-down`  | new                       |
+| Style (i) info open                    | Shot review · Sequencing tab     | `phase4/style-info`               | retired: one page (D22)   |
 
 Taken by `app/src-tests/e2e/feedback-v2-review.mobile.spec.ts` (fixtures:
 `seq-release-late` for the Sequencing tab, `fault-shoulder-shrug` for Load with
@@ -75,15 +84,17 @@ legend).
 
 ## Phase 5: feedback focus sheet
 
-| Screen and state                           | Mock artboard             | Screenshot                   | Status |
-| ------------------------------------------ | ------------------------- | ---------------------------- | ------ |
-| Lead with Auto                             | Focus · Sequencing checks | `phase5/lead-auto`           | taken  |
-| Sequencing tab, Focus areas                | Focus · Sequencing checks | `phase5/seq-focus-areas`     | taken  |
-| Sequencing tab, Pick checks                | Focus · Sequencing checks | `phase5/seq-pick-checks`     | taken  |
-| Form tab, Focus areas                      | Focus · Form areas        | `phase5/form-focus-areas`    | taken  |
-| Form tab, Pick checks (with Faults switch) | Focus · Form areas        | `phase5/form-pick-checks`    | taken  |
-| Edited preset shows Custom                 | Focus · Form areas        | `phase5/custom`              | taken  |
-| Practice screen with the sheet open        | Focus · Sequencing checks | `phase5/practice-sheet-open` | taken  |
+| Screen and state                            | Mock artboard             | Screenshot                   | Status                         |
+| ------------------------------------------- | ------------------------- | ---------------------------- | ------------------------------ |
+| Lead with Auto                              | Focus · Sequencing checks | `phase5/lead-auto`           | retired: no lead or tabs (D22) |
+| Sequencing tab, Focus areas                 | Focus · Sequencing checks | `phase5/seq-focus-areas`     | retired: no lead or tabs (D22) |
+| Sequencing tab, Pick checks                 | Focus · Sequencing checks | `phase5/seq-pick-checks`     | retired: no lead or tabs (D22) |
+| Form tab, Focus areas                       | Focus · Form areas        | `phase5/form-focus-areas`    | retired: no lead or tabs (D22) |
+| Form tab, Pick checks (with Faults switch)  | Focus · Form areas        | `phase5/form-pick-checks`    | retired: no lead or tabs (D22) |
+| Focus areas (with Timing and Faults switch) | Focus · Form areas        | `phase5/focus-areas`         | new                            |
+| Pick checks                                 | Focus · Form areas        | `phase5/pick-checks`         | new                            |
+| Edited preset shows Custom                  | Focus · Form areas        | `phase5/custom`              | taken                          |
+| Practice screen with the sheet open         | Focus · Sequencing checks | `phase5/practice-sheet-open` | taken                          |
 
 Taken by `app/src-tests/e2e/feedback-v2-focus.mobile.spec.ts`, from the
 practice screen (the sheet is the same component in review). Checked against
@@ -95,15 +106,15 @@ presets so it's visible without scrolling.
 
 ## Phase 6: progress
 
-| Screen and state | Mock artboard | Screenshot               | Status |
-| ---------------- | ------------- | ------------------------ | ------ |
-| Today            | Progress      | `phase6/range-today`     | taken  |
-| 7 days           | Progress      | `phase6/range-7d`        | taken  |
-| Last 20          | Progress      | `phase6/range-last-20`   | taken  |
-| All time         | Progress      | `phase6/range-all`       | taken  |
-| Empty range      | Progress      | `phase6/empty`           | taken  |
-| One style only   | Progress      | `phase6/one-style`       | taken  |
-| All time, lists  | Progress      | `phase6/range-all-lists` | taken  |
+| Screen and state | Mock artboard | Screenshot               | Status                      |
+| ---------------- | ------------- | ------------------------ | --------------------------- |
+| Today            | Progress      | `phase6/range-today`     | taken                       |
+| 7 days           | Progress      | `phase6/range-7d`        | taken                       |
+| Last 20          | Progress      | `phase6/range-last-20`   | taken                       |
+| All time         | Progress      | `phase6/range-all`       | taken                       |
+| Empty range      | Progress      | `phase6/empty`           | taken                       |
+| One style only   | Progress      | `phase6/one-style`       | retired: style hidden (D22) |
+| All time, lists  | Progress      | `phase6/range-all-lists` | taken                       |
 
 Taken by `app/src-tests/e2e/feedback-v2-progress.mobile.spec.ts` (6 shots:
 2 `seq-release-late` and 1 `style-two-motion-bottom` 8 days ago, 1

@@ -73,9 +73,10 @@ function algorithmHash(): string {
     ...filesUnder(join(app, "analysis")),
   ];
   return sha(
-    [String(KEYFRAME_SCHEMA_VERSION), ...files.map((f) => readFileSync(f))].join(
-      "\0",
-    ),
+    [
+      String(KEYFRAME_SCHEMA_VERSION),
+      ...files.map((f) => readFileSync(f)),
+    ].join("\0"),
   );
 }
 

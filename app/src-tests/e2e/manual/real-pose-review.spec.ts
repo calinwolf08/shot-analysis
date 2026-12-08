@@ -37,7 +37,7 @@ test("real shot: card, drawer, list and review screens", async ({ page }) => {
   // One shot read back: the card shows its scores and items.
   const card = page.getByTestId("rep-feedback");
   await expect(card).toBeVisible({ timeout: 240_000 });
-  await expect(page.getByTestId("rep-score-form")).toHaveText(/\d+\.\d$/);
+  await expect(page.getByTestId("rep-score")).toHaveText(/\d+\.\d$/);
   const phase = "phase7-real";
   await screen(page, phase, "practice-card");
   await page.getByTestId("practice-pause").click();
@@ -49,19 +49,6 @@ test("real shot: card, drawer, list and review screens", async ({ page }) => {
   await page.getByTestId("rep-row-1").click();
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
   await screen(page, phase, "review-open");
-  await page.getByTestId("review-tab-sequencing").click();
-  const chips = page.locator('[data-testid^="review-seq-chip-"]');
-  for (let c = 0; c < (await chips.count()); c++) {
-    const chip = chips.nth(c);
-    await chip.click();
-    const id = (await chip.getAttribute("data-testid"))!.replace(
-      "review-seq-chip-",
-      "",
-    );
-    await settle(page);
-    await screen(page, phase, `review-seq-${id}`);
-  }
-  await page.getByTestId("review-tab-form").click();
   for (const k of ["setup", "load", "rise", "setPoint", "release"]) {
     await page.getByTestId(`review-icon-${k}`).click();
     await page.getByTestId("review-rows").scrollIntoViewIfNeeded();

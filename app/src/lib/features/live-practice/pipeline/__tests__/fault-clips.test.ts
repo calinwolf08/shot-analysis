@@ -26,8 +26,7 @@ interface Clip {
   sideOnReps: { frames: [number, number] }[];
   expect: {
     check: string;
-    direction?: "early" | "late" | "low" | "high";
-    outOfSequence?: boolean;
+    direction?: "low" | "high";
   } | null;
 }
 const manifest = existsSync(`${ROOT}/manifest.json`)
@@ -72,16 +71,9 @@ describe("fault clips", () => {
         const e = c.expect;
         if (!e) continue;
         const rep = `rep ${i + 1}`;
-        if (e.check.startsWith("seq.")) {
-          const q = s.score.sequencing.items.find((x) => x.id === e.check)!;
-          expect(q.score, rep).toBeGreaterThan(0);
-          if (e.outOfSequence) expect(q.outOfSequence, rep).toBe(true);
-          if (e.direction) expect(q.direction, rep).toBe(e.direction);
-        } else {
-          const r = s.score.form.standards.find((x) => x.id === e.check)!;
-          expect(r.score, rep).toBeGreaterThan(0);
-          expect(r.direction, rep).toBe(e.direction);
-        }
+        const r = s.score.form.standards.find((x) => x.id === e.check)!;
+        expect(r.score, rep).toBeGreaterThan(0);
+        expect(r.direction, rep).toBe(e.direction);
       }
     });
   }

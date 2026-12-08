@@ -53,7 +53,6 @@ test("Form keyframes: each moves the clip, draws its checks and lists its rows",
 }) => {
   await openReview(page);
   const canvas = page.getByTestId("review-skeleton");
-  await page.getByTestId("review-tab-form").click();
   for (const [k, name] of KEYFRAMES) {
     await page.getByTestId(`review-icon-${k}`).click();
     await expect(page.getByTestId("review-badge")).toHaveText(name);
@@ -86,7 +85,6 @@ test("tapping a dot selects its check; a stack cycles through its checks", async
 }) => {
   await openReview(page);
   const canvas = page.getByTestId("review-skeleton");
-  await page.getByTestId("review-tab-form").click();
   await page.getByTestId("review-icon-load").click();
   await expect.poll(async () => (await stacks(page)).length).toBeGreaterThan(0);
   for (const st of await stacks(page)) {
@@ -117,27 +115,21 @@ test("the Focus pill opens the feedback sheet; the focus is remembered", async (
   test.setTimeout(90_000);
   await openReview(page, "Filter");
   const pill = page.getByTestId("review-filter");
-  await expect(pill).toHaveText("Focus: Auto");
+  await expect(pill).toHaveText("Focus: All");
   await pill.click();
   await expect(page.getByTestId("feedback-sheet")).toBeVisible();
-  await page.getByTestId("focus-lead-form").click();
-  await page.getByTestId("focus-tab-form").click();
   await page.getByTestId("feedback-preset-legs").click();
   await page.screenshot({ path: screenPath("keyframes", "sheet-focus") });
   await page.getByTestId("feedback-done").click();
-  await expect(pill).toHaveText("Focus: Form");
+  await expect(pill).toHaveText("Focus: Legs");
 
-  // Remembered (shared with practice); the review then opens on Form.
+  // Remembered (shared with practice).
   await page.reload();
-  await expect(page.getByTestId("review-filter")).toHaveText("Focus: Form");
-  await expect(page.getByTestId("review-tab-form")).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
+  await expect(page.getByTestId("review-filter")).toHaveText("Focus: Legs");
 
   await page.getByTestId("review-filter").click();
-  await page.getByTestId("focus-lead-auto").click();
+  await page.getByTestId("feedback-preset-all").click();
   await page.getByTestId("feedback-done").click();
-  await expect(page.getByTestId("review-filter")).toHaveText("Focus: Auto");
+  await expect(page.getByTestId("review-filter")).toHaveText("Focus: All");
   await page.screenshot({ path: screenPath("keyframes", "review-desktop") });
 });

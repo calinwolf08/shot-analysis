@@ -12,25 +12,25 @@ test("the feedback filter is per user", async ({ page, browser }) => {
   await onboard(page, "?e2e=replay", "Alice");
   await startLiveLoop(page);
   await page.getByTestId("practice-feedback").click();
-  await page.getByTestId("focus-lead-form").click();
+  await page.getByTestId("feedback-preset-release").click();
   await page.getByTestId("feedback-done").click();
   await expect(page.getByTestId("practice-feedback")).toContainText(
-    "Focus: Form",
+    "Focus: Release",
   );
 
-  // Another account (its own browser) starts from Auto…
+  // Another account (its own browser) starts from All…
   const context = await browser.newContext();
   const other = await context.newPage();
   await onboard(other, "?e2e=replay", "Bob");
   await startLiveLoop(other);
   await expect(other.getByTestId("practice-feedback")).toContainText(
-    "Focus: Auto",
+    "Focus: All",
   );
   await other.getByTestId("practice-feedback").click();
-  await other.getByTestId("focus-lead-sequencing").click();
+  await other.getByTestId("feedback-preset-timing").click();
   await other.getByTestId("feedback-done").click();
   await expect(other.getByTestId("practice-feedback")).toContainText(
-    "Focus: Sequencing",
+    "Focus: Timing",
   );
   await context.close();
 
@@ -38,7 +38,7 @@ test("the feedback filter is per user", async ({ page, browser }) => {
   await page.reload();
   await startLiveLoop(page);
   await expect(page.getByTestId("practice-feedback")).toContainText(
-    "Focus: Form",
+    "Focus: Release",
   );
 });
 

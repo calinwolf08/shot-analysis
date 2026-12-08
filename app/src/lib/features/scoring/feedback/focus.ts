@@ -1,32 +1,33 @@
 /**
- * Feedback v2 focus (`feedbackFocus` setting): what the readback leads with
- * and which checks it may speak in each area. Scores ignore it: an unchecked
- * check still counts.
+ * Feedback v2 focus (`feedbackFocus` setting): which checks the readback may
+ * speak and the review highlights. Scores ignore it: an unchecked check
+ * still counts.
  *
- * - lead "auto": sequencing, then faults, then form; "sequencing" / "form":
- *   only that area (faults belong to Form).
- * - sequencing / form: enabled check ids (null = all); faults on / off.
+ * One Form page (docs/sequencing-redesign-confirmation.md): the focus is the
+ * form standards (sequencing is part of them: the legs and the hold at set
+ * point) and faults on / off. `lead` and `sequencing` are kept in the stored
+ * shape only to read an older choice:
  *
- * Migration: a player who never chose a focus but saved the old
- * `feedbackChecks` filter keeps it as their Form checks (its standards) and
- * leads with Form, since the old filter only knew form checks. The old
- * filter's style checks are dropped (style is never spoken); a filter with no
- * standard left means every standard.
+ * - a stored Sequencing pick becomes its Form checks (Set point → the legs
+ *   when the ball arrives and the hold; Release → the legs when the release
+ *   starts), added to the Form selection; leading with Sequencing alone keeps
+ *   only those;
+ * - a player who never chose a focus but saved the old `feedbackChecks`
+ *   filter keeps it as their Form checks (its standards); a filter with no
+ *   standard left means every standard.
  *
  * Pure (plus `loadFocus` / `saveFocus`, which only touch settings).
  */
-import {
-  SEQUENCING_CHECKS,
-  SEQUENCING_DEFS,
-  STANDARD_CHECK_KEYS,
-} from "basketball-shot-analysis";
+import { STANDARD_CHECK_KEYS } from "basketball-shot-analysis";
 import type { SettingsRepo } from "$lib/shared/db/repos";
 import { FEEDBACK_PRESETS, resolveEnabled } from "../keyframes/filter";
 
+/** Stored only ("sequencing": an older choice, read as Form). */
 export type FeedbackLead = "auto" | "sequencing" | "form";
 
 export interface FeedbackFocus {
   readonly lead: FeedbackLead;
+  /** Stored only: an older Sequencing pick (read into `form`). */
   readonly sequencing: readonly string[] | null;
   readonly form: readonly string[] | null;
   readonly faults: boolean;
@@ -39,10 +40,14 @@ export const DEFAULT_FOCUS: FeedbackFocus = {
   faults: true,
 };
 
-/** The scored sequencing checks (the only ones a focus can pick). */
-export const SCORED_SEQUENCING: readonly string[] = SEQUENCING_CHECKS.filter(
-  (id) => SEQUENCING_DEFS[id].kind === "standard",
-);
+/** The Form checks each older sequencing check became. */
+export const SEQUENCING_AS_FORM: Readonly<Record<string, readonly string[]>> = {
+  "seq.set_point": ["arrival.leg_drive", "setPoint.hold"],
+  "seq.release": ["setPoint.leg_drive"],
+};
+const ALL_SEQUENCING = Object.keys(SEQUENCING_AS_FORM);
+const asForm = (ids: readonly string[] | null) =>
+  (ids ?? ALL_SEQUENCING).flatMap((id) => SEQUENCING_AS_FORM[id] ?? []);
 
 const known = (ids: readonly string[] | null, all: readonly string[]) => {
   if (!ids) return null;
@@ -50,26 +55,43 @@ const known = (ids: readonly string[] | null, all: readonly string[]) => {
   return all.filter((id) => set.has(id));
 };
 
+/** A form selection with every standard → null. */
+function normalized(ids: readonly string[] | null): readonly string[] | null {
+  const k = known(ids, STANDARD_CHECK_KEYS);
+  return k && k.length === STANDARD_CHECK_KEYS.length ? null : k;
+}
+
 /** The focus from the stored settings (see the migration above). */
 export function resolveFocus(
   stored: FeedbackFocus | null,
   feedbackChecks: readonly string[] | null,
   legacyAreas: readonly string[] = [],
 ): FeedbackFocus {
-  if (stored)
+  if (stored) {
+    const form =
+      stored.lead === "sequencing"
+        ? asForm(stored.sequencing)
+        : stored.form === null
+          ? null
+          : [...stored.form, ...asForm(stored.sequencing)];
     return {
-      ...stored,
-      sequencing: known(stored.sequencing, SCORED_SEQUENCING),
-      form: known(stored.form, STANDARD_CHECK_KEYS),
+      lead: "auto",
+      sequencing: null,
+      form: normalized(form),
+      faults: stored.faults,
     };
+  }
   const old = resolveEnabled(feedbackChecks, legacyAreas);
   if (!old) return DEFAULT_FOCUS;
-  const form = STANDARD_CHECK_KEYS.filter((id) => old.has(id));
+  // The old filter only limited Form; the checks that were Sequencing stay on.
+  const seq = new Set(asForm(null));
+  if (!STANDARD_CHECK_KEYS.some((id) => old.has(id))) return DEFAULT_FOCUS;
+  const form = STANDARD_CHECK_KEYS.filter((id) => old.has(id) || seq.has(id));
   if (form.length === STANDARD_CHECK_KEYS.length) return DEFAULT_FOCUS;
   return {
-    lead: "form",
+    lead: "auto",
     sequencing: null,
-    form: form.length > 0 ? form : null,
+    form,
     faults: true,
   };
 }
@@ -89,10 +111,12 @@ export async function saveFocus(
   settings: Pick<SettingsRepo, "set">,
   focus: FeedbackFocus,
 ): Promise<void> {
+  // `sequencing: []`: nothing left to migrate (null would read as an older
+  // focus with every Sequencing check on).
   await settings.set("feedbackFocus", {
-    lead: focus.lead,
-    sequencing: known(focus.sequencing, SCORED_SEQUENCING),
-    form: known(focus.form, STANDARD_CHECK_KEYS),
+    lead: "auto",
+    sequencing: [],
+    form: ((n) => (n ? [...n] : null))(normalized(focus.form)),
     faults: focus.faults,
   });
   // The old per-check filter is retired once a focus is chosen: unchecked
@@ -100,31 +124,18 @@ export async function saveFocus(
   await settings.set("feedbackChecks", null);
 }
 
-/** Whether the focus lets a check id be spoken / highlighted. */
-export function focusAllows(
-  focus: FeedbackFocus,
-  area: "sequencing" | "form" | "faults",
-  id: string,
-): boolean {
-  if (area === "faults") return focus.faults && focus.lead !== "sequencing";
-  if (focus.lead !== "auto" && focus.lead !== area) return false;
-  const ids = focus[area];
-  return ids === null || ids.includes(id);
-}
-
-/**
- * Whether a check is in the focus's area selection, whatever the lead (the
- * review's highlights and opening item on a tab the player opened).
- */
+/** Whether the focus lets a check / fault be spoken and highlighted. */
 export function inFocus(
   focus: FeedbackFocus,
-  area: "sequencing" | "form" | "faults",
+  area: "form" | "faults",
   id: string,
 ): boolean {
   if (area === "faults") return focus.faults;
-  const ids = focus[area];
-  return ids === null || ids.includes(id);
+  return focus.form === null || focus.form.includes(id);
 }
+
+/** Same as `inFocus` (the readback's name for it). */
+export const focusAllows = inFocus;
 
 // ---- the focus sheet ----------------------------------------------------------
 
@@ -135,34 +146,17 @@ export interface FocusPreset {
   readonly checks: readonly string[];
 }
 
-export const SEQUENCING_PRESETS: readonly FocusPreset[] = [
-  {
-    id: "all",
-    name: "All sequencing",
-    description: "Set point and release against the leg drive",
-    checks: SCORED_SEQUENCING,
-  },
-  {
-    id: "set-point",
-    name: "Set point",
-    description: "Ball reaches set point while the legs extend",
-    checks: ["seq.set_point"],
-  },
-  {
-    id: "release",
-    name: "Release",
-    description: "Release starts just before the legs are straight",
-    checks: ["seq.release"],
-  },
-];
-
 /** Today's Focus areas, over the form standards (the mock's wording). */
 const FORM_PRESET_TEXT: Readonly<Record<string, [string, string]>> = {
   all: ["All form", "Every form check"],
-  legs: ["Leg drive", "Knees and hips through the shot"],
+  legs: ["Legs", "Load depth, leg drive and hips through the shot"],
+  timing: [
+    "Timing",
+    "Legs when the ball arrives and the release starts, and the hold",
+  ],
   "set-point": [
     "Set point",
-    "Ball path, hands and elbow at rise and set point",
+    "Ball path, hands, elbow and hold on the way to set point",
   ],
   dip: ["Dip & load", "Load depth"],
   release: ["Release", "Hands (arc), elbow and lean at release"],
@@ -183,59 +177,40 @@ export const FORM_PRESETS: readonly FocusPreset[] = FEEDBACK_PRESETS.map(
   },
 ).filter((p) => p.checks.length > 0);
 
-/** The ids a focus area has on (null = every one). */
-export function areaChecks(
-  focus: FeedbackFocus,
-  area: "sequencing" | "form",
-): readonly string[] {
-  return (
-    focus[area] ?? (area === "form" ? STANDARD_CHECK_KEYS : SCORED_SEQUENCING)
-  );
+/** The form checks a focus has on (null = every one). */
+export function areaChecks(focus: FeedbackFocus): readonly string[] {
+  return focus.form ?? STANDARD_CHECK_KEYS;
 }
 
-/** The preset an area's selection matches exactly, or null ("Custom"). */
-export function activeFocusPreset(
-  focus: FeedbackFocus,
-  area: "sequencing" | "form",
-): FocusPreset | null {
-  const on = new Set(areaChecks(focus, area));
-  const presets = area === "form" ? FORM_PRESETS : SEQUENCING_PRESETS;
+/** The preset the selection matches exactly, or null ("Custom"). */
+export function activeFocusPreset(focus: FeedbackFocus): FocusPreset | null {
+  const on = new Set(areaChecks(focus));
   return (
-    presets.find(
+    FORM_PRESETS.find(
       (p) => p.checks.length === on.size && p.checks.every((id) => on.has(id)),
     ) ?? null
   );
 }
 
-/** The focus with an area's selection replaced (every check = null). */
+/** The focus with its form selection replaced (every check = null). */
 export function withArea(
   focus: FeedbackFocus,
-  area: "sequencing" | "form",
   ids: readonly string[],
 ): FeedbackFocus {
-  const all = area === "form" ? STANDARD_CHECK_KEYS : SCORED_SEQUENCING;
-  const set = new Set(ids);
-  const next = all.filter((id) => set.has(id));
-  return { ...focus, [area]: next.length === all.length ? null : next };
+  return { ...focus, form: normalized(ids) };
 }
 
-/** One check toggled in an area. */
-export function toggleCheck(
-  focus: FeedbackFocus,
-  area: "sequencing" | "form",
-  id: string,
-): FeedbackFocus {
-  const on = areaChecks(focus, area);
+/** One check toggled. */
+export function toggleCheck(focus: FeedbackFocus, id: string): FeedbackFocus {
+  const on = areaChecks(focus);
   return withArea(
     focus,
-    area,
     on.includes(id) ? on.filter((x) => x !== id) : [...on, id],
   );
 }
 
-/** The lead's label ("Focus: Auto"). */
-export const LEAD_LABEL: Readonly<Record<FeedbackLead, string>> = {
-  auto: "Auto",
-  sequencing: "Sequencing",
-  form: "Form",
-};
+/** The focus's label ("Focus: All" / "Focus: Timing" / "Focus: Custom"). */
+export function focusLabel(focus: FeedbackFocus): string {
+  if (focus.form === null) return focus.faults ? "All" : "No faults";
+  return activeFocusPreset(focus)?.name ?? "Custom";
+}

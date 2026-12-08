@@ -1,15 +1,15 @@
 <script lang="ts">
   /**
-   * Shot review, feedback v2 (docs/feedback-v2-plan.md, Phase 4): two tabs,
-   * Sequencing and Form, each with its score out of 100. Both show the clip
-   * (or a grey skeleton when this device has no clip) with a scrubber and the
-   * shot's style.
-   *  - Sequencing: a timeline (Legs, Hands, Target rows) and a chip per check;
-   *    a chip moves the clip to its hand event and shows its sentence.
-   *  - Form: keyframe chips; the keyframe's failing faults and standards
-   *    (dots and target zones drawn on the body, colored by score), then its
-   *    style checks as plain values.
-   * Opens on the focus's tab; with Auto, the tab with the worst item.
+   * Shot review, feedback v2 (docs/feedback-v2-plan.md, Phase 4): ONE Form
+   * page with the shot's score out of 100
+   * (docs/sequencing-redesign-confirmation.md). The clip (or a grey skeleton
+   * when this device has no clip) with a scrubber; keyframe chips (Arrival
+   * only when the ball waited at set point and that fails); the keyframe's
+   * failing faults and standards (dots and target zones drawn on the body,
+   * colored by score: where the hands, elbow, hips and legs should be), then
+   * its style checks as plain values. Sequencing is part of it, as positions:
+   * the legs when the ball arrives and when the release starts, and the hold.
+   * Opens on the worst item in the focus.
    *
    * Pose comes from the server-stored skeleton track (every shot, every
    * device); a retained on-device clip renders behind it.
@@ -34,30 +34,21 @@
     type CheckResult,
   } from "$lib/features/scoring/keyframes";
   import {
-    STYLE_INFO,
-    STYLE_NAME,
-    STYLE_NOTE,
     faultKeyframes,
     formRows,
     keyframeBand,
     openingKeyframe,
-    openingSequencingCheck,
-    openingTab,
     DEFAULT_FOCUS,
     FocusSheet,
-    LEAD_LABEL,
+    focusLabel,
     inFocus,
     loadFocus,
     saveFocus,
     type FeedbackFocus,
     scoreBand,
     scoreShot,
-    sequencingChip,
-    timelineModel,
     type ChipBand,
-    type ReviewTab,
   } from "$lib/features/scoring/feedback";
-  import type { SequencingCheckId } from "basketball-shot-analysis";
   import { scoreStoredShot } from "./scored-shots";
   import {
     checkGeometry,
@@ -101,15 +92,11 @@
   /** The selected Form check (its zone and measured limbs are drawn). */
   let sel = $state<string | null>(null);
   let sheetOpen = $state(false);
-  /** The open tab, and the selected sequencing check. */
-  let tab = $state<ReviewTab>("sequencing");
-  let seqSel = $state<SequencingCheckId>("seq.set_point");
-  let styleInfoOpen = $state(false);
   /** Nothing is laid over the stage's bottom (the scrubber is below it). */
   const controlsH = 0;
   /**
-   * The keyframe last tapped: Rise and Set point share a frame in a
-   * one-motion shot, so the frame alone can't tell which one is shown.
+   * The keyframe last tapped: two keyframes can share a frame (Arrival and
+   * Set point), so the frame alone can't tell which one is shown.
    */
   let chosenKf = $state<Keyframe | null>(null);
 
@@ -185,10 +172,8 @@
   const score = $derived(checks && targets ? scoreShot(checks, targets) : null);
   /** The feedback focus (from the filter until the Phase 5 sheet). */
   let focus = $state.raw<FeedbackFocus>(DEFAULT_FOCUS);
-  const chips = $derived(
-    score ? score.sequencing.items.map((s) => sequencingChip(s)) : [],
-  );
-  const seqChip = $derived(chips.find((c) => c.id === seqSel) ?? null);
+  /** The keyframes shown (Arrival only when it fails). */
+  const shownKfs = $derived(score?.keyframes ?? KEYFRAMES);
   const faultKfs = $derived(score ? faultKeyframes(score) : []);
 
   /** Each keyframe's pose frame (the nearest stored frame). */
@@ -223,7 +208,7 @@
    * the keyframe's own frame.
    */
   const selFrame = $derived.by((): number | null => {
-    if (tab !== "form" || !sel || sel !== tapped || !chosenKf) return null;
+    if (!sel || sel !== tapped || !chosenKf) return null;
     if (!poses?.frames.length) return null;
     const r = score?.form.standards.find((x) => x.id === sel);
     if (!r || r.keyframe !== chosenKf || r.frame === null) return null;
@@ -239,13 +224,13 @@
       (kfFrame[chosenKf] === current ||
         (selFrame !== null && selFrame === current))
       ? chosenKf
-      : (KEYFRAMES.find((k) => kfFrame[k] === current) ?? null),
+      : (shownKfs.find((k) => kfFrame[k] === current) ?? null),
   );
   /** The phase the scrubber is in (the last keyframe reached). */
   const phaseNow = $derived.by((): Keyframe => {
     if (atKeyframe) return atKeyframe;
     let p: Keyframe = "setup";
-    for (const k of KEYFRAMES) {
+    for (const k of shownKfs) {
       const f = kfFrame[k];
       if (f !== null && current >= f) p = k;
     }
@@ -284,7 +269,7 @@
     const target = selFrame;
     const k = chosenKf;
     untrack(() => {
-      if (playing || !k || tab !== "form") return;
+      if (playing || !k) return;
       const here =
         current === kfFrame[k] || (ownShown !== null && current === ownShown);
       if (!here) return;
@@ -308,8 +293,8 @@
 
   /** Stick figures of the player's own pose at each keyframe. */
   const icons = $derived.by(() => {
-    if (!poses || !checks) return KEYFRAMES.map(() => null);
-    const lm = KEYFRAMES.map((k) => {
+    if (!poses || !checks) return shownKfs.map(() => null);
+    const lm = shownKfs.map((k) => {
       const f = kfFrame[k];
       return f === null
         ? null
@@ -345,21 +330,10 @@
     unavailable = checks === null;
     const frames = p?.frames ?? [];
     current = frames[0]?.frameIndex ?? s.analysis.frameRange.start;
-    // Open on the focus's tab (Auto: the worst item's), at its worst item.
+    // Open at the worst item in the focus.
     const sc = scored.score;
-    if (sc) {
-      chosenKf = openingKeyframe(sc, fo);
-      seqSel = openingSequencingCheck(sc, fo);
-      tab = openingTab(sc, fo);
-    } else {
-      chosenKf = "setup";
-      tab = "form";
-    }
-    if (tab === "form") current = nearestPoseFrame(checks?.keyframes[chosenKf]);
-    else
-      current = nearestPoseFrame(
-        sc?.sequencing.items.find((i) => i.id === seqSel)?.handFrame,
-      );
+    chosenKf = sc ? openingKeyframe(sc, fo) : "setup";
+    current = nearestPoseFrame(checks?.keyframes[chosenKf]);
     void loadClip(id);
   }
 
@@ -373,27 +347,6 @@
     ).frameIndex;
   }
 
-  /** Seconds on the shot's clock for a (fractional) source frame. */
-  function timeOf(frame: number): number {
-    const frames = poses?.frames ?? [];
-    const fps = poses?.fps || 30;
-    const a = frames[0];
-    const b = frames.at(-1);
-    if (!a || !b || typeof a.t !== "number" || typeof b.t !== "number")
-      return frame / fps;
-    const per =
-      b.frameIndex > a.frameIndex
-        ? (b.t - a.t) / (b.frameIndex - a.frameIndex)
-        : 1000 / fps;
-    return (a.t + (frame - a.frameIndex) * per) / 1000;
-  }
-
-  const timeline = $derived(
-    score && poses ? timelineModel(score.sequencing.items, timeOf) : null,
-  );
-  /** The playhead on the timeline (s from its start). */
-  const playheadT = $derived(timeline ? timeOf(current) - timeline.start : 0);
-
   function goTo(k: Keyframe) {
     const f = kfFrame[k];
     if (f === null) return;
@@ -402,22 +355,6 @@
     current = f;
     sel = worstAt(k)?.id ?? null;
     tapped = null;
-  }
-
-  /** A sequencing chip: select it and move the clip to its hand event. */
-  function selectSeq(id: SequencingCheckId) {
-    stopPlaying();
-    seqSel = id;
-    const c = chips.find((x) => x.id === id);
-    if (c?.handFrame !== null && c?.handFrame !== undefined)
-      current = nearestPoseFrame(c.handFrame);
-  }
-
-  function selectTab(t: ReviewTab) {
-    if (tab === t) return;
-    tab = t;
-    if (t === "form") goTo(chosenKf ?? "setup");
-    else selectSeq(seqSel);
   }
 
   function stopPlaying() {
@@ -874,8 +811,6 @@
     const shotChecks = checks;
     const results = k ? resultsAt(k) : [];
     const pick = sel;
-    const onSeq = tab === "sequencing";
-    const chip = seqChip;
     if (!c) return;
     const ctx = c.getContext("2d");
     if (!ctx) return;
@@ -890,6 +825,7 @@
     stacks = [];
     c.dataset.zone = "";
     c.dataset.stacks = "";
+    c.dataset.label = "";
     if (!f || !fr) return;
 
     const lm = f.landmarks;
@@ -914,29 +850,6 @@
         jointRadius: 0,
         project,
       });
-    }
-    // Sequencing: the hands (shooting wrist) colored by the selected check,
-    // and the knee, on every frame.
-    if (onSeq) {
-      if (!shotChecks) return;
-      const right = shotChecks.shootingSide === "right";
-      const wrist = lm[right ? 16 : 15];
-      const knee = lm[right ? 26 : 25];
-      const dot = (l: typeof wrist, color: string) => {
-        if (!l || l.visibility < 0.05) return;
-        const q = project(l);
-        ctx.fillStyle = "#0f1115";
-        ctx.beginPath();
-        ctx.arc(q.x, q.y, 9.5, 0, 7);
-        ctx.fill();
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(q.x, q.y, 7.5, 0, 7);
-        ctx.fill();
-      };
-      dot(knee, BAND_COLOR.none);
-      dot(wrist, BAND_COLOR[chip?.band ?? "none"]);
-      return;
     }
     if (!k || !shotChecks || results.length === 0) return;
 
@@ -1003,7 +916,22 @@
       return null;
     };
     const sp = pick ? posOf(pick) : null;
-    if (sp && selZone) {
+    if (sp && selGeo?.label) {
+      // The zone can't show this miss (hips still going down): say it.
+      ctx.font = "600 12px system-ui, sans-serif";
+      const tw = ctx.measureText(selGeo.label).width;
+      const lx = Math.min(Math.max(4, sp.x + 16), w - tw - 16);
+      const ly = Math.max(14, sp.y - 18);
+      ctx.fillStyle = "rgb(16 19 26 / 85%)";
+      ctx.beginPath();
+      ctx.roundRect(lx, ly - 10, tw + 12, 20, 10);
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(selGeo.label, lx + 6, ly);
+      c.dataset.label = selGeo.label;
+    } else if (sp && selZone) {
       const t = nearestOnZone(selZone, sp);
       if (t && Math.hypot(t.x - sp.x, t.y - sp.y) > 12) arrow(ctx, sp, t);
     }
@@ -1051,7 +979,7 @@
 
   /** Tapping a dot selects its check (a stack: the next one in it). */
   function onStageTap(e: MouseEvent) {
-    if (!canvas || !atKeyframe || tab !== "form") return;
+    if (!canvas || !atKeyframe) return;
     const r = canvas.getBoundingClientRect();
     const p = { x: e.clientX - r.left, y: e.clientY - r.top };
     let best: DotStack | null = null;
@@ -1098,7 +1026,7 @@
         >{/if}
     </div>
     <button class="pill" data-testid="review-filter" onclick={openSheet}>
-      Focus: {LEAD_LABEL[focus.lead]}
+      Focus: {focusLabel(focus)}
     </button>
   </header>
 
@@ -1106,26 +1034,14 @@
     <p class="dim" data-testid="shot-review-missing">Shot not found.</p>
   {:else if shot && (score || unavailable)}
     {#if score}
-      <div class="tabs" role="tablist" aria-label="Review">
-        {#each [["sequencing", "Sequencing", score.sequencing.score], ["form", "Form", score.form.score]] as const as [t, label, sc] (t)}
-          <button
-            role="tab"
-            id="review-tab-{t}"
-            aria-selected={tab === t}
-            aria-controls="review-panel"
-            class:on={tab === t}
-            data-testid="review-tab-{t}"
-            onclick={() => selectTab(t)}
-          >
-            {label}
-            <span
-              class="tab-score"
-              data-testid="review-score-{t}"
-              data-band={scoreBand(sc) ?? "none"}
-              >{sc === null ? "–" : sc.toFixed(1)}</span
-            >
-          </button>
-        {/each}
+      <div class="score-row">
+        <span class="score-label">Score</span>
+        <span
+          class="score"
+          data-testid="review-score"
+          data-band={scoreBand(score.score) ?? "none"}
+          >{score.score === null ? "–" : score.score.toFixed(1)}</span
+        >
       </div>
     {/if}
 
@@ -1175,7 +1091,7 @@
           data-testid="review-skeleton"
           data-keyframe={atKeyframe ?? ""}
           data-fit-height={Math.max(160, stageH - controlsH)}
-          data-selected={tab === "form" ? (sel ?? "") : seqSel}
+          data-selected={sel ?? ""}
           data-framing={framing
             ? JSON.stringify({
                 scale: framing.scale,
@@ -1201,11 +1117,9 @@
 
       {#if score && poses && poses.frames.length > 0}
         <span class="badge" data-testid="review-badge"
-          >{tab === "form"
-            ? atKeyframe
-              ? KEYFRAME_NAME[atKeyframe]
-              : KEYFRAME_NAME[phaseNow]
-            : (seqChip?.name ?? "")}</span
+          >{atKeyframe
+            ? KEYFRAME_NAME[atKeyframe]
+            : KEYFRAME_NAME[phaseNow]}</span
         >
       {/if}
       {#if clipUrl}
@@ -1238,7 +1152,7 @@
     {#if poses && poses.frames.length > 0}
       <div class="scrubber">
         <div class="track">
-          {#each KEYFRAMES as k (k)}
+          {#each shownKfs as k (k)}
             {#if kfFrame[k] !== null}
               <span
                 class="tick"
@@ -1264,213 +1178,89 @@
     {/if}
 
     {#if score}
-      <div class="style-row">
-        <span class="style-chip" data-testid="review-style"
-          >Style: <b>{score.style ? STYLE_NAME[score.style] : "not measured"}</b
-          ></span
-        >
-        <button
-          class="info"
-          data-testid="review-style-info-toggle"
-          aria-label="About shot styles"
-          aria-expanded={styleInfoOpen}
-          onclick={() => (styleInfoOpen = !styleInfoOpen)}>i</button
-        >
-      </div>
-      {#if styleInfoOpen}
-        <div class="card style-info" data-testid="review-style-info">
-          {#each STYLE_INFO as s (s.style)}
-            <p class:on={s.style === score.style}>
-              <b>{STYLE_NAME[s.style]}</b>: {s.text}
-            </p>
-          {/each}
-          <p class="dim">{STYLE_NOTE}</p>
-        </div>
-      {/if}
-
-      <div
-        class="panel"
-        id="review-panel"
-        role="tabpanel"
-        aria-labelledby="review-tab-{tab}"
-        data-testid="review-panel-{tab}"
-      >
-        {#if tab === "sequencing"}
-          {#if timeline}
-            {@const pct = (t: number) => (t / timeline.duration) * 100}
-            <div class="card timeline" data-testid="review-timeline">
-              <div class="tl-row">
-                <span class="tl-label">LEGS</span>
-                <div class="tl-track">
-                  {#each timeline.legs as e (e.id)}
-                    <span
-                      class="tl-leg"
-                      class:on={e.id === seqSel}
-                      style="left:{pct(e.t)}%"
-                    ></span>
-                  {/each}
-                </div>
-              </div>
-              <div class="tl-row">
-                <span class="tl-label">HANDS</span>
-                <div class="tl-track">
-                  {#each timeline.hands as e (e.id)}
-                    <button
-                      class="tl-hand"
-                      class:on={e.id === seqSel}
-                      style="left:{pct(e.t)}%;background:{BAND_COLOR[e.band]}"
-                      aria-label={chips.find((c) => c.id === e.id)?.name}
-                      tabindex="-1"
-                      onclick={() => selectSeq(e.id)}
-                    ></button>
-                  {/each}
-                </div>
-              </div>
-              <div class="tl-row">
-                <span class="tl-label">TARGET</span>
-                <div class="tl-track">
-                  {#each timeline.zones as z (z.id)}
-                    <span
-                      class="tl-zone"
-                      class:on={z.id === seqSel}
-                      class:style={!z.scored}
-                      style="left:{pct(z.from)}%;width:{Math.max(
-                        1,
-                        pct(z.to) - pct(z.from),
-                      )}%"
-                    ></span>
-                  {/each}
-                </div>
-              </div>
-              <span
-                class="tl-playhead"
-                data-testid="review-playhead"
-                style="left:calc(64px + (100% - 76px) * {Math.min(
-                  1,
-                  Math.max(0, playheadT / timeline.duration),
-                )})"
-              ></span>
-            </div>
-          {/if}
-          <div class="chips" role="group" aria-label="Sequencing checks">
-            {#each chips as c (c.id)}
-              {@const off =
-                c.kind === "standard" && !inFocus(focus, "sequencing", c.id)}
-              <button
-                class="chip"
-                class:on={c.id === seqSel}
-                class:off
-                data-testid="review-seq-chip-{c.id}"
-                data-band={c.band}
-                data-focus={off ? "off" : "on"}
-                aria-pressed={c.id === seqSel}
-                onclick={() => selectSeq(c.id)}
-              >
-                <span
-                  class="dot"
-                  style="background:{BAND_COLOR[off ? 'none' : c.band]}"
-                ></span>
-                <span class="cn">{c.name}</span>
-                <small>{c.label}</small>
-              </button>
-            {/each}
-          </div>
-          {#if seqChip}
-            <div
-              class="card detail"
-              data-testid="review-seq-detail"
-              data-band={seqChip.band}
+      <div class="panel" id="review-panel" data-testid="review-panel-form">
+        <div class="kfs" role="group" aria-label="Keyframes">
+          {#each shownKfs as k, i (k)}
+            {@const ic = icons[i]}
+            {@const b = keyframeBand(score, k)}
+            <button
+              class="kf"
+              class:on={atKeyframe === k}
+              disabled={kfFrame[k] === null}
+              data-testid="review-icon-{k}"
+              data-fault={faultKfs.includes(k)}
+              data-band={b ?? "none"}
+              aria-pressed={atKeyframe === k}
+              onclick={() => goTo(k)}
             >
-              <p class="sentence" data-testid="review-seq-sentence">
-                {seqChip.sentence}
-              </p>
-              <p class="dim">{seqChip.explanation}</p>
-            </div>
-          {/if}
-        {:else}
-          <div class="kfs" role="group" aria-label="Keyframes">
-            {#each KEYFRAMES as k, i (k)}
-              {@const ic = icons[i]}
-              {@const b = keyframeBand(score, k)}
-              <button
-                class="kf"
-                class:on={atKeyframe === k}
-                disabled={kfFrame[k] === null}
-                data-testid="review-icon-{k}"
-                data-fault={faultKfs.includes(k)}
-                data-band={b ?? "none"}
-                aria-pressed={atKeyframe === k}
-                onclick={() => goTo(k)}
-              >
-                {#if ic}
-                  <svg viewBox="0 0 40 44" aria-hidden="true">
-                    <circle cx={ic.head.x} cy={ic.head.y} r="3.4" />
-                    {#each ic.lines as [a, bb], j (j)}
-                      <line x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} />
-                    {/each}
-                  </svg>
+              {#if ic}
+                <svg viewBox="0 0 40 44" aria-hidden="true">
+                  <circle cx={ic.head.x} cy={ic.head.y} r="3.4" />
+                  {#each ic.lines as [a, bb], j (j)}
+                    <line x1={a.x} y1={a.y} x2={bb.x} y2={bb.y} />
+                  {/each}
+                </svg>
+              {/if}
+              <span class="kn">{KEYFRAME_NAME[k]}</span>
+              {#if b}<span class="mark" style="background:{BAND_COLOR[b]}"
+                ></span>{/if}
+            </button>
+          {/each}
+        </div>
+        {#if atKeyframe}
+          {@const rows = formRows(score, atKeyframe)}
+          <div class="card rows" data-testid="review-rows">
+            {#each rows as r (r.id)}
+              {@const off =
+                (r.kind === "standard" && !inFocus(focus, "form", r.id)) ||
+                (r.kind === "fault" && !focus.faults)}
+              <div class="item" class:off data-focus={off ? "off" : "on"}>
+                {#if r.kind === "standard"}
+                  <button
+                    class="row"
+                    class:on={r.id === sel}
+                    data-testid="review-row-{r.id}"
+                    data-kind={r.kind}
+                    data-band={r.band ?? "none"}
+                    aria-pressed={r.id === sel}
+                    onclick={() => pickCheck(r.id)}
+                  >
+                    <span
+                      class="dot"
+                      style="background:{BAND_COLOR[
+                        off ? 'none' : (r.band ?? 'none')
+                      ]}"
+                    ></span>
+                    <span class="rl">{r.label}</span>
+                    <span class="rv">{r.value}</span>
+                  </button>
+                {:else}
+                  <div
+                    class="row"
+                    class:fault={r.kind === "fault"}
+                    data-testid="review-row-{r.id}"
+                    data-kind={r.kind}
+                    data-band={r.band ?? "none"}
+                  >
+                    {#if r.kind === "fault"}<span class="flag">FAULT</span
+                      >{:else}<span class="dot hollow"></span>{/if}
+                    <span class="rl">{r.label}</span>
+                    <span class="rv">{r.value}</span>
+                  </div>
                 {/if}
-                <span class="kn">{KEYFRAME_NAME[k]}</span>
-                {#if b}<span class="mark" style="background:{BAND_COLOR[b]}"
-                  ></span>{/if}
-              </button>
+                {#if r.hint}<p class="hint" data-testid="review-hint-{r.id}">
+                    {r.hint}
+                  </p>{/if}
+              </div>
             {/each}
+            {#if rows.length === 0}<p class="dim">
+                Nothing measured here.
+              </p>{/if}
           </div>
-          {#if atKeyframe}
-            {@const rows = formRows(score, atKeyframe)}
-            <div class="card rows" data-testid="review-rows">
-              {#each rows as r (r.id)}
-                {@const off =
-                  (r.kind === "standard" && !inFocus(focus, "form", r.id)) ||
-                  (r.kind === "fault" && !focus.faults)}
-                <div class="item" class:off data-focus={off ? "off" : "on"}>
-                  {#if r.kind === "standard"}
-                    <button
-                      class="row"
-                      class:on={r.id === sel}
-                      data-testid="review-row-{r.id}"
-                      data-kind={r.kind}
-                      data-band={r.band ?? "none"}
-                      aria-pressed={r.id === sel}
-                      onclick={() => pickCheck(r.id)}
-                    >
-                      <span
-                        class="dot"
-                        style="background:{BAND_COLOR[
-                          off ? 'none' : (r.band ?? 'none')
-                        ]}"
-                      ></span>
-                      <span class="rl">{r.label}</span>
-                      <span class="rv">{r.value}</span>
-                    </button>
-                  {:else}
-                    <div
-                      class="row"
-                      class:fault={r.kind === "fault"}
-                      data-testid="review-row-{r.id}"
-                      data-kind={r.kind}
-                      data-band={r.band ?? "none"}
-                    >
-                      {#if r.kind === "fault"}<span class="flag">FAULT</span
-                        >{:else}<span class="dot hollow"></span>{/if}
-                      <span class="rl">{r.label}</span>
-                      <span class="rv">{r.value}</span>
-                    </div>
-                  {/if}
-                  {#if r.hint}<p class="hint" data-testid="review-hint-{r.id}">
-                      {r.hint}
-                    </p>{/if}
-                </div>
-              {/each}
-              {#if rows.length === 0}<p class="dim">
-                  Nothing measured here.
-                </p>{/if}
-            </div>
-          {:else}
-            <p class="dim between">
-              Between keyframes: tap one to see its checks.
-            </p>
-          {/if}
+        {:else}
+          <p class="dim between">
+            Between keyframes: tap one to see its checks.
+          </p>
         {/if}
         <p class="legend" aria-hidden="true">
           <span><i style="background:{BAND_COLOR.green}"></i>0 in zone</span>
@@ -1589,45 +1379,29 @@
     font-weight: 600;
     cursor: pointer;
   }
-  .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 14px;
-    background: var(--sc-card);
-    border: 1px solid var(--sc-border);
-  }
-  .tabs button {
-    min-height: 44px;
-    border: none;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--sc-text-dim);
-    font-size: 15px;
-    font-weight: 700;
+  .score-row {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: baseline;
     gap: 8px;
-    cursor: pointer;
   }
-  .tabs button.on {
-    background: #2a303c;
-    color: var(--sc-text);
+  .score-label {
+    color: var(--sc-text-dim);
+    font-size: 14px;
+    font-weight: 700;
   }
-  .tab-score {
+  .score {
+    font-size: 24px;
     font-variant-numeric: tabular-nums;
     font-weight: 800;
     color: var(--sc-text-dim);
   }
-  .tab-score[data-band="green"] {
+  .score[data-band="green"] {
     color: var(--ok);
   }
-  .tab-score[data-band="yellow"] {
+  .score[data-band="yellow"] {
     color: var(--warn);
   }
-  .tab-score[data-band="red"] {
+  .score[data-band="red"] {
     color: var(--bad);
   }
   .stage {
@@ -1723,162 +1497,19 @@
     accent-color: #ff7a29;
     min-height: 28px;
   }
-  .style-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .style-chip {
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgb(96 165 250 / 14%);
-    color: #bcd6fb;
-    font-size: 13px;
-  }
-  .info {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--sc-border);
-    background: var(--sc-card);
-    color: var(--sc-text-dim);
-    font-weight: 700;
-    font-style: italic;
-    font-family: Georgia, serif;
-    cursor: pointer;
-  }
   .card {
     background: var(--sc-card);
     border: 1px solid var(--sc-border);
     border-radius: 14px;
     padding: 12px;
   }
-  .style-info p {
-    margin: 0 0 6px;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  .style-info p.on b {
-    color: var(--zone);
-  }
   .panel {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .timeline {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .tl-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .tl-label {
-    flex: none;
-    width: 56px;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--sc-text-dim);
-  }
-  .tl-track {
-    position: relative;
-    flex: 1;
-    height: 18px;
-    border-radius: 4px;
-    background: rgb(255 255 255 / 4%);
-  }
-  .tl-leg {
-    position: absolute;
-    top: 3px;
-    width: 4px;
-    height: 12px;
-    margin-left: -2px;
-    border-radius: 2px;
-    background: #98a2b3;
-  }
-  .tl-leg.on {
-    background: var(--sc-text);
-  }
-  .tl-hand {
-    position: absolute;
-    top: 2px;
-    width: 14px;
-    height: 14px;
-    margin-left: -7px;
-    padding: 0;
-    border-radius: 50%;
-    border: 2px solid #0f1115;
-    cursor: pointer;
-  }
-  .tl-hand.on {
-    outline: 2px solid var(--sc-text);
-  }
-  .tl-zone {
-    position: absolute;
-    top: 4px;
-    height: 10px;
-    border-radius: 3px;
-    background: rgb(96 165 250 / 30%);
-  }
-  .tl-zone.style {
-    background: repeating-linear-gradient(
-      45deg,
-      rgb(96 165 250 / 25%) 0 4px,
-      transparent 4px 8px
-    );
-  }
-  .tl-zone.on {
-    background: var(--zone);
-  }
-  .tl-playhead {
-    position: absolute;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    margin-left: -1px;
-    background: #ff7a29;
-    pointer-events: none;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .chip {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 6px;
-    min-height: 44px;
-    padding: 6px 10px;
-    border-radius: 12px;
-    border: 1px solid var(--sc-border);
-    background: var(--sc-card);
-    color: var(--sc-text);
-    text-align: left;
-    cursor: pointer;
-  }
-  .chip.on {
-    border-color: var(--sc-text);
-    background: #232936;
-  }
-  .chip.off,
   .item.off {
     opacity: 0.55;
-  }
-  .chip .cn {
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .chip small {
-    grid-column: 2;
-    font-size: 11.5px;
-    color: var(--sc-text-dim);
   }
   .dot {
     width: 10px;
@@ -1890,16 +1521,6 @@
     border: 2px solid var(--zone);
     width: 8px;
     height: 8px;
-  }
-  .detail .sentence {
-    margin: 0 0 4px;
-    font-size: 16px;
-    font-weight: 700;
-  }
-  .detail p.dim {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.4;
   }
   .kfs {
     display: grid;

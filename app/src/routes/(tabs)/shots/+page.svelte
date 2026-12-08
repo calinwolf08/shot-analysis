@@ -16,13 +16,10 @@
   const services = useAppServices();
 
   let shots = $state<ShotRecord[]>([]);
-  /** Per shot: its two scores and its first readback line. */
-  let rowInfo = $state<
-    Record<
-      string,
-      { sequencing: number | null; form: number | null; note: string }
-    >
-  >({});
+  /** Per shot: its score and its first readback line. */
+  let rowInfo = $state<Record<string, { score: number | null; note: string }>>(
+    {},
+  );
   const groups = $derived(groupByDay(shots, Date.now()));
   let loading = $state(true);
 
@@ -53,8 +50,7 @@
     const info: typeof rowInfo = {};
     for (const { record, score } of scored) {
       info[record.id] = {
-        sequencing: score?.sequencing.score ?? null,
-        form: score?.form.score ?? null,
+        score: score?.score ?? null,
         note: shotNote(score, focus),
       };
     }
@@ -95,21 +91,9 @@
                 <span class="badges">
                   <span
                     class="badge"
-                    data-band={scoreBand(info?.sequencing ?? null) ?? "none"}
-                    data-testid="shot-score-sequencing"
-                    title="Sequencing"
-                    ><span class="badge-label">Seq</span>{fmt(
-                      info?.sequencing,
-                    )}</span
-                  >
-                  <span
-                    class="badge"
-                    data-band={scoreBand(info?.form ?? null) ?? "none"}
-                    data-testid="shot-score-form"
-                    title="Form"
-                    ><span class="badge-label">Form</span>{fmt(
-                      info?.form,
-                    )}</span
+                    data-band={scoreBand(info?.score ?? null) ?? "none"}
+                    data-testid="shot-score"
+                    title="Score">{fmt(info?.score)}</span
                   >
                 </span>
                 <span class="meta" data-testid="shot-label">
@@ -185,13 +169,6 @@
     background: #6b7280;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
-  }
-  .badge-label {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    opacity: 0.75;
   }
   .badge[data-band="green"] {
     background: #34d399;

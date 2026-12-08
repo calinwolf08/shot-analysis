@@ -65,6 +65,7 @@ export const KEYFRAME_ANGLE_LIMITS: Readonly<Record<CheckId, number>> = {
   ball_path: 25,
   elbow_bend: 15,
   load_depth: 25,
+  leg_drive: 25,
 };
 
 export function keyframeAngleLimit(

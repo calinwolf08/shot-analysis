@@ -21,8 +21,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 interface Seeded {
   id: string;
   daysAgo: number;
-  seq: number;
-  form: number;
+  score: number;
 }
 
 async function practiceAndDate(
@@ -87,12 +86,8 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   const shots: Seeded[] = [];
   for (const s of plan) {
     await page.goto(`/shots/${s.id}`);
-    await expect(page.getByTestId("review-score-form")).toHaveText(/\d/);
-    shots.push({
-      ...s,
-      seq: await num(page, "review-score-sequencing"),
-      form: await num(page, "review-score-form"),
-    });
+    await expect(page.getByTestId("review-score")).toHaveText(/\d/);
+    shots.push({ ...s, score: await num(page, "review-score") });
   }
 
   await page.goto("/insights");
@@ -110,26 +105,23 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
         `^${set.length} shots? over ${days} days? · everything below is for this range$`,
       ),
     );
-    for (const [id, f] of [
-      ["sequencing", (s: Seeded) => s.seq],
-      ["form", (s: Seeded) => s.form],
-    ] as const) {
-      const shown = await num(page, `progress-avg-${id}`);
-      expect(Math.abs(shown - mean(set.map(f)))).toBeLessThanOrEqual(0.1);
-    }
+    const shown = await num(page, "progress-avg-score");
+    expect(Math.abs(shown - mean(set.map((s) => s.score)))).toBeLessThanOrEqual(
+      0.1,
+    );
     const trend = page.getByTestId("progress-trend");
     await expect(trend).toHaveAttribute("data-points", String(points));
     await expect(trend).toHaveAttribute(
       "aria-label",
       new RegExp(
-        `^(Per-shot scores|Daily averages) over ${points} (shots?|days?): Sequencing`,
+        `^(Per-shot scores|Daily averages) over ${points} (shots?|days?): Score`,
       ),
     );
     await screen(page, "phase6", name);
     return set;
   };
 
-  // Today: the two base shots, per shot; one style only.
+  // Today: the two base shots, per shot.
   await check("today", (s) => s.daysAgo === 0, 1, 2, "range-today");
   await expect(page.getByTestId("progress-faults")).toContainText(
     "No faults in this range.",
@@ -138,15 +130,8 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   await expect(page.getByTestId("progress-least-rise.ball_path")).toContainText(
     "In zone on 0% of 2 shots",
   );
-  await expect(page.getByTestId("progress-style-one-motion")).toHaveText(
-    /One-motion 100%/,
-  );
-  await expect(
-    page.locator('[data-testid^="progress-style-"]').filter({ hasText: "%" }),
-  ).toHaveCount(1);
-  await page.getByTestId("progress-styles").scrollIntoViewIfNeeded();
-  await screen(page, "phase6", "one-style");
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // The style isn't shown.
+  await expect(page.getByTestId("progress-styles")).toHaveCount(0);
 
   // 7 days: + the shrug (2 days ago), per day.
   await check("7d", (s) => s.daysAgo <= 2, 2, 2, "range-7d");
@@ -157,22 +142,20 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   // Last 20: every shot, per shot.
   await check("last20", () => true, 3, 6, "range-last-20");
 
-  // All time: every shot, per day; both styles; Release in zone on 4 of 6.
+  // All time: every shot, per day. Every fixture loads too deep (open
+  // question 24): Load depth is the least consistent.
   await check("all", () => true, 3, 3, "range-all");
   await expect(page.getByTestId("progress-fault-shoulder_shrug")).toContainText(
     "1 of 6 shots",
   );
-  await expect(page.getByTestId("progress-least-seq.release")).toContainText(
-    "In zone on 67% of 6 shots",
-  );
   await expect(
-    page.getByTestId("progress-style-two-motion-set-at-bottom"),
-  ).toHaveText(/Two-motion, set at the bottom 17%/);
-  // Release: out of sequence in the first half, in zone in the second.
-  await expect(page.getByTestId("progress-improved-seq.release")).toContainText(
-    "In zone on 100% (was 33% in the first half)",
-  );
-  await page.getByTestId("progress-styles").scrollIntoViewIfNeeded();
+    page.getByTestId("progress-least-load.load_depth"),
+  ).toContainText("In zone on 0% of 6 shots");
+  // Legs at set point: out in the first half, in zone in the second.
+  await expect(
+    page.getByTestId("progress-improved-setPoint.leg_drive"),
+  ).toContainText("In zone on 100% (was 33% in the first half)");
+  await page.getByTestId("progress-improved").scrollIntoViewIfNeeded();
   await screen(page, "phase6", "range-all-lists");
 
   const axe = await new AxeBuilder({ page })

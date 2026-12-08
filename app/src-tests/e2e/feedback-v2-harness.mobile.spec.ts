@@ -64,7 +64,6 @@ test("practice → hear → open the shot → review, with baseline screenshots"
   await openShot(page, 1);
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
   await screen(page, "baseline", "review-default");
-  await page.getByTestId("review-tab-form").click();
   for (const k of KEYFRAMES) {
     await page.getByTestId(`review-icon-${k}`).click();
     await screen(page, "baseline", `review-${k}`);

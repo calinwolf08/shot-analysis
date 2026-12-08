@@ -122,7 +122,7 @@ describe.skipIf(!process.env.SPAN_REPORT)("narrowed vs full re-check", () =>
             fs[i]!.timestamp + (x - i) * (fs[j]!.timestamp - fs[i]!.timestamp)
           );
         };
-        const refScore = scoreShot(ref, targets).form.score;
+        const refScore = scoreShot(ref, targets).score;
         for (const [name, step] of [
           ["15 fps live", 2],
           ["10 fps live", 3],
@@ -197,8 +197,8 @@ describe.skipIf(!process.env.SPAN_REPORT)("narrowed vs full re-check", () =>
             if (rt !== null && lt !== null)
               a.liveOnlyKfErr.push(Math.abs(lt - rt));
           }
-          const s = scoreShot(got, targets).form.score;
-          const ls = scoreShot(lonly, targets).form.score;
+          const s = scoreShot(got, targets).score;
+          const ls = scoreShot(lonly, targets).score;
           if (refScore !== null && s !== null)
             a.scoreErr.push(Math.abs(s - refScore));
           if (refScore !== null && s !== null && Math.abs(s - refScore) > 0.3) {

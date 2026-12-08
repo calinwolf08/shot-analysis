@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, it } from "vitest";
-import type { KeyframeTargets } from "basketball-shot-analysis";
+import type { KeyframeTargets, ShotKeyframes } from "basketball-shot-analysis";
 import {
   scoreShot,
   type ShotScore,
@@ -34,42 +34,92 @@ interface Row {
   player: string;
   id: string;
   score: ShotScore;
+  keyframes: ShotKeyframes;
   excluded: Record<string, string>;
 }
 
 /** The fault clip that stands for me (not each fault). */
 const SELF = "clip-7";
 
-const METRICS: { id: string; label: string; unit: string; fmt: (v: number) => string }[] = [
-  { id: "seq.set_point", label: "Set point vs leg drive", unit: "% of shot", fmt: (v) => v.toFixed(0) },
-  { id: "seq.release", label: "Release vs legs straight", unit: "% of shot", fmt: (v) => v.toFixed(0) },
-  { id: "load.load_depth", label: "Load depth", unit: "ratio", fmt: (v) => v.toFixed(3) },
-  { id: "load.hips_over_knees", label: "Hips over knees at load", unit: "torso", fmt: (v) => v.toFixed(2) },
-  { id: "rise.ball_path", label: "Ball path at rise", unit: "torso", fmt: (v) => v.toFixed(3) },
-  { id: "setPoint.hand_height", label: "Set point hand height", unit: "torso", fmt: (v) => v.toFixed(2) },
-  { id: "setPoint.elbow_bend", label: "Set point elbow bend", unit: "°", fmt: (v) => v.toFixed(0) },
-  { id: "release.elbow_bend", label: "Release elbow bend", unit: "°", fmt: (v) => v.toFixed(0) },
-  { id: "release.back", label: "Lean at release", unit: "°", fmt: (v) => v.toFixed(1) },
+const METRICS: {
+  id: string;
+  label: string;
+  unit: string;
+  fmt: (v: number) => string;
+}[] = [
+  {
+    id: "arrival.leg_drive",
+    label: "Legs when the ball arrives",
+    unit: "% up",
+    fmt: (v) => v.toFixed(0),
+  },
+  {
+    id: "setPoint.hold",
+    label: "Hold at set point",
+    unit: "% of shot",
+    fmt: (v) => v.toFixed(0),
+  },
+  {
+    id: "setPoint.leg_drive",
+    label: "Legs when the release starts",
+    unit: "% up",
+    fmt: (v) => v.toFixed(0),
+  },
+  {
+    id: "load.load_depth",
+    label: "Load depth",
+    unit: "ratio",
+    fmt: (v) => v.toFixed(3),
+  },
+  {
+    id: "load.hips_over_knees",
+    label: "Hips over knees at load",
+    unit: "torso",
+    fmt: (v) => v.toFixed(2),
+  },
+  {
+    id: "rise.ball_path",
+    label: "Ball path at rise",
+    unit: "torso",
+    fmt: (v) => v.toFixed(3),
+  },
+  {
+    id: "setPoint.hand_height",
+    label: "Set point hand height",
+    unit: "torso",
+    fmt: (v) => v.toFixed(2),
+  },
+  {
+    id: "setPoint.elbow_bend",
+    label: "Set point elbow bend",
+    unit: "°",
+    fmt: (v) => v.toFixed(0),
+  },
+  {
+    id: "release.elbow_bend",
+    label: "Release elbow bend",
+    unit: "°",
+    fmt: (v) => v.toFixed(0),
+  },
+  {
+    id: "release.back",
+    label: "Lean at release",
+    unit: "°",
+    fmt: (v) => v.toFixed(1),
+  },
 ];
 
 /** A metric's value and whether it's outside its zone (null: not measured). */
 function valueOf(r: Row, id: string): { v: number; out: boolean } | null {
   if (id in r.excluded) return null;
-  if (id.startsWith("seq.")) {
-    const q = r.score.sequencing.items.find((x) => x.id === id);
-    if (!q || q.value === null) return null;
-    return { v: q.value, out: (q.score ?? 0) > 0 };
-  }
+  // Arrival's checks aren't in the score while Arrival is hidden (in zone).
+  const v = r.keyframes.checks[id]?.value ?? null;
+  if (v === null) return null;
   const s = r.score.form.standards.find((x) => x.id === id);
-  if (!s || s.value === null) return null;
-  return { v: s.value, out: (s.score ?? 0) > 0 };
+  return { v, out: (s?.score ?? 0) > 0 };
 }
 
 function zoneOf(id: string): string {
-  if (id.startsWith("seq.")) {
-    const z = targets.sequencing?.[id];
-    return z ? `${z.passMin} to ${z.passMax}` : "";
-  }
   const t = targets.checks[id];
   const o = t?.override;
   return o && "passMin" in o && o.passMin !== undefined
@@ -91,9 +141,12 @@ it.skipIf(!OUT)("player metrics report", () => {
     )
     .map((c) => ({
       player:
-        c.group === "fault-clip" ? "Me (fault clip 7, low arc: hidden)" : c.player,
+        c.group === "fault-clip"
+          ? "Me (fault clip 7, low arc: hidden)"
+          : c.player,
       id: c.group === "fault-clip" ? c.id.replace(`${SELF} `, "me ") : c.id,
       score: scoreShot(c.keyframes, targets),
+      keyframes: c.keyframes,
       excluded: excludedOf.get(c.id) ?? {},
     }));
   expect(rows.length).toBeGreaterThan(20);
@@ -110,8 +163,8 @@ it.skipIf(!OUT)("player metrics report", () => {
     "",
     "## Scores",
     "",
-    "| Player | Shots | Sequencing | Form | Shots with a fault |",
-    "|---|---|---|---|---|",
+    "| Player | Shots | Score | Shots with a fault |",
+    "|---|---|---|---|",
   ];
   const fmtStat = (xs: number[], f: (v: number) => string) => {
     if (xs.length === 0) return "–";
@@ -120,11 +173,14 @@ it.skipIf(!OUT)("player metrics report", () => {
   };
   for (const p of order) {
     const rs = rows.filter((r) => r.player === p);
-    const seq = rs.map((r) => r.score.sequencing.score).filter((x): x is number => x !== null);
-    const form = rs.map((r) => r.score.form.score).filter((x): x is number => x !== null);
-    const faults = rs.filter((r) => r.score.form.faults.some((f) => f.fails)).length;
+    const sc = rs
+      .map((r) => r.score.score)
+      .filter((x): x is number => x !== null);
+    const faults = rs.filter((r) =>
+      r.score.form.faults.some((f) => f.fails),
+    ).length;
     lines.push(
-      `| ${p} | ${rs.length} | ${fmtStat(seq, (v) => v.toFixed(0))} | ${fmtStat(form, (v) => v.toFixed(0))} | ${faults} |`,
+      `| ${p} | ${rs.length} | ${fmtStat(sc, (v) => v.toFixed(0))} | ${faults} |`,
     );
   }
   for (const m of METRICS) {
@@ -141,20 +197,33 @@ it.skipIf(!OUT)("player metrics report", () => {
         .map((r) => valueOf(r, m.id))
         .filter((x): x is { v: number; out: boolean } => x !== null);
       lines.push(
-        `| ${p} | ${vs.length} | ${fmtStat(vs.map((x) => x.v), m.fmt)} | ${vs.filter((x) => x.out).length} |`,
+        `| ${p} | ${vs.length} | ${fmtStat(
+          vs.map((x) => x.v),
+          m.fmt,
+        )} | ${vs.filter((x) => x.out).length} |`,
       );
     }
   }
-  lines.push("", "## Per shot", "", "| Shot | Sequencing | Form | Readback items |", "|---|---|---|---|");
+  lines.push(
+    "",
+    "## Per shot",
+    "",
+    "| Shot | Score | Arrival shown | Readback items |",
+    "|---|---|---|---|",
+  );
   for (const r of rows) {
-    const flag = (id: string) => (id in r.excluded ? " (flagged: wrong value)" : "");
+    const flag = (id: string) =>
+      id in r.excluded ? " (flagged: wrong value)" : "";
     const items = [
-      ...r.score.sequencing.items.filter((q) => (q.score ?? 0) > 0).map((q) => `${q.id} ${q.outOfSequence ? "out of sequence" : (q.direction ?? "")}${flag(q.id)}`),
       ...r.score.form.faults.filter((f) => f.fails).map((f) => `fault ${f.id}`),
-      ...r.score.form.standards.filter((s) => (s.score ?? 0) > 0).map((s) => `${s.id} ${s.direction} ${Math.ceil(s.score!)}${flag(s.id)}`),
+      ...r.score.form.standards
+        .filter((s) => (s.score ?? 0) > 0)
+        .map(
+          (s) => `${s.id} ${s.direction} ${Math.ceil(s.score!)}${flag(s.id)}`,
+        ),
     ];
     lines.push(
-      `| ${r.id} | ${r.score.sequencing.score ?? "–"} | ${r.score.form.score ?? "–"} | ${items.join("; ") || "all in zone"} |`,
+      `| ${r.id} | ${r.score.score ?? "–"} | ${r.score.arrival ? "yes" : ""} | ${items.join("; ") || "all in zone"} |`,
     );
   }
   writeFileSync(OUT!, lines.join("\n") + "\n");

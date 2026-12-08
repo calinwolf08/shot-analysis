@@ -35,7 +35,7 @@
   } from "$lib/shared/ui/pose-skeleton";
   import {
     FocusSheet,
-    LEAD_LABEL,
+    focusLabel,
     type FeedbackFocus,
     MOVE_CAMERA,
     ALL_IN_ZONE,
@@ -380,7 +380,7 @@
   /** Averages: whole numbers (the footer is tight). */
   const fmtAvg = (s: number | null) =>
     s === null ? "–" : String(Math.round(s));
-  const avgs = $derived(store.averages);
+  const avg = $derived(store.average);
   /** The latest shot's id (for its review link). */
   const feedbackShotId = $derived(
     store.shots.find((s) => s.index === store.feedback?.index)?.shotId ?? null,
@@ -415,7 +415,7 @@
       if (store.cycle === "readback")
         return {
           state: "readback",
-          text: `Shot ${store.feedback?.index ?? ""} · Seq ${fmt100(store.feedback?.sequencingScore ?? null)} · Form ${fmt100(store.feedback?.formScore ?? null)}`,
+          text: `Shot ${store.feedback?.index ?? ""} · Score ${fmt100(store.feedback?.score ?? null)}`,
         };
       if (gateActive && !positioned)
         return { state: "notready", text: "Get in position" };
@@ -519,7 +519,7 @@
             r="2"
           /><circle cx="7" cy="10" r="2" /><circle cx="15" cy="15" r="2" /></svg
         >
-        <span class="feedback-text">Focus: {LEAD_LABEL[store.focus.lead]}</span>
+        <span class="feedback-text">Focus: {focusLabel(store.focus)}</span>
       </button>
       <div class="controls">
         <button
@@ -592,19 +592,11 @@
         <div class="scores">
           <p
             class="score sc-numeral"
-            data-band={scoreBand(fb.sequencingScore) ?? "none"}
-            data-testid="rep-score-sequencing"
+            data-band={scoreBand(fb.score) ?? "none"}
+            data-testid="rep-score"
           >
-            <span class="score-label">Sequencing</span>
-            {fmt100(fb.sequencingScore)}
-          </p>
-          <p
-            class="score sc-numeral"
-            data-band={scoreBand(fb.formScore) ?? "none"}
-            data-testid="rep-score-form"
-          >
-            <span class="score-label">Form</span>
-            {fmt100(fb.formScore)}
+            <span class="score-label">Score</span>
+            {fmt100(fb.score)}
           </p>
         </div>
         <div class="fb-body">
@@ -665,17 +657,11 @@
       Today ▴
     </button>
     <span class="avg" data-testid="session-average">
-      avg Seq
+      avg
       <strong
         class="sc-numeral"
-        data-band={scoreBand(avgs.sequencing) ?? "none"}
-        data-testid="session-avg-sequencing">{fmtAvg(avgs.sequencing)}</strong
-      >
-      · Form
-      <strong
-        class="sc-numeral"
-        data-band={scoreBand(avgs.form) ?? "none"}
-        data-testid="session-avg-form">{fmtAvg(avgs.form)}</strong
+        data-band={scoreBand(avg) ?? "none"}
+        data-testid="session-avg">{fmtAvg(avg)}</strong
       >
     </span>
   </footer>
@@ -697,14 +683,8 @@
                   <span class="rep-name">Shot {shot.index}</span>
                   <span class="rep-scores sc-numeral">
                     <span
-                      data-band={scoreBand(shot.sequencingScore) ?? "none"}
-                      data-testid="rep-row-sequencing"
-                      >Seq {fmt100(shot.sequencingScore)}</span
-                    >
-                    <span
-                      data-band={scoreBand(shot.formScore) ?? "none"}
-                      data-testid="rep-row-form"
-                      >Form {fmt100(shot.formScore)}</span
+                      data-band={scoreBand(shot.score) ?? "none"}
+                      data-testid="rep-row-score">{fmt100(shot.score)}</span
                     >
                   </span>
                 </span>

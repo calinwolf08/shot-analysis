@@ -208,6 +208,7 @@ describe("checkGeometry", () => {
           setup: null,
           load: null,
           rise: pts,
+          arrival: null,
           setPoint: null,
           release: null,
         },

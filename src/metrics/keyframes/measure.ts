@@ -1,14 +1,16 @@
 /**
- * Keyframe checks: where each body part is at five moments of the shot.
+ * Keyframe checks: where each body part is at six moments of the shot.
  *
  * Keyframes come from the v3 shot events (sub-frame, on smoothed signals),
- * plus one new event, `setPointReached` (the ball arriving at set point):
+ * plus two of their own:
  *
- *   setup    = ballDropStart   — the moment before the ball starts dropping
- *   load     = ballRiseStart   — the moment before the wrists/ball start rising
- *   rise     = setPointReached — the ball reaches set point (80 % of the climb)
- *   setPoint = setPoint        — last moment before the release (elbow starts extending)
- *   release  = armExtended     — the arm finishes extending
+ *   setup    = ballDropStart — the moment before the ball starts dropping
+ *   load     = ballRiseStart — the moment before the wrists/ball start rising
+ *   rise     = riseMoment    — the wrist passes chest height on the way up
+ *   arrival  = ballArrival   — the ball slows down at set point (the review
+ *                              shows it only when the hold fails)
+ *   setPoint = setPoint      — last moment before the release (elbow starts extending)
+ *   release  = armExtended   — the arm finishes extending
  *
  * Values are absolute positions (no deltas between keyframes), on the same
  * aspect-correct signals and body-length units as v3:
@@ -20,7 +22,11 @@
  *
  * Pure.
  */
-import { faultMeasures, type FaultId, type FaultMeasure } from "../faults/measure";
+import {
+  faultMeasures,
+  type FaultId,
+  type FaultMeasure,
+} from "../faults/measure";
 import {
   detectEvents,
   frameAt,
@@ -47,6 +53,11 @@ import {
   shotSpanMs,
   type ShotSequencing,
 } from "../sequencing/core";
+import {
+  ballArrival,
+  legDrive,
+  type LegDriveScale,
+} from "../sequencing/leg-drive";
 import { checkSideOnView, viewWindow, type SideOnView } from "../view/side-on";
 import {
   CHECK_DEFS,
@@ -74,8 +85,13 @@ import {
  * from the wrist's height above the shoulder (not the screen), with its
  * offset also stored as a % of the shot (`offsetPct`). 11: the hold at set
  * point as a % of the shot (deepest knee bend → arm extended), not seconds.
+ * 12: one Form page (docs/sequencing-redesign-confirmation.md): an Arrival
+ * keyframe (the ball slowing down at set point), Rise where the wrist passes
+ * chest height, the hold from Arrival, leg drive (hips lowest → highest) at
+ * Setup / Load / Arrival / Set point, and % of the shot from the hips' lowest
+ * point.
  */
-export const KEYFRAME_SCHEMA_VERSION = 11 as const;
+export const KEYFRAME_SCHEMA_VERSION = 12 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -98,16 +114,12 @@ export type KeyframePoints = Readonly<
 >;
 
 /**
- * Ball path is read where the wrist passes this height on the way up, as a
- * share of the hip → shoulder height (0.5 = chest).
+ * Rise (and ball path, read there) is where the wrist passes this height on
+ * the way up, as a share of the hip → shoulder height (0.5 = chest).
  */
-export const BALL_PATH_HEIGHT = 0.5;
-
-/**
- * The ball has "reached" set point once the hand has covered this share of
- * its climb, from its lowest point to its height at the set point.
- */
-export const ARRIVAL_HEIGHT_FRACTION = 0.8;
+export const RISE_HEIGHT = 0.5;
+/** @deprecated The same height; ball path is read at Rise. */
+export const BALL_PATH_HEIGHT = RISE_HEIGHT;
 
 export interface KeyframeCheck {
   readonly keyframe: Keyframe;
@@ -149,6 +161,11 @@ export interface ShotKeyframes {
   readonly points: Readonly<Record<Keyframe, KeyframePoints | null>>;
   /** Hand vs leg events and the style (schema 7+). */
   readonly sequencing?: ShotSequencing;
+  /**
+   * The legs' scale behind the leg drive checks (schema 12+; null: not
+   * measured), for drawing where the hips should be.
+   */
+  readonly legDrive?: LegDriveScale | null;
   /**
    * Fault amounts (schema 9+), `from` / `to` as fractional SOURCE frames
    * (pass / fail against the targets' fault thresholds).
@@ -242,28 +259,66 @@ export function computeShotKeyframes(
 }
 
 /**
- * The ball reaching set point: the first point after the ball's lowest where
- * the hand has covered `ARRIVAL_HEIGHT_FRACTION` of its climb to its height
- * at `setPoint` — interpolated, never after `setPoint` (a one-motion shot
- * arrives and releases together). Read from the hand's height, not its
- * speed: the speed of a fast-moving wrist is noisy (small, blurred frames),
- * its height isn't.
+ * Ball path (push vs pull) and where it's read: how far the wrist is in front
+ * of the torso line (hip centre → shoulder centre, at the wrist's height) when
+ * it first passes RISE_HEIGHT between ball low and set point, in torso
+ * lengths. A push keeps the hands close as they climb; a pull takes the ball
+ * out in front and brings it back in. Horizontal offsets in the shooter's own
+ * plane barely change with the camera angle (5–36° in the pro study).
  */
-export function setPointReached(
+export function ballPathAt(
   sig: ShotSignals,
   ev: ShotEvents,
-): number | null {
-  const sp = ev.setPoint;
-  if (sp === null) return null;
+): { value: number; at: number } | null {
   const from = ev.ballLowest ?? ev.ballRiseStart;
-  if (from === null || from >= sp) return sp;
-  const at = reachFraction(sig.wristY, from, sp, ARRIVAL_HEIGHT_FRACTION);
-  if (at === null) return sp;
-  const lo = ev.ballRiseStart ?? from;
-  return Math.max(Math.min(lo, sp), Math.min(sp, at));
+  const to = ev.setPoint;
+  const torso = sig.segments.torso;
+  if (from === null || to === null || to <= from) return null;
+  if (torso === null || torso <= 0) return null;
+  const P = sig.pos;
+  const joint = (j: PosJoint, x: number) => {
+    const px = valueAt(P[j].x, x);
+    const py = valueAt(P[j].y, x);
+    return px === null || py === null ? null : { x: px, y: py };
+  };
+  let prev: { h: number; d: number; i: number } | null = null;
+  for (let i = Math.ceil(from); i <= Math.floor(to); i++) {
+    const w = joint("wrist", i);
+    const hc = joint("hipCentre", i);
+    const sc = joint("shoulderCentre", i);
+    if (!w || !hc || !sc || sc.y >= hc.y) continue;
+    const h = (hc.y - w.y) / (hc.y - sc.y);
+    const line = hc.x + h * (sc.x - hc.x);
+    const d = (sig.facing * (w.x - line)) / torso;
+    // Already at chest height when the rise starts: read it there.
+    if (prev === null && h >= RISE_HEIGHT) return { value: d, at: i };
+    if (prev !== null && prev.h < RISE_HEIGHT && h >= RISE_HEIGHT) {
+      const u = (RISE_HEIGHT - prev.h) / (h - prev.h);
+      return {
+        value: prev.d + u * (d - prev.d),
+        at: prev.i + u * (i - prev.i),
+      };
+    }
+    prev = { h, d, i };
+  }
+  return null;
 }
 
-/** The five keyframes as fractional SAMPLE indexes. */
+/**
+ * Rise: the wrist passing chest height on the way up (where ball path is
+ * read). Without a torso line, halfway up the hand's climb on screen.
+ */
+export function riseMoment(sig: ShotSignals, ev: ShotEvents): number | null {
+  const sp = ev.setPoint;
+  if (sp === null) return null;
+  const bp = ballPathAt(sig, ev);
+  if (bp) return Math.min(bp.at, sp);
+  const from = ev.ballLowest ?? ev.ballRiseStart;
+  if (from === null || from >= sp) return sp;
+  return reachFraction(sig.wristY, from, sp, RISE_HEIGHT) ?? sp;
+}
+
+/** The six keyframes as fractional SAMPLE indexes. */
 export function keyframeSamples(
   sig: ShotSignals,
   ev: ShotEvents,
@@ -272,10 +327,17 @@ export function keyframeSamples(
     a !== null && b !== null && a > b ? null : a;
   const release = ev.armExtended;
   const setPoint = ev.setPoint;
-  const rise = setPointReached(sig, ev);
-  const load = ordered(ev.ballRiseStart, rise ?? setPoint);
+  const arrival = ballArrival(sig, ev);
+  const r = riseMoment(sig, ev);
+  // The ball can slow down below the chest (set low): Rise is then Arrival.
+  const rise = r !== null && arrival !== null ? Math.min(r, arrival) : r;
+  // Load: the ball's rise start; when that's read after Rise (a slow first
+  // lift), the ball's lowest point instead.
+  const bound = rise ?? arrival ?? setPoint;
+  const load =
+    ordered(ev.ballRiseStart, bound) ?? ordered(ev.ballLowest ?? null, bound);
   const setup = ordered(ev.ballDropStart, load);
-  return { setup, load, rise, setPoint, release };
+  return { setup, load, rise, arrival, setPoint, release };
 }
 
 export function keyframesFromSignals(
@@ -316,42 +378,9 @@ export function keyframesFromSignals(
     return A && B && C ? angleAt(A, B, C) : null;
   };
 
-  /**
-   * Ball path (push vs pull): how far the wrist is in front of the torso line
-   * (hip centre → shoulder centre, at the wrist's height) when it first passes
-   * BALL_PATH_HEIGHT between ball low and set point, in torso lengths. A push
-   * keeps the hands close as they climb; a pull takes the ball out in front
-   * and brings it back in. Horizontal offsets in the shooter's own plane barely
-   * change with the camera angle (5–36° in the pro study).
-   */
-  const ballPath = (): { value: number; at: number } | null => {
-    const from = ev.ballLowest ?? ev.ballRiseStart;
-    const to = ev.setPoint;
-    if (from === null || to === null || to <= from) return null;
-    if (seg.torso === null || seg.torso <= 0) return null;
-    let prev: { h: number; d: number; i: number } | null = null;
-    for (let i = Math.ceil(from); i <= Math.floor(to); i++) {
-      const w = joint("wrist", i);
-      const hc = joint("hipCentre", i);
-      const sc = joint("shoulderCentre", i);
-      if (!w || !hc || !sc || sc.y >= hc.y) continue;
-      const h = (hc.y - w.y) / (hc.y - sc.y);
-      const line = hc.x + h * (sc.x - hc.x);
-      const d = (f * (w.x - line)) / seg.torso;
-      // Already at chest height when the rise starts: read it there.
-      if (prev === null && h >= BALL_PATH_HEIGHT) return { value: d, at: i };
-      if (prev !== null && prev.h < BALL_PATH_HEIGHT && h >= BALL_PATH_HEIGHT) {
-        const u = (BALL_PATH_HEIGHT - prev.h) / (h - prev.h);
-        return {
-          value: prev.d + u * (d - prev.d),
-          at: prev.i + u * (i - prev.i),
-        };
-      }
-      prev = { h, d, i };
-    }
-    return null;
-  };
-  const bp = ballPath();
+  const bp = ballPathAt(sig, ev);
+  const legs = legDrive(sig, ev);
+  const drive = legs.at;
 
   /** Hip → knee → ankle length at x: the hip's height with straight legs. */
   const legLength = (x: number) => {
@@ -387,13 +416,16 @@ export function keyframesFromSignals(
         return h === null || leg === null || leg <= 0 ? null : h / leg;
       }
       case "hold": {
-        // % of the shot, so a slow shot doesn't read as a longer hold.
-        const r = kf.rise;
+        // Arrival → the release starting, as a % of the shot (a slow shot
+        // doesn't read as a longer hold).
+        const a = kf.arrival;
         const span = shotSpanMs(sig, ev);
-        return r === null || span === null
+        return a === null || span === null
           ? null
-          : (100 * (timeAt(sig, x) - timeAt(sig, r)) * 1000) / span;
+          : (100 * (timeAt(sig, x) - timeAt(sig, a)) * 1000) / span;
       }
+      case "leg_drive":
+        return drive(x);
       // Reference footage with true limb lengths measures these in 3D.
       case "elbow_bend":
         return sig.segments3d
@@ -432,7 +464,7 @@ export function keyframesFromSignals(
         continue;
       }
       const v = measureAt(k, def.id, x);
-      // Ball path is read where the wrist passes chest height, not at Rise;
+      // Ball path is read at Rise (where the wrist passes chest height);
       // Load depth at the deepest knee bend, not at Load.
       const frame = Math.round(
         frameAt(
@@ -468,7 +500,8 @@ export function keyframesFromSignals(
     shootingSide: sig.shootingSide,
     xScale: sig.aspect,
     lengths: { torso: seg.torso, thigh: seg.thigh, leg: legAtLoad },
-    sequencing: sequencingFromSignals(sig, ev, kf.rise),
+    sequencing: sequencingFromSignals(sig, ev),
+    legDrive: legs.scale,
     faults: Object.fromEntries(
       Object.values(faultMeasures(sig, ev, kf)).map((f) => [
         f.id,

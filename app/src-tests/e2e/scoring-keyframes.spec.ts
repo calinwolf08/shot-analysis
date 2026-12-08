@@ -17,21 +17,14 @@ test("replayed shot: Sequencing and Form /100, readback and every item off", asy
   await page
     .locator('input[type="file"]')
     .setInputFiles("src-tests/fixtures/poses/20201212_134104.json");
-  const seq = page.getByTestId("replay-score-sequencing");
-  await expect(seq).toBeVisible({ timeout: 30_000 });
-  for (const [el, name] of [
-    [seq, "Sequencing"],
-    [page.getByTestId("replay-score-form"), "Form"],
-  ] as const) {
-    const m = (await el.textContent())!.match(
-      new RegExp(`^${name} (\\d+\\.\\d|–)$`),
-    );
-    expect(m).not.toBeNull();
-    if (m![1] !== "–") {
-      const n = Number(m![1]);
-      expect(n).toBeGreaterThanOrEqual(0);
-      expect(n).toBeLessThanOrEqual(100);
-    }
+  const el = page.getByTestId("replay-score");
+  await expect(el).toBeVisible({ timeout: 30_000 });
+  const m = (await el.textContent())!.match(/^Score (\d+\.\d|–)$/);
+  expect(m).not.toBeNull();
+  if (m![1] !== "–") {
+    const n = Number(m![1]);
+    expect(n).toBeGreaterThanOrEqual(0);
+    expect(n).toBeLessThanOrEqual(100);
   }
 
   // The readback: up to 3 of the items off, in the same words, or all in zone.
@@ -39,9 +32,7 @@ test("replayed shot: Sequencing and Form /100, readback and every item off", asy
   const items = await page.getByTestId("replay-item").evaluateAll((els) =>
     els.map((e) => ({
       area: e.getAttribute("data-area"),
-      text: (e.textContent ?? "")
-        .replace(/^\s*(sequencing|fault|form)\s*/, "")
-        .trim(),
+      text: (e.textContent ?? "").replace(/^\s*(fault|form)\s*/, "").trim(),
     })),
   );
   if (items.length === 0) {
@@ -54,7 +45,7 @@ test("replayed shot: Sequencing and Form /100, readback and every item off", asy
   }
   for (const i of items) {
     expect(i.text).not.toMatch(/°|%|length/);
-    expect(["sequencing", "fault", "form"]).toContain(i.area);
+    expect(["fault", "form"]).toContain(i.area);
   }
   await page.screenshot({
     path: screenPath("keyframes", "replay-scores"),

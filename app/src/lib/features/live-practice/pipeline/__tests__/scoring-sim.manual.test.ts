@@ -56,15 +56,37 @@ interface Band {
   oneSided?: boolean;
 }
 const BANDS: Record<string, Band> = {
-  "seq.set_point": { label: "Set point vs leg drive (% of shot)", ideal: [-25, 15] },
-  "seq.release": { label: "Release vs legs straight (ms)", ideal: [-300, 0] },
+  "arrival.leg_drive": {
+    label: "Legs when the ball arrives (% up)",
+    ideal: [0, 60],
+  },
+  "setPoint.hold": {
+    label: "Hold at set point (% of shot)",
+    ideal: [0, 40],
+    oneSided: true,
+  },
+  "setPoint.leg_drive": {
+    label: "Legs when the release starts (% up)",
+    ideal: [50, 95],
+  },
   "load.load_depth": { label: "Load depth", ideal: [0.72, 0.84] },
   "load.hips_over_knees": { label: "Hips over knees", ideal: [-0.8, -0.35] },
-  "rise.ball_path": { label: "Ball path at rise", ideal: [-3, 0.65], oneSided: true },
-  "setPoint.hand_height": { label: "Set point hand height", ideal: [-0.3, 0.3] },
+  "rise.ball_path": {
+    label: "Ball path at rise",
+    ideal: [-3, 0.65],
+    oneSided: true,
+  },
+  "setPoint.hand_height": {
+    label: "Set point hand height",
+    ideal: [-0.3, 0.3],
+  },
   "setPoint.elbow_bend": { label: "Set point elbow bend (°)", ideal: [55, 90] },
   "release.elbow_bend": { label: "Release elbow bend (°)", ideal: [150, 170] },
-  "release.back": { label: "Lean at release (°)", ideal: [-2, 6], zone: [-5, 15] },
+  "release.back": {
+    label: "Lean at release (°)",
+    ideal: [-2, 6],
+    zone: [-5, 15],
+  },
 };
 
 interface Zone {
@@ -74,23 +96,21 @@ interface Zone {
 }
 function zoneOf(id: string): Zone {
   const b = BANDS[id];
-  let z: Zone;
-  if (id.startsWith("seq.")) {
-    const s = targets.sequencing![id]!;
-    z = { passMin: s.passMin, passMax: s.passMax, ramp: s.ramp };
-  } else {
-    const o = targets.checks[id]!.override as {
-      passMin: number;
-      passMax: number;
-      rampSd: number;
-    };
-    z = { passMin: o.passMin, passMax: o.passMax, ramp: o.rampSd };
-  }
+  const o = targets.checks[id]!.override as {
+    passMin: number;
+    passMax: number;
+    rampSd: number;
+  };
+  const z: Zone = { passMin: o.passMin, passMax: o.passMax, ramp: o.rampSd };
   return b?.zone ? { ...z, passMin: b.zone[0], passMax: b.zone[1] } : z;
 }
 
 /** Proposed item score, 0–100. */
-export function gradedItem(v: number, z: Zone, ideal: [number, number]): number {
+export function gradedItem(
+  v: number,
+  z: Zone,
+  ideal: [number, number],
+): number {
   const [iMin, iMax] = [
     Math.max(ideal[0], z.passMin),
     Math.min(ideal[1], z.passMax),
@@ -114,16 +134,8 @@ interface Item {
   graded: number;
 }
 
-function items(s: ShotScore): { seq: Item[]; form: Item[] } {
-  const seq = s.sequencing.items
-    .filter((q) => q.score !== null && q.value !== null)
-    .map((q) => {
-      const z = zoneOf(q.id);
-      let g = gradedItem(q.value!, z, BANDS[q.id]!.ideal);
-      if (q.outOfSequence) g = Math.min(g, RED_ITEM);
-      return { id: q.id, value: q.value!, now: itemPoints(q.score!) * 10, graded: g };
-    });
-  const form = [
+function items(s: ShotScore): Item[] {
+  return [
     ...s.form.standards
       .filter((r) => r.score !== null && r.value !== null)
       .map((r) => ({
@@ -141,7 +153,6 @@ function items(s: ShotScore): { seq: Item[]; form: Item[] } {
         graded: RED_ITEM,
       })),
   ];
-  return { seq, form };
 }
 
 /** Weighted percentile (weights need not sum to 1). */
@@ -163,16 +174,6 @@ function wpct(xs: { v: number; w: number }[], p: number): number {
       return a.v + ((b.v - a.v) * (p - a.at)) / (b.at - a.at);
     }
   return pts.at(-1)!.v;
-}
-
-/** Each scored item's value, by id (null: not measured). */
-function valuesOf(s: ShotScore): Map<string, number> {
-  const m = new Map<string, number>();
-  for (const q of s.sequencing.items)
-    if (q.score !== null && q.value !== null) m.set(q.id, q.value);
-  for (const r of s.form.standards)
-    if (r.score !== null && r.value !== null) m.set(r.id, r.value);
-  return m;
 }
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -201,8 +202,7 @@ function variants(xs: Item[], app: number | null): Scores {
 
 interface Row {
   shot: CachedShot;
-  seq: Scores;
-  form: Scores;
+  score: Scores;
   items: Item[];
 }
 
@@ -213,7 +213,11 @@ const pct = (xs: number[], p: number) => {
   return s[lo]! + (s[Math.ceil(i)]! - s[lo]!) * (i - lo);
 };
 const f = (x: number) =>
-  Math.abs(x) >= 10 ? x.toFixed(0) : Math.abs(x) >= 1 ? x.toFixed(1) : x.toFixed(2);
+  Math.abs(x) >= 10
+    ? x.toFixed(0)
+    : Math.abs(x) >= 1
+      ? x.toFixed(1)
+      : x.toFixed(2);
 const sc = (x: number | null) => (x === null ? "–" : x.toFixed(0));
 const stat = (xs: (number | null)[]) => {
   const v = xs.filter((x): x is number => x !== null);
@@ -233,8 +237,14 @@ it.skipIf(!OUT)("scoring simulation", () => {
       perPlayer.set(x.shot.player, (perPlayer.get(x.shot.player) ?? 0) + 1);
     for (const [id, b] of Object.entries(BANDS)) {
       const xs = pros.flatMap((x) => {
-        const v = valuesOf(x.s).get(id);
-        if (v === undefined || id in (excludedOf.get(x.shot.id) ?? {}))
+        // From the measured keyframes: Arrival's checks aren't in the score
+        // while Arrival is hidden.
+        const v = x.shot.keyframes.checks[id]?.value ?? undefined;
+        if (
+          v === undefined ||
+          v === null ||
+          id in (excludedOf.get(x.shot.id) ?? {})
+        )
           return [];
         return [{ v, w: 1 / perPlayer.get(x.shot.player)! }];
       });
@@ -249,12 +259,14 @@ it.skipIf(!OUT)("scoring simulation", () => {
   }
   const rows: Row[] = scored.map(({ shot, s }) => {
     const it = items(s);
-    const seq = variants(it.seq, s.sequencing.score);
-    const form = variants(it.form, s.form.score);
     // Today's formula, recomputed from the items, matches the app.
-    expect(tab(it.seq.map((x) => x.now), 0)).toBe(s.sequencing.score);
-    expect(tab(it.form.map((x) => x.now), 0)).toBe(s.form.score);
-    return { shot, seq, form, items: [...it.seq, ...it.form] };
+    expect(
+      tab(
+        it.map((x) => x.now),
+        0,
+      ),
+    ).toBe(s.score);
+    return { shot, score: variants(it, s.score), items: it };
   });
 
   const L: string[] = [
@@ -264,10 +276,10 @@ it.skipIf(!OUT)("scoring simulation", () => {
     "the metric cache (`reference-data/metric-cache.json`). Nothing in the app",
     "changed: this compares today's scores with proposed ones.",
     "",
-    "- **Now**: the app today. An item in its zone scores 10/10; outside, 10 − ⌈ramps out⌉; a tab is the mean × 10.",
-    "- **Worst only**: today's items, tab = ½ mean + ½ worst item.",
-    `- **Graded only**: graded items (ideal band 100, falling to ${EDGE_SCORE} at the zone edge, then −${PER_RAMP} per ramp outside; out of sequence or a failing fault ${RED_ITEM}), tab = mean.`,
-    "- **Proposed**: graded items, tab = ½ mean + ½ worst item.",
+    "- **Now**: the app today. An item in its zone scores 10/10; outside, 10 − ⌈ramps out⌉; the score is the mean × 10.",
+    "- **Worst only**: today's items, score = ½ mean + ½ worst item.",
+    `- **Graded only**: graded items (ideal band 100, falling to ${EDGE_SCORE} at the zone edge, then −${PER_RAMP} per ramp outside; a failing fault ${RED_ITEM}), score = mean.`,
+    "- **Proposed**: graded items, score = ½ mean + ½ worst item.",
     "",
     "## Ideal bands used",
     "",
@@ -281,14 +293,19 @@ it.skipIf(!OUT)("scoring simulation", () => {
   const pros = rows.filter((r) => r.shot.group === "pro");
   for (const [id, b] of Object.entries(BANDS)) {
     const z = zoneOf(id);
-    const vs = pros.flatMap((r) => r.items.filter((x) => x.id === id).map((x) => x.value));
+    const vs = pros.flatMap((r) => {
+      const v = r.shot.keyframes.checks[id]?.value;
+      return v === undefined || v === null ? [] : [v];
+    });
     L.push(
       `| ${b.label} | ${f(z.passMin)} to ${f(z.passMax)} | ${f(b.ideal[0])} to ${f(b.ideal[1])} | ${f(pct(vs, 0.25))} to ${f(pct(vs, 0.75))} | ${f(Math.min(...vs))} to ${f(Math.max(...vs))} |`,
     );
   }
 
   const groupOf = (r: Row) =>
-    r.shot.group === "fault-clip" ? `${r.shot.player}: ${r.shot.fault}` : r.shot.player;
+    r.shot.group === "fault-clip"
+      ? `${r.shot.player}: ${r.shot.fault}`
+      : r.shot.player;
   const section = (title: string, rs: Row[]) => {
     L.push(
       "",
@@ -296,31 +313,35 @@ it.skipIf(!OUT)("scoring simulation", () => {
       "",
       "Mean (min–max) per player.",
       "",
-      "| Player | Shots | Seq now | Seq worst only | Seq graded only | **Seq proposed** | Form now | Form worst only | Form graded only | **Form proposed** |",
-      "|---|---|---|---|---|---|---|---|---|---|",
+      "| Player | Shots | Now | Worst only | Graded only | **Proposed** |",
+      "|---|---|---|---|---|---|",
     );
     for (const g of [...new Set(rs.map(groupOf))]) {
       const gr = rs.filter((r) => groupOf(r) === g);
-      const col = (k: keyof Scores, t: "seq" | "form") => stat(gr.map((r) => r[t][k]));
+      const col = (k: keyof Scores) => stat(gr.map((r) => r.score[k]));
       L.push(
-        `| ${g} | ${gr.length} | ${col("now", "seq")} | ${col("worstOnly", "seq")} | ${col("gradedOnly", "seq")} | **${col("proposed", "seq")}** | ${col("now", "form")} | ${col("worstOnly", "form")} | ${col("gradedOnly", "form")} | **${col("proposed", "form")}** |`,
+        `| ${g} | ${gr.length} | ${col("now")} | ${col("worstOnly")} | ${col("gradedOnly")} | **${col("proposed")}** |`,
       );
     }
   };
-  section("Pros, youth and me (clip 7)", rows.filter(
-    (r) => r.shot.group !== "fault-clip" || r.shot.id.startsWith("clip-7 #"),
-  ));
-  section("My fault clips (every rep)", rows.filter((r) => r.shot.group === "fault-clip"));
+  section(
+    "Pros, youth and me (clip 7)",
+    rows.filter(
+      (r) => r.shot.group !== "fault-clip" || r.shot.id.startsWith("clip-7 #"),
+    ),
+  );
+  section(
+    "My fault clips (every rep)",
+    rows.filter((r) => r.shot.group === "fault-clip"),
+  );
 
   // Where the points go: 100 − tab = ½ Σ(100 − item) / n + ½ (100 − worst).
-  const lossSection = (t: "seq" | "form", title: string) => {
+  const lossSection = (title: string) => {
     const per = (rs: Row[]) => {
       const loss = new Map<string, number>();
       const worstCount = new Map<string, number>();
       for (const r of rs) {
-        const xs = r.items.filter((x) =>
-          t === "seq" ? x.id.startsWith("seq.") : !x.id.startsWith("seq."),
-        );
+        const xs = r.items;
         if (xs.length === 0) continue;
         const w = xs.reduce((a, b) => (b.graded < a.graded ? b : a));
         for (const x of xs) {
@@ -328,13 +349,12 @@ it.skipIf(!OUT)("scoring simulation", () => {
           if (x === w) l += WORST_WEIGHT * (100 - x.graded);
           loss.set(x.id, (loss.get(x.id) ?? 0) + l / rs.length);
         }
-        if (w.graded < 99.95) worstCount.set(w.id, (worstCount.get(w.id) ?? 0) + 1);
+        if (w.graded < 99.95)
+          worstCount.set(w.id, (worstCount.get(w.id) ?? 0) + 1);
       }
       return { loss, worstCount };
     };
-    const ids = [...new Set(rows.flatMap((r) => r.items.map((x) => x.id)))].filter(
-      (id) => (t === "seq" ? id.startsWith("seq.") : !id.startsWith("seq.")),
-    );
+    const ids = [...new Set(rows.flatMap((r) => r.items.map((x) => x.id)))];
     L.push(
       "",
       `## ${title}: where the points go (proposed)`,
@@ -346,43 +366,62 @@ it.skipIf(!OUT)("scoring simulation", () => {
     );
     const groups: [string, Row[]][] = [
       ["Pros", rows.filter((r) => r.shot.group === "pro")],
-      ...[...new Set(rows.filter((r) => r.shot.group === "pro").map((r) => r.shot.player))].map(
-        (p) => [`  ${p}`, rows.filter((r) => r.shot.player === p)] as [string, Row[]],
+      ...[
+        ...new Set(
+          rows.filter((r) => r.shot.group === "pro").map((r) => r.shot.player),
+        ),
+      ].map(
+        (p) =>
+          [`  ${p}`, rows.filter((r) => r.shot.player === p)] as [
+            string,
+            Row[],
+          ],
       ),
       ["Youth", rows.filter((r) => r.shot.group === "youth")],
-      ["Me, clip 7 (clean)", rows.filter((r) => r.shot.id.startsWith("clip-7 #"))],
-      ["Me, fault clips 1–5", rows.filter((r) => /^clip-[1-5] #/.test(r.shot.id))],
+      [
+        "Me, clip 7 (clean)",
+        rows.filter((r) => r.shot.id.startsWith("clip-7 #")),
+      ],
+      [
+        "Me, fault clips 1–5",
+        rows.filter((r) => /^clip-[1-5] #/.test(r.shot.id)),
+      ],
     ];
     for (const [g, rs] of groups) {
       const { loss, worstCount } = per(rs);
       const total = [...loss.values()].reduce((a, b) => a + b, 0);
       L.push(
         `| ${g} | ${rs.length} | ${total.toFixed(1)} | ${ids
-          .map((id) => `${(loss.get(id) ?? 0).toFixed(1)} (${worstCount.get(id) ?? 0})`)
+          .map(
+            (id) =>
+              `${(loss.get(id) ?? 0).toFixed(1)} (${worstCount.get(id) ?? 0})`,
+          )
           .join(" | ")} |`,
       );
     }
   };
-  lossSection("seq", "Sequencing");
-  lossSection("form", "Form");
+  lossSection("Score");
 
   L.push(
     "",
     "## Per shot",
     "",
-    "Seq and Form: now → proposed. Items below 100 under the proposal (worst first), with the item's proposed score; `*` = outside today's zone (spoken today).",
+    "Score: now → proposed. Items below 100 under the proposal (worst first), with the item's proposed score; `*` = outside today's zone (spoken today).",
     "",
-    "| Shot | Seq | Form | Items costing points |",
-    "|---|---|---|---|",
+    "| Shot | Score | Items costing points |",
+    "|---|---|---|",
   );
   for (const r of rows) {
     const cost = r.items
       .filter((x) => x.graded < 99.95)
       .sort((a, b) => a.graded - b.graded)
-      .map((x) => `${x.id} ${f(x.value)} → ${x.graded.toFixed(0)}${x.now < 100 ? "*" : ""}`)
+      .map(
+        (x) =>
+          `${x.id} ${f(x.value)} → ${x.graded.toFixed(0)}${x.now < 100 ? "*" : ""}`,
+      )
       .join("; ");
     L.push(
-      `| ${r.shot.id} | ${sc(r.seq.now)} → ${sc(r.seq.proposed)} | ${sc(r.form.now)} → ${sc(r.form.proposed)} | ${cost || "all ideal"} |`,
+      `| ${r.shot.id} | ${sc(r.score.now)} → ${sc(r.score.proposed)} | ${cost || "all ideal"} |`,
     );
   }
   writeFileSync(OUT!, L.join("\n") + "\n");

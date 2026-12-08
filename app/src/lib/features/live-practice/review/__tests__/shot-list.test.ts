@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { KeyframeTargets } from "basketball-shot-analysis";
+import {
+  STANDARD_CHECK_KEYS,
+  type KeyframeTargets,
+} from "basketball-shot-analysis";
 import { keyframesForPoses } from "$lib/features/scoring/keyframes";
 import {
   ALL_IN_ZONE,
@@ -95,16 +98,19 @@ describe("shotNote", () => {
     expect(shotNote(s, DEFAULT_FOCUS)).toBe(
       readbackItems(s, DEFAULT_FOCUS)[0]!.text,
     );
-    expect(shotNote(s, DEFAULT_FOCUS)).toMatch(/^Release/);
+    expect(shotNote(s, DEFAULT_FOCUS)).toMatch(/^Legs, at set point/);
   });
   it("follows the focus", () => {
     const s = score("seq-release-late");
-    const formOnly = { ...DEFAULT_FOCUS, sequencing: [] };
-    expect(shotNote(s, formOnly)).not.toMatch(/^Release/);
+    const noLegs = {
+      ...DEFAULT_FOCUS,
+      form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
+    };
+    expect(shotNote(s, noLegs)).not.toMatch(/^Legs/);
   });
   it("says all in zone when nothing in the focus is off", () => {
     const s = score("seq-release-late");
-    const none = { ...DEFAULT_FOCUS, sequencing: [], form: [], faults: false };
+    const none = { ...DEFAULT_FOCUS, form: [], faults: false };
     expect(shotNote(s, none)).toBe(ALL_IN_ZONE);
   });
   it("flags an old shot that can't be re-analyzed", () => {

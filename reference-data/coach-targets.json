@@ -22,12 +22,30 @@
       "reason": "Unchanged. Lillard (0.73–0.75), JJ #2 (0.74) and Klay (0.83–0.84) visibly push the ball out from the body; every other reference shot keeps it close.",
       "sheet": "review-to-confirm/coach-ball-path.png"
     },
+    "arrival.leg_drive": {
+      "passMin": -5,
+      "passMax": 90,
+      "rampSd": 5,
+      "reason": "Sequencing as a position (docs/sequencing-redesign-confirmation.md): where the legs are when the ball arrives at set point (0 = hips at their lowest, 100 = highest). Pros read -2 to 57 (Buddy Hield's one-motion shot arrives with the legs still at the bottom, -2 to 37). The set-point-early fault reps (reference-data/fault-clips/clip-1) read -29 and -4: the ball waits at set point while the legs are still going down; the long hold flags both. Upper edge kept loose (90): the youth shooter (58 to 87) and my too-deep reps (81, 89) arrive with the legs well into their drive, and a late set point isn't a coach-set fault yet (open question 28)."
+    },
     "setPoint.hand_height": {
       "passMin": -0.45,
       "passMax": 3,
       "rampSd": 0.1,
       "reason": "The set point keyframe is where the elbow starts to extend. In a one-motion shot that happens while the ball is still rising past the chin (Buddy, the youth player: −0.41 to −0.18, poses checked against the video), so the plan's ≥ −0.10 would fail the one-motion shot everyone is graded against. −0.45 passes it and fails a release that starts from the chest (about −0.8).",
       "sheet": "review-to-confirm/coach-set-point-hands.png"
+    },
+    "setPoint.hold": {
+      "passMin": 0,
+      "passMax": 47,
+      "rampSd": 4,
+      "reason": "How long the ball waits at set point, % of the shot (hips lowest -> arm extended): from the ball slowing to half its peak upward speed (wrist against the head) to the release starting. Pros 0 to 47 (Edwards #2, a 134 ms hold in a fast shot; Lillard 38-43); youth 0. The set-point-early reps read 58 and 98, release-late 52-55, the pull-on-rise reps 45-48 and one of my clean low-arc reps 52 (clip-7 #3, a visible pause)."
+    },
+    "setPoint.leg_drive": {
+      "passMin": -5,
+      "passMax": 97,
+      "rampSd": 0.5,
+      "reason": "Where the legs are when the release starts (0 = hips at their lowest, 100 = highest). Pros -2 to 96 (Robinson 92-96: release as the legs finish). Every release-late fault rep (reference-data/fault-clips/clip-2, clip-3) reads 99-100: the legs are already straight. A thin margin, so the ramp is steep (0.5): 99 is a 4 (red)."
     },
     "setPoint.elbow_bend": {
       "passMin": 0,

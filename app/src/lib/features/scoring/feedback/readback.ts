@@ -1,11 +1,10 @@
 /**
  * Feedback v2 readback (docs/feedback-v2-plan.md, Spoken feedback): up to 3
- * items, in focus priority (Auto: sequencing, then faults, then form), worst
- * first within an area, one per check / body part.
+ * items: faults first, then the standards worst first, one per check / body
+ * part. Sequencing is part of Form (the legs and the hold at set point).
  *
  * - Form: "Hands, at set point, too low by 3."
- * - Sequencing: "Set point vs leg drive, late by 2."
- * - Out of sequence: "Release out of sequence, starts after legs straight."
+ * - Legs: "Legs, at set point, too far ahead by 5."
  * - Fault: "Shoulders, at load, shrugged."
  * - Nothing failing (in the focus): "All in zone."
  *
@@ -14,13 +13,7 @@
 import { CHECK_DEFS, KEYFRAME_NAME, RED_SCORE } from "basketball-shot-analysis";
 import { wholeScore, type CheckResult } from "../keyframes/score";
 import { focusAllows, type FeedbackFocus } from "./focus";
-import {
-  FAULT_WORDS,
-  SEQUENCING_WORDS,
-  type FaultResult,
-  type SequencingResult,
-  type ShotScore,
-} from "./score";
+import { FAULT_WORDS, type FaultResult, type ShotScore } from "./score";
 
 export const READBACK_COUNT = 3;
 export const ALL_IN_ZONE = "All in zone.";
@@ -34,7 +27,7 @@ export function itemBand(score: number): ItemBand {
 }
 
 export interface ReadbackItem {
-  readonly area: "sequencing" | "fault" | "form";
+  readonly area: "fault" | "form";
   /** Check / fault id. */
   readonly id: string;
   readonly text: string;
@@ -48,13 +41,6 @@ const at = (keyframe: keyof typeof KEYFRAME_NAME) =>
 
 /** "by 3" ("by 10" from 10 up). */
 const by = (score: number) => `by ${wholeScore(score)}`;
-
-export function sequencingText(s: SequencingResult): string {
-  const w = SEQUENCING_WORDS[s.id];
-  if (s.outOfSequence)
-    return `${w.hand} out of sequence, starts ${s.order} ${w.leg}.`;
-  return `${w.hand} vs ${w.leg}, ${s.direction} ${by(s.score!)}.`;
-}
 
 export function faultText(f: FaultResult): string {
   const w = FAULT_WORDS[f.id];
@@ -75,7 +61,6 @@ export function formText(r: CheckResult): string {
 
 /** The body part a form check or fault speaks about (one item each). */
 function partOf(item: ReadbackItem): string {
-  if (item.area === "sequencing") return item.id;
   if (item.area === "fault")
     return FAULT_WORDS[
       item.id as keyof typeof FAULT_WORDS
@@ -89,17 +74,6 @@ export function readbackCandidates(
   score: ShotScore,
   focus: FeedbackFocus,
 ): ReadbackItem[] {
-  const seq: ReadbackItem[] = score.sequencing.items
-    .filter((s) => s.score !== null && s.score > 0)
-    .filter((s) => focusAllows(focus, "sequencing", s.id))
-    .sort((a, b) => b.score! - a.score!)
-    .map((s) => ({
-      area: "sequencing",
-      id: s.id,
-      text: sequencingText(s),
-      score: wholeScore(s.score!),
-      band: itemBand(s.score!),
-    }));
   const faults: ReadbackItem[] = score.form.faults
     .filter((f) => f.fails === true)
     .filter((f) => focusAllows(focus, "faults", f.id))
@@ -121,7 +95,7 @@ export function readbackCandidates(
       score: wholeScore(r.score!),
       band: itemBand(r.score!),
     }));
-  return [...seq, ...faults, ...form];
+  return [...faults, ...form];
 }
 
 /** The items to speak and show: up to 3, one per check / body part. */

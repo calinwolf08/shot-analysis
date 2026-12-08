@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 7 pros, 21 reviewed shots",
   "shootingHand": "right",
   "shots": 21,
-  "generatedAt": "2026-12-07T22:14:59.466Z",
+  "generatedAt": "2026-12-08T10:07:45.105Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -43,6 +43,24 @@
       "rampSd": 0.03,
       "n": 0,
       "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "scored": false
+      }
+    },
+    "setup.leg_drive": {
+      "keyframe": "setup",
+      "check": "leg_drive",
+      "unit": "drive",
+      "scored": false,
+      "ideal": -77.75999658131454,
+      "sd": 11.209423521393157,
+      "passMin": -96.47932393403006,
+      "passMax": -73.73186278621492,
+      "rampSd": 6.072340687889276,
+      "n": 3,
+      "players": 1,
       "style": false,
       "styleRatio": null,
       "override": {
@@ -157,6 +175,24 @@
         "scored": false
       }
     },
+    "load.leg_drive": {
+      "keyframe": "load",
+      "check": "leg_drive",
+      "unit": "drive",
+      "scored": false,
+      "ideal": -4.839349830731164,
+      "sd": 5.582131583978772,
+      "passMin": -12.299462869448394,
+      "passMax": -0.06731308984594886,
+      "rampSd": 8.059797767476073,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "scored": false
+      }
+    },
     "load.elbow_bend": {
       "keyframe": "load",
       "check": "elbow_bend",
@@ -258,15 +294,15 @@
       "check": "hand_height",
       "unit": "torso",
       "scored": false,
-      "ideal": -0.06618794365857555,
-      "sd": 0.11299924663254167,
-      "passMin": -0.135378812241949,
-      "passMax": 0.09452970140424187,
-      "rampSd": 0.08214704754698673,
+      "ideal": -0.7459724454645207,
+      "sd": 0.04714567336714299,
+      "passMin": -0.7998148555223799,
+      "passMax": -0.7095147148159121,
+      "rampSd": 0.053581041012773875,
       "n": 14,
       "players": 3,
       "style": true,
-      "styleRatio": 2.4382535559873832,
+      "styleRatio": 5.722279444663737,
       "override": {
         "scored": false
       }
@@ -297,11 +333,11 @@
       "check": "elbow_bend",
       "unit": "deg",
       "scored": false,
-      "ideal": 78.19963408878222,
-      "sd": 3.4609725311531703,
-      "passMin": 75.0152283045967,
-      "passMax": 82.62371844100173,
-      "rampSd": 5.312289418115019,
+      "ideal": 93.52846437824488,
+      "sd": 5.279363998786391,
+      "passMin": 91.16502945375596,
+      "passMax": 102.23672982460258,
+      "rampSd": 4.371944597814847,
       "n": 3,
       "players": 1,
       "style": false,
@@ -315,11 +351,11 @@
       "check": "knee_bend",
       "unit": "deg",
       "scored": false,
-      "ideal": 108.39946389545672,
-      "sd": 1.8750640041346374,
-      "passMin": 106.27892792167842,
-      "passMax": 110.41510298210025,
-      "rampSd": 3.038540391288759,
+      "ideal": 88.56398761196932,
+      "sd": 3.3889783710902797,
+      "passMin": 85.61934485299703,
+      "passMax": 93.05136646406848,
+      "rampSd": 4.95956923549641,
       "n": 3,
       "players": 1,
       "style": false,
@@ -333,15 +369,15 @@
       "check": "back",
       "unit": "deg",
       "scored": false,
-      "ideal": 12.369970974737322,
-      "sd": 6.50866742445831,
-      "passMin": 5.151740516806844,
-      "passMax": 18.811187646822944,
-      "rampSd": 9.25224702065394,
+      "ideal": 21.0798423966427,
+      "sd": 8.056727704919764,
+      "passMin": 12.36631096006677,
+      "passMax": 29.310534158464367,
+      "rampSd": 12.11820343856871,
       "n": 17,
       "players": 4,
       "style": true,
-      "styleRatio": 5.186885952843929,
+      "styleRatio": 9.806440623136426,
       "override": {
         "scored": false
       }
@@ -351,15 +387,126 @@
       "check": "hips_over_knees",
       "unit": "thigh",
       "scored": false,
-      "ideal": -0.455456434422714,
-      "sd": 0.12597844314003456,
-      "passMin": -0.6408571678783774,
-      "passMax": -0.40199544661925707,
-      "rampSd": 0.18094797850464728,
+      "ideal": -0.6945668217699805,
+      "sd": 0.15542306889258403,
+      "passMin": -0.8615707966632329,
+      "passMax": -0.5160087050063893,
+      "rampSd": 0.2362377125429836,
       "n": 17,
       "players": 4,
       "style": true,
-      "styleRatio": 3.4694991451771737,
+      "styleRatio": 6.072627255323859,
+      "override": {
+        "scored": false
+      }
+    },
+    "arrival.hand_height": {
+      "keyframe": "arrival",
+      "check": "hand_height",
+      "unit": "torso",
+      "scored": true,
+      "ideal": 0.004215020008379871,
+      "sd": 0.13127717792570326,
+      "passMin": -0.17123285772628344,
+      "passMax": 0.11253928265710306,
+      "rampSd": 0.15016455693066488,
+      "n": 17,
+      "players": 4,
+      "style": false,
+      "styleRatio": 0.8662669728701569,
+      "override": {
+        "scored": false
+      }
+    },
+    "arrival.leg_drive": {
+      "keyframe": "arrival",
+      "check": "leg_drive",
+      "unit": "drive",
+      "scored": false,
+      "ideal": 54.161983724768675,
+      "sd": 6.511995403546645,
+      "passMin": 42.764724385588885,
+      "passMax": 56.157751059810415,
+      "rampSd": 4.357573561349335,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -5,
+        "passMax": 90,
+        "rampSd": 5,
+        "scored": true
+      }
+    },
+    "arrival.elbow_bend": {
+      "keyframe": "arrival",
+      "check": "elbow_bend",
+      "unit": "deg",
+      "scored": false,
+      "ideal": 74.5245242291743,
+      "sd": 3.7031904648801732,
+      "passMin": 73.90156302455391,
+      "passMax": 81.15938630095386,
+      "rampSd": 3,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "scored": false
+      }
+    },
+    "arrival.knee_bend": {
+      "keyframe": "arrival",
+      "check": "knee_bend",
+      "unit": "deg",
+      "scored": false,
+      "ideal": 113.02537649514973,
+      "sd": 2.142214447999896,
+      "passMin": 110.8417620907414,
+      "passMax": 115.5601133026757,
+      "rampSd": 3.2917602217385866,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "scored": false
+      }
+    },
+    "arrival.back": {
+      "keyframe": "arrival",
+      "check": "back",
+      "unit": "deg",
+      "scored": false,
+      "ideal": 10.87211947219239,
+      "sd": 7.306900922423489,
+      "passMin": 4.464448976054759,
+      "passMax": 20.52881715020926,
+      "rampSd": 10.09183057897419,
+      "n": 17,
+      "players": 4,
+      "style": true,
+      "styleRatio": 2.8696021514981647,
+      "override": {
+        "scored": false
+      }
+    },
+    "arrival.hips_over_knees": {
+      "keyframe": "arrival",
+      "check": "hips_over_knees",
+      "unit": "thigh",
+      "scored": false,
+      "ideal": -0.38881031799534405,
+      "sd": 0.1766128547255208,
+      "passMin": -0.6490399889303096,
+      "passMax": -0.3363085606176356,
+      "rampSd": 0.1517195158376698,
+      "n": 17,
+      "players": 4,
+      "style": true,
+      "styleRatio": 4.436531821339832,
       "override": {
         "scored": false
       }
@@ -390,17 +537,41 @@
       "check": "hold",
       "unit": "pct",
       "scored": false,
-      "ideal": 17.822333716471384,
-      "sd": 14.304472623876396,
-      "passMin": 13.23290779366194,
-      "passMax": 31.756444267060086,
-      "rampSd": 12.03265331238617,
+      "ideal": 6.971776728553402,
+      "sd": 15.984815448287229,
+      "passMin": 0,
+      "passMax": 29.84435810539182,
+      "rampSd": 10.336356177753274,
       "n": 17,
       "players": 4,
       "style": true,
-      "styleRatio": 3.1537352011455884,
+      "styleRatio": 4.556870304943882,
       "override": {
-        "scored": false
+        "passMin": 0,
+        "passMax": 47,
+        "rampSd": 4,
+        "scored": true
+      }
+    },
+    "setPoint.leg_drive": {
+      "keyframe": "setPoint",
+      "check": "leg_drive",
+      "unit": "drive",
+      "scored": false,
+      "ideal": 94.24222619997822,
+      "sd": 1.4491420334948846,
+      "passMin": 92.23634389402052,
+      "passMax": 95.39393996698927,
+      "rampSd": 2,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -5,
+        "passMax": 97,
+        "rampSd": 0.5,
+        "scored": true
       }
     },
     "setPoint.elbow_bend": {

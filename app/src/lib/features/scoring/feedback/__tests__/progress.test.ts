@@ -77,13 +77,13 @@ describe("progress ranges", () => {
     expect(p.dayCount).toBe(3);
     expect(p.trendBy).toBe("day");
     expect(p.trend).toHaveLength(3);
-    const seq = [0, 1, 2, 3, 4].map((i) => shots[i]!.score.sequencing.score!);
-    expect(p.sequencing).toBeCloseTo(seq.reduce((a, b) => a + b) / 5, 1);
+    const sc = [0, 1, 2, 3, 4].map((i) => shots[i]!.score.score!);
+    expect(p.score).toBeCloseTo(sc.reduce((a, b) => a + b) / 5, 1);
     // Last day vs first day.
-    expect(p.change.sequencing).toBeCloseTo(seq[4]! - seq[0]!, 1);
+    expect(p.change).toBeCloseTo(sc[4]! - sc[0]!, 1);
     expect(p.changeNote).toMatch(/^since [A-Z][a-z]{2} \d+$/);
     expect(trendDescription(p)).toMatch(
-      /^Daily averages over 3 days: Sequencing rose from \d+ to \d+, Form/,
+      /^Daily averages over 3 days: Score rose from \d+ to \d+/,
     );
   });
 
@@ -91,20 +91,20 @@ describe("progress ranges", () => {
     const p = summarizeProgress(shots, "today", NOW);
     expect(p.trendBy).toBe("shot");
     expect(p.trend).toHaveLength(2);
-    expect(p.change.sequencing).toBeNull();
+    expect(p.change).toBeNull();
   });
 
-  it("least consistent, most improved, faults, style mix", () => {
-    // 4 out-of-sequence shots, then 4 in-zone ones.
+  it("least consistent, most improved, faults", () => {
+    // 4 late releases (legs straight at set point), then 4 in-zone shots.
     const s = [
       ...[0, 1, 2, 3].map((m) => shot("seq-release-late", 5, m)),
       ...[0, 1, 2, 3].map((m) => shot("seq-base", 1, m)),
       shot("fault-shoulder-shrug", 1, 9),
     ];
     const p = summarizeProgress(s, "all", NOW);
-    const rel = p.leastConsistent.find((x) => x.id === "seq.release");
+    const rel = p.leastConsistent.find((x) => x.id === "setPoint.leg_drive");
     expect(rel?.inZone).toBeCloseTo(5 / 9, 5);
-    const imp = p.mostImproved.find((x) => x.id === "seq.release");
+    const imp = p.mostImproved.find((x) => x.id === "setPoint.leg_drive");
     expect(imp).toBeDefined();
     expect(imp!.was).toBe(0);
     expect(imp!.inZone).toBe(1);
@@ -114,14 +114,12 @@ describe("progress ranges", () => {
       of: 9,
       label: "Shoulder shrug, at load",
     });
-    expect(p.styles.map((x) => x.style)).toEqual(["one-motion"]);
-    expect(p.styles[0]!.share).toBe(1);
   });
 
   it("empty range", () => {
     const p = summarizeProgress([], "7d", NOW);
     expect(p.shotCount).toBe(0);
-    expect(p.sequencing).toBeNull();
+    expect(p.score).toBeNull();
     expect(trendDescription(p)).toBe("No shots in this range.");
   });
 });

@@ -1,5 +1,5 @@
 /**
- * Keyframe check catalog: body positions measured at five moments of the shot
+ * Keyframe check catalog: body positions measured at six moments of the shot
  * (docs/keyframe-review-plan.md). Replaces the v3 phase/delta/timing metrics.
  *
  * A check id is `<keyframe>.<check>` (e.g. `rise.knee_bend`).
@@ -11,6 +11,7 @@ export const KEYFRAMES = [
   "setup",
   "load",
   "rise",
+  "arrival",
   "setPoint",
   "release",
 ] as const;
@@ -21,6 +22,7 @@ export const CHECKS = [
   "ball_close",
   "ball_path",
   "hold",
+  "leg_drive",
   "elbow_bend",
   "knee_bend",
   "load_depth",
@@ -30,10 +32,18 @@ export const CHECKS = [
 export type CheckId = (typeof CHECKS)[number];
 
 /** `ratio`: a share of the same distance elsewhere in the shot (0–1). */
-/** `pct`: % of the shot (deepest knee bend → arm extended), so shot speed doesn't matter. */
-export type CheckUnit = "deg" | "torso" | "thigh" | "pct" | "ratio";
+/** `pct`: % of the shot (hips lowest → arm extended), so shot speed doesn't matter. */
+/** `drive`: where the hips are in the player's own dip (0 = lowest, 100 = highest, −100 = before the dip). */
+export type CheckUnit = "deg" | "torso" | "thigh" | "pct" | "ratio" | "drive";
 
-export const BODY_PARTS = ["hands", "elbow", "knees", "back", "hips"] as const;
+export const BODY_PARTS = [
+  "hands",
+  "elbow",
+  "knees",
+  "legs",
+  "back",
+  "hips",
+] as const;
 export type BodyPart = (typeof BODY_PARTS)[number];
 
 export interface CheckDef {
@@ -98,9 +108,19 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     part: "hands",
     unit: "pct",
     keyframes: ["setPoint"],
-    help: "Time between the ball reaching set point and the release starting, as a % of the shot.",
+    help: "How long the ball waits at set point: from the ball slowing down there to the release starting, as a % of the shot. A one-motion shot doesn't wait.",
     low: "Hold too short",
     high: "Hold too long",
+  },
+  leg_drive: {
+    id: "leg_drive",
+    name: "Leg drive",
+    part: "legs",
+    unit: "drive",
+    keyframes: ["setup", "load", "arrival", "setPoint"],
+    help: "How far your legs have driven: where your hips are between the bottom of your dip (0) and their highest point (100). The ball should arrive at set point as the legs start driving, and the release should start before the legs are straight.",
+    low: "Legs too slow (still at the bottom)",
+    high: "Legs too far ahead (already straight)",
   },
   elbow_bend: {
     id: "elbow_bend",
@@ -158,6 +178,7 @@ export const KEYFRAME_NAME: Readonly<Record<Keyframe, string>> = {
   setup: "Setup",
   load: "Load",
   rise: "Rise",
+  arrival: "Arrival",
   setPoint: "Set point",
   release: "Release",
 };
@@ -166,7 +187,8 @@ export const KEYFRAME_NAME: Readonly<Record<Keyframe, string>> = {
 export const KEYFRAME_LEAD_IN: Readonly<Record<Keyframe, string>> = {
   setup: "At setup",
   load: "In the load",
-  rise: "When the ball reaches set point",
+  rise: "As the ball passes your chest",
+  arrival: "When the ball reaches set point",
   setPoint: "At set point",
   release: "At release",
 };
@@ -175,6 +197,7 @@ export const BODY_PART_NAME: Readonly<Record<BodyPart, string>> = {
   hands: "Hands",
   elbow: "Elbow",
   knees: "Knees",
+  legs: "Legs",
   back: "Back",
   hips: "Hips",
 };
@@ -203,13 +226,18 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
 /**
  * Scored standards (docs/feedback-v2-plan.md, Form changes): only measures
  * that hold up from side-on to 35° off it. Every other check is style:
- * shown with its value, not scored.
+ * shown with its value, not scored. The legs at Arrival and Set point and the
+ * hold are the sequencing checks, as positions
+ * (docs/sequencing-redesign-confirmation.md).
  */
 export const STANDARD_CHECK_KEYS: readonly string[] = [
   "load.load_depth",
   "load.hips_over_knees",
   "rise.ball_path",
+  "arrival.leg_drive",
   "setPoint.hand_height",
+  "setPoint.hold",
+  "setPoint.leg_drive",
   "setPoint.elbow_bend",
   "release.elbow_bend",
   "release.hand_height",

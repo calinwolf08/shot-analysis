@@ -10,14 +10,13 @@ import { keyframesForPoses } from "../../keyframes";
 import {
   DEFAULT_FOCUS,
   FORM_PRESETS,
-  SEQUENCING_PRESETS,
   activeFocusPreset,
   areaChecks,
+  focusLabel,
   inFocus,
   openingKeyframe,
-  openingSequencingCheck,
-  openingTab,
   readbackItems,
+  resolveFocus,
   saveFocus,
   scoreShot,
   toggleCheck,
@@ -52,16 +51,14 @@ function score(id: string) {
   );
   return scoreShot(k, targets);
 }
-const preset = (area: "form" | "sequencing", id: string) =>
-  (area === "form" ? FORM_PRESETS : SEQUENCING_PRESETS).find(
-    (p) => p.id === id,
-  )!;
+const preset = (id: string) => FORM_PRESETS.find((p) => p.id === id)!;
 
 describe("focus presets", () => {
   it("form presets cover the standards and are all different", () => {
     expect(FORM_PRESETS.map((p) => p.id)).toEqual([
       "all",
       "legs",
+      "timing",
       "set-point",
       "dip",
       "release",
@@ -71,92 +68,124 @@ describe("focus presets", () => {
       for (const id of p.checks) expect(STANDARD_CHECK_KEYS).toContain(id);
     const keys = FORM_PRESETS.map((p) => [...p.checks].sort().join());
     expect(new Set(keys).size).toBe(keys.length);
-    expect(preset("form", "release").checks).toEqual([
+    expect(preset("release").checks).toEqual([
       "release.elbow_bend",
       "release.hand_height",
       "release.back",
     ]);
+    // Timing: where the legs are when the ball arrives and leaves, and the hold.
+    expect([...preset("timing").checks].sort()).toEqual([
+      "arrival.leg_drive",
+      "setPoint.hold",
+      "setPoint.leg_drive",
+    ]);
   });
 
   it("every check (null) is the All preset; an edit is Custom", () => {
-    expect(activeFocusPreset(DEFAULT_FOCUS, "form")?.id).toBe("all");
-    expect(activeFocusPreset(DEFAULT_FOCUS, "sequencing")?.id).toBe("all");
-    const rel = withArea(
-      DEFAULT_FOCUS,
-      "form",
-      preset("form", "release").checks,
-    );
-    expect(activeFocusPreset(rel, "form")?.id).toBe("release");
-    const edited = toggleCheck(rel, "form", "release.back");
-    expect(activeFocusPreset(edited, "form")).toBeNull();
+    expect(activeFocusPreset(DEFAULT_FOCUS)?.id).toBe("all");
+    const rel = withArea(DEFAULT_FOCUS, preset("release").checks);
+    expect(activeFocusPreset(rel)?.id).toBe("release");
+    expect(focusLabel(rel)).toBe("Release");
+    const edited = toggleCheck(rel, "release.back");
+    expect(activeFocusPreset(edited)).toBeNull();
     // Back on: the preset again; every check again: stored as null.
-    expect(
-      activeFocusPreset(toggleCheck(edited, "form", "release.back"), "form")
-        ?.id,
-    ).toBe("release");
-    expect(withArea(rel, "form", STANDARD_CHECK_KEYS).form).toBeNull();
-    expect(areaChecks(DEFAULT_FOCUS, "sequencing")).toEqual([
-      "seq.set_point",
-      "seq.release",
+    expect(activeFocusPreset(toggleCheck(edited, "release.back"))?.id).toBe(
+      "release",
+    );
+    expect(withArea(rel, STANDARD_CHECK_KEYS).form).toBeNull();
+    expect(areaChecks(DEFAULT_FOCUS)).toEqual(STANDARD_CHECK_KEYS);
+  });
+
+  it("an older Sequencing pick is read as the Form checks it became", () => {
+    const old: FeedbackFocus = {
+      lead: "sequencing",
+      sequencing: ["seq.release"],
+      form: null,
+      faults: true,
+    };
+    expect(resolveFocus(old, null).form).toEqual(["setPoint.leg_drive"]);
+    const both: FeedbackFocus = {
+      lead: "form",
+      sequencing: null,
+      form: ["release.back"],
+      faults: false,
+    };
+    const f = resolveFocus(both, null);
+    expect([...f.form!].sort()).toEqual([
+      "arrival.leg_drive",
+      "release.back",
+      "setPoint.hold",
+      "setPoint.leg_drive",
     ]);
+    expect(f.faults).toBe(false);
   });
 
   it("saving the focus retires the old per-check filter", async () => {
     const set = vi.fn(async () => {});
     await saveFocus({ set } as never, DEFAULT_FOCUS);
-    expect(set).toHaveBeenCalledWith("feedbackFocus", DEFAULT_FOCUS);
+    expect(set).toHaveBeenCalledWith("feedbackFocus", {
+      ...DEFAULT_FOCUS,
+      sequencing: [],
+    });
     expect(set).toHaveBeenCalledWith("feedbackChecks", null);
+  });
+
+  it("a saved focus reads back unchanged", async () => {
+    let stored: unknown = null;
+    const set = vi.fn(async (_k: string, v: unknown) => {
+      if (_k === "feedbackFocus") stored = v;
+    });
+    const rel = withArea(DEFAULT_FOCUS, preset("release").checks);
+    await saveFocus({ set } as never, rel);
+    const back = resolveFocus(stored as FeedbackFocus, null);
+    expect(activeFocusPreset(back)?.id).toBe("release");
+    const off = toggleCheck(DEFAULT_FOCUS, "setPoint.leg_drive");
+    await saveFocus({ set } as never, off);
+    expect(
+      inFocus(
+        resolveFocus(stored as FeedbackFocus, null),
+        "form",
+        "setPoint.leg_drive",
+      ),
+    ).toBe(false);
   });
 });
 
 describe("the focus in review and readback", () => {
   const formRelease: FeedbackFocus = withArea(
-    { ...DEFAULT_FOCUS, lead: "form" },
-    "form",
-    preset("form", "release").checks,
+    DEFAULT_FOCUS,
+    preset("release").checks,
   );
 
-  it("Form → Release: only release items are spoken; review opens on Form at Release", () => {
+  it("Release: only release items are spoken; review opens at Release", () => {
     const s = score("fault-lean-back");
     const items = readbackItems(s, formRelease);
     expect(items.length).toBeGreaterThan(0);
     for (const i of items) expect(i.id).toMatch(/^release\.|^fault\.lean/);
-    expect(openingTab(s, formRelease)).toBe("form");
     expect(openingKeyframe(s, formRelease)).toBe("release");
     // In zone at release: still opens on Release.
     expect(openingKeyframe(score("seq-base"), formRelease)).toBe("release");
   });
 
-  it("an unchecked sequencing check isn't spoken or opened, the score is unchanged", () => {
+  it("an unchecked check isn't spoken, the score is unchanged", () => {
     const s = score("seq-release-late");
-    const off = toggleCheck(DEFAULT_FOCUS, "sequencing", "seq.release");
-    expect(inFocus(off, "sequencing", "seq.release")).toBe(false);
+    const off = toggleCheck(DEFAULT_FOCUS, "setPoint.leg_drive");
+    expect(inFocus(off, "form", "setPoint.leg_drive")).toBe(false);
     expect(readbackItems(s, DEFAULT_FOCUS).map((i) => i.id)).toContain(
-      "seq.release",
+      "setPoint.leg_drive",
     );
-    expect(readbackItems(s, off).map((i) => i.id)).not.toContain("seq.release");
-    expect(openingSequencingCheck(s, DEFAULT_FOCUS)).toBe("seq.release");
-    expect(openingSequencingCheck(s, off)).not.toBe("seq.release");
-    // Scores ignore the focus.
-    expect(s.sequencing.score).toBe(score("seq-release-late").sequencing.score);
+    expect(readbackItems(s, off).map((i) => i.id)).not.toContain(
+      "setPoint.leg_drive",
+    );
+    // The score ignores the focus.
+    expect(s.score).toBe(score("seq-release-late").score);
   });
 
-  it("faults off: no fault spoken or opened on", () => {
+  it("faults off: no fault spoken", () => {
     const s = score("fault-shoulder-shrug");
     const noFaults = { ...DEFAULT_FOCUS, faults: false };
     expect(readbackItems(s, noFaults).some((i) => i.area === "fault")).toBe(
       false,
     );
-    // The deep load (the fixtures' base) is left: Form.
-    expect(openingTab(s, noFaults)).toBe("form");
-  });
-
-  it("back to Auto restores the priority order", () => {
-    const s = score("seq-release-late");
-    const auto = { ...formRelease, lead: "auto" as const };
-    expect(readbackItems(s, { ...DEFAULT_FOCUS }).map((i) => i.id)).toEqual(
-      readbackItems(s, { ...auto, form: null }).map((i) => i.id),
-    );
-    expect(readbackItems(s, DEFAULT_FOCUS)[0]!.area).toBe("sequencing");
   });
 });

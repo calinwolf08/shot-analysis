@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { KeyframeTargets, ShotKeyframes } from "basketball-shot-analysis";
+import {
+  STANDARD_CHECK_KEYS,
+  type KeyframeTargets,
+  type ShotKeyframes,
+} from "basketball-shot-analysis";
 import { keyframesForPoses } from "../../keyframes";
 import {
-  ALL_IN_ZONE,
   ARC_HINT,
   DEFAULT_FOCUS,
   formText,
@@ -77,13 +80,15 @@ describe("scores /100", () => {
     expect(itemBand(3.1)).toBe("red");
   });
 
-  // The fixtures' base shot dips to 0.640 load depth: in sequence, but just
-  // past the 0.66 limit (too deep, 1 point; release hands are hidden).
-  it("the base shot: Sequencing 100, Form (6 × 10 + 9) / 7", () => {
+  // The fixtures' base shot dips to 0.640 load depth: just past the 0.66
+  // limit (too deep, 1 point; release hands are hidden). Arrival is in
+  // zone, so it isn't shown or counted.
+  it("the base shot: (8 × 10 + 9) / 9", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.sequencing.score).toBe(100);
-    expect(s.form.score).toBe(98.6);
-    expect(s.form.standards).toHaveLength(7);
+    expect(s.score).toBe(98.9);
+    expect(s.form.standards).toHaveLength(9);
+    expect(s.arrival).toBe(false);
+    expect(s.keyframes).not.toContain("arrival");
     expect(
       s.form.standards.find((r) => r.id === "load.load_depth")!.direction,
     ).toBe("low");
@@ -91,27 +96,33 @@ describe("scores /100", () => {
     expect(s.style).toBe("one-motion");
   });
 
-  it("an out-of-sequence release counts as red (4): Sequencing 80", () => {
+  it("a late release: legs straight at set point and a long hold; Arrival shown", () => {
     const s = scoreShot(fixture("seq-release-late"), targets);
-    const rel = s.sequencing.items.find((i) => i.id === "seq.release")!;
-    expect(rel.outOfSequence).toBe(true);
-    expect(rel.score).toBeGreaterThanOrEqual(4);
-    expect(s.sequencing.score).toBe(80);
+    const legs = s.form.standards.find((r) => r.id === "setPoint.leg_drive")!;
+    expect(legs.direction).toBe("high");
+    expect(legs.score).toBeGreaterThan(3);
+    expect(
+      s.form.standards.find((r) => r.id === "setPoint.hold")!.score,
+    ).toBeGreaterThan(0);
+    expect(s.arrival).toBe(true);
+    expect(s.keyframes).toContain("arrival");
+    expect(s.score).toBe(91);
   });
 
-  it("dip and rise are style: never scored", () => {
-    const s = scoreShot(fixture("seq-dip-late"), targets);
-    for (const id of ["seq.dip", "seq.rise"])
-      expect(s.sequencing.items.find((i) => i.id === id)!.score).toBeNull();
-    expect(s.sequencing.score).toBe(100);
+  it("set at the bottom: legs still going down when the ball arrives", () => {
+    const s = scoreShot(fixture("style-two-motion-bottom"), targets);
+    const legs = s.form.standards.find((r) => r.id === "arrival.leg_drive")!;
+    expect(legs.value).toBeLessThan(0);
+    expect(legs.direction).toBe("low");
+    expect(s.arrival).toBe(true);
   });
 
-  it("a failing fault counts as red in Form: (6 × 10 + 9 + 6) / 8", () => {
+  it("a failing fault counts as red: (8 × 10 + 9 + 6) / 10", () => {
     const s = scoreShot(fixture("fault-shoulder-shrug"), targets);
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.form.score).toBe(93.8);
+    expect(s.score).toBe(95);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -133,7 +144,7 @@ describe("scores /100", () => {
     };
     const s = scoreShot(low, targets);
     expect(s.form.arcHint).toBeNull();
-    expect(s.form.score).toBe(scoreShot(shot, targets).form.score);
+    expect(s.score).toBe(scoreShot(shot, targets).score);
     expect(ARC_HINT).toMatch(/arc/);
   });
 });
@@ -145,43 +156,33 @@ describe("readback per fixture (Auto focus)", () => {
     ["seq-dip-early", HIPS],
     ["seq-dip-late", HIPS],
     ["seq-rise-late", HIPS],
-    // Set at the bottom: against the shoulder, the ball reaches set point
-    // while the knees are still bending.
+    // Set at the bottom: the ball waits at set point while the hips are
+    // still going down.
     [
       "style-two-motion-bottom",
-      `Set point vs leg drive, early by 5. ${HIPS}`,
+      `Hold, at set point, too long by 10. Legs, at arrival, too slow by 5. ${HIPS}`,
     ],
     [
       "seq-release-late",
-      `Release out of sequence, starts after legs straight. ${HIPS}`,
+      `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. ${HIPS}`,
     ],
-    // Set point 4 frames late is in zone (+12 % of the shot); the release
-    // moved with it.
-    [
-      "seq-set-point-late",
-      `Release out of sequence, starts after legs straight. ${HIPS}`,
-    ],
-    [
-      // The early hands shorten the shot (deepest knee bend → arm extended),
-      // so its release reads early too (open question 26).
-      "seq-set-point-early",
-      "Set point vs leg drive, early by 3. Release vs legs straight, early by 1. Head, at release, drifted forward.",
-    ],
+    // Set point 4 frames late: the legs are straight when the release starts.
+    ["seq-set-point-late", `Legs, at set point, too far ahead by 6. ${HIPS}`],
+    // Set point early: in zone (a short hold, legs still low) since the
+    // redesign; the release's head drift is the fault left.
+    ["seq-set-point-early", `Head, at release, drifted forward. ${HIPS}`],
     [
       "style-set-and-hold",
-      `Release out of sequence, starts after legs straight. ${HIPS}`,
+      `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 4. ${HIPS}`,
     ],
-    [
-      "seq-rise-early",
-      `${HIPS} Ball, at rise, too far out from body by 1.`,
-    ],
+    ["seq-rise-early", `Hold, at set point, too long by 4. ${HIPS}`],
     ["fault-shoulder-shrug", `Shoulders, at load, shrugged. ${HIPS}`],
-    ["fault-elbow-hitch", `Elbow, at rise, hitched. ${HIPS}`],
-    ["fault-head-drift", `Head, at release, drifted forward. ${HIPS}`],
     [
-      "fault-lean-back",
-      `${HIPS} Leaning, at release, too far back by 1.`,
+      "fault-elbow-hitch",
+      `Elbow, at rise, hitched. Hold, at set point, too long by 3. ${HIPS}`,
     ],
+    ["fault-head-drift", `Head, at release, drifted forward. ${HIPS}`],
+    ["fault-lean-back", `${HIPS} Leaning, at release, too far back by 1.`],
   ];
   it.each(cases)("%s", (id, line) => {
     expect(spoken(id)).toBe(line);
@@ -189,29 +190,20 @@ describe("readback per fixture (Auto focus)", () => {
 });
 
 describe("readback focus", () => {
-  it("Form leads: sequencing is left out", () => {
-    expect(
-      spoken("seq-set-point-early", { ...DEFAULT_FOCUS, lead: "form" }),
-    ).toBe(`Head, at release, drifted forward. ${HIPS}`);
-  });
-  it("Sequencing leads: faults and form are left out", () => {
-    expect(
-      spoken("fault-head-drift", { ...DEFAULT_FOCUS, lead: "sequencing" }),
-    ).toBe(ALL_IN_ZONE);
-  });
   it("an unchecked check isn't spoken, but still scores", () => {
-    const focus = { ...DEFAULT_FOCUS, sequencing: ["seq.set_point"] };
-    expect(spoken("seq-release-late", focus)).toBe(HIPS);
-    expect(
-      scoreShot(fixture("seq-release-late"), targets).sequencing.score,
-    ).toBe(80);
+    const focus = {
+      ...DEFAULT_FOCUS,
+      form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
+    };
+    expect(spoken("seq-set-point-late", focus)).toBe(HIPS);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(92.2);
   });
   it("faults off", () => {
     expect(
       spoken("fault-elbow-hitch", { ...DEFAULT_FOCUS, faults: false }),
-    ).toBe(HIPS);
+    ).toBe(`Hold, at set point, too long by 3. ${HIPS}`);
   });
-  it("at most 3 items, one per body part, sequencing → faults → form", () => {
+  it("at most 3 items, one per body part, faults → form", () => {
     const shot = fixture("fault-elbow-hitch");
     const worse: ShotKeyframes = {
       ...shot,
@@ -280,7 +272,7 @@ describe("focus migration", () => {
       ]),
     ).toEqual(DEFAULT_FOCUS);
   });
-  it("the old Release preset: leads with Form, its standards", () => {
+  it("the old Release preset: its standards, plus the checks that were Sequencing", () => {
     expect(
       resolveFocus(null, [
         "release.hand_height",
@@ -289,25 +281,32 @@ describe("focus migration", () => {
         "release.knee_bend",
       ]),
     ).toEqual({
-      lead: "form",
+      lead: "auto",
       sequencing: null,
-      form: ["release.elbow_bend", "release.hand_height", "release.back"],
+      form: [
+        "arrival.leg_drive",
+        "setPoint.hold",
+        "setPoint.leg_drive",
+        "release.elbow_bend",
+        "release.hand_height",
+        "release.back",
+      ],
       faults: true,
     });
   });
-  it("an old filter of style checks only: Form, every standard", () => {
-    expect(resolveFocus(null, ["setup.knee_bend"])).toEqual({
-      ...DEFAULT_FOCUS,
-      lead: "form",
-    });
+  it("an old filter of style checks only: every standard", () => {
+    expect(resolveFocus(null, ["setup.knee_bend"])).toEqual(DEFAULT_FOCUS);
   });
   it("legacy focus areas map through the old filter", () => {
     expect(resolveFocus(null, null, ["set-point"]).form).toEqual([
+      "arrival.leg_drive",
       "setPoint.hand_height",
+      "setPoint.hold",
+      "setPoint.leg_drive",
       "setPoint.elbow_bend",
     ]);
   });
-  it("a saved focus wins; unknown ids dropped", () => {
+  it("a saved Sequencing focus is read as its Form checks; unknown ids dropped", () => {
     expect(
       resolveFocus(
         {
@@ -319,9 +318,9 @@ describe("focus migration", () => {
         ["release.back"],
       ),
     ).toEqual({
-      lead: "sequencing",
-      sequencing: ["seq.release"],
-      form: null,
+      lead: "auto",
+      sequencing: null,
+      form: ["setPoint.leg_drive"],
       faults: false,
     });
   });

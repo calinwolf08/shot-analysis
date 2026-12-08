@@ -24,16 +24,19 @@ right (Lillard and Durant pull the ball and fail Ball path).
 
 ## Form standards
 
-| Standard                | Target                          | Ramp | Reference values                                | Why                                                                                                                                                                                                                                                                                              |
-| ----------------------- | ------------------------------- | ---- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Load · Load depth       | 0.66–0.88 (hip height ÷ leg)    | 0.03 | pros 0.64–0.96, youth 0.74–0.81, test 0.64–0.86 | Read at the deepest knee bend. Klay's 0.92–0.96 is a visibly shallow dip. Below 0.66 is too deep (coach call, D16): the too-deep fault clip reads 0.630 and 0.582, and Lillard #2 (0.635) and Robinson #1 (0.642) are flagged too — pros have flaws as well. |
-| Load · Hips over knees  | −1.00 to −0.20 thigh            | 0.08 | −0.93 to −0.25                                  | No reference shot shows the fault. The plan's −0.85 to −0.35 failed Robinson #1's fine deep sit (−0.93) and Klay (−0.30, −0.25), whose straight legs Load depth already flags. Edges set just outside the good range.                                                                            |
-| Rise · Ball path        | ≤ 0.72 torso                    | 0.04 | youth 0.04–0.36, pros 0.53–0.84                 | Unchanged. Lillard (0.73–0.75), JJ #2 (0.74) and Klay (0.83–0.84) visibly push the ball away from the body. In the pro build Durant (7.4) and Lillard (1.6) fail.                                                                                                                                |
-| Set point · Hands       | ≥ −0.45 torso (wrist vs nose)   | 0.10 | −0.41 to +0.26                                  | The set point keyframe is where the elbow starts to extend. In a one-motion shot that's while the ball still rises past the chin (Buddy, the youth player), so the plan's ≥ −0.10 would fail the shot everyone is graded against. −0.45 fails a release that starts from the chest (about −0.8). |
-| Set point · Elbow bent  | ≤ 100°                          | 8°   | 33–99°                                          | Unchanged. A straighter arm at set point is a push.                                                                                                                                                                                                                                              |
-| Release · Arm extension | ≥ 140°                          | 8°   | 145–170°                                        | The shots at 145–150° (Lillard #3, Buddy #2 and #4, Klay #2) show a fully extended arm: an arm angled toward the camera reads short in 2D. 140° fails an arm that stops short (~120–130°).                                                                                                       |
-| Release · Hands         | ≥ 0.30 + 0.10 × set point hands | 0.05 | 0.33–0.67                                       | Every reference release looks good. Release height barely follows set point height (r = 0.15 over 32 shots), so the slope is small. Set point hands clamped to −0.45…0.30, so the minimum is 0.255–0.33. Stored as `releaseHands`; Phase 3 scores with it (until then the band uses 0.30).        **Hidden for now** (D17): not scored, spoken or shown. |
-| Release · No lean back  | ≥ −5°                           | 3°   | −3° to +13°                                     | Unchanged. Every reference shot is upright or leans slightly into the shot.                                                                                                                                                                                                                      |
+| Standard                                 | Target                          | Ramp | Reference values                                | Why                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------------- | ------------------------------- | ---- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Load · Load depth                        | 0.66–0.88 (hip height ÷ leg)    | 0.03 | pros 0.64–0.96, youth 0.74–0.81, test 0.64–0.86 | Read at the deepest knee bend. Klay's 0.92–0.96 is a visibly shallow dip. Below 0.66 is too deep (coach call, D16): the too-deep fault clip reads 0.630 and 0.582, and Lillard #2 (0.635) and Robinson #1 (0.642) are flagged too — pros have flaws as well.                                                                                      |
+| Load · Hips over knees                   | −1.00 to −0.20 thigh            | 0.08 | −0.93 to −0.25                                  | No reference shot shows the fault. The plan's −0.85 to −0.35 failed Robinson #1's fine deep sit (−0.93) and Klay (−0.30, −0.25), whose straight legs Load depth already flags. Edges set just outside the good range.                                                                                                                             |
+| Rise · Ball path                         | ≤ 0.72 torso                    | 0.04 | youth 0.04–0.36, pros 0.53–0.84                 | Unchanged. Lillard (0.73–0.75), JJ #2 (0.74) and Klay (0.83–0.84) visibly push the ball away from the body. In the pro build Durant (7.4) and Lillard (1.6) fail.                                                                                                                                                                                 |
+| Set point · Hands                        | ≥ −0.45 torso (wrist vs nose)   | 0.10 | −0.41 to +0.26                                  | The set point keyframe is where the elbow starts to extend. In a one-motion shot that's while the ball still rises past the chin (Buddy, the youth player), so the plan's ≥ −0.10 would fail the shot everyone is graded against. −0.45 fails a release that starts from the chest (about −0.8).                                                  |
+| Set point · Elbow bent                   | ≤ 100°                          | 8°   | 33–99°                                          | Unchanged. A straighter arm at set point is a push.                                                                                                                                                                                                                                                                                               |
+| Release · Arm extension                  | ≥ 140°                          | 8°   | 145–170°                                        | The shots at 145–150° (Lillard #3, Buddy #2 and #4, Klay #2) show a fully extended arm: an arm angled toward the camera reads short in 2D. 140° fails an arm that stops short (~120–130°).                                                                                                                                                        |
+| Release · Hands                          | ≥ 0.30 + 0.10 × set point hands | 0.05 | 0.33–0.67                                       | Every reference release looks good. Release height barely follows set point height (r = 0.15 over 32 shots), so the slope is small. Set point hands clamped to −0.45…0.30, so the minimum is 0.255–0.33. Stored as `releaseHands`; Phase 3 scores with it (until then the band uses 0.30). **Hidden for now** (D17): not scored, spoken or shown. |
+| Release · No lean back                   | ≥ −5°                           | 3°   | −3° to +13°                                     | Unchanged. Every reference shot is upright or leans slightly into the shot.                                                                                                                                                                                                                                                                       |
+| Arrival · Legs driving                   | −5 to 90 % up                   | 5    | pros −2 to 57, youth 58–87                      | Where the legs are (0 = the shot's dip bottom, 100 = straight) when the ball arrives at set point (D21). Below −5: the hips are still going down (set at the bottom; fault clip 1 reads −29). The Arrival keyframe and this check show only when they or the hold fail (D23). Youth: open #28.                                                    |
+| Set point · No wait                      | 0–47 % of the shot              | 4 %  | pros 0–47 (Edwards 47, Lillard 38/43)           | How long the ball waits at set point (arrival → release starts), as a % of the shot (the hips' lowest → arm extended). Fault clip 1 holds 98/58 %, clips 2–3 52–55 %, clip 4 45–48 % (open #30).                                                                                                                                                  |
+| Set point · Release before legs straight | −5 to 97 % up                   | 0.5  | pros up to 96 (Robinson 92–96)                  | Where the legs are when the release starts: 97+ is legs already straight (a late release). Fault clips 2 and 3 read 99–100.                                                                                                                                                                                                                       |
 
 One-sided targets are stored with a bound no real value reaches (for
 example Ball path −3 to 0.72).
@@ -47,24 +50,13 @@ example Ball path −3 to 0.72).
 - **Pose failures left out** (open questions 13, 14): JJ Redick #1's release
   and Damian Lillard #3's set point arm.
 
-## Sequencing zones
+## Sequencing zones (information only)
 
-Offset = hand event − leg event (% of the shot, deepest knee bend → arm extended, so shot speed doesn't matter; + = the hand event later). Zones are
-stored in `coach-targets.json` (`sequencing`) and shipped in the targets file.
-Scoring (`scoreSequencingCheck`): 0 inside the zone, +1 per ramp outside. If the
-zone has an ideal order and the shot reverses it outside the zone, the check is
-**out of sequence**: always red.
-
-| Check              | Zone            | Ramp  | Order  | Reference values                   | Why                                                                                                                                                                                                                                                                                                                  |
-| ------------------ | --------------- | ----- | ------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set point (scored) | −42 to +45 % of the shot | 12 % | either | pros −39 to +18 %; youth +27 to +43 %; Lillard #2 +53 % | Timed against the body (wrist height above the shoulder), as a % of deepest knee bend → release (D15). The set-point-early fault clip reads −76 and −44 %: the hands reach set point while the knees are still bending. Lillard #2 has the ball at his waist as the legs drive. |
-| Release (scored)   | −115 to +8 % of the shot | 12 % | before | pros −138 to +7 % (Buddy #2, #4 early); was −400 to +30 ms | Converted from ms at the pros' typical span (346 ms), edges rounded inward. A release after the legs are straight, outside the zone, is out of sequence: the release-late fixture (+8.7 %), set and hold, fault clips 2 and 3 (+14 to +26 %). |
-| Dip (style)        | −86 to +28 % of the shot | 29 % | –      | was −300 to +100 ms | Display only. Converted from ms (346 ms span). A catch or pick-up reads as hands dropping early (D6). |
-| Rise (style)       | −72 to +8 % of the shot | 14 % | –      | was −250 to +30 ms | Display only. Converted from ms (346 ms span). |
-
-Sheets: `review-to-confirm/coach-seq-set-point.png` (frame = leg drive
-start: where is the ball?) and `coach-seq-release.png` (frame = release start:
-are the legs still bent?).
+The hand vs leg offsets (`seq.*`, % of the shot) are still measured and
+stored, but nothing is scored, spoken or shown from them since the redesign
+(D21, D22): sequencing is read as the three positions above (legs at arrival,
+legs at set point, the hold). The zones stay in `coach-targets.json`
+(`sequencing`) for reports.
 
 ## Fault thresholds
 
@@ -87,8 +79,7 @@ hands minimum from its set point height):
 - **In zone on everything:** all 8 Buddy Hield shots, the 3 Duncan Robinson
   shots, JJ Redick #1 and #4, the 3 side-on youth shots (the multi-angle clip)
   and 10 of the 14 side-on test shots.
-- **Lillard** fails Ball path on all three shots (0.73–0.75, 1 point) and Set
-  point sequencing on #2 (+359 ms, 4 points). **Klay** fails Ball path (0.83–0.84,
+- **Lillard** fails Ball path on all three shots (0.73–0.75, 1 point). **Klay** fails Ball path (0.83–0.84,
   3 points) and Load depth (0.92–0.96, 2–3 points). **JJ #2** fails Ball path
   (0.74, 1 point).
 - **Test shots:** 20181219_173607 #4 pushes the ball out (Ball path 0.88, 5
@@ -96,6 +87,10 @@ hands minimum from its set point height):
   release (−9.6°, −9.9°, 2 points). These have no video, so they weren't checked
   by eye (open question 16).
 - **Fixtures** land where they were built to (tests): the base shot is in zone
-  with no fault; set point early and late are outside the Set point zone;
-  release late and set and hold are out of sequence; each fault fixture trips
-  its fault and only that one.
+  with no fault (besides its deep load, open #24); release late, set point
+  late and set and hold have the legs straight at set point; set at the
+  bottom has the hips still going down at arrival and a long hold; set point
+  early is now in zone (a short hold, legs low); each fault fixture trips its
+  fault and only that one.
+- **Timing checks** (D21): every pro and youth shot passes all three; the
+  per-player values are in `docs/player-metrics-report.md`.

@@ -44,33 +44,38 @@ test(`walkthrough: ${FIXTURE}`, async ({ page }) => {
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
   await snap(page, "review-opens");
 
-  // Sequencing: each chip.
-  await page.getByTestId("review-tab-sequencing").click();
-  const chips = page.locator('[data-testid^="review-seq-chip-"]');
-  const ids: string[] = [];
-  for (let i = 0; i < (await chips.count()); i++) {
-    const id = (await chips.nth(i).getAttribute("data-testid"))!.replace(
-      "review-seq-chip-",
-      "",
+  // Each keyframe shown (Arrival only when it fails), and each of its rows.
+  const icons = page.locator('[data-testid^="review-icon-"]');
+  const kfs: string[] = [];
+  for (let i = 0; i < (await icons.count()); i++)
+    kfs.push(
+      (await icons.nth(i).getAttribute("data-testid"))!.replace(
+        "review-icon-",
+        "",
+      ),
     );
-    ids.push(id);
-    await chips.nth(i).click();
-    await snap(page, `sequencing-${id}`);
-  }
-
-  // Form: each keyframe.
-  await page.getByTestId("review-tab-form").click();
-  for (const k of ["setup", "load", "rise", "setPoint", "release"]) {
+  for (const k of kfs) {
     await page.getByTestId(`review-icon-${k}`).click();
     await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
       "data-keyframe",
       k,
     );
     await snap(page, `form-${k}`);
+    const rows = page.locator(
+      '[data-testid^="review-row-"][data-kind="standard"]',
+    );
+    for (let r = 0; r < (await rows.count()); r++) {
+      const id = (await rows.nth(r).getAttribute("data-testid"))!.replace(
+        "review-row-",
+        "",
+      );
+      if ((await rows.nth(r).getAttribute("data-band")) === "green") continue;
+      await rows.nth(r).click();
+      await snap(page, `row-${id}`);
+    }
   }
 
-  const seq = await page.getByTestId("review-score-sequencing").textContent();
-  const form = await page.getByTestId("review-score-form").textContent();
+  const score = await page.getByTestId("review-score").textContent();
   // What the live loop stored, for checking against the offline analysis.
   writeFileSync(
     `${OUT}/stored-shot.json`,
@@ -78,10 +83,6 @@ test(`walkthrough: ${FIXTURE}`, async ({ page }) => {
   );
   writeFileSync(
     `${OUT}/spoken.json`,
-    JSON.stringify(
-      { spoken: lines, sequencing: seq, form, chips: ids },
-      null,
-      2,
-    ) + "\n",
+    JSON.stringify({ spoken: lines, score, keyframes: kfs }, null, 2) + "\n",
   );
 });

@@ -13,13 +13,12 @@ test("live practice: replayed reps score and persist to the Shots tab", async ({
 
   await startLiveLoop(page);
 
-  // A scored shot surfaces as per-shot feedback: the Sequencing and Form
-  // scores out of 100 and up to 3 items (feedback v2).
+  // A scored shot surfaces as per-shot feedback: the score out of 100 and
+  // up to 3 items (feedback v2).
   await expect(page.getByTestId("rep-feedback")).toBeVisible({
     timeout: 30_000,
   });
-  for (const id of ["rep-score-sequencing", "rep-score-form"])
-    await expect(page.getByTestId(id)).toHaveText(/\d+\.\d\s*$/);
+  await expect(page.getByTestId("rep-score")).toHaveText(/\d+\.\d\s*$/);
   // Each item: "<subject>, at <keyframe>, ..." — no degrees or percentages.
   const items = page.getByTestId("feedback-item");
   expect(await items.count()).toBeLessThanOrEqual(3);
@@ -37,9 +36,8 @@ test("live practice: replayed reps score and persist to the Shots tab", async ({
 
   await expect(page.getByTestId("shot-review")).toBeVisible();
   await expect(page.getByTestId("review-scrubber")).toBeVisible();
-  // The review: Sequencing and Form, each scored; Form has a chip per keyframe.
-  await expect(page.getByTestId("review-score-sequencing")).toBeVisible();
-  await page.getByTestId("review-tab-form").click();
+  // The review: one score and a chip per keyframe.
+  await expect(page.getByTestId("review-score")).toBeVisible();
   await expect(page.getByTestId("review-icon-setup")).toBeVisible();
   await expect(page.getByTestId("review-icon-release")).toBeVisible();
   await expect(page.getByTestId("review-rows")).toBeVisible();

@@ -5,11 +5,7 @@
 import { computeSignals, type SignalFrame } from "../v3/signals";
 import { detectEvents } from "../v3/events";
 import { overrideEvents } from "../v3/metrics";
-import {
-  resampleUniform,
-  setPointReached,
-  type KeyframeOptions,
-} from "../keyframes/measure";
+import { resampleUniform, type KeyframeOptions } from "../keyframes/measure";
 import { sequencingFromSignals, type ShotSequencing } from "./core";
 
 export function computeShotSequencing(
@@ -21,5 +17,5 @@ export function computeShotSequencing(
   const ev = opts.events
     ? overrideEvents(sig, detected, opts.events)
     : detected;
-  return sequencingFromSignals(sig, ev, setPointReached(sig, ev));
+  return sequencingFromSignals(sig, ev);
 }

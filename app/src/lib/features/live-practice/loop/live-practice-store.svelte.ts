@@ -70,9 +70,8 @@ export interface ShotEntry {
   /** 1-based position in the continuous history. */
   index: number;
   shotId: string;
-  /** Sequencing and Form scores /100 (null: nothing measured). */
-  sequencingScore: number | null;
-  formScore: number | null;
+  /** The shot's score /100 (null: nothing measured). */
+  score: number | null;
   /** The readback items (spoken, or for shots from history: in the focus). */
   items: readonly ReadbackItem[];
   excluded: boolean;
@@ -93,8 +92,8 @@ export interface ShotFeedback {
   index: number;
   /** The items spoken, in the order spoken, with their colors. */
   items: readonly ReadbackItem[];
-  sequencingScore: number | null;
-  formScore: number | null;
+  /** The shot's score /100 (null: nothing measured). */
+  score: number | null;
   /** Release hands low: the arc hint (screen only). */
   arcHint: string | null;
   /** The text spoken for this shot. */
@@ -173,19 +172,13 @@ export class LivePracticeStore {
     this.focus = focus;
   }
 
-  /** Mean Sequencing and Form scores across included shots (null: none). */
-  get averages(): { sequencing: number | null; form: number | null } {
-    const mean = (f: (s: ShotEntry) => number | null) => {
-      const xs = this.shots
-        .filter((s) => !s.excluded)
-        .map(f)
-        .filter((n): n is number => n !== null);
-      return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
-    };
-    return {
-      sequencing: mean((s) => s.sequencingScore),
-      form: mean((s) => s.formScore),
-    };
+  /** Mean score across included shots (null: none). */
+  get average(): number | null {
+    const xs = this.shots
+      .filter((s) => !s.excluded)
+      .map((s) => s.score)
+      .filter((n): n is number => n !== null);
+    return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
   }
 
   get shotCount(): number {
@@ -332,7 +325,7 @@ export class LivePracticeStore {
     }
 
     const first = result.shots[0]!;
-    // Every check counts toward the scores; the focus only chooses what's
+    // Every check counts toward the score; the focus only chooses what's
     // spoken.
     const v2 = first.score;
     const items = readbackItems(v2, this.focus, this.maxWorstSpoken);
@@ -341,8 +334,7 @@ export class LivePracticeStore {
     const entry: ShotEntry = {
       index: this.shots.length + 1,
       shotId: first.shot.id,
-      sequencingScore: v2.sequencing.score,
-      formScore: v2.form.score,
+      score: v2.score,
       items,
       excluded: false,
       capture: {
@@ -359,8 +351,7 @@ export class LivePracticeStore {
     this.feedback = {
       index: entry.index,
       items,
-      sequencingScore: entry.sequencingScore,
-      formScore: entry.formScore,
+      score: entry.score,
       arcHint: v2.form.arcHint,
       spoken,
     };

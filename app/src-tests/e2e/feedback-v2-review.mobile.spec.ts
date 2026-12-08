@@ -4,8 +4,9 @@ import { expect, test } from "./fixtures";
 import { onboard, openShot, practiceShots, screen } from "./helpers";
 
 /**
- * Feedback v2, Phase 4 (docs/feedback-v2-plan.md): the shot review's
- * Sequencing and Form tabs, on shots practiced through the replay loop.
+ * Feedback v2, Phase 4 (docs/feedback-v2-plan.md): the shot review, one
+ * Form page with one score (docs/sequencing-redesign-confirmation.md), on
+ * shots practiced through the replay loop.
  * Screens: test-results/screens/feedback-v2/phase4/ (docs/feedback-v2-screens.md).
  */
 
@@ -29,65 +30,71 @@ const shot = async (page: Page, name: string, el?: Locator) => {
   await screen(page, "phase4", name);
 };
 
-test("sequencing: opens on the worst item; chips move the clip and match the readback", async ({
+test("timing: legs at set point and the hold, drawn on the body; Arrival only when it fails", async ({
   page,
 }) => {
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/seq-release-late");
-  // Auto focus: release out of sequence (red 4) is the worst item.
-  await expect(page.getByTestId("review-tab-sequencing")).toHaveAttribute(
-    "aria-selected",
+  expect(line).toBe(
+    "Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. Hips, at load, too low by 1.",
+  );
+  // One score, no tabs.
+  await expect(page.getByTestId("review-tab-sequencing")).toHaveCount(0);
+  const score = page.getByTestId("review-score");
+  const n = await num(score);
+  await expect(score).toHaveAttribute(
+    "data-band",
+    n >= 80 ? "green" : n >= 60 ? "yellow" : "red",
+  );
+  // Opens on the worst item: the legs straight when the release starts.
+  await expect(page.getByTestId("review-icon-setPoint")).toHaveAttribute(
+    "aria-pressed",
     "true",
   );
-  const release = page.getByTestId("review-seq-chip-seq.release");
-  await expect(release).toHaveAttribute("aria-pressed", "true");
-  await expect(release).toHaveAttribute("data-band", "red");
-  await expect(release).toContainText("out of sequence");
-  // The detail card's sentence is the spoken item.
-  const sentence = (await page
-    .getByTestId("review-seq-sentence")
-    .textContent())!.trim();
-  expect(line.startsWith(sentence)).toBe(true);
-  await expect(page.getByTestId("review-badge")).toHaveText("Release");
-  await shot(
-    page,
-    "seq-out-of-sequence",
-    page.getByTestId("review-seq-detail"),
-  );
-  await shot(page, "seq-release");
+  const legs = page.getByTestId("review-row-setPoint.leg_drive");
+  await expect(legs).toContainText("Release before legs straight");
+  await expect(legs).toHaveAttribute("data-band", "red");
+  await legs.click();
+  const stage = page.getByTestId("review-skeleton");
+  await expect(stage).toHaveAttribute("data-selected", "setPoint.leg_drive");
+  // Where the hips should be: a band of hip heights.
+  await expect(stage).toHaveAttribute("data-zone", "band");
+  await shot(page, "timing-legs-at-set-point", page.getByTestId("review-rows"));
+  await expect(page.getByTestId("review-row-setPoint.hold")).toBeVisible();
 
-  // Each chip moves the scrubber to its hand event (earlier events earlier).
-  const scrub = page.getByTestId("review-scrubber");
-  const at: number[] = [];
-  for (const [id, name] of [
-    ["seq.dip", "seq-dip"],
-    ["seq.rise", "seq-rise"],
-    ["seq.set_point", "seq-set-point"],
-  ] as const) {
-    await page.getByTestId(`review-seq-chip-${id}`).click();
-    await expect(page.getByTestId(`review-seq-chip-${id}`)).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    at.push(Number(await scrub.inputValue()));
-    await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
-      "data-selected",
-      id,
-    );
-    await shot(page, name, page.getByTestId("review-seq-detail"));
-  }
-  await release.click();
-  at.push(Number(await scrub.inputValue()));
-  expect([...at].sort((a, b) => a - b)).toEqual(at);
-  expect(new Set(at).size).toBe(4);
+  // The hold fails, so Arrival is shown, between Rise and Set point.
+  const arrival = page.getByTestId("review-icon-arrival");
+  await expect(arrival).toBeVisible();
+  await arrival.click();
+  await expect(stage).toHaveAttribute("data-keyframe", "arrival");
+  await expect(page.getByTestId("review-badge")).toHaveText("Arrival");
+  await page.getByTestId("review-row-arrival.leg_drive").click();
+  await expect(stage).toHaveAttribute("data-zone", "band");
+  await shot(page, "timing-arrival", page.getByTestId("review-rows"));
+});
 
-  // The tab score is the stored one (green ≥ 80).
-  const seq = page.getByTestId("review-score-sequencing");
-  const s = await num(seq);
-  await expect(seq).toHaveAttribute(
-    "data-band",
-    s >= 80 ? "green" : s >= 60 ? "yellow" : "red",
+test("timing: set at the bottom says the hips are still going down", async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  await practiceAndOpen(page, "generated/style-two-motion-bottom");
+  await page.getByTestId("review-icon-arrival").click();
+  const row = page.getByTestId("review-row-arrival.leg_drive");
+  await expect(row).toContainText("too slow");
+  await row.click();
+  await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
+    "data-label",
+    "still going down",
   );
+  await shot(page, "timing-still-going-down", page.getByTestId("review-rows"));
+});
+
+test("an in-zone shot has no Arrival keyframe", async ({ page }) => {
+  test.setTimeout(150_000);
+  await practiceAndOpen(page, "generated/seq-base");
+  await expect(page.getByTestId("review-icon-setPoint")).toBeVisible();
+  await expect(page.getByTestId("review-icon-arrival")).toHaveCount(0);
+  await expect(page.getByTestId("review-tick-arrival")).toHaveCount(0);
 });
 
 test("form: a fault is first on its keyframe and marks the chip and scrubber", async ({
@@ -95,12 +102,10 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
 }) => {
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/fault-shoulder-shrug");
-  expect(line).toBe("Shoulders, at load, shrugged. Hips, at load, too low by 1.");
-  // Auto: the fault (red) is the worst item, so the review opens on Form, at Load.
-  await expect(page.getByTestId("review-tab-form")).toHaveAttribute(
-    "aria-selected",
-    "true",
+  expect(line).toBe(
+    "Shoulders, at load, shrugged. Hips, at load, too low by 1.",
   );
+  // The fault (red) is the worst item, so the review opens at Load.
   const load = page.getByTestId("review-icon-load");
   await expect(load).toHaveAttribute("aria-pressed", "true");
   await expect(load).toHaveAttribute("data-fault", "true");
@@ -184,34 +189,23 @@ test("form: release hand height is hidden (arc not measured yet)", async ({
 }) => {
   test.setTimeout(150_000);
   await practiceAndOpen(page, "generated/form-release-low");
-  await page.getByTestId("review-tab-form").click();
   await page.getByTestId("review-icon-release").click();
   await expect(page.getByTestId("review-rows")).toBeVisible();
-  await expect(
-    page.getByTestId("review-row-release.hand_height"),
-  ).toHaveCount(0);
-  await expect(
-    page.getByTestId("review-hint-release.hand_height"),
-  ).toHaveCount(0);
+  await expect(page.getByTestId("review-row-release.hand_height")).toHaveCount(
+    0,
+  );
+  await expect(page.getByTestId("review-hint-release.hand_height")).toHaveCount(
+    0,
+  );
 });
 
-test("style info, play, focus pill, keyboard and axe", async ({ page }) => {
+test("play, focus pill, keyboard and axe", async ({ page }) => {
   test.setTimeout(150_000);
   // The fake camera records a clip, so the review has a video to play.
   await practiceAndOpen(page, "20190103_180930", true);
-  // All in zone: Auto opens Sequencing (ties go to Sequencing).
-  await expect(page.getByTestId("review-tab-sequencing")).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
-  await expect(page.getByTestId("review-filter")).toHaveText("Focus: Auto");
-  await expect(page.getByTestId("review-style")).toContainText("Style:");
-  await page.getByTestId("review-style-info-toggle").click();
-  await expect(page.getByTestId("review-style-info")).toContainText(
-    "Style is information only.",
-  );
-  await shot(page, "style-info", page.getByTestId("review-style-info"));
-  await page.getByTestId("review-style-info-toggle").click();
+  await expect(page.getByTestId("review-filter")).toHaveText("Focus: All");
+  // The style isn't shown.
+  await expect(page.getByTestId("review-style")).toHaveCount(0);
 
   // Play moves the scrubber.
   const scrub = page.getByTestId("review-scrubber");
@@ -224,13 +218,7 @@ test("style info, play, focus pill, keyboard and axe", async ({ page }) => {
     .poll(async () => Number(await scrub.inputValue()), { timeout: 10_000 })
     .toBeGreaterThan(before);
 
-  // Keyboard: the tabs and chips are buttons.
-  await page.getByTestId("review-tab-form").focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByTestId("review-tab-form")).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
+  // Keyboard: the keyframe chips are buttons.
   await page.getByTestId("review-icon-release").focus();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("review-skeleton")).toHaveAttribute(

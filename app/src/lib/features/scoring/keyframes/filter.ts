@@ -49,7 +49,13 @@ function pick(
   });
 }
 
-const LEGS: readonly Keyframe[] = ["load", "rise", "setPoint", "release"];
+const LEGS: readonly Keyframe[] = [
+  "load",
+  "rise",
+  "arrival",
+  "setPoint",
+  "release",
+];
 
 export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
   {
@@ -60,10 +66,20 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
   },
   {
     id: "legs",
-    name: "Leg drive",
+    name: "Legs",
     description:
-      "Knees and hips from Load to Release: are your legs done by the time the ball reaches set point?",
-    checks: pick(["knee_bend", "load_depth", "hips_over_knees"], LEGS),
+      "Knees, hips and leg drive from Load to Release: are your legs driving as the ball reaches set point?",
+    checks: pick(
+      ["knee_bend", "load_depth", "hips_over_knees", "leg_drive"],
+      LEGS,
+    ),
+  },
+  {
+    id: "timing",
+    name: "Timing",
+    description:
+      "Where your legs are when the ball arrives at set point and when the release starts, and how long the ball waits there.",
+    checks: pick(["leg_drive", "hold"], ["arrival", "setPoint"]),
   },
   {
     id: "set-point",
@@ -72,7 +88,7 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
       "Hands and elbow as the ball arrives at set point, the ball's path on the way up, and how long you hold it.",
     checks: pick(
       ["hand_height", "ball_path", "elbow_bend", "hold"],
-      ["rise", "setPoint"],
+      ["rise", "arrival", "setPoint"],
     ),
   },
   {
@@ -112,7 +128,7 @@ export function normalizeChecks(ids: readonly string[]): string[] {
 const AREA_KEYFRAMES: Readonly<Record<string, readonly Keyframe[]>> = {
   load: ["setup", "load"],
   rise: ["rise"],
-  "set-point": ["setPoint"],
+  "set-point": ["arrival", "setPoint"],
   release: ["release"],
 };
 

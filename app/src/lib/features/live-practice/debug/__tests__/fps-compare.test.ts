@@ -86,7 +86,7 @@ function analyse(
       ),
     };
     const kf = keyframesForPoses(poses, hand);
-    const card = { overall: scoreShot(kf, targets).form.score };
+    const card = { overall: scoreShot(kf, targets).score };
     const t0 = review[a.frameRange.start]?.t ?? 0;
     const t1 = review[a.frameRange.end]?.t ?? t0;
     const metrics: ShotOut["metrics"] = {};

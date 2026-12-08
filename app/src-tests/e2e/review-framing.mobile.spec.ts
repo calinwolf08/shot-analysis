@@ -154,13 +154,12 @@ test("review on a phone: tabs, stage and scrubber fit above the tab bar", async 
   expect(stage.height).toBeGreaterThanOrEqual(300);
   expect(stage.y + stage.height).toBeLessThanOrEqual(tabTop + 1);
   expect(scrub.y + scrub.height).toBeLessThanOrEqual(tabTop);
-  await expect(page.getByTestId("review-tab-form")).toBeInViewport();
+  await expect(page.getByTestId("review-score")).toBeInViewport();
   // The badge is written as-is (not title-cased).
   await expect(page.getByTestId("review-badge")).toHaveCSS(
     "text-transform",
     "none",
   );
-  await page.getByTestId("review-tab-form").click();
   for (const k of ["setup", "load", "rise", "setPoint", "release"]) {
     await page.getByTestId(`review-icon-${k}`).click();
     await page.evaluate(() => window.scrollTo(0, 0));

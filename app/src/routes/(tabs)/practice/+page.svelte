@@ -585,8 +585,7 @@
         .map(({ record, score }, i) => ({
           index: i + 1,
           shotId: record.id,
-          sequencingScore: score!.sequencing.score,
-          formScore: score!.form.score,
+          score: score!.score,
           items: readbackItems(score!, fo),
           excluded: record.excluded,
         }));

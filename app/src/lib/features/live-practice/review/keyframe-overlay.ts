@@ -17,14 +17,19 @@
  *    with both limb ends held (knee: ankle planted, hip on the ankle→hip line;
  *    elbow: shoulder fixed, wrist on the shoulder→wrist line);
  *  - back: a wedge from the hip centre (the allowed lean);
- *  - hips over knees: a vertical band from just above the hip to the ground.
+ *  - hips over knees: a vertical band from just above the hip to the ground;
+ *  - load depth / leg drive: a band of hip heights. Leg drive's band is the
+ *    in-zone part of the climb (0 = the shot's dip bottom, 100 = legs
+ *    straight); a hip still going down (drive below 0) can sit inside it,
+ *    so it gets a "still going down" label instead of an arrow.
  *
  * Pure.
  */
-import type {
-  CheckId,
-  Keyframe,
-  ShotKeyframes,
+import {
+  legHeightAt,
+  type CheckId,
+  type Keyframe,
+  type ShotKeyframes,
 } from "basketball-shot-analysis";
 
 export interface Pt {
@@ -63,6 +68,11 @@ export interface CheckGeometry {
   readonly zone: Zone | null;
   /** What the check measures, drawn in white when selected. */
   readonly limbs: readonly Pt[];
+  /**
+   * A short label by the joint when the zone can't show the miss (leg
+   * drive: the hips still going down). Absent: none.
+   */
+  readonly label?: string;
 }
 
 /** What the overlay needs from a check result. */
@@ -73,6 +83,8 @@ export interface OverlayCheck {
   readonly passMin: number;
   readonly passMax: number;
   readonly score: number | null;
+  /** Measured value (leg drive: below 0 labels "still going down"). */
+  readonly value?: number | null;
 }
 
 /** Smallest half-size of a box, frame heights (so it's always visible). */
@@ -184,7 +196,7 @@ export function checkGeometry(
     ShotKeyframes,
     "facing" | "nearSide" | "shootingSide" | "xScale" | "lengths" | "centreLine"
   > &
-    Partial<Pick<ShotKeyframes, "points">>,
+    Partial<Pick<ShotKeyframes, "points" | "legDrive">>,
   checks: readonly OverlayCheck[],
 ): Record<string, CheckGeometry> {
   const xs = shot.xScale;
@@ -241,6 +253,7 @@ export function checkGeometry(
     dot: Pt | null,
     zone: Zone | null,
     limbs: (Pt | null)[],
+    label?: string,
   ) => {
     const conv = (z: Zone | null): Zone | null => {
       if (!z) return null;
@@ -257,6 +270,7 @@ export function checkGeometry(
       dot: dot ? toLm(dot) : null,
       zone: conv(zone),
       limbs: limbs.every((p) => p !== null) ? (limbs as Pt[]).map(toLm) : [],
+      ...(label ? { label } : {}),
     };
   };
 
@@ -382,6 +396,46 @@ export function checkGeometry(
           zone = { kind: "band", x: x0, y: top, w: x1 - x0, h: ground - top };
         }
         put(c, "hip", hp, zone, [hp, kn]);
+        break;
+      }
+      case "leg_drive": {
+        // Where the hips should be on their climb: hip heights for drive
+        // in [max(passMin, 0), passMax], on this frame's leg length (ratio
+        // signal) or as screen heights (hip signal, ankles untracked).
+        let zone: Zone | null = null;
+        const hp = J.hip;
+        const sc = shot.legDrive ?? null;
+        if (hp && sc && thigh) {
+          const leg = an && kn ? len(sub(hp, kn)) + len(sub(kn, an)) : null;
+          const hipY = (d: number): number | null => {
+            const r = legHeightAt(sc, d);
+            if (sc.signal === "hip") return -r;
+            return an && leg ? an.y - r * leg : null;
+          };
+          const yA = hipY(Math.max(c.passMin, 0));
+          const yB = hipY(c.passMax);
+          if (yA !== null && yB !== null) {
+            const [y0, y1] = pad(Math.min(yA, yB), Math.max(yA, yB), hp.y);
+            const half = 0.6 * thigh;
+            zone = {
+              kind: "band",
+              x: hp.x - half,
+              y: y0,
+              w: 2 * half,
+              h: y1 - y0,
+            };
+          }
+        }
+        const dipping =
+          c.value !== undefined && c.value !== null && c.value < 0;
+        put(
+          c,
+          "hip",
+          hp,
+          zone,
+          [hp, kn, an],
+          dipping ? "still going down" : undefined,
+        );
         break;
       }
       case "hold":

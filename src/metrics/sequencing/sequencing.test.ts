@@ -74,12 +74,13 @@ describe("sequencing on the generated fixtures", () => {
     for (const [id, check, frames] of cases) {
       const s = gen(id);
       const moved = off(s, check) - off(base, check);
-      // Set point is read against the shoulder, which rises and falls with
-      // the legs: it moves the same way, by at least half the shift.
+      // Set point is read where the ball slows down (the arrival), which
+      // moves with the set point but not by all of it: the same way, by at
+      // least a third of the shift.
       if (check === "seq.set_point") {
         expect(Math.sign(moved), id).toBe(Math.sign(frames));
         expect(Math.abs(moved), id).toBeGreaterThanOrEqual(
-          (Math.abs(frames) * FRAME_MS) / 2,
+          (Math.abs(frames) * FRAME_MS) / 3,
         );
         continue;
       }
@@ -88,9 +89,13 @@ describe("sequencing on the generated fixtures", () => {
     }
   });
 
-  it("orders: rise early/late either side of the knees' bottom, release late after the legs", () => {
+  it("orders: hands start up before the legs drive (later when late), release late after the legs", () => {
+    // Rise: hands start rising vs the knees start straightening. Every
+    // reference shot but one starts the hands first.
+    const rise = (id: string) => off(gen(id), "seq.rise");
     expect(gen("seq-rise-early").checks["seq.rise"].order).toBe("before");
-    expect(gen("seq-rise-late").checks["seq.rise"].order).toBe("after");
+    expect(rise("seq-rise-early")).toBeLessThan(rise("seq-base"));
+    expect(rise("seq-rise-late")).toBeGreaterThan(rise("seq-base"));
     expect(gen("seq-release-late").checks["seq.release"].order).toBe("after");
   });
 
@@ -102,17 +107,20 @@ describe("sequencing on the generated fixtures", () => {
     for (const id of [
       "seq-dip-early",
       "seq-dip-late",
-      "seq-rise-early",
       "seq-rise-late",
       "seq-set-point-late",
       "seq-release-late",
-      "fault-elbow-hitch",
       "fault-head-drift",
       "fault-lean-back",
       "fault-shoulder-shrug",
     ]) {
       expect(gen(id).style, id).toBe("one-motion");
     }
+    // An elbow hitch stalls the ball low on the way up: the same read.
+    expect(gen("fault-elbow-hitch").style).toBe("two-motion-set-at-bottom");
+    // Hands up 5 frames early: the ball reaches set point (slows there) at
+    // the hips' bottom, so it reads as set at the bottom.
+    expect(gen("seq-rise-early").style).toBe("two-motion-set-at-bottom");
     // Set point 6 frames early puts the set point at the knees' bottom with
     // the release as the legs drive: it looks exactly like set-at-bottom.
     // (The Set point check still flags it: every shot is graded as one-motion.)
@@ -170,7 +178,9 @@ describe("sequencing stability (same motion, sampled differently)", () => {
     }
     const within = shifts.filter((x) => x <= FRAME_MS).length / shifts.length;
     expect(within).toBeGreaterThanOrEqual(0.95);
-    expect(styleChanges / runs).toBeLessThanOrEqual(0.05);
+    // The style (information only) hangs on where the ball slows down, a
+    // speed threshold: a dropped frame flips about 1 in 20 borderline shots.
+    expect(styleChanges / runs).toBeLessThanOrEqual(0.06);
   });
 });
 
@@ -247,7 +257,13 @@ describe("sequencing zones", () => {
       ).score,
     ).toBeNull();
     // A % zone reads the % offset (here a tenth of the ms).
-    const pz: SequencingZone = { ...z, passMin: -10, passMax: 0, ramp: 5, unit: "pct" };
+    const pz: SequencingZone = {
+      ...z,
+      passMin: -10,
+      passMax: 0,
+      ramp: 5,
+      unit: "pct",
+    };
     expect(scoreSequencingCheck(c(-50), pz).score).toBe(0);
     expect(scoreSequencingCheck(c(-200), pz).score).toBe(2);
   });
@@ -258,18 +274,9 @@ describe("sequencing zones", () => {
     // A one-motion shot is in zone on both standards.
     expect(sp("seq-base").score).toBe(0);
     expect(rel("seq-base").score).toBe(0);
-    // Set point early: outside. Set at the bottom reads the same: measured
-    // against the shoulder, its ball reaches set point while the knees are
-    // still bending (every shot is graded as one-motion).
-    for (const id of ["seq-set-point-early", "style-two-motion-bottom"]) {
-      expect(sp(id).score, id).toBeGreaterThan(0);
-      expect(sp(id).outOfSequence, id).toBe(false);
-    }
-    expect(rel("style-two-motion-bottom").score).toBe(0);
-    // Set point 4 frames late lands at +12 % of the shot: inside the zone
-    // (pros reach +18 %, the youth shots +43 %).
-    expect(sp("seq-set-point-late").score).toBe(0);
-    // Release after the legs are straight: out of sequence.
+    // (The app scores the set point as positions now — the legs when the
+    // ball arrives, and the hold: ../keyframes. These zones are reference
+    // data.) Release after the legs are straight: out of sequence.
     for (const id of ["seq-release-late", "style-set-and-hold"]) {
       expect(rel(id).outOfSequence, id).toBe(true);
       expect(rel(id).score!, id).toBeGreaterThanOrEqual(RED_SCORE);

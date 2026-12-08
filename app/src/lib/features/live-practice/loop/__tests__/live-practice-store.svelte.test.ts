@@ -100,11 +100,28 @@ const targets: KeyframeTargets = {
   ),
 };
 
+/**
+ * Scored standards: all 11 (these targets score release hands too) but
+ * Arrival's, which is hidden while in zone. Off by 3 → 7 points.
+ */
+const SHOWN = 10;
+const scoreWith = (off: number) =>
+  Math.round((((SHOWN - off) * 10 + off * 7) * 100) / SHOWN) / 10;
+const SCORE_TWO_OFF = scoreWith(2);
+const SCORE_THREE_OFF = scoreWith(3);
+
 /** Stored keyframe checks: every check in range except `offs` (score 3 each). */
 function keyframes(offs: readonly string[]): ShotKeyframes {
   return {
-    schemaVersion: 11,
-    keyframes: { setup: 1, load: 2, rise: 3, setPoint: 4, release: 5 },
+    schemaVersion: 12,
+    keyframes: {
+      setup: 1,
+      load: 2,
+      rise: 3,
+      arrival: 4,
+      setPoint: 4,
+      release: 5,
+    },
     checks: Object.fromEntries(
       ALL_CHECK_KEYS.map((id) => {
         const k = parseCheckKey(id)!;
@@ -129,6 +146,7 @@ function keyframes(offs: readonly string[]): ShotKeyframes {
       setup: null,
       load: null,
       rise: null,
+      arrival: null,
       setPoint: null,
       release: null,
     },
@@ -217,10 +235,8 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "earcon:ready",
     ]);
     expect(store.shots).toHaveLength(1);
-    // Form: 6 standards at 10 points, 2 at 7 → 92.5. No sequencing zones in
-    // these targets: nothing to score.
-    expect(store.feedback?.formScore).toBe(92.5);
-    expect(store.feedback?.sequencingScore).toBeNull();
+    // The shown standards at 10 points, 2 at 7 → 94.
+    expect(store.feedback?.score).toBe(SCORE_TWO_OFF);
     expect(store.feedback?.items.map((i) => i.band)).toEqual([
       "yellow",
       "yellow",
@@ -261,7 +277,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     const focused = makeStore([[processed("s1", offs)]]);
     // Form → Set point area (the focus sheet's preset).
     focused.store.setFocus({
-      lead: "form",
+      lead: "auto",
       sequencing: null,
       form: ["rise.ball_path", "setPoint.hand_height", "setPoint.elbow_bend"],
       faults: true,
@@ -281,8 +297,8 @@ describe("LivePracticeStore — per-shot cycle", () => {
     await vi.waitFor(() => expect(unfiltered.store.cycle).toBe("tracking"));
     expect(unfiltered.store.feedback?.items).toHaveLength(3);
     // Unchecked checks still count: the same Form score either way.
-    expect(focused.store.feedback?.formScore).toBe(88.8);
-    expect(unfiltered.store.feedback?.formScore).toBe(88.8);
+    expect(focused.store.feedback?.score).toBe(SCORE_THREE_OFF);
+    expect(unfiltered.store.feedback?.score).toBe(SCORE_THREE_OFF);
   });
 
   it("holds shot detection until the readback has FINISHED", async () => {
@@ -413,7 +429,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     expect(excluded).toEqual(["s1"]);
     expect(store.shots[0]!.excluded).toBe(true);
     expect(store.shotCount).toBe(0);
-    expect(store.averages).toEqual({ sequencing: null, form: null });
+    expect(store.average).toBeNull();
     expect(store.feedback).toBeNull();
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
   });
@@ -448,31 +464,28 @@ describe("LivePracticeStore — per-shot cycle", () => {
         {
           index: 1,
           shotId: "old",
-          sequencingScore: 75,
-          formScore: 90,
+          score: 90,
           items: [],
           excluded: false,
         },
         {
           index: 2,
           shotId: "older",
-          sequencingScore: 85,
-          formScore: null,
+          score: null,
           items: [],
           excluded: false,
         },
         {
           index: 3,
           shotId: "not-a-shot",
-          sequencingScore: 0,
-          formScore: 0,
+          score: 0,
           items: [],
           excluded: true,
         },
       ],
     });
     expect(store.shotCount).toBe(2);
-    expect(store.averages).toEqual({ sequencing: 80, form: 90 });
+    expect(store.average).toBe(90);
     expect(store.running).toBe(false);
     store.start();
     expect(store.running).toBe(true);

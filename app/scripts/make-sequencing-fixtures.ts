@@ -26,13 +26,11 @@ import { fileURLToPath } from "node:url";
 import {
   frameAt,
   detectEvents,
+  reachFraction,
   type ShotEvents,
 } from "../../src/metrics/v3/events";
-import { computeSignals } from "../../src/metrics/v3/signals";
-import {
-  resampleUniform,
-  setPointReached,
-} from "../../src/metrics/keyframes/measure";
+import { computeSignals, type ShotSignals } from "../../src/metrics/v3/signals";
+import { resampleUniform } from "../../src/metrics/keyframes/measure";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const posesDir = join(here, "..", "src-tests", "fixtures", "poses");
@@ -87,6 +85,23 @@ const ARMS: readonly { shoulder: number; joints: readonly number[] }[] = [
 ];
 const HEAD = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const UPPER_BODY = Array.from({ length: 23 }, (_, i) => i);
+
+/**
+ * A warp anchor only (the generator's, frozen so the committed fixtures stay
+ * as they are): the first point after the ball's lowest where the hand has
+ * covered 80% of its climb to its height at `setPoint`, never after it. The
+ * app reads the ball's arrival from its slow-down instead (ballArrival).
+ */
+function setPointReached(sig: ShotSignals, ev: ShotEvents): number | null {
+  const sp = ev.setPoint;
+  if (sp === null) return null;
+  const from = ev.ballLowest ?? ev.ballRiseStart;
+  if (from === null || from >= sp) return sp;
+  const at = reachFraction(sig.wristY, from, sp, 0.8);
+  if (at === null) return sp;
+  const lo = ev.ballRiseStart ?? from;
+  return Math.max(Math.min(lo, sp), Math.min(sp, at));
+}
 
 /** Detected events of a fixture, as fractional source frames. */
 export function eventFrames(fx: Fixture): EventFrames {
