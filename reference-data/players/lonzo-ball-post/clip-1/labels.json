@@ -1,0 +1,308 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-10T22:46:02.846Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 51,
+      "endFrame": 78,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 28.4,
+        "autoDetail": {
+          "shoulders": 24.7,
+          "hips": 32.1,
+          "frames": [
+            51,
+            78
+          ]
+        },
+        "angle": 28.4,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 154,
+      "endFrame": 183,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 26.8,
+        "autoDetail": {
+          "shoulders": 22.6,
+          "hips": 30.9,
+          "frames": [
+            172,
+            178
+          ]
+        },
+        "angle": 26.8,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 396,
+      "endFrame": 424,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 26.4,
+        "autoDetail": {
+          "shoulders": 24.2,
+          "hips": 28.5,
+          "frames": [
+            410,
+            416
+          ]
+        },
+        "angle": 26.4,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 559,
+      "endFrame": 582,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 30.9,
+        "autoDetail": {
+          "shoulders": 27.4,
+          "hips": 34.5,
+          "frames": [
+            559,
+            582
+          ]
+        },
+        "angle": 30.9,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 658,
+      "endFrame": 683,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 25.9,
+        "autoDetail": {
+          "shoulders": 21.7,
+          "hips": 30.2,
+          "frames": [
+            673,
+            683
+          ]
+        },
+        "angle": 25.9,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 6,
+      "startFrame": 753,
+      "endFrame": 778,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 28.7,
+        "autoDetail": {
+          "shoulders": 25.8,
+          "hips": 31.5,
+          "frames": [
+            764,
+            778
+          ]
+        },
+        "angle": 28.7,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 7,
+      "startFrame": 851,
+      "endFrame": 878,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 27,
+        "autoDetail": {
+          "shoulders": 23.6,
+          "hips": 30.4,
+          "frames": [
+            851,
+            878
+          ]
+        },
+        "angle": 27,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 8,
+      "startFrame": 950,
+      "endFrame": 976,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 30.6,
+        "autoDetail": {
+          "shoulders": 27,
+          "hips": 34.3,
+          "frames": [
+            970,
+            976
+          ]
+        },
+        "angle": 30.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 9,
+      "startFrame": 1060,
+      "endFrame": 1086,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 25.1,
+        "autoDetail": {
+          "shoulders": 22,
+          "hips": 28.2,
+          "frames": [
+            1060,
+            1086
+          ]
+        },
+        "angle": 25.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 10,
+      "startFrame": 1159,
+      "endFrame": 1185,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 28,
+        "autoDetail": {
+          "shoulders": 25.9,
+          "hips": 30.2,
+          "frames": [
+            1159,
+            1185
+          ]
+        },
+        "angle": 28,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 11,
+      "startFrame": 1277,
+      "endFrame": 1303,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 27.4,
+        "autoDetail": {
+          "shoulders": 22.9,
+          "hips": 31.9,
+          "frames": [
+            1277,
+            1303
+          ]
+        },
+        "angle": 27.4,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 12,
+      "startFrame": 1375,
+      "endFrame": 1402,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 30,
+        "autoDetail": {
+          "shoulders": 27.6,
+          "hips": 32.4,
+          "frames": [
+            1375,
+            1402
+          ]
+        },
+        "angle": 30,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side (he faces left): the shooting wrist is barely tracked (visibility 0.1-0.4) through the catch and dip, so Load/Rise land after the ball is up or are not found",
+      "metricFlags": {},
+      "notes": "found by the app detector; 20-30 deg from his left, wide shot cropped to him; labeledBy claude (reviewed from validation sheets)"
+    }
+  ]
+}
