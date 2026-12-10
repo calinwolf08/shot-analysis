@@ -7631,6 +7631,1741 @@
    "excluded": {}
   },
   {
+   "id": "victor-wembanyama #1",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 1,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 3.7
+   },
+   "keyframes": {
+    "setup": 143.5,
+    "load": 167,
+    "rise": 167,
+    "arrival": 169.19,
+    "setPoint": 169.19,
+    "release": 176.07
+   },
+   "checks": {
+    "setup.hand_height": 0.5884,
+    "setup.ball_close": 0.8931,
+    "setup.leg_drive": -99.5594,
+    "setup.knee_bend": 142.4189,
+    "setup.back": 23.1664,
+    "setup.hips_over_knees": -0.3358,
+    "load.hand_height": 1.2436,
+    "load.ball_close": 0.569,
+    "load.leg_drive": 0,
+    "load.knee_bend": 98.7002,
+    "load.load_depth": 0.7574,
+    "load.back": 6.6403,
+    "load.hips_over_knees": -0.6441,
+    "rise.hand_height": -0.0555,
+    "rise.knee_bend": 98.7002,
+    "rise.back": 6.6403,
+    "rise.hips_over_knees": -0.6441,
+    "arrival.hand_height": 0.2533,
+    "arrival.leg_drive": 21.1877,
+    "arrival.elbow_bend": 76.6093,
+    "arrival.knee_bend": 108.4235,
+    "arrival.back": 4.982,
+    "arrival.hips_over_knees": -0.5745,
+    "setPoint.hold": 0,
+    "setPoint.leg_drive": 21.1877,
+    "setPoint.knee_bend": 108.4235,
+    "setPoint.back": 4.982,
+    "setPoint.hips_over_knees": -0.5745,
+    "release.hand_height": 0.599,
+    "release.knee_bend": 159.2817,
+    "release.back": -6.269,
+    "release.hips_over_knees": -0.1367
+   },
+   "checkFrames": {
+    "setup.hand_height": 144,
+    "setup.ball_close": 144,
+    "setup.leg_drive": 144,
+    "setup.knee_bend": 144,
+    "setup.back": 144,
+    "setup.hips_over_knees": 144,
+    "load.hand_height": 167,
+    "load.ball_close": 167,
+    "load.leg_drive": 167,
+    "load.knee_bend": 167,
+    "load.load_depth": 167,
+    "load.back": 167,
+    "load.hips_over_knees": 167,
+    "rise.hand_height": 167,
+    "rise.ball_path": 167,
+    "rise.knee_bend": 167,
+    "rise.back": 167,
+    "rise.hips_over_knees": 167,
+    "arrival.hand_height": 169,
+    "arrival.leg_drive": 169,
+    "arrival.elbow_bend": 169,
+    "arrival.knee_bend": 169,
+    "arrival.back": 169,
+    "arrival.hips_over_knees": 169,
+    "setPoint.hand_height": 169,
+    "setPoint.hold": 169,
+    "setPoint.leg_drive": 169,
+    "setPoint.elbow_bend": 169,
+    "setPoint.knee_bend": 169,
+    "setPoint.back": 169,
+    "setPoint.hips_over_knees": 169,
+    "release.hand_height": 176,
+    "release.elbow_bend": 176,
+    "release.knee_bend": 176,
+    "release.back": 176,
+    "release.hips_over_knees": 176
+   },
+   "kneesDeepestFrame": 166.64,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 143.5,
+      "legFrame": 157.85783557728567,
+      "offsetMs": -478.5945192428562,
+      "offsetPct": -158.26196449236147,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 167.49999999999977,
+      "legFrame": 167.50958251002893,
+      "offsetMs": -0.3194170009710433,
+      "offsetPct": -0.1056250333704389,
+      "order": "together"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 169.19125199375964,
+      "legFrame": 167.50958251002893,
+      "offsetMs": 56.05564945769038,
+      "offsetPct": 18.536520681649403,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 169.19125199375964,
+      "legFrame": 176.0110146347779,
+      "offsetMs": -227.32542136727534,
+      "offsetPct": -75.17212654577605,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0244,
+     "from": 143.5,
+     "to": 167
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 167,
+     "to": 169.19
+    },
+    "head_drift": {
+     "value": -0.0668,
+     "from": 167,
+     "to": 176.07
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #2",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 2,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 13.9
+   },
+   "keyframes": {
+    "setup": 256.63,
+    "load": 281,
+    "rise": 281,
+    "arrival": 287.02,
+    "setPoint": 289.6,
+    "release": 294.72
+   },
+   "checks": {
+    "setup.hand_height": 0.6778,
+    "setup.ball_close": 0.8267,
+    "setup.leg_drive": -96.2506,
+    "setup.elbow_bend": 58.4769,
+    "setup.knee_bend": 143.8878,
+    "setup.back": 20.9479,
+    "setup.hips_over_knees": -0.4015,
+    "load.hand_height": 0.5332,
+    "load.ball_close": 0.8158,
+    "load.leg_drive": -23.4714,
+    "load.knee_bend": 113.693,
+    "load.load_depth": 0.799,
+    "load.back": 16.8993,
+    "load.hips_over_knees": -0.486,
+    "rise.hand_height": -0.7196,
+    "rise.knee_bend": 113.693,
+    "rise.back": 16.8993,
+    "rise.hips_over_knees": -0.486,
+    "arrival.hand_height": 0.1445,
+    "arrival.leg_drive": 24.2465,
+    "arrival.elbow_bend": 78.8979,
+    "arrival.knee_bend": 118.1596,
+    "arrival.back": 0.9742,
+    "arrival.hips_over_knees": -0.3672,
+    "setPoint.hold": 24.0468,
+    "setPoint.leg_drive": 38.243,
+    "setPoint.knee_bend": 130.2912,
+    "setPoint.back": -3.0948,
+    "setPoint.hips_over_knees": -0.2001,
+    "release.hand_height": 0.6056,
+    "release.knee_bend": 155.2057,
+    "release.back": -7.0961,
+    "release.hips_over_knees": -0.1196
+   },
+   "checkFrames": {
+    "setup.hand_height": 257,
+    "setup.ball_close": 257,
+    "setup.leg_drive": 257,
+    "setup.elbow_bend": 257,
+    "setup.knee_bend": 257,
+    "setup.back": 257,
+    "setup.hips_over_knees": 257,
+    "load.hand_height": 281,
+    "load.ball_close": 281,
+    "load.leg_drive": 281,
+    "load.knee_bend": 281,
+    "load.load_depth": 284,
+    "load.back": 281,
+    "load.hips_over_knees": 281,
+    "rise.hand_height": 281,
+    "rise.ball_path": 281,
+    "rise.knee_bend": 281,
+    "rise.back": 281,
+    "rise.hips_over_knees": 281,
+    "arrival.hand_height": 287,
+    "arrival.leg_drive": 287,
+    "arrival.elbow_bend": 287,
+    "arrival.knee_bend": 287,
+    "arrival.back": 287,
+    "arrival.hips_over_knees": 287,
+    "setPoint.hand_height": 290,
+    "setPoint.hold": 290,
+    "setPoint.leg_drive": 290,
+    "setPoint.elbow_bend": 290,
+    "setPoint.knee_bend": 290,
+    "setPoint.back": 290,
+    "setPoint.hips_over_knees": 290,
+    "release.hand_height": 295,
+    "release.elbow_bend": 295,
+    "release.knee_bend": 295,
+    "release.back": 295,
+    "release.hips_over_knees": 295
+   },
+   "kneesDeepestFrame": 284.07,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 256.6315449313465,
+      "legFrame": 272.05964852992554,
+      "offsetMs": -514.2701199526309,
+      "offsetPct": -143.92674990426337,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 281.50000000000057,
+      "legFrame": 284.55036920283897,
+      "offsetMs": -101.67897342794822,
+      "offsetPct": -28.456493214955795,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 287.02456105303924,
+      "legFrame": 284.55036920283897,
+      "offsetMs": 82.47306167334136,
+      "offsetPct": 23.08141045097319,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 289.6022413770037,
+      "legFrame": 295.0054702392737,
+      "offsetMs": -180.10762874233478,
+      "offsetPct": -50.406011611632465,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0096,
+     "from": 256.63,
+     "to": 281
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 281,
+     "to": 289.6
+    },
+    "head_drift": {
+     "value": -0.0982,
+     "from": 281,
+     "to": 294.72
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #3",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 3,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 14.7
+   },
+   "keyframes": {
+    "setup": 382.91,
+    "load": 393.72,
+    "rise": 396.81,
+    "arrival": 402.51,
+    "setPoint": 405.03,
+    "release": 410.98
+   },
+   "checks": {
+    "setup.hand_height": 0.705,
+    "setup.ball_close": 0.7076,
+    "setup.leg_drive": -87.7183,
+    "setup.elbow_bend": 52.6632,
+    "setup.knee_bend": 138.0934,
+    "setup.back": 15.2584,
+    "setup.hips_over_knees": -0.3779,
+    "load.hand_height": 0.1725,
+    "load.ball_close": 0.6852,
+    "load.leg_drive": -95.1837,
+    "load.knee_bend": 146.3143,
+    "load.load_depth": 0.8119,
+    "load.back": 19.4566,
+    "load.hips_over_knees": -0.4359,
+    "rise.hand_height": -0.8167,
+    "rise.knee_bend": 126.0802,
+    "rise.back": 15.2358,
+    "rise.hips_over_knees": -0.54,
+    "arrival.hand_height": 0.127,
+    "arrival.leg_drive": 9.3895,
+    "arrival.elbow_bend": 75.8693,
+    "arrival.knee_bend": 113.8972,
+    "arrival.back": 0.3229,
+    "arrival.hips_over_knees": -0.4299,
+    "setPoint.hold": 25.2445,
+    "setPoint.leg_drive": 33.2921,
+    "setPoint.knee_bend": 127.0647,
+    "setPoint.back": -2.5436,
+    "setPoint.hips_over_knees": -0.2689,
+    "release.hand_height": 0.6039,
+    "release.knee_bend": 169.409,
+    "release.back": -4.3877,
+    "release.hips_over_knees": -0.0401
+   },
+   "checkFrames": {
+    "setup.hand_height": 383,
+    "setup.ball_close": 383,
+    "setup.leg_drive": 383,
+    "setup.elbow_bend": 383,
+    "setup.knee_bend": 383,
+    "setup.back": 383,
+    "setup.hips_over_knees": 383,
+    "load.hand_height": 394,
+    "load.ball_close": 394,
+    "load.leg_drive": 394,
+    "load.knee_bend": 394,
+    "load.load_depth": 400,
+    "load.back": 394,
+    "load.hips_over_knees": 394,
+    "rise.hand_height": 397,
+    "rise.ball_path": 397,
+    "rise.knee_bend": 397,
+    "rise.back": 397,
+    "rise.hips_over_knees": 397,
+    "arrival.hand_height": 403,
+    "arrival.leg_drive": 403,
+    "arrival.elbow_bend": 403,
+    "arrival.knee_bend": 403,
+    "arrival.back": 403,
+    "arrival.hips_over_knees": 403,
+    "setPoint.hand_height": 405,
+    "setPoint.hold": 405,
+    "setPoint.leg_drive": 405,
+    "setPoint.elbow_bend": 405,
+    "setPoint.knee_bend": 405,
+    "setPoint.back": 405,
+    "setPoint.hips_over_knees": 405,
+    "release.hand_height": 411,
+    "release.elbow_bend": 411,
+    "release.knee_bend": 411,
+    "release.back": 411,
+    "release.hips_over_knees": 411
+   },
+   "kneesDeepestFrame": 400.49,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 382.90614152724567,
+      "legFrame": 393.361485970132,
+      "offsetMs": -348.5114814295466,
+      "offsetPct": -104.79089986641473,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 393.7164350332831,
+      "legFrame": 401.1777887612757,
+      "offsetMs": -248.71179093308638,
+      "offsetPct": -74.78299501743803,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 402.51395982574,
+      "legFrame": 401.1777887612757,
+      "offsetMs": 44.539035482144754,
+      "offsetPct": 13.392056950926134,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 405.03268524752605,
+      "legFrame": 410.3605713764197,
+      "offsetMs": -177.59620429645292,
+      "offsetPct": -53.399865005156606,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0285,
+     "from": 382.91,
+     "to": 393.72
+    },
+    "elbow_hitch": {
+     "value": 1.1509,
+     "from": 392.78,
+     "to": 405.03
+    },
+    "head_drift": {
+     "value": -0.1777,
+     "from": 393.72,
+     "to": 410.98
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #6",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 6,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 5.9
+   },
+   "keyframes": {
+    "setup": 763.5,
+    "load": 778.21,
+    "rise": 781.19,
+    "arrival": 788.37,
+    "setPoint": 791.08,
+    "release": 796.57
+   },
+   "checks": {
+    "setup.hand_height": 0.7625,
+    "setup.ball_close": 0.9611,
+    "setup.leg_drive": -62.7773,
+    "setup.elbow_bend": 70.4994,
+    "setup.knee_bend": 133.7376,
+    "setup.back": 22.398,
+    "setup.hips_over_knees": -0.418,
+    "load.hand_height": 0.1683,
+    "load.ball_close": 0.6507,
+    "load.leg_drive": -62.7363,
+    "load.knee_bend": 133.7831,
+    "load.load_depth": 0.7892,
+    "load.back": 21.7141,
+    "load.hips_over_knees": -0.4396,
+    "rise.hand_height": -0.7771,
+    "rise.knee_bend": 118.0942,
+    "rise.back": 18.4547,
+    "rise.hips_over_knees": -0.5886,
+    "arrival.hand_height": 0.2613,
+    "arrival.leg_drive": 8.268,
+    "arrival.elbow_bend": 100.0615,
+    "arrival.knee_bend": 110.9838,
+    "arrival.back": -1.6234,
+    "arrival.hips_over_knees": -0.4253,
+    "setPoint.hold": 25.673,
+    "setPoint.leg_drive": 47.7389,
+    "setPoint.knee_bend": 133.043,
+    "setPoint.back": -4.9073,
+    "setPoint.hips_over_knees": -0.189,
+    "release.hand_height": 0.6207,
+    "release.knee_bend": 164.394,
+    "release.back": -7.441,
+    "release.hips_over_knees": -0.0751
+   },
+   "checkFrames": {
+    "setup.hand_height": 763,
+    "setup.ball_close": 763,
+    "setup.leg_drive": 763,
+    "setup.elbow_bend": 763,
+    "setup.knee_bend": 763,
+    "setup.back": 763,
+    "setup.hips_over_knees": 763,
+    "load.hand_height": 778,
+    "load.ball_close": 778,
+    "load.leg_drive": 778,
+    "load.knee_bend": 778,
+    "load.load_depth": 786,
+    "load.back": 778,
+    "load.hips_over_knees": 778,
+    "rise.hand_height": 781,
+    "rise.ball_path": 781,
+    "rise.knee_bend": 781,
+    "rise.back": 781,
+    "rise.hips_over_knees": 781,
+    "arrival.hand_height": 788,
+    "arrival.leg_drive": 788,
+    "arrival.elbow_bend": 788,
+    "arrival.knee_bend": 788,
+    "arrival.back": 788,
+    "arrival.hips_over_knees": 788,
+    "setPoint.hand_height": 791,
+    "setPoint.hold": 791,
+    "setPoint.leg_drive": 791,
+    "setPoint.elbow_bend": 791,
+    "setPoint.knee_bend": 791,
+    "setPoint.back": 791,
+    "setPoint.hips_over_knees": 791,
+    "release.hand_height": 797,
+    "release.elbow_bend": 797,
+    "release.knee_bend": 797,
+    "release.back": 797,
+    "release.hips_over_knees": 797
+   },
+   "kneesDeepestFrame": 786.04,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 763.4951507786564,
+      "legFrame": 777.7696199070514,
+      "offsetMs": -475.8156376131665,
+      "offsetPct": -135.07367814393686,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 778.2125041222794,
+      "legFrame": 787.2413646541846,
+      "offsetMs": -300.96201773017674,
+      "offsetPct": -85.43655042604009,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 788.3686206189093,
+      "legFrame": 787.2413646541846,
+      "offsetMs": 37.57519882415363,
+      "offsetPct": 10.666779128210221,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 791.0817186698971,
+      "legFrame": 796.1367517007245,
+      "offsetMs": -168.50110102758117,
+      "offsetPct": -47.83378621448797,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0098,
+     "from": 763.5,
+     "to": 778.21
+    },
+    "elbow_hitch": {
+     "value": 9.28,
+     "from": 777.66,
+     "to": 791.08
+    },
+    "head_drift": {
+     "value": -0.1761,
+     "from": 778.21,
+     "to": 796.57
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #7",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 7,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 11.8
+   },
+   "keyframes": {
+    "setup": 896.5,
+    "load": 914,
+    "rise": 914,
+    "arrival": 921.58,
+    "setPoint": 921.58,
+    "release": 927.05
+   },
+   "checks": {
+    "setup.hand_height": 0.1398,
+    "setup.ball_close": 0.319,
+    "setup.leg_drive": -91.1216,
+    "setup.elbow_bend": 109.9301,
+    "setup.knee_bend": 138.6336,
+    "setup.back": 18.1248,
+    "setup.hips_over_knees": -0.3579,
+    "load.hand_height": 0.7768,
+    "load.ball_close": 0.6912,
+    "load.leg_drive": -13.0697,
+    "load.knee_bend": 111.2953,
+    "load.load_depth": 0.8074,
+    "load.back": 10.1237,
+    "load.hips_over_knees": -0.549,
+    "rise.hand_height": -0.4634,
+    "rise.knee_bend": 111.2953,
+    "rise.back": 10.1237,
+    "rise.hips_over_knees": -0.549,
+    "arrival.hand_height": 0.3046,
+    "arrival.leg_drive": 56.0793,
+    "arrival.elbow_bend": 96.3826,
+    "arrival.knee_bend": 143.4187,
+    "arrival.back": -5.4892,
+    "arrival.hips_over_knees": -0.0665,
+    "setPoint.hold": 0,
+    "setPoint.leg_drive": 56.0793,
+    "setPoint.knee_bend": 143.4187,
+    "setPoint.back": -5.4892,
+    "setPoint.hips_over_knees": -0.0665,
+    "release.hand_height": 0.6372,
+    "release.knee_bend": 168.6685,
+    "release.back": -8.9741,
+    "release.hips_over_knees": -0.045
+   },
+   "checkFrames": {
+    "setup.hand_height": 897,
+    "setup.ball_close": 897,
+    "setup.leg_drive": 897,
+    "setup.elbow_bend": 897,
+    "setup.knee_bend": 897,
+    "setup.back": 897,
+    "setup.hips_over_knees": 897,
+    "load.hand_height": 914,
+    "load.ball_close": 914,
+    "load.leg_drive": 914,
+    "load.knee_bend": 914,
+    "load.load_depth": 915,
+    "load.back": 914,
+    "load.hips_over_knees": 914,
+    "rise.hand_height": 914,
+    "rise.ball_path": 914,
+    "rise.knee_bend": 914,
+    "rise.back": 914,
+    "rise.hips_over_knees": 914,
+    "arrival.hand_height": 922,
+    "arrival.leg_drive": 922,
+    "arrival.elbow_bend": 922,
+    "arrival.knee_bend": 922,
+    "arrival.back": 922,
+    "arrival.hips_over_knees": 922,
+    "setPoint.hand_height": 922,
+    "setPoint.hold": 922,
+    "setPoint.leg_drive": 922,
+    "setPoint.elbow_bend": 922,
+    "setPoint.knee_bend": 922,
+    "setPoint.back": 922,
+    "setPoint.hips_over_knees": 922,
+    "release.hand_height": 927,
+    "release.elbow_bend": 927,
+    "release.knee_bend": 927,
+    "release.back": 927,
+    "release.hips_over_knees": 927
+   },
+   "kneesDeepestFrame": 915.26,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 896.5,
+      "legFrame": 911.5012189738162,
+      "offsetMs": -500.04063246054284,
+      "offsetPct": -124.46041370550972,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 914.4999999999993,
+      "legFrame": 916.6308887176069,
+      "offsetMs": -71.02962392025074,
+      "offsetPct": -17.67931604869881,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 921.5810368716641,
+      "legFrame": 916.6308887176069,
+      "offsetMs": 165.00493846857717,
+      "offsetPct": 41.06982827414888,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 921.5810368716641,
+      "legFrame": 925.7155812331432,
+      "offsetMs": -137.8181453826328,
+      "offsetPct": -34.303019148753,
+      "order": "before"
+     }
+    },
+    "style": "one-motion"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0057,
+     "from": 896.5,
+     "to": 914
+    },
+    "elbow_hitch": {
+     "value": 0.1452,
+     "from": 914,
+     "to": 921.58
+    },
+    "head_drift": {
+     "value": -0.0424,
+     "from": 914,
+     "to": 927.05
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #10",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 10,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 8
+   },
+   "keyframes": {
+    "setup": 1448.5,
+    "load": 1472.5,
+    "rise": 1472.83,
+    "arrival": 1479.96,
+    "setPoint": 1480.14,
+    "release": 1486.49
+   },
+   "checks": {
+    "setup.hand_height": 1.0114,
+    "setup.ball_close": 0.8812,
+    "setup.leg_drive": -59.2658,
+    "setup.knee_bend": 140.6044,
+    "setup.back": 18.4452,
+    "setup.hips_over_knees": -0.5783,
+    "load.hand_height": 0.4071,
+    "load.ball_close": 0.9117,
+    "load.leg_drive": -27.0886,
+    "load.knee_bend": 116.1115,
+    "load.load_depth": 0.8089,
+    "load.back": 20.8877,
+    "load.hips_over_knees": -0.5405,
+    "rise.hand_height": -0.7664,
+    "rise.knee_bend": 114.9958,
+    "rise.back": 20.1584,
+    "rise.hips_over_knees": -0.5455,
+    "arrival.hand_height": 0.1998,
+    "arrival.leg_drive": 15.9684,
+    "arrival.elbow_bend": 90.6295,
+    "arrival.knee_bend": 117.3068,
+    "arrival.back": 4.3062,
+    "arrival.hips_over_knees": -0.3547,
+    "setPoint.hold": 1.9393,
+    "setPoint.leg_drive": 17.4728,
+    "setPoint.knee_bend": 118.1227,
+    "setPoint.back": 4.1709,
+    "setPoint.hips_over_knees": -0.3446,
+    "release.hand_height": 0.5965,
+    "release.knee_bend": 146.7986,
+    "release.back": -0.9687,
+    "release.hips_over_knees": -0.1045
+   },
+   "checkFrames": {
+    "setup.hand_height": 1449,
+    "setup.ball_close": 1449,
+    "setup.leg_drive": 1449,
+    "setup.knee_bend": 1449,
+    "setup.back": 1449,
+    "setup.hips_over_knees": 1449,
+    "load.hand_height": 1473,
+    "load.ball_close": 1473,
+    "load.leg_drive": 1473,
+    "load.knee_bend": 1473,
+    "load.load_depth": 1477,
+    "load.back": 1473,
+    "load.hips_over_knees": 1473,
+    "rise.hand_height": 1473,
+    "rise.ball_path": 1473,
+    "rise.knee_bend": 1473,
+    "rise.back": 1473,
+    "rise.hips_over_knees": 1473,
+    "arrival.hand_height": 1480,
+    "arrival.leg_drive": 1480,
+    "arrival.elbow_bend": 1480,
+    "arrival.knee_bend": 1480,
+    "arrival.back": 1480,
+    "arrival.hips_over_knees": 1480,
+    "setPoint.hand_height": 1480,
+    "setPoint.hold": 1480,
+    "setPoint.leg_drive": 1480,
+    "setPoint.elbow_bend": 1480,
+    "setPoint.knee_bend": 1480,
+    "setPoint.back": 1480,
+    "setPoint.hips_over_knees": 1480,
+    "release.hand_height": 1486,
+    "release.elbow_bend": 1486,
+    "release.knee_bend": 1486,
+    "release.back": 1486,
+    "release.hips_over_knees": 1486
+   },
+   "kneesDeepestFrame": 1477.02,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 1448.5000000000005,
+      "legFrame": 1461.1172365998,
+      "offsetMs": -420.5745533266527,
+      "offsetPct": -132.91673351076514,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 1472.5000000000023,
+      "legFrame": 1477.739568906441,
+      "offsetMs": -174.65229688128602,
+      "offsetPct": -55.19642740625554,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 1479.959381074712,
+      "legFrame": 1477.739568906441,
+      "offsetMs": 73.99373894237215,
+      "offsetPct": 23.384691257889138,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 1480.1434742945046,
+      "legFrame": 1489.108621810342,
+      "offsetMs": -298.8382505279078,
+      "offsetPct": -94.44366948513625,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0655,
+     "from": 1448.5,
+     "to": 1472.5
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 1472,
+     "to": 1480.14
+    },
+    "head_drift": {
+     "value": -0.1442,
+     "from": 1472.5,
+     "to": 1486.49
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #13",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 13,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 2.5
+   },
+   "keyframes": {
+    "setup": 1845.5,
+    "load": 1866.24,
+    "rise": 1868.25,
+    "arrival": 1876.07,
+    "setPoint": 1876.07,
+    "release": 1883.09
+   },
+   "checks": {
+    "setup.hand_height": 0.7086,
+    "setup.ball_close": 0.8344,
+    "setup.leg_drive": -79.2112,
+    "setup.knee_bend": 140.4523,
+    "setup.back": 20.9354,
+    "setup.hips_over_knees": -0.5642,
+    "load.hand_height": 0.3661,
+    "load.ball_close": 0.8784,
+    "load.leg_drive": -42.3057,
+    "load.knee_bend": 119.1285,
+    "load.load_depth": 0.8034,
+    "load.back": 21.8613,
+    "load.hips_over_knees": -0.4994,
+    "rise.hand_height": -0.7898,
+    "rise.knee_bend": 117.9893,
+    "rise.back": 20.1017,
+    "rise.hips_over_knees": -0.4872,
+    "arrival.hand_height": 0.1237,
+    "arrival.leg_drive": 6.9422,
+    "arrival.elbow_bend": 88.0073,
+    "arrival.knee_bend": 111.2458,
+    "arrival.back": 6.9684,
+    "arrival.hips_over_knees": -0.4338,
+    "setPoint.hold": 0,
+    "setPoint.leg_drive": 6.9422,
+    "setPoint.knee_bend": 111.2458,
+    "setPoint.back": 6.9684,
+    "setPoint.hips_over_knees": -0.4338,
+    "release.hand_height": 0.6096,
+    "release.knee_bend": 144.7047,
+    "release.back": -5.1501,
+    "release.hips_over_knees": -0.1056
+   },
+   "checkFrames": {
+    "setup.hand_height": 1846,
+    "setup.ball_close": 1846,
+    "setup.leg_drive": 1846,
+    "setup.knee_bend": 1846,
+    "setup.back": 1846,
+    "setup.hips_over_knees": 1846,
+    "load.hand_height": 1866,
+    "load.ball_close": 1866,
+    "load.leg_drive": 1866,
+    "load.knee_bend": 1866,
+    "load.load_depth": 1875,
+    "load.back": 1866,
+    "load.hips_over_knees": 1866,
+    "rise.hand_height": 1868,
+    "rise.ball_path": 1868,
+    "rise.knee_bend": 1868,
+    "rise.back": 1868,
+    "rise.hips_over_knees": 1868,
+    "arrival.hand_height": 1876,
+    "arrival.leg_drive": 1876,
+    "arrival.elbow_bend": 1876,
+    "arrival.knee_bend": 1876,
+    "arrival.back": 1876,
+    "arrival.hips_over_knees": 1876,
+    "setPoint.hand_height": 1876,
+    "setPoint.hold": 1876,
+    "setPoint.leg_drive": 1876,
+    "setPoint.elbow_bend": 1876,
+    "setPoint.knee_bend": 1876,
+    "setPoint.back": 1876,
+    "setPoint.hips_over_knees": 1876,
+    "release.hand_height": 1883,
+    "release.elbow_bend": 1883,
+    "release.knee_bend": 1883,
+    "release.back": 1883,
+    "release.hips_over_knees": 1883
+   },
+   "kneesDeepestFrame": 1874.57,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 1845.5000000000005,
+      "legFrame": 1854.2029057316424,
+      "offsetMs": -290.09685772140074,
+      "offsetPct": -107.61083778079642,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 1866.2378197720418,
+      "legFrame": 1875.0949470207906,
+      "offsetMs": -295.2375749583007,
+      "offsetPct": -109.51777635642297,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 1876.0689360351585,
+      "legFrame": 1875.0949470207906,
+      "offsetMs": 32.466300478925405,
+      "offsetPct": 12.043307954529764,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 1876.0689360351585,
+      "legFrame": 1886.2727682836105,
+      "offsetMs": -340.12774161507696,
+      "offsetPct": -126.16969213378889,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0323,
+     "from": 1845.5,
+     "to": 1866.24
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 1860,
+     "to": 1876.07
+    },
+    "head_drift": {
+     "value": -0.1143,
+     "from": 1866.24,
+     "to": 1883.09
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #15",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 15,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 6.4
+   },
+   "keyframes": {
+    "setup": 2079.09,
+    "load": 2096.82,
+    "rise": 2099.11,
+    "arrival": 2104.5,
+    "setPoint": 2104.5,
+    "release": 2111.76
+   },
+   "checks": {
+    "setup.hand_height": 1.0048,
+    "setup.ball_close": 0.9046,
+    "setup.leg_drive": -71.3043,
+    "setup.knee_bend": 144.6643,
+    "setup.back": 16.7991,
+    "setup.hips_over_knees": -0.484,
+    "load.hand_height": 0.276,
+    "load.ball_close": 0.8477,
+    "load.leg_drive": -57.7251,
+    "load.knee_bend": 131.2968,
+    "load.load_depth": 0.8283,
+    "load.back": 24.2132,
+    "load.hips_over_knees": -0.4231,
+    "rise.hand_height": -0.7595,
+    "rise.knee_bend": 122.6826,
+    "rise.back": 19.6364,
+    "rise.hips_over_knees": -0.4659,
+    "arrival.hand_height": 0.0898,
+    "arrival.leg_drive": 4.6436,
+    "arrival.elbow_bend": 91.0691,
+    "arrival.knee_bend": 114.955,
+    "arrival.back": 5.8651,
+    "arrival.hips_over_knees": -0.4241,
+    "setPoint.hold": 0,
+    "setPoint.leg_drive": 4.6436,
+    "setPoint.knee_bend": 114.955,
+    "setPoint.back": 5.8651,
+    "setPoint.hips_over_knees": -0.4241,
+    "release.hand_height": 0.605,
+    "release.knee_bend": 145.727,
+    "release.back": -1.8863,
+    "release.hips_over_knees": -0.1255
+   },
+   "checkFrames": {
+    "setup.hand_height": 2079,
+    "setup.ball_close": 2079,
+    "setup.leg_drive": 2079,
+    "setup.knee_bend": 2079,
+    "setup.back": 2079,
+    "setup.hips_over_knees": 2079,
+    "load.hand_height": 2097,
+    "load.ball_close": 2097,
+    "load.leg_drive": 2097,
+    "load.knee_bend": 2097,
+    "load.load_depth": 2103,
+    "load.back": 2097,
+    "load.hips_over_knees": 2097,
+    "rise.hand_height": 2099,
+    "rise.ball_path": 2099,
+    "rise.knee_bend": 2099,
+    "rise.back": 2099,
+    "rise.hips_over_knees": 2099,
+    "arrival.hand_height": 2104,
+    "arrival.leg_drive": 2104,
+    "arrival.elbow_bend": 2104,
+    "arrival.knee_bend": 2104,
+    "arrival.back": 2104,
+    "arrival.hips_over_knees": 2104,
+    "setPoint.hand_height": 2104,
+    "setPoint.hold": 2104,
+    "setPoint.leg_drive": 2104,
+    "setPoint.elbow_bend": 2104,
+    "setPoint.knee_bend": 2104,
+    "setPoint.back": 2104,
+    "setPoint.hips_over_knees": 2104,
+    "release.hand_height": 2112,
+    "release.elbow_bend": 2112,
+    "release.knee_bend": 2112,
+    "release.back": 2112,
+    "release.hips_over_knees": 2112
+   },
+   "kneesDeepestFrame": 2102.98,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 2079.090512534131,
+      "legFrame": 2090.343718318458,
+      "offsetMs": -375.10685947757156,
+      "offsetPct": -128.51548995019178,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 2096.8156058415616,
+      "legFrame": 2103.7172469676807,
+      "offsetMs": -230.05470420396887,
+      "offsetPct": -78.8191212160099,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 2104.4999999999955,
+      "legFrame": 2103.7172469676807,
+      "offsetMs": 26.091767743826495,
+      "offsetPct": 8.939309507521727,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 2104.4999999999955,
+      "legFrame": 2114.554803661651,
+      "offsetMs": -335.160122055182,
+      "offsetPct": -114.82932452282505,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0343,
+     "from": 2079.09,
+     "to": 2096.82
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 2094.74,
+     "to": 2104.5
+    },
+    "head_drift": {
+     "value": -0.1309,
+     "from": 2096.82,
+     "to": 2111.76
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #16",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 16,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 3.4
+   },
+   "keyframes": {
+    "setup": 2195.5,
+    "load": 2213.17,
+    "rise": 2215.03,
+    "arrival": 2222.27,
+    "setPoint": 2222.27,
+    "release": 2227.34
+   },
+   "checks": {
+    "setup.hand_height": 0.9989,
+    "setup.ball_close": 0.8253,
+    "setup.leg_drive": -71.1649,
+    "setup.knee_bend": 146.6085,
+    "setup.back": 17.8458,
+    "setup.hips_over_knees": -0.5098,
+    "load.hand_height": 0.3029,
+    "load.ball_close": 0.8418,
+    "load.leg_drive": -51.4883,
+    "load.knee_bend": 127.0192,
+    "load.load_depth": 0.8217,
+    "load.back": 21.8863,
+    "load.hips_over_knees": -0.4817,
+    "rise.hand_height": -0.7759,
+    "rise.knee_bend": 121.4753,
+    "rise.back": 18.1784,
+    "rise.hips_over_knees": -0.5028,
+    "arrival.hand_height": 0.254,
+    "arrival.leg_drive": 22.54,
+    "arrival.elbow_bend": 96.2353,
+    "arrival.knee_bend": 121.3323,
+    "arrival.back": 1.547,
+    "arrival.hips_over_knees": -0.3448,
+    "setPoint.hold": 0,
+    "setPoint.leg_drive": 22.54,
+    "setPoint.knee_bend": 121.3323,
+    "setPoint.back": 1.547,
+    "setPoint.hips_over_knees": -0.3448,
+    "release.hand_height": 0.6547,
+    "release.knee_bend": 147.4666,
+    "release.back": -2.3723,
+    "release.hips_over_knees": -0.1334
+   },
+   "checkFrames": {
+    "setup.hand_height": 2195,
+    "setup.ball_close": 2195,
+    "setup.leg_drive": 2195,
+    "setup.knee_bend": 2195,
+    "setup.back": 2195,
+    "setup.hips_over_knees": 2195,
+    "load.hand_height": 2213,
+    "load.ball_close": 2213,
+    "load.leg_drive": 2213,
+    "load.knee_bend": 2213,
+    "load.load_depth": 2220,
+    "load.back": 2213,
+    "load.hips_over_knees": 2213,
+    "rise.hand_height": 2215,
+    "rise.ball_path": 2215,
+    "rise.knee_bend": 2215,
+    "rise.back": 2215,
+    "rise.hips_over_knees": 2215,
+    "arrival.hand_height": 2222,
+    "arrival.leg_drive": 2222,
+    "arrival.elbow_bend": 2222,
+    "arrival.knee_bend": 2222,
+    "arrival.back": 2222,
+    "arrival.hips_over_knees": 2222,
+    "setPoint.hand_height": 2222,
+    "setPoint.hold": 2222,
+    "setPoint.leg_drive": 2222,
+    "setPoint.elbow_bend": 2222,
+    "setPoint.knee_bend": 2222,
+    "setPoint.back": 2222,
+    "setPoint.hips_over_knees": 2222,
+    "release.hand_height": 2227,
+    "release.elbow_bend": 2227,
+    "release.knee_bend": 2227,
+    "release.back": 2227,
+    "release.hips_over_knees": 2227
+   },
+   "kneesDeepestFrame": 2219.51,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 2195.499999999999,
+      "legFrame": 2205.300122020007,
+      "offsetMs": -326.6707340002613,
+      "offsetPct": -133.577641680868,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 2213.166843528122,
+      "legFrame": 2219.9686449337064,
+      "offsetMs": -226.7267135194852,
+      "offsetPct": -92.70992637486277,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 2222.2737980625398,
+      "legFrame": 2219.9686449337064,
+      "offsetMs": 76.83843762776814,
+      "offsetPct": 31.41970253371864,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 2222.2737980625398,
+      "legFrame": 2230.131634922305,
+      "offsetMs": -261.92789532549796,
+      "offsetPct": -107.10390281850373,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.0447,
+     "from": 2195.5,
+     "to": 2213.17
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 2210.35,
+     "to": 2222.27
+    },
+    "head_drift": {
+     "value": -0.1242,
+     "from": 2213.17,
+     "to": 2227.34
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #17",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 17,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 4.3
+   },
+   "keyframes": {
+    "setup": 2312.18,
+    "load": 2333,
+    "rise": 2333,
+    "arrival": 2338.5,
+    "setPoint": 2338.5,
+    "release": 2346.67
+   },
+   "checks": {
+    "setup.hand_height": 0.755,
+    "setup.ball_close": 0.8746,
+    "setup.leg_drive": -78.85,
+    "setup.knee_bend": 144.096,
+    "setup.back": 19.3885,
+    "setup.hips_over_knees": -0.5047,
+    "load.hand_height": 0.4736,
+    "load.ball_close": 0.8445,
+    "load.leg_drive": -42.4603,
+    "load.knee_bend": 120.9992,
+    "load.load_depth": 0.8087,
+    "load.back": 19.8713,
+    "load.hips_over_knees": -0.5088,
+    "rise.hand_height": -0.7593,
+    "rise.knee_bend": 120.9992,
+    "rise.back": 19.8713,
+    "rise.hips_over_knees": -0.5088,
+    "arrival.hand_height": 0.1454,
+    "arrival.leg_drive": 4.9409,
+    "arrival.elbow_bend": 94.9155,
+    "arrival.knee_bend": 111.0666,
+    "arrival.back": 3.8553,
+    "arrival.hips_over_knees": -0.4624,
+    "setPoint.hold": 0,
+    "setPoint.leg_drive": 4.9409,
+    "setPoint.knee_bend": 111.0666,
+    "setPoint.back": 3.8553,
+    "setPoint.hips_over_knees": -0.4624,
+    "release.hand_height": 0.634,
+    "release.knee_bend": 149.8228,
+    "release.back": -4.9964,
+    "release.hips_over_knees": -0.143
+   },
+   "checkFrames": {
+    "setup.hand_height": 2312,
+    "setup.ball_close": 2312,
+    "setup.leg_drive": 2312,
+    "setup.knee_bend": 2312,
+    "setup.back": 2312,
+    "setup.hips_over_knees": 2312,
+    "load.hand_height": 2333,
+    "load.ball_close": 2333,
+    "load.leg_drive": 2333,
+    "load.knee_bend": 2333,
+    "load.load_depth": 2337,
+    "load.back": 2333,
+    "load.hips_over_knees": 2333,
+    "rise.hand_height": 2333,
+    "rise.ball_path": 2333,
+    "rise.knee_bend": 2333,
+    "rise.back": 2333,
+    "rise.hips_over_knees": 2333,
+    "arrival.hand_height": 2338,
+    "arrival.leg_drive": 2338,
+    "arrival.elbow_bend": 2338,
+    "arrival.knee_bend": 2338,
+    "arrival.back": 2338,
+    "arrival.hips_over_knees": 2338,
+    "setPoint.hand_height": 2338,
+    "setPoint.hold": 2338,
+    "setPoint.leg_drive": 2338,
+    "setPoint.elbow_bend": 2338,
+    "setPoint.knee_bend": 2338,
+    "setPoint.back": 2338,
+    "setPoint.hips_over_knees": 2338,
+    "release.hand_height": 2347,
+    "release.elbow_bend": 2347,
+    "release.knee_bend": 2347,
+    "release.back": 2347,
+    "release.hips_over_knees": 2347
+   },
+   "kneesDeepestFrame": 2337.28,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 2312.1793766961123,
+      "legFrame": 2327.5890608952704,
+      "offsetMs": -513.6561399719503,
+      "offsetPct": -159.3741279775338,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 2333.4999999999955,
+      "legFrame": 2337.758098542045,
+      "offsetMs": -141.9366180683137,
+      "offsetPct": -44.039237482789645,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 2338.4999999999945,
+      "legFrame": 2337.758098542045,
+      "offsetMs": 24.73004859832872,
+      "offsetPct": 7.673090270888029,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 2338.4999999999945,
+      "legFrame": 2348.05276994332,
+      "offsetMs": -318.42566477751825,
+      "offsetPct": -98.7991940529607,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": -0.034,
+     "from": 2312.18,
+     "to": 2333
+    },
+    "elbow_hitch": {
+     "value": 0,
+     "from": 2333,
+     "to": 2338.5
+    },
+    "head_drift": {
+     "value": -0.0997,
+     "from": 2333,
+     "to": 2346.67
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
+   "id": "victor-wembanyama #19",
+   "source": "pro",
+   "clip": "reference-data/players/victor-wembanyama/clip-1",
+   "shot": 19,
+   "video": "reference-data/players/victor-wembanyama/clip-1/video.mp4",
+   "fps": 30,
+   "width": 622,
+   "height": 1056,
+   "shootingHand": "right",
+   "view": {
+    "accepted": false,
+    "reason": "wrong-side",
+    "angle": 5.3
+   },
+   "keyframes": {
+    "setup": 2562.91,
+    "load": 2577.96,
+    "rise": 2580.74,
+    "arrival": 2587.05,
+    "setPoint": 2588.35,
+    "release": 2599.66
+   },
+   "checks": {
+    "setup.hand_height": 0.7593,
+    "setup.ball_close": 0.9257,
+    "setup.leg_drive": -80.6012,
+    "setup.knee_bend": 139.4052,
+    "setup.back": 22.2481,
+    "setup.hips_over_knees": -0.4867,
+    "load.hand_height": 0.1503,
+    "load.ball_close": 0.8407,
+    "load.leg_drive": -68.1518,
+    "load.knee_bend": 130.0419,
+    "load.load_depth": 0.8062,
+    "load.back": 27.564,
+    "load.hips_over_knees": -0.4438,
+    "rise.hand_height": -0.7795,
+    "rise.knee_bend": 117.7431,
+    "rise.back": 21.1199,
+    "rise.hips_over_knees": -0.5033,
+    "arrival.hand_height": 0.2141,
+    "arrival.leg_drive": 16.3247,
+    "arrival.elbow_bend": 94.9368,
+    "arrival.knee_bend": 116.6299,
+    "arrival.back": 4.6494,
+    "arrival.hips_over_knees": -0.3563,
+    "setPoint.hold": 8.8016,
+    "setPoint.leg_drive": 31.6921,
+    "setPoint.knee_bend": 125.0943,
+    "setPoint.back": 3.2622,
+    "setPoint.hips_over_knees": -0.2548,
+    "release.hand_height": 0.4852,
+    "release.knee_bend": 167.0143,
+    "release.back": -1.1762,
+    "release.hips_over_knees": -0.0838
+   },
+   "checkFrames": {
+    "setup.hand_height": 2563,
+    "setup.ball_close": 2563,
+    "setup.leg_drive": 2563,
+    "setup.knee_bend": 2563,
+    "setup.back": 2563,
+    "setup.hips_over_knees": 2563,
+    "load.hand_height": 2578,
+    "load.ball_close": 2578,
+    "load.leg_drive": 2578,
+    "load.knee_bend": 2578,
+    "load.load_depth": 2585,
+    "load.back": 2578,
+    "load.hips_over_knees": 2578,
+    "rise.hand_height": 2581,
+    "rise.ball_path": 2581,
+    "rise.knee_bend": 2581,
+    "rise.back": 2581,
+    "rise.hips_over_knees": 2581,
+    "arrival.hand_height": 2587,
+    "arrival.leg_drive": 2587,
+    "arrival.elbow_bend": 2587,
+    "arrival.knee_bend": 2587,
+    "arrival.back": 2587,
+    "arrival.hips_over_knees": 2587,
+    "setPoint.hand_height": 2588,
+    "setPoint.hold": 2588,
+    "setPoint.leg_drive": 2588,
+    "setPoint.elbow_bend": 2588,
+    "setPoint.knee_bend": 2588,
+    "setPoint.back": 2588,
+    "setPoint.hips_over_knees": 2588,
+    "release.hand_height": 2600,
+    "release.elbow_bend": 2600,
+    "release.knee_bend": 2600,
+    "release.back": 2600,
+    "release.hips_over_knees": 2600
+   },
+   "kneesDeepestFrame": 2584.56,
+   "sequencing": {
+    "checks": {
+     "seq.dip": {
+      "id": "seq.dip",
+      "handFrame": 2562.914101130353,
+      "legFrame": 2572.357784975595,
+      "offsetMs": -314.78946150807315,
+      "offsetPct": -64.42229222218222,
+      "order": "before"
+     },
+     "seq.rise": {
+      "id": "seq.rise",
+      "handFrame": 2577.9604364286292,
+      "legFrame": 2585.0468406376413,
+      "offsetMs": -236.21347363373206,
+      "offsetPct": -48.34155931506225,
+      "order": "before"
+     },
+     "seq.set_point": {
+      "id": "seq.set_point",
+      "handFrame": 2587.0548268298667,
+      "legFrame": 2585.0468406376413,
+      "offsetMs": 66.93287307416904,
+      "offsetPct": 13.697946201238265,
+      "order": "after"
+     },
+     "seq.release": {
+      "id": "seq.release",
+      "handFrame": 2588.345061276408,
+      "legFrame": 2595.702210879077,
+      "offsetMs": -245.23832008897443,
+      "offsetPct": -50.188512173060126,
+      "order": "before"
+     }
+    },
+    "style": "two-motion-set-at-bottom"
+   },
+   "faults": {
+    "shoulder_shrug": {
+     "value": 0.0107,
+     "from": 2562.91,
+     "to": 2577.96
+    },
+    "elbow_hitch": {
+     "value": 1.0505,
+     "from": 2576.38,
+     "to": 2588.35
+    },
+    "head_drift": {
+     "value": -0.0966,
+     "from": 2577.96,
+     "to": 2599.66
+    }
+   },
+   "excluded": {
+    "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+    "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+   }
+  },
+  {
    "id": "youth #1",
    "source": "youth",
    "clip": "reference-data/view-tests/20231018_174116",

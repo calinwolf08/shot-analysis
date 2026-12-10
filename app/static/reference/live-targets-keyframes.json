@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 8 pros, 38 reviewed shots",
   "shootingHand": "right",
   "shots": 38,
-  "generatedAt": "2026-12-10T22:23:34.156Z",
+  "generatedAt": "2026-12-10T22:36:17.710Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",

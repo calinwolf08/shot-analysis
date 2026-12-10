@@ -1,0 +1,538 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-10T22:35:25.977Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 158,
+      "endFrame": 180,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 4.7,
+        "autoDetail": {
+          "shoulders": 4.3,
+          "hips": 5,
+          "frames": [
+            144,
+            169
+          ]
+        },
+        "angle": 4.7,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 268,
+      "endFrame": 298,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 9.3,
+        "autoDetail": {
+          "shoulders": 9.9,
+          "hips": 8.7,
+          "frames": [
+            257,
+            289
+          ]
+        },
+        "angle": 9.3,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 373,
+      "endFrame": 419,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 14.7,
+        "autoDetail": {
+          "shoulders": 14.6,
+          "hips": 14.9,
+          "frames": [
+            383,
+            405
+          ]
+        },
+        "angle": 14.7,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 524,
+      "endFrame": 545,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 4.5,
+        "autoDetail": {
+          "shoulders": 2.9,
+          "hips": 6.1,
+          "frames": [
+            510,
+            529
+          ]
+        },
+        "angle": 4.5,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "Release keyframe too early (elbow reads 80 deg); Setup overlaps another player",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 657,
+      "endFrame": 679,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 22.4,
+        "autoDetail": {
+          "shoulders": 21.7,
+          "hips": 23.1,
+          "frames": [
+            654,
+            670
+          ]
+        },
+        "angle": 22.4,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "Setup keyframe lands on another player in front of him",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 6,
+      "startFrame": 755,
+      "endFrame": 800,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 8.3,
+        "autoDetail": {
+          "shoulders": 7,
+          "hips": 9.6,
+          "frames": [
+            764,
+            791
+          ]
+        },
+        "angle": 8.3,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 7,
+      "startFrame": 911,
+      "endFrame": 930,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 12.7,
+        "autoDetail": {
+          "shoulders": 9.5,
+          "hips": 15.9,
+          "frames": [
+            897,
+            921
+          ]
+        },
+        "angle": 12.7,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 8,
+      "startFrame": 1214,
+      "endFrame": 1251,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 2.9,
+        "autoDetail": {
+          "shoulders": 1.4,
+          "hips": 4.4,
+          "frames": [
+            1226,
+            1235
+          ]
+        },
+        "angle": 2.9,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "Load keyframe lands on another player",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 9,
+      "startFrame": 1341,
+      "endFrame": 1371,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 2.6,
+        "autoDetail": {
+          "shoulders": 2.4,
+          "hips": 2.7,
+          "frames": [
+            1354,
+            1358
+          ]
+        },
+        "angle": 2.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "pose lost before the shot: no setup, Load lands on the rise",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 10,
+      "startFrame": 1459,
+      "endFrame": 1491,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 10,
+        "autoDetail": {
+          "shoulders": 9.7,
+          "hips": 10.3,
+          "frames": [
+            1449,
+            1480
+          ]
+        },
+        "angle": 10,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 11,
+      "startFrame": 1595,
+      "endFrame": 1622,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 5.1,
+        "autoDetail": {
+          "shoulders": 5.4,
+          "hips": 4.8,
+          "frames": [
+            1595,
+            1622
+          ]
+        },
+        "angle": 5.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "pose lost before the shot: no setup, Load lands on the rise",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 12,
+      "startFrame": 1714,
+      "endFrame": 1748,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 5.6,
+        "autoDetail": {
+          "shoulders": 1.9,
+          "hips": 9.3,
+          "frames": [
+            1727,
+            1734
+          ]
+        },
+        "angle": 5.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "pose lost before the shot: no setup; legs swap at arrival",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 13,
+      "startFrame": 1854,
+      "endFrame": 1888,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 3.6,
+        "autoDetail": {
+          "shoulders": 4,
+          "hips": 3.1,
+          "frames": [
+            1846,
+            1876
+          ]
+        },
+        "angle": 3.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 14,
+      "startFrame": 1966,
+      "endFrame": 1996,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 1.2,
+        "autoDetail": {
+          "shoulders": 0.7,
+          "hips": 1.7,
+          "frames": [
+            1976,
+            1984
+          ]
+        },
+        "angle": 1.2,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "pose lost before the shot: no setup",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 15,
+      "startFrame": 2088,
+      "endFrame": 2117,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 6.6,
+        "autoDetail": {
+          "shoulders": 7.1,
+          "hips": 6.1,
+          "frames": [
+            2080,
+            2104
+          ]
+        },
+        "angle": 6.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 16,
+      "startFrame": 2204,
+      "endFrame": 2232,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 4.4,
+        "autoDetail": {
+          "shoulders": 4.8,
+          "hips": 4,
+          "frames": [
+            2196,
+            2222
+          ]
+        },
+        "angle": 4.4,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 17,
+      "startFrame": 2321,
+      "endFrame": 2351,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 5,
+        "autoDetail": {
+          "shoulders": 6,
+          "hips": 4,
+          "frames": [
+            2313,
+            2338
+          ]
+        },
+        "angle": 5,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 18,
+      "startFrame": 2447,
+      "endFrame": 2473,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 2.9,
+        "autoDetail": {
+          "shoulders": 1.2,
+          "hips": 4.5,
+          "frames": [
+            2456,
+            2463
+          ]
+        },
+        "angle": 2.9,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "pose lost before the shot: no setup, Load lands on the rise",
+      "metricFlags": {},
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 19,
+      "startFrame": 2566,
+      "endFrame": 2598,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 5.6,
+        "autoDetail": {
+          "shoulders": 5.5,
+          "hips": 5.7,
+          "frames": [
+            2563,
+            2588
+          ]
+        },
+        "angle": 5.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {
+        "rise.ball_path": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.hand_height": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "setPoint.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot",
+        "release.elbow_bend": "shooting arm on the far side (camera on his left); the app's view check would reject this shot"
+      },
+      "notes": "found by the app detector; near side-on (2-20 deg) from his left; comparison player; labeledBy claude (reviewed from validation sheets)"
+    }
+  ]
+}

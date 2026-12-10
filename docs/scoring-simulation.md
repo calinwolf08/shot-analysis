@@ -44,6 +44,7 @@ Mean (min–max) per player.
 | Luka Doncic | 3 | 93 (90–94) | 76 (70–82) | 87 (85–89) | 65 (58–71) | **76 (71–80)** |
 | Russell Westbrook | 2 | 98 (96–100) | 89 (78–100) | 94 (90–98) | 79 (65–92) | **86 (78–95)** |
 | Stephen Curry | 17 | 97 (95–98) | 83 (78–89) | 93 (88–95) | 74 (69–80) | **83 (78–88)** |
+| Victor Wembanyama | 11 | 99 (98–100) | 96 (89–100) | 95 (92–98) | 87 (80–94) | **91 (87–96)** |
 | Youth (uploaded clip) | 3 | 100 (100–100) | 100 (100–100) | 98 (98–99) | 93 (91–95) | **96 (94–97)** |
 | Me (clip-7): Low arc | 4 | 100 (98–100) | 97 (89–100) | 98 (95–100) | 94 (81–100) | **96 (88–100)** |
 
@@ -67,7 +68,7 @@ Average points lost per shot to each item (they add up to 100 − the average sc
 
 | Group | Shots | Lost | load.load_depth | load.hips_over_knees | rise.ball_path | setPoint.hand_height | setPoint.hold | setPoint.leg_drive | setPoint.elbow_bend | release.elbow_bend | release.back | arrival.leg_drive | fault.elbow_hitch |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Pros | 47 | 22.8 | 10.3 (20) | 1.9 (2) | 4.0 (8) | 0.4 (1) | 2.2 (3) | 1.2 (8) | 0.8 (1) | 0.8 (1) | 0.3 (1) | 0.2 (0) | 0.7 (1) |
+| Pros | 58 | 21.0 | 8.3 (20) | 1.5 (2) | 3.7 (10) | 0.4 (1) | 1.8 (3) | 1.2 (9) | 1.0 (3) | 0.7 (1) | 1.6 (7) | 0.1 (0) | 0.6 (1) |
 |   Anthony Edwards | 1 | 37.8 | 0.0 (0) | 0.0 (0) | 2.7 (0) | 0.1 (0) | 1.1 (0) | 0.0 (0) | 32.2 (1) | 0.0 (0) | 1.8 (0) | 0.0 (0) | 0.0 (0) |
 |   Ben Simmons | 4 | 40.6 | 2.6 (0) | 20.3 (2) | 0.0 (0) | 0.6 (0) | 15.0 (2) | 1.0 (0) | 0.3 (0) | 0.1 (0) | 0.7 (0) | 0.0 (0) | 0.0 (0) |
 |   Buddy Hield | 8 | 6.0 | 0.0 (0) | 0.0 (0) | 0.0 (0) | 1.5 (1) | 0.0 (0) | 4.2 (6) | 0.2 (0) | 0.1 (0) | 0.0 (0) | 0.0 (0) | 0.0 (0) |
@@ -79,6 +80,7 @@ Average points lost per shot to each item (they add up to 100 − the average sc
 |   Luka Doncic | 3 | 34.6 | 0.0 (0) | 0.0 (0) | 19.0 (2) | 0.1 (0) | 14.0 (1) | 0.1 (0) | 0.0 (0) | 0.0 (0) | 0.3 (0) | 1.1 (0) | 0.0 (0) |
 |   Russell Westbrook | 2 | 21.4 | 0.0 (0) | 0.0 (0) | 0.0 (0) | 0.5 (0) | 0.3 (0) | 4.0 (1) | 0.1 (0) | 0.0 (0) | 0.0 (0) | 0.0 (0) | 16.5 (1) |
 |   Stephen Curry | 17 | 26.5 | 25.4 (17) | 0.3 (0) | 0.0 (0) | 0.1 (0) | 0.0 (0) | 0.1 (0) | 0.1 (0) | 0.0 (0) | 0.3 (0) | 0.2 (0) | 0.0 (0) |
+|   Victor Wembanyama | 11 | 13.4 | 0.0 (0) | 0.0 (0) | 2.6 (2) | 0.1 (0) | 0.0 (0) | 1.1 (1) | 2.1 (2) | 0.2 (0) | 7.3 (6) | 0.0 (0) | 0.0 (0) |
 | Youth | 3 | 7.1 | 0.1 (0) | 0.0 (0) | 0.0 (0) | 6.9 (3) | 0.0 (0) | 0.0 (0) | 0.1 (0) | 0.0 (0) | 0.0 (0) | 0.0 (0) | 0.0 (0) |
 | Me, clip 7 (clean) | 4 | 6.4 | 0.1 (0) | 0.1 (0) | 0.0 (0) | 0.1 (0) | 5.8 (2) | 0.0 (0) | 0.0 (0) | 0.1 (1) | 0.0 (0) | 0.1 (0) | 0.0 (0) |
 | Me, fault clips 1–5 | 10 | 34.1 | 4.5 (2) | 0.5 (0) | 4.8 (2) | 0.1 (0) | 8.8 (2) | 14.6 (4) | 0.2 (0) | 0.0 (0) | 0.0 (0) | 0.5 (0) | 0.0 (0) |
@@ -136,6 +138,17 @@ Score: now → proposed → app. Items below 100 under the proposal (worst first
 | stephen-curry clip-2 #15 | 96 → 71 → 81 | load.load_depth 0.97 → 50*; arrival.leg_drive 92 → 77*; load.hips_over_knees -0.25 → 91; setPoint.leg_drive 92 → 95; release.elbow_bend 166 → 97 |
 | stephen-curry clip-2 #16 | 97 → 72 → 82 | load.load_depth 0.97 → 51*; release.back -4.7 → 84; load.hips_over_knees -0.27 → 94 |
 | stephen-curry clip-2 #17 | 97 → 76 → 85 | load.load_depth 0.95 → 58*; load.hips_over_knees -0.26 → 93; release.elbow_bend 165 → 99 |
+| victor-wembanyama #1 | 99 → 86 → 91 | release.back -6.3 → 76*; setPoint.leg_drive 21 → 92; setPoint.hand_height 0.25 → 97; load.load_depth 0.76 → 97; load.hips_over_knees -0.64 → 99 |
+| victor-wembanyama #2 | 99 → 84 → 90 | release.back -7.1 → 73*; setPoint.elbow_bend 88 → 92; setPoint.hand_height 0.26 → 97 |
+| victor-wembanyama #3 | 100 → 94 → 96 | release.back -4.4 → 90; release.elbow_bend 167 → 97; setPoint.leg_drive 33 → 98 |
+| victor-wembanyama #6 | 99 → 83 → 88 | release.back -7.4 → 72*; setPoint.elbow_bend 94 → 86; release.elbow_bend 171 → 92; setPoint.hand_height 0.31 → 93 |
+| victor-wembanyama #7 | 98 → 80 → 87 | release.back -9.0 → 67*; setPoint.elbow_bend 96 → 83; setPoint.hand_height 0.30 → 93; release.elbow_bend 167 → 96 |
+| victor-wembanyama #10 | 99 → 82 → 88 | rise.ball_path 0.76 → 71*; setPoint.elbow_bend 91 → 88; setPoint.leg_drive 17 → 90; release.elbow_bend 147 → 92; setPoint.hand_height 0.21 → 100 |
+| victor-wembanyama #13 | 98 → 85 → 89 | rise.ball_path 0.73 → 78*; release.back -5.2 → 79*; setPoint.leg_drive 6.9 → 86; setPoint.elbow_bend 88 → 91; release.elbow_bend 148 → 93 |
+| victor-wembanyama #15 | 100 → 91 → 94 | setPoint.leg_drive 4.6 → 85; setPoint.elbow_bend 91 → 88; release.elbow_bend 150 → 97 |
+| victor-wembanyama #16 | 100 → 90 → 93 | setPoint.elbow_bend 96 → 84; setPoint.leg_drive 23 → 93; release.elbow_bend 150 → 97; setPoint.hand_height 0.25 → 97 |
+| victor-wembanyama #17 | 100 → 87 → 91 | release.back -5.0 → 80; setPoint.leg_drive 4.9 → 85; setPoint.elbow_bend 95 → 85 |
+| victor-wembanyama #19 | 100 → 90 → 94 | setPoint.elbow_bend 96 → 84; setPoint.hand_height 0.30 → 94; setPoint.leg_drive 32 → 97; release.elbow_bend 166 → 98 |
 | youth #1 | 100 → 91 → 94 | setPoint.hand_height -0.35 → 84; load.load_depth 0.74 → 94 |
 | youth #2 | 100 → 93 → 96 | setPoint.hand_height -0.29 → 87; setPoint.elbow_bend 44 → 96 |
 | youth #8 | 100 → 95 → 97 | setPoint.hand_height -0.21 → 91 |

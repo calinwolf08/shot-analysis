@@ -21,6 +21,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 76 (71–80) | 0 |
 | Russell Westbrook | 2 | 86 (78–95) | 1 |
 | Stephen Curry | 17 | 83 (78–88) | 0 |
+| Victor Wembanyama | 11 | 91 (87–96) | 0 |
 | Youth (uploaded clip) | 3 | 96 (94–97) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 96 (88–100) | 0 |
 
@@ -39,6 +40,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | -6 (-6–-5) | 2 |
 | Russell Westbrook | 2 | 30 (6–54) | 0 |
 | Stephen Curry | 17 | 75 (21–93) | 3 |
+| Victor Wembanyama | 11 | 17 (5–56) | 0 |
 | Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 27 (4–52) | 0 |
 
@@ -57,6 +59,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 58 (50–67) | 3 |
 | Russell Westbrook | 2 | 31 (20–43) | 0 |
 | Stephen Curry | 17 | 0 (0–0) | 0 |
+| Victor Wembanyama | 11 | 8 (0–26) | 0 |
 | Youth (uploaded clip) | 3 | 0 (0–0) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 35 (15–52) | 1 |
 
@@ -75,6 +78,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 41 (21–57) | 0 |
 | Russell Westbrook | 2 | 94 (94–95) | 0 |
 | Stephen Curry | 17 | 75 (21–93) | 0 |
+| Victor Wembanyama | 11 | 26 (5–56) | 0 |
 | Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 79 (74–87) | 0 |
 
@@ -93,6 +97,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 0.821 (0.820–0.825) | 0 |
 | Russell Westbrook | 2 | 0.823 (0.806–0.839) | 0 |
 | Stephen Curry | 17 | 0.957 (0.928–0.971) | 17 |
+| Victor Wembanyama | 11 | 0.804 (0.757–0.828) | 0 |
 | Youth (uploaded clip) | 3 | 0.775 (0.743–0.807) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.799 (0.740–0.833) | 0 |
 
@@ -111,6 +116,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | -0.53 (-0.56–-0.51) | 0 |
 | Russell Westbrook | 2 | -0.54 (-0.57–-0.52) | 0 |
 | Stephen Curry | 17 | -0.28 (-0.35–-0.21) | 0 |
+| Victor Wembanyama | 11 | -0.50 (-0.64–-0.42) | 0 |
 | Youth (uploaded clip) | 3 | -0.47 (-0.53–-0.42) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -0.36 (-0.49–-0.27) | 0 |
 
@@ -129,6 +135,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 0.845 (0.829–0.860) | 3 |
 | Russell Westbrook | 2 | 0.460 (0.460–0.460) | 0 |
 | Stephen Curry | 17 | 0.577 (0.526–0.607) | 0 |
+| Victor Wembanyama | 0 | – | 0 |
 | Youth (uploaded clip) | 3 | 0.211 (0.039–0.356) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.677 (0.632–0.712) | 0 |
 
@@ -147,6 +154,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 0.24 (0.21–0.27) | 0 |
 | Russell Westbrook | 2 | -0.23 (-0.35–-0.11) | 0 |
 | Stephen Curry | 17 | -0.03 (-0.17–0.07) | 0 |
+| Victor Wembanyama | 0 | – | 0 |
 | Youth (uploaded clip) | 3 | -0.28 (-0.35–-0.21) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.17 (0.05–0.29) | 0 |
 
@@ -165,6 +173,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 60 (55–65) | 0 |
 | Russell Westbrook | 2 | 60 (48–72) | 0 |
 | Stephen Curry | 17 | 55 (43–70) | 0 |
+| Victor Wembanyama | 0 | – | 0 |
 | Youth (uploaded clip) | 3 | 54 (44–59) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 73 (64–77) | 0 |
 
@@ -183,6 +192,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | 154 (153–156) | 0 |
 | Russell Westbrook | 2 | 160 (155–164) | 0 |
 | Stephen Curry | 17 | 164 (161–166) | 0 |
+| Victor Wembanyama | 0 | – | 0 |
 | Youth (uploaded clip) | 3 | 161 (158–162) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 164 (161–167) | 0 |
 
@@ -201,6 +211,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Luka Doncic | 3 | -3.5 (-4.8–-2.2) | 0 |
 | Russell Westbrook | 2 | -1.4 (-1.6–-1.1) | 0 |
 | Stephen Curry | 17 | -3.3 (-6.6–-0.8) | 1 |
+| Victor Wembanyama | 11 | -4.6 (-9.0–-1.0) | 5 |
 | Youth (uploaded clip) | 3 | -1.4 (-3.0–0.2) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -0.8 (-2.7–1.5) | 0 |
 
@@ -255,6 +266,17 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | stephen-curry clip-2 #15 | 80.9 | yes | load.load_depth high 3; arrival.leg_drive high 1 |
 | stephen-curry clip-2 #16 | 81.9 |  | load.load_depth high 3 |
 | stephen-curry clip-2 #17 | 85.2 |  | load.load_depth high 3 |
+| victor-wembanyama #1 | 90.7 |  | release.back low 1 |
+| victor-wembanyama #2 | 90 |  | release.back low 1 |
+| victor-wembanyama #3 | 96.3 |  | all in zone |
+| victor-wembanyama #6 | 88.2 |  | release.back low 1 |
+| victor-wembanyama #7 | 86.7 |  | release.back low 2 |
+| victor-wembanyama #10 | 87.9 |  | rise.ball_path high 1 (flagged: wrong value) |
+| victor-wembanyama #13 | 88.5 |  | rise.ball_path high 1 (flagged: wrong value); release.back low 1 |
+| victor-wembanyama #15 | 93.6 |  | all in zone |
+| victor-wembanyama #16 | 93.4 |  | all in zone |
+| victor-wembanyama #17 | 90.8 |  | all in zone |
+| victor-wembanyama #19 | 93.7 |  | all in zone |
 | youth #1 | 94.4 |  | all in zone |
 | youth #2 | 95.5 |  | all in zone |
 | youth #8 | 97 |  | all in zone |
