@@ -11,12 +11,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | Shots | Score | Shots with a fault |
 |---|---|---|---|
 | Anthony Edwards | 1 | 72 (72–72) | 0 |
+| Ben Simmons | 4 | 71 (70–72) | 0 |
 | Buddy Hield | 8 | 95 (91–99) | 0 |
 | Damian Lillard | 3 | 88 (86–93) | 0 |
 | Duncan Robinson | 3 | 92 (89–94) | 0 |
 | JJ Redick | 3 | 89 (77–100) | 0 |
 | Kevin Durant | 1 | 82 (82–82) | 0 |
 | Klay Thompson | 2 | 79 (78–80) | 0 |
+| Luka Doncic | 3 | 77 (71–80) | 0 |
+| Stephen Curry | 17 | 83 (78–87) | 0 |
 | Youth (uploaded clip) | 3 | 96 (94–97) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 95 (88–99) | 0 |
 
@@ -25,12 +28,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 1 | 19 (19–19) | 0 |
+| Ben Simmons | 4 | 39 (27–51) | 0 |
 | Buddy Hield | 8 | 19 (-2–45) | 0 |
 | Damian Lillard | 3 | 13 (3–32) | 0 |
 | Duncan Robinson | 3 | 52 (42–57) | 0 |
 | JJ Redick | 3 | 36 (32–39) | 0 |
 | Kevin Durant | 1 | 15 (15–15) | 0 |
 | Klay Thompson | 2 | 30 (30–31) | 0 |
+| Luka Doncic | 3 | -6 (-6–-5) | 2 |
+| Stephen Curry | 17 | 75 (21–93) | 3 |
 | Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 27 (4–52) | 0 |
 
@@ -39,12 +45,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 1 | 47 (47–47) | 0 |
+| Ben Simmons | 4 | 40 (20–62) | 2 |
 | Buddy Hield | 8 | 0 (0–0) | 0 |
 | Damian Lillard | 3 | 27 (0–43) | 0 |
 | Duncan Robinson | 3 | 26 (24–29) | 0 |
 | JJ Redick | 3 | 3 (0–9) | 0 |
 | Kevin Durant | 1 | 30 (30–30) | 0 |
 | Klay Thompson | 2 | 30 (27–33) | 0 |
+| Luka Doncic | 3 | 58 (50–67) | 3 |
+| Stephen Curry | 17 | 0 (0–0) | 0 |
 | Youth (uploaded clip) | 3 | 0 (0–0) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 35 (15–52) | 1 |
 
@@ -53,12 +62,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 1 | 84 (84–84) | 0 |
+| Ben Simmons | 4 | 94 (86–98) | 1 |
 | Buddy Hield | 8 | 19 (-2–45) | 0 |
 | Damian Lillard | 3 | 68 (32–91) | 0 |
 | Duncan Robinson | 3 | 94 (92–96) | 0 |
 | JJ Redick | 3 | 45 (35–61) | 0 |
 | Kevin Durant | 1 | 56 (56–56) | 0 |
 | Klay Thompson | 2 | 85 (81–89) | 0 |
+| Luka Doncic | 3 | 41 (21–57) | 0 |
+| Stephen Curry | 17 | 75 (21–93) | 0 |
 | Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 79 (74–87) | 0 |
 
@@ -67,12 +79,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 1 | 0.788 (0.788–0.788) | 0 |
+| Ben Simmons | 4 | 0.970 (0.962–0.978) | 4 |
 | Buddy Hield | 8 | 0.857 (0.839–0.870) | 0 |
 | Damian Lillard | 3 | 0.767 (0.635–0.855) | 1 |
 | Duncan Robinson | 3 | 0.727 (0.642–0.838) | 1 |
 | JJ Redick | 3 | 0.833 (0.828–0.841) | 0 |
 | Kevin Durant | 1 | 0.773 (0.773–0.773) | 0 |
 | Klay Thompson | 2 | 0.940 (0.917–0.962) | 2 |
+| Luka Doncic | 3 | 0.821 (0.820–0.825) | 0 |
+| Stephen Curry | 17 | 0.957 (0.928–0.971) | 17 |
 | Youth (uploaded clip) | 3 | 0.775 (0.743–0.807) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.799 (0.740–0.833) | 0 |
 
@@ -81,12 +96,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 1 | -0.60 (-0.60–-0.60) | 0 |
+| Ben Simmons | 0 | – | 0 |
 | Buddy Hield | 8 | -0.41 (-0.51–-0.36) | 0 |
 | Damian Lillard | 3 | -0.67 (-0.77–-0.59) | 0 |
 | Duncan Robinson | 3 | -0.81 (-0.93–-0.68) | 0 |
 | JJ Redick | 3 | -0.48 (-0.54–-0.43) | 0 |
 | Kevin Durant | 1 | -0.57 (-0.57–-0.57) | 0 |
 | Klay Thompson | 2 | -0.27 (-0.30–-0.25) | 0 |
+| Luka Doncic | 3 | -0.53 (-0.56–-0.51) | 0 |
+| Stephen Curry | 17 | -0.28 (-0.35–-0.21) | 0 |
 | Youth (uploaded clip) | 3 | -0.47 (-0.53–-0.42) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -0.36 (-0.49–-0.27) | 0 |
 
@@ -95,12 +113,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 1 | 0.834 (0.834–0.834) | 1 |
+| Ben Simmons | 4 | 0.021 (-0.532–0.574) | 0 |
 | Buddy Hield | 8 | 0.610 (0.587–0.629) | 0 |
 | Damian Lillard | 3 | 0.738 (0.726–0.759) | 3 |
 | Duncan Robinson | 3 | 0.628 (0.567–0.675) | 0 |
 | JJ Redick | 3 | 0.657 (0.520–0.743) | 1 |
 | Kevin Durant | 1 | 0.858 (0.858–0.858) | 1 |
 | Klay Thompson | 2 | 0.836 (0.835–0.838) | 2 |
+| Luka Doncic | 3 | 0.845 (0.829–0.860) | 3 |
+| Stephen Curry | 17 | 0.577 (0.526–0.607) | 0 |
 | Youth (uploaded clip) | 3 | 0.211 (0.039–0.356) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.677 (0.632–0.712) | 0 |
 
@@ -109,12 +130,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 0 | – | 0 |
+| Ben Simmons | 4 | 0.37 (0.31–0.42) | 0 |
 | Buddy Hield | 8 | -0.15 (-0.41–0.03) | 0 |
 | Damian Lillard | 2 | 0.04 (0.01–0.07) | 0 |
 | Duncan Robinson | 3 | 0.23 (0.21–0.26) | 0 |
 | JJ Redick | 2 | 0.05 (-0.01–0.11) | 0 |
 | Kevin Durant | 1 | 0.12 (0.12–0.12) | 0 |
 | Klay Thompson | 1 | 0.25 (0.25–0.25) | 0 |
+| Luka Doncic | 3 | 0.24 (0.21–0.27) | 0 |
+| Stephen Curry | 17 | -0.03 (-0.17–0.07) | 0 |
 | Youth (uploaded clip) | 3 | -0.28 (-0.35–-0.21) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.17 (0.05–0.29) | 0 |
 
@@ -123,12 +147,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 0 | – | 0 |
+| Ben Simmons | 4 | 84 (81–88) | 0 |
 | Buddy Hield | 8 | 50 (33–61) | 0 |
 | Damian Lillard | 2 | 91 (83–99) | 0 |
 | Duncan Robinson | 3 | 78 (71–85) | 0 |
 | JJ Redick | 2 | 71 (71–71) | 0 |
 | Kevin Durant | 1 | 69 (69–69) | 0 |
 | Klay Thompson | 1 | 78 (78–78) | 0 |
+| Luka Doncic | 3 | 60 (55–65) | 0 |
+| Stephen Curry | 17 | 55 (43–70) | 0 |
 | Youth (uploaded clip) | 3 | 54 (44–59) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 73 (64–77) | 0 |
 
@@ -137,12 +164,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 0 | – | 0 |
+| Ben Simmons | 4 | 165 (164–166) | 0 |
 | Buddy Hield | 8 | 157 (147–164) | 0 |
 | Damian Lillard | 3 | 156 (149–164) | 0 |
 | Duncan Robinson | 3 | 163 (160–168) | 0 |
 | JJ Redick | 1 | 166 (166–166) | 0 |
 | Kevin Durant | 1 | 154 (154–154) | 0 |
 | Klay Thompson | 2 | 154 (150–159) | 0 |
+| Luka Doncic | 3 | 154 (153–156) | 0 |
+| Stephen Curry | 17 | 164 (161–166) | 0 |
 | Youth (uploaded clip) | 3 | 161 (158–162) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 164 (161–167) | 0 |
 
@@ -151,12 +181,15 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
 | Anthony Edwards | 1 | -8.6 (-8.6–-8.6) | 1 |
+| Ben Simmons | 4 | -0.0 (-6.6–6.6) | 2 |
 | Buddy Hield | 8 | -1.1 (-2.3–0.4) | 0 |
 | Damian Lillard | 3 | 2.8 (-0.2–4.8) | 0 |
 | Duncan Robinson | 3 | 4.7 (4.6–5.0) | 0 |
 | JJ Redick | 1 | 9.5 (9.5–9.5) | 0 |
 | Kevin Durant | 1 | -3.7 (-3.7–-3.7) | 0 |
 | Klay Thompson | 2 | 1.7 (0.8–2.6) | 0 |
+| Luka Doncic | 3 | -3.5 (-4.8–-2.2) | 0 |
+| Stephen Curry | 17 | -3.3 (-6.6–-0.8) | 1 |
 | Youth (uploaded clip) | 3 | -1.4 (-3.0–0.2) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -0.8 (-2.7–1.5) | 0 |
 
@@ -165,6 +198,10 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Shot | Score | Arrival shown | Readback items |
 |---|---|---|---|
 | anthony-edwards #2 | 72.4 |  | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
+| ben-simmons #1 | 71.7 | yes | load.load_depth high 3; setPoint.hold high 4; setPoint.leg_drive high 3; release.back low 1 |
+| ben-simmons #2 | 69.9 |  | load.load_depth high 4; load.hips_over_knees high 6 (flagged: wrong value) |
+| ben-simmons #3 | 71.9 | yes | load.load_depth high 3; setPoint.hold high 4; release.back low 1 |
+| ben-simmons #4 | 70.3 |  | load.load_depth high 4; load.hips_over_knees high 6 (flagged: wrong value) |
 | buddy-hield #1 | 92.5 |  | all in zone |
 | buddy-hield #2 | 92.9 |  | all in zone |
 | buddy-hield #3 | 96.2 |  | all in zone |
@@ -185,6 +222,26 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | kevin-durant #4 | 81.9 |  | rise.ball_path high 4 |
 | klay-thompson #2 | 79.7 |  | load.load_depth high 2; rise.ball_path high 3 |
 | klay-thompson #4 | 78.4 |  | load.load_depth high 3; rise.ball_path high 3 |
+| luka-doncic #1 | 79.6 | yes | rise.ball_path high 3; setPoint.hold high 3 |
+| luka-doncic #2 | 71.2 | yes | rise.ball_path high 4; arrival.leg_drive low 1; setPoint.hold high 5 |
+| luka-doncic #4 | 78.9 | yes | rise.ball_path high 4; arrival.leg_drive low 1; setPoint.hold high 1 |
+| stephen-curry clip-2 #1 | 78.1 | yes | load.load_depth high 3; arrival.leg_drive high 1; release.back low 1 |
+| stephen-curry clip-2 #2 | 83.7 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #3 | 81.6 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #4 | 86.8 |  | load.load_depth high 2 |
+| stephen-curry clip-2 #5 | 84.7 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #6 | 82.6 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #7 | 83.3 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #8 | 84.1 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #9 | 83.1 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #10 | 83.1 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #11 | 82.7 | yes | load.load_depth high 3; arrival.leg_drive high 1 |
+| stephen-curry clip-2 #12 | 81.4 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #13 | 81.1 |  | load.load_depth high 4 |
+| stephen-curry clip-2 #14 | 84.2 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #15 | 80.4 | yes | load.load_depth high 3; arrival.leg_drive high 1 |
+| stephen-curry clip-2 #16 | 82.7 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #17 | 84.6 |  | load.load_depth high 3 |
 | youth #1 | 94.4 |  | all in zone |
 | youth #2 | 95.3 |  | all in zone |
 | youth #8 | 96.8 |  | all in zone |

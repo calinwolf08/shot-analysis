@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-10T21:56:03.711Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 359,
+      "endFrame": 383,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 42.8,
+        "autoDetail": {
+          "shoulders": 42.3,
+          "hips": 43.4,
+          "frames": [
+            359,
+            383
+          ]
+        },
+        "angle": 42.8,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "filmed from behind; shooting arm on the far side",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 605,
+      "endFrame": 632,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 39.6,
+        "autoDetail": {
+          "shoulders": 40.3,
+          "hips": 38.9,
+          "frames": [
+            605,
+            632
+          ]
+        },
+        "angle": 39.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "nothing measurable: pose too poor at every keyframe",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 1724,
+      "endFrame": 1750,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 14.6,
+        "autoDetail": {
+          "shoulders": 15.4,
+          "hips": 13.9,
+          "frames": [
+            1724,
+            1750
+          ]
+        },
+        "angle": 14.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "nothing measurable: pose too poor at every keyframe",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 1864,
+      "endFrame": 1895,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 12.3,
+        "autoDetail": {
+          "shoulders": 11.3,
+          "hips": 13.3,
+          "frames": [
+            1864,
+            1879
+          ]
+        },
+        "angle": 12.3,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "no release keyframe; shooting arm on the far side",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    }
+  ]
+}

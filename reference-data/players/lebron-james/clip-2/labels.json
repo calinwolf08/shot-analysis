@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-10T21:56:03.734Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 115,
+      "endFrame": 138,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 49.5,
+        "autoDetail": {
+          "shoulders": 51.5,
+          "hips": 47.5,
+          "frames": [
+            118,
+            133
+          ]
+        },
+        "angle": 49.5,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "pose track is on the defender, not LeBron",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 314,
+      "endFrame": 338,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 32.7,
+        "autoDetail": {
+          "shoulders": 28.3,
+          "hips": 37.1,
+          "frames": [
+            311,
+            328
+          ]
+        },
+        "angle": 32.7,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side; defender overlaps him at release",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 412,
+      "endFrame": 440,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 27.5,
+        "autoDetail": {
+          "shoulders": 23.9,
+          "hips": 31.1,
+          "frames": [
+            410,
+            430
+          ]
+        },
+        "angle": 27.5,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "shooting arm on the far side; defender overlaps him at release",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    }
+  ]
+}

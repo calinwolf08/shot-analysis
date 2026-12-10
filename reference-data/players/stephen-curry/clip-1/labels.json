@@ -1,0 +1,258 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-10T21:56:03.815Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 4,
+      "endFrame": 37,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 4.9,
+        "autoDetail": {
+          "shoulders": 2.9,
+          "hips": 6.9,
+          "frames": [
+            7,
+            28
+          ]
+        },
+        "angle": 4.9,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "window starts at the first frame; no real setup (load depth reads -0.16)",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 123,
+      "endFrame": 143,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 26.6,
+        "autoDetail": {
+          "shoulders": 23.7,
+          "hips": 29.5,
+          "frames": [
+            119,
+            134
+          ]
+        },
+        "angle": 26.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 216,
+      "endFrame": 240,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 32,
+        "autoDetail": {
+          "shoulders": 28.2,
+          "hips": 35.8,
+          "frames": [
+            215,
+            228
+          ]
+        },
+        "angle": 32,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 307,
+      "endFrame": 335,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 33.8,
+        "autoDetail": {
+          "shoulders": 29.7,
+          "hips": 38,
+          "frames": [
+            310,
+            325
+          ]
+        },
+        "angle": 33.8,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 407,
+      "endFrame": 433,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 33.2,
+        "autoDetail": {
+          "shoulders": 29.3,
+          "hips": 37.1,
+          "frames": [
+            403,
+            418
+          ]
+        },
+        "angle": 33.2,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 6,
+      "startFrame": 503,
+      "endFrame": 522,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 29.1,
+        "autoDetail": {
+          "shoulders": 26.3,
+          "hips": 31.8,
+          "frames": [
+            497,
+            513
+          ]
+        },
+        "angle": 29.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 7,
+      "startFrame": 585,
+      "endFrame": 616,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 28.8,
+        "autoDetail": {
+          "shoulders": 24.7,
+          "hips": 32.8,
+          "frames": [
+            591,
+            606
+          ]
+        },
+        "angle": 28.8,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 8,
+      "startFrame": 689,
+      "endFrame": 708,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 31.5,
+        "autoDetail": {
+          "shoulders": 27.9,
+          "hips": 35.2,
+          "frames": [
+            684,
+            698
+          ]
+        },
+        "angle": 31.5,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 9,
+      "startFrame": 784,
+      "endFrame": 805,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 31.9,
+        "autoDetail": {
+          "shoulders": 28.6,
+          "hips": 35.1,
+          "frames": [
+            780,
+            796
+          ]
+        },
+        "angle": 31.9,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 10,
+      "startFrame": 873,
+      "endFrame": 903,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 35.8,
+        "autoDetail": {
+          "shoulders": 35.1,
+          "hips": 36.5,
+          "frames": [
+            879,
+            892
+          ]
+        },
+        "angle": 35.8,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "wrong side for the app: camera on his left/front, shooting arm on the far side (the app's view check rejects it)",
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes look right; scores 86-99 if forced; labeledBy claude (reviewed from validation sheets)"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-10T22:02:59.423Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 82,
+      "endFrame": 114,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 11.1,
+        "autoDetail": {
+          "shoulders": 7.3,
+          "hips": 14.8,
+          "frames": [
+            70,
+            100
+          ]
+        },
+        "angle": 11.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 625,
+      "endFrame": 648,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 10.1,
+        "autoDetail": {
+          "shoulders": 7.1,
+          "hips": 13,
+          "frames": [
+            611,
+            639
+          ]
+        },
+        "angle": 10.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 845,
+      "endFrame": 875,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 37.1,
+        "autoDetail": {
+          "shoulders": 35,
+          "hips": 39.1,
+          "frames": [
+            834,
+            866
+          ]
+        },
+        "angle": 37.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "excluded",
+      "excludeReason": "the app's detected keyframes are wrong: Setup lands on a coach in the foreground and Load is already at the set point",
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 1290,
+      "endFrame": 1313,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 11.2,
+        "autoDetail": {
+          "shoulders": 6.8,
+          "hips": 15.5,
+          "frames": [
+            1276,
+            1303
+          ]
+        },
+        "angle": 11.2,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; labeledBy claude (reviewed from validation sheets)"
+    }
+  ]
+}
