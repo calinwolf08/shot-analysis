@@ -1,1 +1,5 @@
-{ "name": "Luka Doncic", "shootingHand": "right" }
+{
+  "name": "Luka Doncic",
+  "shootingHand": "right",
+  "bands": false
+}

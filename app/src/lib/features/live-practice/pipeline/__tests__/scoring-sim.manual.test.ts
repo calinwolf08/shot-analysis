@@ -237,7 +237,9 @@ it.skipIf(!OUT)("scoring simulation", () => {
     s: scoreShot(shot.keyframes, targets),
   }));
   if (BANDS_MODE === "pros") {
-    const pros = scored.filter((x) => x.shot.group === "pro");
+    const pros = scored.filter(
+      (x) => x.shot.group === "pro" && x.shot.inBands !== false,
+    );
     const perPlayer = new Map<string, number>();
     for (const x of pros)
       perPlayer.set(x.shot.player, (perPlayer.get(x.shot.player) ?? 0) + 1);
@@ -291,7 +293,9 @@ it.skipIf(!OUT)("scoring simulation", () => {
     "| Item | Zone | Ideal | Pros middle half | Pros range |",
     "|---|---|---|---|---|",
   ];
-  const pros = rows.filter((r) => r.shot.group === "pro");
+  const pros = rows.filter(
+    (r) => r.shot.group === "pro" && r.shot.inBands !== false,
+  );
   for (const [id, b] of Object.entries(BANDS)) {
     const z = zoneOf(id);
     const vs = pros.flatMap((r) => {

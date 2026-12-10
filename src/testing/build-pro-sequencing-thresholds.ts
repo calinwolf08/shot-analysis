@@ -63,6 +63,8 @@ const fs3 = (x: number) => (x >= 0 ? "+" : "") + x.toFixed(3);
 async function main(): Promise<void> {
   const shots: Shot[] = [];
   for (const p of await listLibrary(root)) {
+    // Comparison players are reported, never part of the bands.
+    if (p.bands === false) continue;
     for (const c of p.clips.filter((c) => c.poses)) {
       const dir = path.join(root, p.id, c.id);
       const poses = readJson<PoseFile>(path.join(dir, "poses.json"));

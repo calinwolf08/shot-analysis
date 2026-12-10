@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude",
+  "labeledAt": "2026-12-10T22:23:02.949Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 50,
+      "endFrame": 70,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 25.1,
+        "autoDetail": {
+          "shoulders": 29.9,
+          "hips": 20.3,
+          "frames": [
+            40,
+            61
+          ]
+        },
+        "angle": 25.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "feet out of frame through the load (handheld zoom); leg measures unreliable",
+      "metricFlags": {},
+      "notes": "found by the app detector; filmed 15-25 deg off side-on, panning handheld camera; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 154,
+      "endFrame": 184,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 23.3,
+        "autoDetail": {
+          "shoulders": 26.4,
+          "hips": 20.2,
+          "frames": [
+            152,
+            175
+          ]
+        },
+        "angle": 23.3,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; filmed 15-25 deg off side-on, panning handheld camera; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 261,
+      "endFrame": 288,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 14.6,
+        "autoDetail": {
+          "shoulders": 18.9,
+          "hips": 10.2,
+          "frames": [
+            258,
+            278
+          ]
+        },
+        "angle": 14.6,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; filmed 15-25 deg off side-on, panning handheld camera; labeledBy claude (reviewed from validation sheets)"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 530,
+      "endFrame": 563,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 25.1,
+        "autoDetail": {
+          "shoulders": 29.7,
+          "hips": 20.5,
+          "frames": [
+            533,
+            553
+          ]
+        },
+        "angle": 25.1,
+        "source": "auto",
+        "confirmed": false,
+        "standingOpen": true
+      },
+      "status": "excluded",
+      "excludeReason": "feet out of frame through the load (handheld zoom); leg measures unreliable",
+      "metricFlags": {},
+      "notes": "found by the app detector; filmed 15-25 deg off side-on, panning handheld camera; labeledBy claude (reviewed from validation sheets)"
+    }
+  ]
+}

@@ -34,6 +34,8 @@ export interface CachedShot {
   readonly id: string;
   readonly player: string;
   readonly group: ShotGroup;
+  /** false: a comparison pro (player.json "bands": false), not in the ideal bands. */
+  readonly inBands?: false;
   /** Fault clips: the practiced fault. */
   readonly fault?: string;
   readonly keyframes: ShotKeyframes;
@@ -124,6 +126,8 @@ function windowKeyframes(
 interface Source {
   key: string;
   poses: string;
+  /** Other files the shots depend on (labels, player info): a change re-measures. */
+  deps?: string[];
   measure: (poses: RawPoses) => CachedShot[];
 }
 
@@ -138,6 +142,7 @@ function labeledSource(
   return {
     key: dir.slice(ROOT.length + 1),
     poses: join(dir, "poses.json"),
+    deps: [join(dir, "labels.json"), join(dir, "..", "player.json")],
     measure: (poses) => {
       const labels = JSON.parse(
         readFileSync(join(dir, "labels.json"), "utf8"),
@@ -159,19 +164,26 @@ function sources(targets: KeyframeTargets): Source[] {
     if (p.startsWith("_")) continue;
     const info = JSON.parse(
       readFileSync(join(players, p, "player.json"), "utf8"),
-    ) as { name: string; shootingHand: "left" | "right" };
+    ) as { name: string; shootingHand: "left" | "right"; bands?: boolean };
     for (const c of readdirSync(join(players, p)).sort()) {
       const dir = join(players, p, c);
       if (!existsSync(join(dir, "labels.json"))) continue;
-      out.push(
-        labeledSource(
+      const src = labeledSource(
           dir,
           info.name,
           c === "clip-1" ? p : `${p} ${c}`,
           "pro",
           info.shootingHand,
           (s) => s.status === "approved",
-        ),
+        );
+      out.push(
+        info.bands === false
+          ? {
+              ...src,
+              measure: (poses) =>
+                src.measure(poses).map((x) => ({ ...x, inBands: false as const })),
+            }
+          : src,
       );
     }
   }
@@ -239,7 +251,12 @@ export function loadMetricCache(targets: KeyframeTargets): {
   const remeasured: string[] = [];
   for (const s of sources(targets)) {
     const text = readFileSync(s.poses);
-    const poses = sha(text);
+    const poses = sha(
+      Buffer.concat([
+        text,
+        ...(s.deps ?? []).filter(existsSync).map((d) => readFileSync(d)),
+      ]),
+    );
     const hit = cache.sources[s.key];
     if (hit && hit.poses === poses && hit.algorithm === algorithm) {
       next[s.key] = hit;

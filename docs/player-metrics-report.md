@@ -12,16 +12,17 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 |---|---|---|---|
 | Anthony Edwards | 1 | 72 (72–72) | 0 |
 | Ben Simmons | 4 | 71 (70–72) | 0 |
-| Buddy Hield | 8 | 95 (91–99) | 0 |
-| Damian Lillard | 3 | 88 (86–93) | 0 |
+| Buddy Hield | 8 | 96 (92–100) | 0 |
+| Damian Lillard | 3 | 88 (86–92) | 0 |
 | Duncan Robinson | 3 | 92 (89–94) | 0 |
-| JJ Redick | 3 | 89 (77–100) | 0 |
+| JJ Redick | 3 | 89 (78–100) | 0 |
 | Kevin Durant | 1 | 82 (82–82) | 0 |
-| Klay Thompson | 2 | 79 (78–80) | 0 |
-| Luka Doncic | 3 | 77 (71–80) | 0 |
-| Stephen Curry | 17 | 83 (78–87) | 0 |
+| Klay Thompson | 2 | 79 (79–80) | 0 |
+| Luka Doncic | 3 | 76 (71–80) | 0 |
+| Russell Westbrook | 2 | 86 (78–95) | 1 |
+| Stephen Curry | 17 | 83 (78–88) | 0 |
 | Youth (uploaded clip) | 3 | 96 (94–97) | 0 |
-| Me (fault clip 7, low arc: hidden) | 4 | 95 (88–99) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | 96 (88–100) | 0 |
 
 ## Legs when the ball arrives (% up; zone -5 to 90)
 
@@ -36,6 +37,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 15 (15–15) | 0 |
 | Klay Thompson | 2 | 30 (30–31) | 0 |
 | Luka Doncic | 3 | -6 (-6–-5) | 2 |
+| Russell Westbrook | 2 | 30 (6–54) | 0 |
 | Stephen Curry | 17 | 75 (21–93) | 3 |
 | Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 27 (4–52) | 0 |
@@ -53,6 +55,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 30 (30–30) | 0 |
 | Klay Thompson | 2 | 30 (27–33) | 0 |
 | Luka Doncic | 3 | 58 (50–67) | 3 |
+| Russell Westbrook | 2 | 31 (20–43) | 0 |
 | Stephen Curry | 17 | 0 (0–0) | 0 |
 | Youth (uploaded clip) | 3 | 0 (0–0) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 35 (15–52) | 1 |
@@ -70,6 +73,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 56 (56–56) | 0 |
 | Klay Thompson | 2 | 85 (81–89) | 0 |
 | Luka Doncic | 3 | 41 (21–57) | 0 |
+| Russell Westbrook | 2 | 94 (94–95) | 0 |
 | Stephen Curry | 17 | 75 (21–93) | 0 |
 | Youth (uploaded clip) | 3 | 74 (58–87) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 79 (74–87) | 0 |
@@ -87,6 +91,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 0.773 (0.773–0.773) | 0 |
 | Klay Thompson | 2 | 0.940 (0.917–0.962) | 2 |
 | Luka Doncic | 3 | 0.821 (0.820–0.825) | 0 |
+| Russell Westbrook | 2 | 0.823 (0.806–0.839) | 0 |
 | Stephen Curry | 17 | 0.957 (0.928–0.971) | 17 |
 | Youth (uploaded clip) | 3 | 0.775 (0.743–0.807) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.799 (0.740–0.833) | 0 |
@@ -104,6 +109,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | -0.57 (-0.57–-0.57) | 0 |
 | Klay Thompson | 2 | -0.27 (-0.30–-0.25) | 0 |
 | Luka Doncic | 3 | -0.53 (-0.56–-0.51) | 0 |
+| Russell Westbrook | 2 | -0.54 (-0.57–-0.52) | 0 |
 | Stephen Curry | 17 | -0.28 (-0.35–-0.21) | 0 |
 | Youth (uploaded clip) | 3 | -0.47 (-0.53–-0.42) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -0.36 (-0.49–-0.27) | 0 |
@@ -121,6 +127,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 0.858 (0.858–0.858) | 1 |
 | Klay Thompson | 2 | 0.836 (0.835–0.838) | 2 |
 | Luka Doncic | 3 | 0.845 (0.829–0.860) | 3 |
+| Russell Westbrook | 2 | 0.460 (0.460–0.460) | 0 |
 | Stephen Curry | 17 | 0.577 (0.526–0.607) | 0 |
 | Youth (uploaded clip) | 3 | 0.211 (0.039–0.356) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.677 (0.632–0.712) | 0 |
@@ -138,6 +145,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 0.12 (0.12–0.12) | 0 |
 | Klay Thompson | 1 | 0.25 (0.25–0.25) | 0 |
 | Luka Doncic | 3 | 0.24 (0.21–0.27) | 0 |
+| Russell Westbrook | 2 | -0.23 (-0.35–-0.11) | 0 |
 | Stephen Curry | 17 | -0.03 (-0.17–0.07) | 0 |
 | Youth (uploaded clip) | 3 | -0.28 (-0.35–-0.21) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.17 (0.05–0.29) | 0 |
@@ -155,6 +163,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 69 (69–69) | 0 |
 | Klay Thompson | 1 | 78 (78–78) | 0 |
 | Luka Doncic | 3 | 60 (55–65) | 0 |
+| Russell Westbrook | 2 | 60 (48–72) | 0 |
 | Stephen Curry | 17 | 55 (43–70) | 0 |
 | Youth (uploaded clip) | 3 | 54 (44–59) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 73 (64–77) | 0 |
@@ -172,6 +181,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 154 (154–154) | 0 |
 | Klay Thompson | 2 | 154 (150–159) | 0 |
 | Luka Doncic | 3 | 154 (153–156) | 0 |
+| Russell Westbrook | 2 | 160 (155–164) | 0 |
 | Stephen Curry | 17 | 164 (161–166) | 0 |
 | Youth (uploaded clip) | 3 | 161 (158–162) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 164 (161–167) | 0 |
@@ -189,6 +199,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | -3.7 (-3.7–-3.7) | 0 |
 | Klay Thompson | 2 | 1.7 (0.8–2.6) | 0 |
 | Luka Doncic | 3 | -3.5 (-4.8–-2.2) | 0 |
+| Russell Westbrook | 2 | -1.4 (-1.6–-1.1) | 0 |
 | Stephen Curry | 17 | -3.3 (-6.6–-0.8) | 1 |
 | Youth (uploaded clip) | 3 | -1.4 (-3.0–0.2) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | -0.8 (-2.7–1.5) | 0 |
@@ -197,55 +208,57 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 
 | Shot | Score | Arrival shown | Readback items |
 |---|---|---|---|
-| anthony-edwards #2 | 72.4 |  | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
-| ben-simmons #1 | 71.7 | yes | load.load_depth high 3; setPoint.hold high 4; setPoint.leg_drive high 3; release.back low 1 |
-| ben-simmons #2 | 69.9 |  | load.load_depth high 4; load.hips_over_knees high 6 (flagged: wrong value) |
-| ben-simmons #3 | 71.9 | yes | load.load_depth high 3; setPoint.hold high 4; release.back low 1 |
-| ben-simmons #4 | 70.3 |  | load.load_depth high 4; load.hips_over_knees high 6 (flagged: wrong value) |
-| buddy-hield #1 | 92.5 |  | all in zone |
-| buddy-hield #2 | 92.9 |  | all in zone |
-| buddy-hield #3 | 96.2 |  | all in zone |
-| buddy-hield #4 | 91.4 |  | all in zone |
-| buddy-hield #5 | 91.9 |  | all in zone |
+| anthony-edwards #2 | 72.3 |  | rise.ball_path high 3; setPoint.elbow_bend high 4 (flagged: wrong value); release.back low 2 |
+| ben-simmons #1 | 72.2 | yes | load.load_depth high 3; setPoint.hold high 4; setPoint.leg_drive high 3; release.back low 1 |
+| ben-simmons #2 | 69.6 |  | load.load_depth high 4; load.hips_over_knees high 6 (flagged: wrong value) |
+| ben-simmons #3 | 72.2 | yes | load.load_depth high 3; setPoint.hold high 4; release.back low 1 |
+| ben-simmons #4 | 70.1 |  | load.load_depth high 4; load.hips_over_knees high 6 (flagged: wrong value) |
+| buddy-hield #1 | 92.6 |  | all in zone |
+| buddy-hield #2 | 93 |  | all in zone |
+| buddy-hield #3 | 100 |  | all in zone |
+| buddy-hield #4 | 91.5 |  | all in zone |
+| buddy-hield #5 | 92 |  | all in zone |
 | buddy-hield #6 | 98.9 |  | all in zone |
-| buddy-hield #7 | 96.9 |  | all in zone |
-| buddy-hield #8 | 98.8 |  | all in zone |
-| damian-lillard #2 | 86.5 |  | load.load_depth low 1; rise.ball_path high 1 |
-| damian-lillard #3 | 86.3 |  | rise.ball_path high 1; setPoint.hand_height low 1 (flagged: wrong value) |
-| damian-lillard #4 | 92.5 |  | rise.ball_path high 1 |
+| buddy-hield #7 | 99.9 |  | all in zone |
+| buddy-hield #8 | 98.9 |  | all in zone |
+| damian-lillard #2 | 86.2 |  | load.load_depth low 1; rise.ball_path high 1 |
+| damian-lillard #3 | 85.9 |  | rise.ball_path high 1; setPoint.hand_height low 1 (flagged: wrong value) |
+| damian-lillard #4 | 92.2 |  | rise.ball_path high 1 |
 | duncan-robinson #1 | 88.9 |  | load.load_depth low 1 |
 | duncan-robinson #2 | 94.2 |  | all in zone |
-| duncan-robinson #3 | 93.7 |  | all in zone |
-| jj-redick #1 | 77.3 |  | release.elbow_bend low 5 (flagged: wrong value) |
+| duncan-robinson #3 | 93.1 |  | all in zone |
+| jj-redick #1 | 77.5 |  | release.elbow_bend low 5 (flagged: wrong value) |
 | jj-redick #2 | 91.1 |  | rise.ball_path high 1 |
-| jj-redick #4 | 99.6 |  | all in zone |
+| jj-redick #4 | 99.5 |  | all in zone |
 | kevin-durant #4 | 81.9 |  | rise.ball_path high 4 |
-| klay-thompson #2 | 79.7 |  | load.load_depth high 2; rise.ball_path high 3 |
-| klay-thompson #4 | 78.4 |  | load.load_depth high 3; rise.ball_path high 3 |
+| klay-thompson #2 | 80.3 |  | load.load_depth high 2; rise.ball_path high 3 |
+| klay-thompson #4 | 78.6 |  | load.load_depth high 3; rise.ball_path high 3 |
 | luka-doncic #1 | 79.6 | yes | rise.ball_path high 3; setPoint.hold high 3 |
 | luka-doncic #2 | 71.2 | yes | rise.ball_path high 4; arrival.leg_drive low 1; setPoint.hold high 5 |
-| luka-doncic #4 | 78.9 | yes | rise.ball_path high 4; arrival.leg_drive low 1; setPoint.hold high 1 |
-| stephen-curry clip-2 #1 | 78.1 | yes | load.load_depth high 3; arrival.leg_drive high 1; release.back low 1 |
-| stephen-curry clip-2 #2 | 83.7 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #3 | 81.6 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #4 | 86.8 |  | load.load_depth high 2 |
-| stephen-curry clip-2 #5 | 84.7 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #6 | 82.6 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #7 | 83.3 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #8 | 84.1 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #9 | 83.1 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #10 | 83.1 |  | load.load_depth high 3 |
+| luka-doncic #4 | 77.8 | yes | rise.ball_path high 4; arrival.leg_drive low 1; setPoint.hold high 1 |
+| russell-westbrook #2 | 95.1 |  | all in zone |
+| russell-westbrook #3 | 77.5 |  | fault elbow_hitch |
+| stephen-curry clip-2 #1 | 78.4 | yes | load.load_depth high 3; arrival.leg_drive high 1; release.back low 1 |
+| stephen-curry clip-2 #2 | 84.6 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #3 | 82.2 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #4 | 87.5 |  | load.load_depth high 2 |
+| stephen-curry clip-2 #5 | 85.3 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #6 | 83.3 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #7 | 83.7 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #8 | 84.6 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #9 | 82.6 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #10 | 84 |  | load.load_depth high 3 |
 | stephen-curry clip-2 #11 | 82.7 | yes | load.load_depth high 3; arrival.leg_drive high 1 |
-| stephen-curry clip-2 #12 | 81.4 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #13 | 81.1 |  | load.load_depth high 4 |
-| stephen-curry clip-2 #14 | 84.2 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #15 | 80.4 | yes | load.load_depth high 3; arrival.leg_drive high 1 |
-| stephen-curry clip-2 #16 | 82.7 |  | load.load_depth high 3 |
-| stephen-curry clip-2 #17 | 84.6 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #12 | 81.9 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #13 | 80.2 |  | load.load_depth high 4 |
+| stephen-curry clip-2 #14 | 85 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #15 | 80.9 | yes | load.load_depth high 3; arrival.leg_drive high 1 |
+| stephen-curry clip-2 #16 | 81.9 |  | load.load_depth high 3 |
+| stephen-curry clip-2 #17 | 85.2 |  | load.load_depth high 3 |
 | youth #1 | 94.4 |  | all in zone |
-| youth #2 | 95.3 |  | all in zone |
-| youth #8 | 96.8 |  | all in zone |
-| me #1 | 98.6 |  | all in zone |
-| me #2 | 98.4 |  | all in zone |
-| me #3 | 87.6 | yes | setPoint.hold high 2 |
-| me #4 | 97.2 |  | all in zone |
+| youth #2 | 95.5 |  | all in zone |
+| youth #8 | 97 |  | all in zone |
+| me #1 | 100 |  | all in zone |
+| me #2 | 99.7 |  | all in zone |
+| me #3 | 87.9 | yes | setPoint.hold high 2 |
+| me #4 | 95.6 |  | all in zone |

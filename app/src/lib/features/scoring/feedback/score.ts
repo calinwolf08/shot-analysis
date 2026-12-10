@@ -50,20 +50,21 @@ export function scoreBand(score: number | null): ScoreBand | null {
 
 /**
  * Ideal bands: the pros' 20th–80th percentile, each pro weighted equally
- * (docs/scoring-simulation.md). Ball path is one-sided (closer to the body
+ * (docs/scoring-simulation.md). Comparison players (player.json
+ * "bands": false) are left out. Ball path is one-sided (closer to the body
  * is never worse), so its ideal is the whole zone. Clamped to the zone.
  */
 export const IDEAL: Readonly<Record<string, readonly [number, number]>> = {
-  "load.load_depth": [0.76, 0.86],
-  "load.hips_over_knees": [-0.64, -0.39],
+  "load.load_depth": [0.77, 0.88],
+  "load.hips_over_knees": [-0.62, -0.3],
   "rise.ball_path": [-3, 0.72],
-  "arrival.leg_drive": [10, 38],
-  "setPoint.hand_height": [0, 0.22],
-  "setPoint.hold": [0, 40],
-  "setPoint.leg_drive": [37, 90],
-  "setPoint.elbow_bend": [62, 82],
-  "release.elbow_bend": [151, 164],
-  "release.back": [-4.9, 4.6],
+  "arrival.leg_drive": [14, 46],
+  "setPoint.hand_height": [-0.01, 0.21],
+  "setPoint.hold": [0, 37],
+  "setPoint.leg_drive": [38, 90],
+  "setPoint.elbow_bend": [56, 79],
+  "release.elbow_bend": [152, 164],
+  "release.back": [-3.8, 4.6],
 };
 
 /** An item at its zone edge. */

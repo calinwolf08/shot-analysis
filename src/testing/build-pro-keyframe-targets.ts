@@ -93,6 +93,8 @@ async function main(): Promise<void> {
   const anyAngle: AngleRow[] = [];
 
   for (const p of library) {
+    // Comparison players are reported, never part of the bands.
+    if (p.bands === false) continue;
     players[p.id] = { name: p.name, shootingHand: p.shootingHand };
     const clips = p.clips
       .filter((c) => c.poses)

@@ -29,6 +29,11 @@ export interface PlayerInfo {
   readonly proportions?: unknown;
   /** From calibration photos (front-on widths, side-on lengths). */
   readonly calibration?: PlayerCalibration;
+  /**
+   * false: a comparison player. Their approved shots are measured and
+   * reported but never shape the targets or ideal bands.
+   */
+  readonly bands?: false;
 }
 
 export interface LibraryAttempt {
@@ -99,6 +104,7 @@ function parsePlayer(raw: unknown, id: string): PlayerInfo {
     name: typeof r.name === "string" && r.name ? r.name : id,
     shootingHand: r.shootingHand === "left" ? "left" : "right",
     ...(typeof r.notes === "string" ? { notes: r.notes } : {}),
+    ...(r.bands === false ? { bands: false as const } : {}),
     ...(r.proportions !== undefined ? { proportions: r.proportions } : {}),
     ...(parseCalibration(r.calibration)
       ? { calibration: parseCalibration(r.calibration)! }

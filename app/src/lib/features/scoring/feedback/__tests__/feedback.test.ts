@@ -70,11 +70,11 @@ describe("scores /100", () => {
       passMin: -5,
       passMax: 97,
     });
-    // setPoint.leg_drive: ideal 37–90, zone −5 to 97.
+    // setPoint.leg_drive: ideal 38–90, zone −5 to 97.
     expect(itemPoints(item("setPoint.leg_drive", 60))).toBe(100);
     expect(itemPoints(item("setPoint.leg_drive", 97))).toBeCloseTo(80);
     expect(itemPoints(item("setPoint.leg_drive", 93.5))).toBeCloseTo(90);
-    expect(itemPoints(item("setPoint.leg_drive", 16))).toBeCloseTo(90);
+    expect(itemPoints(item("setPoint.leg_drive", 16.5))).toBeCloseTo(90);
     expect(itemPoints(item("setPoint.leg_drive", 100, 6))).toBeCloseTo(20);
     expect(itemPoints(item("setPoint.leg_drive", 120, 46))).toBe(0);
     // No ideal band: 100 anywhere in the zone.
@@ -99,7 +99,7 @@ describe("scores /100", () => {
   // near their ideal bands. Arrival is in zone, so it isn't shown or counted.
   it("the base shot: ¾ mean + ¼ worst (the load depth)", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.score).toBe(89.8);
+    expect(s.score).toBe(89.4);
     expect(s.form.standards).toHaveLength(9);
     expect(s.arrival).toBe(false);
     expect(s.keyframes).not.toContain("arrival");
@@ -120,7 +120,7 @@ describe("scores /100", () => {
     ).toBeGreaterThan(0);
     expect(s.arrival).toBe(true);
     expect(s.keyframes).toContain("arrival");
-    expect(s.score).toBe(69.7);
+    expect(s.score).toBe(69.3);
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -136,7 +136,7 @@ describe("scores /100", () => {
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(77.3);
+    expect(s.score).toBe(76.9);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -210,7 +210,7 @@ describe("readback focus", () => {
       form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
     };
     expect(spoken("seq-set-point-late", focus)).toBe(HIPS);
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(69.3);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(69.2);
   });
   it("faults off", () => {
     expect(
