@@ -55,7 +55,9 @@ export type Zone =
       readonly w: number;
       readonly h: number;
     }
-  | { readonly kind: "wedge"; readonly pts: readonly [Pt, Pt, Pt] };
+  | { readonly kind: "wedge"; readonly pts: readonly [Pt, Pt, Pt] }
+  /** A ghost limb (hip → knee → ankle) at the target angle. */
+  | { readonly kind: "ghost"; readonly pts: readonly [Pt, Pt, Pt] };
 
 export type JointName = "wrist" | "elbow" | "knee" | "shoulders" | "hip";
 
@@ -89,9 +91,6 @@ export interface OverlayCheck {
 
 /** Smallest half-size of a box, frame heights (so it's always visible). */
 export const MIN_HALF = 0.012;
-
-/** Half the thickness of a limit line (leg drive), frame heights. */
-export const LINE_HALF = 0.004;
 const VIS = 0.3;
 
 const LM = {
@@ -159,6 +158,15 @@ function boxOf(
 /** Samples a band [lo, hi] (9 steps). */
 const steps = (lo: number, hi: number) =>
   Array.from({ length: 9 }, (_, k) => lo + ((hi - lo) * k) / 8);
+
+/** The angle at the knee, whole degrees. */
+function kneeAngle(h: Pt, k: Pt, a: Pt): number {
+  const u = sub(h, k);
+  const v = sub(a, k);
+  return Math.round(
+    (Math.abs(Math.atan2(cross(u, v), u.x * v.x + u.y * v.y)) * 180) / Math.PI,
+  );
+}
 
 /**
  * Where joint J goes when its angle is `deg`, A fixed, B kept on the A→B
@@ -260,9 +268,9 @@ export function checkGeometry(
   ) => {
     const conv = (z: Zone | null): Zone | null => {
       if (!z) return null;
-      if (z.kind === "wedge")
+      if (z.kind === "wedge" || z.kind === "ghost")
         return {
-          kind: "wedge",
+          kind: z.kind,
           pts: z.pts.map(toLm) as unknown as [Pt, Pt, Pt],
         };
       return { ...z, x: z.x / xs, w: z.w / xs };
@@ -402,37 +410,44 @@ export function checkGeometry(
         break;
       }
       case "leg_drive": {
-        // A thin line at the limit that matters: where the hips are when the
-        // legs are (almost) straight (passMax), or, while the hips are still
-        // going down, the bottom limit (passMin). On this frame's leg length
-        // (ratio signal) or as a screen height (hip signal, ankles untracked).
+        // A ghost leg at the limit that matters, from this frame's ankle and
+        // leg lengths: the knee angle where the legs are as straight as the
+        // zone allows (passMax), or, while the hips are still going down,
+        // the bottom limit (passMin). Near straight the hips hardly rise but
+        // the knee still opens by several degrees, so the knee shows it.
         let zone: Zone | null = null;
+        let label: string | undefined = undefined;
         const hp = J.hip;
         const sc = shot.legDrive ?? null;
         const down = c.value !== undefined && c.value !== null && c.value < 0;
-        if (hp && sc && thigh) {
-          const leg = an && kn ? len(sub(hp, kn)) + len(sub(kn, an)) : null;
-          const r = legHeightAt(sc, down ? c.passMin : c.passMax);
-          const y =
-            sc.signal === "hip" ? -r : an && leg ? an.y - r * leg : null;
-          if (y !== null) {
-            const half = 0.6 * thigh;
-            zone = {
-              kind: "band",
-              x: hp.x - half,
-              y: y - LINE_HALF,
-              w: 2 * half,
-              h: 2 * LINE_HALF,
-            };
+        if (hp && kn && an && sc && sc.signal === "ratio") {
+          const a = len(sub(hp, kn));
+          const b = len(sub(kn, an));
+          const now = (an.y - hp.y) / (a + b);
+          const lim = legHeightAt(sc, down ? c.passMin : c.passMax);
+          if (a > 0 && b > 0 && now > 0) {
+            // Hip–ankle distance at the limit (along this frame's leg line).
+            const D = Math.min(a + b, (len(sub(hp, an)) * lim) / now);
+            const cos = (a * a + b * b - D * D) / (2 * a * b);
+            const deg =
+              (Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI;
+            const u = unit(sub(hp, an));
+            const hip = { x: an.x + u.x * D, y: an.y + u.y * D };
+            zone = { kind: "ghost", pts: [hip, jointAt(an, hp, kn, deg), an] };
+            // The knee angles, since the side-on view squashes the gap.
+            const real = kneeAngle(hp, kn, an);
+            label = down
+              ? `still going down · knee ${real}°, bottom ${Math.round(deg)}°`
+              : `knee ${real}°, straightest ${Math.round(deg)}°`;
           }
         }
         put(
           c,
-          "hip",
-          hp,
+          "knee",
+          kn,
           zone,
           [hp, kn, an],
-          down ? "still going down" : undefined,
+          label ?? (down ? "still going down" : undefined),
         );
         break;
       }
@@ -494,7 +509,8 @@ export function dotStacks(
 /** Zone corners / rectangle on the stage. */
 export type StageZone =
   | { kind: "rect"; x: number; y: number; w: number; h: number }
-  | { kind: "poly"; pts: readonly Pt[] };
+  | { kind: "poly"; pts: readonly Pt[] }
+  | { kind: "ghost"; pts: readonly Pt[] };
 
 function insidePoly(pts: readonly Pt[], p: Pt): boolean {
   let c = false;
@@ -512,6 +528,11 @@ function insidePoly(pts: readonly Pt[], p: Pt): boolean {
 
 /** The nearest point of a zone to `p` — null when `p` is inside (no arrow). */
 export function nearestOnZone(z: StageZone, p: Pt): Pt | null {
+  // A ghost limb: point at its knee (none when the dot is already there).
+  if (z.kind === "ghost") {
+    const k = z.pts[1]!;
+    return Math.hypot(k.x - p.x, k.y - p.y) < 6 ? null : k;
+  }
   if (z.kind === "rect") {
     if (p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h)
       return null;

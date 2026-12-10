@@ -752,6 +752,7 @@
   let stacks: DotStack[] = [];
   function toStageZone(z: Zone, P: (l: Pt) => Pt): StageZone {
     if (z.kind === "wedge") return { kind: "poly", pts: z.pts.map(P) };
+    if (z.kind === "ghost") return { kind: "ghost", pts: z.pts.map(P) };
     const a = P({ x: z.x, y: z.y });
     const b = P({ x: z.x + z.w, y: z.y + z.h });
     return { kind: "rect", x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y };
@@ -771,7 +772,27 @@
         ? "rgb(36 84 200 / 82%)"
         : "rgb(64 132 255 / 50%)"
       : "rgb(56 120 235 / 13%)";
-    if (z.kind === "poly") {
+    if (z.kind === "ghost") {
+      // The target leg: a wide translucent limb, the knee ringed.
+      ctx.setLineDash([]);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = on ? "rgb(64 132 255 / 75%)" : "rgb(56 120 235 / 30%)";
+      ctx.lineWidth = on ? 9 : 5;
+      ctx.beginPath();
+      z.pts.forEach((p, i) =>
+        i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y),
+      );
+      ctx.stroke();
+      const k = z.pts[1]!;
+      ctx.lineWidth = on ? 2.5 : 1;
+      ctx.strokeStyle = on ? "#ffffff" : "rgb(150 190 255 / 45%)";
+      ctx.fillStyle = on ? "rgb(36 84 200 / 90%)" : "rgb(56 120 235 / 30%)";
+      ctx.beginPath();
+      ctx.arc(k.x, k.y, on ? 9 : 6, 0, 7);
+      ctx.fill();
+      ctx.stroke();
+    } else if (z.kind === "poly") {
       ctx.beginPath();
       z.pts.forEach((p, i) =>
         i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y),

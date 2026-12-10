@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   checkGeometry,
   dotStacks,
-  LINE_HALF,
   endAt,
   jointAt,
   nearestOnZone,
@@ -22,6 +21,7 @@ const angle = (a: Pt, j: Pt, b: Pt) => {
   );
 };
 const inside = (z: Zone, p: Pt) => {
+  if (z.kind === "ghost") return false;
   if (z.kind === "wedge") {
     const [a, b, c] = z.pts;
     const s = (p1: Pt, p2: Pt, p3: Pt) =>
@@ -156,35 +156,47 @@ describe("checkGeometry", () => {
     ).toBeNull();
   });
 
-  it("leg drive: a thin line at the legs-straight limit, or the bottom one while going down", () => {
-    // Hip 0.30 above the ankle; leg length ≈ 0.18 + 0.16 = 0.34.
+  it("leg drive: a ghost leg at the limit; the knee shows what the hips barely do", () => {
     const leg =
       Math.hypot(lm[24]!.x - lm[26]!.x, lm[24]!.y - lm[26]!.y) +
       Math.hypot(lm[26]!.x - lm[28]!.x, lm[26]!.y - lm[28]!.y);
+    const now = (lm[28]!.y - lm[24]!.y) / leg;
+    // This frame is at drive 50: low and top straddle it.
     const legDrive = {
       signal: "ratio" as const,
-      low: 0.6,
-      top: 0.95,
-      pre: 0.9,
+      low: now - 0.1,
+      top: now + 0.1,
+      pre: now + 0.05,
     };
     const at = (value: number) =>
       checkGeometry(lm, { ...shot, legDrive }, [
         { ...check("setPoint.leg_drive", -5, 97), value },
       ])["setPoint.leg_drive"]!;
-    const top = at(60);
-    expect(top.zone!.kind).toBe("band");
-    if (top.zone!.kind !== "band") return;
-    // Thin: a line, not the whole climb from the dip.
-    expect(top.zone!.h).toBeCloseTo(2 * LINE_HALF, 9);
-    const yTop = lm[28]!.y - (0.6 + 0.97 * (0.95 - 0.6)) * leg;
-    expect(top.zone!.y + top.zone!.h / 2).toBeCloseTo(yTop, 9);
-    expect(top.label).toBeUndefined();
-    // Still going down: the line moves to the bottom limit (−5, toward pre).
+    const kneeDeg = (z: Zone) =>
+      z.kind === "ghost" ? angle(z.pts[0], z.pts[1], z.pts[2]) : NaN;
+    const top = at(50);
+    expect(top.joint).toBe("knee");
+    expect(top.zone!.kind).toBe("ghost");
+    if (top.zone!.kind !== "ghost") return;
+    // The ghost keeps the ankle and the limb lengths.
+    expect(top.zone!.pts[2]).toEqual({ x: lm[28]!.x, y: lm[28]!.y });
+    const [h, k, a] = top.zone!.pts;
+    expect(Math.hypot(h.x - k.x, h.y - k.y)).toBeCloseTo(
+      Math.hypot(lm[24]!.x - lm[26]!.x, lm[24]!.y - lm[26]!.y),
+      4,
+    );
+    expect(Math.hypot(k.x - a.x, k.y - a.y)).toBeCloseTo(
+      Math.hypot(lm[26]!.x - lm[28]!.x, lm[26]!.y - lm[28]!.y),
+      4,
+    );
+    // Legs straighter at the limit (97) than now (50): a more open knee.
+    const real = angle(lm[24]!, lm[26]!, lm[28]!);
+    expect(kneeDeg(top.zone!)).toBeGreaterThan(real);
+    expect(top.label).toMatch(/^knee \d+°, straightest \d+°$/);
+    // Still going down: the ghost bends deeper (the bottom limit).
     const down = at(-20);
-    expect(down.label).toBe("still going down");
-    if (down.zone!.kind !== "band") return;
-    const yLow = lm[28]!.y - (0.6 + 0.05 * (0.9 - 0.6)) * leg;
-    expect(down.zone!.y + down.zone!.h / 2).toBeCloseTo(yLow, 9);
+    expect(down.label).toMatch(/^still going down · knee \d+°, bottom \d+°$/);
+    expect(kneeDeg(down.zone!)).toBeLessThan(real);
   });
 
   it("hand height and ball close each get their own box at the wrist", () => {
