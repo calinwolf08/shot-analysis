@@ -54,3 +54,29 @@ So the measure separates "only up" from "up, then down" in shape, but on today's
 1. **A real example**: a fault clip with a deliberate late wrist drop (two side-on reps, shooting arm toward the camera, like fault clips 1–7). None of the clips has one.
 2. **A tracking guard**: ignore a drop while the wrist's visibility falls or the wrist–elbow length changes (the point sliding along the arm); possibly confirm with the elbow re-bending (the elbow-hitch measure).
 3. **A window**: Rise to Set point (plus a few frames), so release and follow-through movement doesn't count.
+
+## Can we measure how smoothly the wrist travels?
+
+Prototype: the shooting wrist's speed relative to the shoulder (so the jump doesn't count), in torso lengths per second, from Load to Release, light smoothing. Tried three standard smoothness measures: SPARC (spectral arc length), log dimensionless jerk, and the number of speed surges.
+
+![Wrist speed, Load to Release](images/wrist-speed-profiles.png)
+
+Every shot has two speed humps: the **lift** (Load → Set point) and the **push** (Set point → Release). A whole-shot smoothness number mixes two things:
+
+1. **The pause between the humps**: Hield and Curry slow down but never stop; Ben Simmons and my clips 1 and 2 nearly stop for a long stretch. That's set point timing, already scored by the hold.
+2. **Wobble inside the lift**: one clean surge, or stop-start.
+
+So score the lift on its own. Speed surges in the lift (a surge = a local top above 30 % of the shot's top speed, with a dip of 20 %+ before the next):
+
+| Lift surges | Who |
+|---|---|
+| 1 (one smooth lift) | Hield (0.9 avg), Curry, Robinson, Durant, Klay, Dončić, Wembanyama, youth clip |
+| 1.3–1.7 | Lillard, Redick |
+| 2 | Ben Simmons, Edwards, Westbrook |
+| 2–3 | every one of my clips, clean clip 7 included |
+
+- On the pro footage it reads sensibly: the shooters with clean lifts are one surge, and Ben Simmons' lift has a clear double spike on all 4 shots. Westbrook's two surges include the tracking slips found above.
+- My clips can't be trusted on this yet: the hands are heavily motion-blurred through the lift (clip 7 rep 3, frames 673–688), so the wrist point jitters inside the blur and adds surges. My wrist also moves at about half the pros' speed, so the same jitter weighs more.
+- Whole-shot SPARC and jerk ranked my clean clip below Ben Simmons, because they count the set point pause and the blur jitter; they aren't usable as-is.
+
+To make it a check: count lift surges only (Load → Set point), require wrist visibility and a steady wrist–elbow length, and validate on sharper footage (a faster shutter or 60 fps) plus a deliberate stop-start-lift fault clip. 60 fps would also halve the gap between samples during the fastest part of the lift.
