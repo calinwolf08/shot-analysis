@@ -938,7 +938,7 @@
     };
     const sp = pick ? posOf(pick) : null;
     if (sp && selGeo?.label) {
-      // The zone can't show this miss (hips still going down): say it.
+      // Which way it's off, in words (leg drive: the ghost leg's gap is small).
       ctx.font = "600 12px system-ui, sans-serif";
       const tw = ctx.measureText(selGeo.label).width;
       const lx = Math.min(Math.max(4, sp.x + 16), w - tw - 16);

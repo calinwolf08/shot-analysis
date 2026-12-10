@@ -30,9 +30,9 @@
     },
     "setPoint.hand_height": {
       "passMin": -0.45,
-      "passMax": 3,
+      "passMax": 0.5,
       "rampSd": 0.1,
-      "reason": "The set point keyframe is where the elbow starts to extend. In a one-motion shot that happens while the ball is still rising past the chin (Buddy, the youth player: −0.41 to −0.18, poses checked against the video), so the plan's ≥ −0.10 would fail the one-motion shot everyone is graded against. −0.45 passes it and fails a release that starts from the chest (about −0.8).",
+      "reason": "The set point keyframe is where the elbow starts to extend. In a one-motion shot that happens while the ball is still rising past the chin (Buddy, the youth player: −0.41 to −0.18, poses checked against the video), so the plan's ≥ −0.10 would fail the one-motion shot everyone is graded against. −0.45 passes it and fails a release that starts from the chest (about −0.8). Upper limit +0.5 (user): above the highest pro (+0.26), flags hands set well above the head.",
       "sheet": "review-to-confirm/coach-set-point-hands.png"
     },
     "setPoint.hold": {

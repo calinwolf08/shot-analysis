@@ -18,10 +18,10 @@
  *    elbow: shoulder fixed, wrist on the shoulder→wrist line);
  *  - back: a wedge from the hip centre (the allowed lean);
  *  - hips over knees: a vertical band from just above the hip to the ground;
- *  - load depth / leg drive: a band of hip heights. Leg drive's band is the
- *    in-zone part of the climb (0 = the shot's dip bottom, 100 = legs
- *    straight); a hip still going down (drive below 0) can sit inside it,
- *    so it gets a "still going down" label instead of an arrow.
+ *  - load depth: a band of hip heights;
+ *  - leg drive: a ghost leg at the knee angle of the limit that matters
+ *    (0 = the shot's dip bottom, 100 = legs straight), labelled "knees too
+ *    straight" or "knees still bending" when it fails.
  *
  * Pure.
  */
@@ -71,8 +71,8 @@ export interface CheckGeometry {
   /** What the check measures, drawn in white when selected. */
   readonly limbs: readonly Pt[];
   /**
-   * A short label by the joint when the zone can't show the miss (leg
-   * drive: the hips still going down). Absent: none.
+   * A short label by the joint saying which way it's off (leg drive:
+   * "knees too straight" / "knees still bending"). Absent: none.
    */
   readonly label?: string;
 }
@@ -85,7 +85,7 @@ export interface OverlayCheck {
   readonly passMin: number;
   readonly passMax: number;
   readonly score: number | null;
-  /** Measured value (leg drive: below 0 labels "still going down"). */
+  /** Measured value (leg drive: below 0 = the hips still going down). */
   readonly value?: number | null;
 }
 
@@ -158,15 +158,6 @@ function boxOf(
 /** Samples a band [lo, hi] (9 steps). */
 const steps = (lo: number, hi: number) =>
   Array.from({ length: 9 }, (_, k) => lo + ((hi - lo) * k) / 8);
-
-/** The angle at the knee, whole degrees. */
-function kneeAngle(h: Pt, k: Pt, a: Pt): number {
-  const u = sub(h, k);
-  const v = sub(a, k);
-  return Math.round(
-    (Math.abs(Math.atan2(cross(u, v), u.x * v.x + u.y * v.y)) * 180) / Math.PI,
-  );
-}
 
 /**
  * Where joint J goes when its angle is `deg`, A fixed, B kept on the A→B
@@ -434,21 +425,12 @@ export function checkGeometry(
             const u = unit(sub(hp, an));
             const hip = { x: an.x + u.x * D, y: an.y + u.y * D };
             zone = { kind: "ghost", pts: [hip, jointAt(an, hp, kn, deg), an] };
-            // The knee angles, since the side-on view squashes the gap.
-            const real = kneeAngle(hp, kn, an);
-            label = down
-              ? `still going down · knee ${real}°, bottom ${Math.round(deg)}°`
-              : `knee ${real}°, straightest ${Math.round(deg)}°`;
+            // Words, not degrees: which way the knee is off (failing only).
+            if ((c.score ?? 0) > 0)
+              label = down ? "knees still bending" : "knees too straight";
           }
         }
-        put(
-          c,
-          "knee",
-          kn,
-          zone,
-          [hp, kn, an],
-          label ?? (down ? "still going down" : undefined),
-        );
+        put(c, "knee", kn, zone, [hp, kn, an], label);
         break;
       }
       case "hold":

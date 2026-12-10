@@ -18,7 +18,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Kevin Durant | 1 | 82 (82–82) | 0 |
 | Klay Thompson | 2 | 79 (78–80) | 0 |
 | Youth (uploaded clip) | 3 | 96 (94–97) | 0 |
-| Me (fault clip 7, low arc: hidden) | 4 | 96 (88–99) | 0 |
+| Me (fault clip 7, low arc: hidden) | 4 | 95 (88–99) | 0 |
 
 ## Legs when the ball arrives (% up; zone -5 to 90)
 
@@ -104,7 +104,7 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | Youth (uploaded clip) | 3 | 0.211 (0.039–0.356) | 0 |
 | Me (fault clip 7, low arc: hidden) | 4 | 0.677 (0.632–0.712) | 0 |
 
-## Set point hand height (torso; zone -0.45 to 3)
+## Set point hand height (torso; zone -0.45 to 0.5)
 
 | Player | n | mean (min–max) | out |
 |---|---|---|---|
@@ -178,17 +178,17 @@ flagged as wrong are left out of the metrics (the scores keep every check).
 | damian-lillard #4 | 92.5 |  | rise.ball_path high 1 |
 | duncan-robinson #1 | 88.9 |  | load.load_depth low 1 |
 | duncan-robinson #2 | 94.2 |  | all in zone |
-| duncan-robinson #3 | 93.9 |  | all in zone |
+| duncan-robinson #3 | 93.7 |  | all in zone |
 | jj-redick #1 | 77.3 |  | release.elbow_bend low 5 (flagged: wrong value) |
 | jj-redick #2 | 91.1 |  | rise.ball_path high 1 |
 | jj-redick #4 | 99.6 |  | all in zone |
 | kevin-durant #4 | 81.9 |  | rise.ball_path high 4 |
-| klay-thompson #2 | 79.8 |  | load.load_depth high 2; rise.ball_path high 3 |
+| klay-thompson #2 | 79.7 |  | load.load_depth high 2; rise.ball_path high 3 |
 | klay-thompson #4 | 78.4 |  | load.load_depth high 3; rise.ball_path high 3 |
 | youth #1 | 94.4 |  | all in zone |
 | youth #2 | 95.3 |  | all in zone |
 | youth #8 | 96.8 |  | all in zone |
 | me #1 | 98.6 |  | all in zone |
 | me #2 | 98.4 |  | all in zone |
-| me #3 | 87.9 | yes | setPoint.hold high 2 |
-| me #4 | 97.5 |  | all in zone |
+| me #3 | 87.6 | yes | setPoint.hold high 2 |
+| me #4 | 97.2 |  | all in zone |

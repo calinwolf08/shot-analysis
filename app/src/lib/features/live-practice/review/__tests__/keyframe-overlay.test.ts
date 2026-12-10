@@ -170,7 +170,7 @@ describe("checkGeometry", () => {
     };
     const at = (value: number) =>
       checkGeometry(lm, { ...shot, legDrive }, [
-        { ...check("setPoint.leg_drive", -5, 97), value },
+        { ...check("setPoint.leg_drive", -5, 97), value, score: 1 },
       ])["setPoint.leg_drive"]!;
     const kneeDeg = (z: Zone) =>
       z.kind === "ghost" ? angle(z.pts[0], z.pts[1], z.pts[2]) : NaN;
@@ -192,10 +192,17 @@ describe("checkGeometry", () => {
     // Legs straighter at the limit (97) than now (50): a more open knee.
     const real = angle(lm[24]!, lm[26]!, lm[28]!);
     expect(kneeDeg(top.zone!)).toBeGreaterThan(real);
-    expect(top.label).toMatch(/^knee \d+°, straightest \d+°$/);
+    // Score 1 (failing) but value in range here: the label only says the way.
+    expect(top.label).toBe("knees too straight");
     // Still going down: the ghost bends deeper (the bottom limit).
     const down = at(-20);
-    expect(down.label).toMatch(/^still going down · knee \d+°, bottom \d+°$/);
+    expect(down.label).toBe("knees still bending");
+    // In zone (score 0): no label.
+    expect(
+      checkGeometry(lm, { ...shot, legDrive }, [
+        { ...check("setPoint.leg_drive", -5, 97), value: 50, score: 0 },
+      ])["setPoint.leg_drive"]!.label,
+    ).toBeUndefined();
     expect(kneeDeg(down.zone!)).toBeLessThan(real);
   });
 

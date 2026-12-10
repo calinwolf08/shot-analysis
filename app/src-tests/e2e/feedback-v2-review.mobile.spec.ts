@@ -57,8 +57,9 @@ test("timing: legs at set point and the hold, drawn on the body; Arrival only wh
   await legs.click();
   const stage = page.getByTestId("review-skeleton");
   await expect(stage).toHaveAttribute("data-selected", "setPoint.leg_drive");
-  // Where the hips should be: a band of hip heights.
-  await expect(stage).toHaveAttribute("data-zone", "band");
+  // Where the leg should be: a ghost leg at the limit, and which way it's off.
+  await expect(stage).toHaveAttribute("data-zone", "ghost");
+  await expect(stage).toHaveAttribute("data-label", "knees too straight");
   await shot(page, "timing-legs-at-set-point", page.getByTestId("review-rows"));
   await expect(page.getByTestId("review-row-setPoint.hold")).toBeVisible();
 
@@ -69,11 +70,11 @@ test("timing: legs at set point and the hold, drawn on the body; Arrival only wh
   await expect(stage).toHaveAttribute("data-keyframe", "arrival");
   await expect(page.getByTestId("review-badge")).toHaveText("Arrival");
   await page.getByTestId("review-row-arrival.leg_drive").click();
-  await expect(stage).toHaveAttribute("data-zone", "band");
+  await expect(stage).toHaveAttribute("data-zone", "ghost");
   await shot(page, "timing-arrival", page.getByTestId("review-rows"));
 });
 
-test("timing: set at the bottom says the hips are still going down", async ({
+test("timing: set at the bottom says the knees are still bending", async ({
   page,
 }) => {
   test.setTimeout(150_000);
@@ -84,7 +85,7 @@ test("timing: set at the bottom says the hips are still going down", async ({
   await row.click();
   await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
     "data-label",
-    "still going down",
+    "knees still bending",
   );
   await shot(page, "timing-still-going-down", page.getByTestId("review-rows"));
 });
