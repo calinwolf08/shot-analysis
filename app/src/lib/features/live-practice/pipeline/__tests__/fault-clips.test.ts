@@ -23,6 +23,8 @@ interface Clip {
   clip: string;
   fault: string;
   shootingHand: "left" | "right";
+  /** "… rejected by the view check": the clip also has front / back reps. */
+  layout: string;
   sideOnReps: { frames: [number, number] }[];
   expect: {
     check: string;
@@ -48,7 +50,7 @@ function load(clip: string): PoseData {
 
 describe("fault clips", () => {
   it.skipIf(manifest.clips.length === 0)("manifest is present", () => {
-    expect(manifest.clips).toHaveLength(7);
+    expect(manifest.clips).toHaveLength(9);
   });
 
   for (const c of manifest.clips) {
@@ -61,7 +63,8 @@ describe("fault clips", () => {
       );
       // Every side-on rep is scored (and nothing else); the rest rejected.
       expect(shots).toHaveLength(c.sideOnReps.length);
-      expect(rejected.length).toBeGreaterThan(0);
+      if (c.layout.includes("rejected"))
+        expect(rejected.length).toBeGreaterThan(0);
       const posed = pose.frames.filter((f) => f.landmarks?.length);
       for (const [i, s] of shots.entries()) {
         const at = posed[s.analysis.frameRange.start]!.frameIndex;

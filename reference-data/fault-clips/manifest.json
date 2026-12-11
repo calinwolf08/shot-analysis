@@ -202,6 +202,85 @@
    ],
    "expect": null,
    "notMeasured": "arc hidden for now"
+  },
+  {
+   "clip": "clip-8",
+   "source": "20261210_175605_1",
+   "fault": "Release starts late after legs extend",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "four side-on reps, then walking to the camera (no shot found there); no ball",
+   "sideOnReps": [
+    {
+     "frames": [
+      60,
+      108
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      208,
+      257
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      337,
+      382
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      465,
+      511
+     ],
+     "view": "side-on"
+    }
+   ],
+   "expect": {
+    "check": "setPoint.hold",
+    "direction": "high"
+   },
+   "note": "Second take of clip 2 (D32): the ball reaches set point with the legs low (arrival 22-63) and waits there for about half the shot (hold 49-55 %) while the legs straighten."
+  },
+  {
+   "clip": "clip-9",
+   "source": "20261210_175914",
+   "fault": "Hands flip on rise (wrist hinges late near set point)",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "three side-on reps, then walking to the camera (no shot found there); no ball",
+   "sideOnReps": [
+    {
+     "frames": [
+      43,
+      90
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      178,
+      225
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      318,
+      367
+     ],
+     "view": "side-on"
+    }
+   ],
+   "expect": {
+    "check": "setPoint.leg_drive",
+    "direction": "high"
+   },
+   "note": "Second take of clip 3 (D32). The wrist hinge itself isn't measured (see clip 3); what reads is the late arm: the legs are 97-99 % straight when the release starts."
   }
  ]
 }

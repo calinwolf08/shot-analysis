@@ -357,6 +357,24 @@ app 0.32 (0.31), no cap 0.35, no cap + efficiency 0.42 (0.18), energy zones
    "reliable" in Step 1. Players with 1–3 shots (Durant, Edwards, Klay,
    Westbrook) are uncertain. Fault clips were shot without a ball.
 
+### Second takes of the two late-arm clips (D32)
+
+Fault clips 8 (release late) and 9 (hands flip) were filmed for this check.
+Legs-to-arm delay as a share of the shot (Load → Release):
+
+| Shots | Delay (% of shot) |
+|---|---|
+| Clip 8, release late (4 reps) | 47, 50, 54, 56 |
+| Clip 9, hands flip (3 reps) | 56, 56, 57 |
+| Clip 2 / clip 3 (first takes) | 48, 48 / 36, 70 |
+| Other fault clips | 7–31 (one high-arc rep −17) |
+| Youth | 25–31 |
+| Pros | median 23, 90th percentile 38; highest Ben Simmons #1 55, then Curry 42 |
+
+A fault above 45 % catches every new rep, both clip-2 reps and one clip-3
+rep, and among the pros only Ben #1. The new reps are still slow (835–975
+ms against the pros' 456 ms median) and shot without a ball.
+
 ## What this means
 
 1. **The current checks already cover most of what 2D pose at 30 fps
