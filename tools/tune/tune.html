@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metric tuning</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #15171c;
+        --panel: #1f2229;
+        --panel2: #262a33;
+        --line: #343945;
+        --text: #e4e7ee;
+        --dim: #9aa1b0;
+        --green: #3ddc84;
+        --yellow: #ffc24b;
+        --red: #ff5c5c;
+        --blue: #5b9dff;
+        --accent: #ff7a29;
+      }
+      body {
+        font:
+          13px/1.4 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 8px 14px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      header a {
+        color: var(--dim);
+        text-decoration: none;
+        font-size: 12px;
+      }
+      .tabs {
+        display: flex;
+        gap: 2px;
+      }
+      .tabs button {
+        background: none;
+        border: none;
+        color: var(--dim);
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+      }
+      .tabs button.on {
+        background: var(--panel2);
+        color: var(--text);
+      }
+      .spacer {
+        flex: 1;
+      }
+      button.btn,
+      label.btn {
+        background: var(--panel2);
+        color: var(--text);
+        border: 1px solid var(--line);
+        padding: 5px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font: inherit;
+        white-space: nowrap;
+      }
+      button.btn:hover,
+      label.btn:hover {
+        border-color: var(--dim);
+      }
+      button.btn.primary {
+        background: #2c4f8f;
+        border-color: #3d68b8;
+      }
+      .badge {
+        background: var(--accent);
+        color: #000;
+        border-radius: 10px;
+        padding: 1px 8px;
+        font-weight: 700;
+        font-size: 11px;
+      }
+      .badge.zero {
+        background: var(--panel2);
+        color: var(--dim);
+      }
+      select,
+      input[type="text"],
+      input[type="number"] {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 3px 5px;
+        font: inherit;
+      }
+      input[type="number"] {
+        width: 72px;
+      }
+      input.changed {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+      }
+      .view {
+        display: none;
+        flex: 1;
+        min-height: 0;
+      }
+      .view.on {
+        display: flex;
+      }
+      .col {
+        overflow: auto;
+      }
+      /* Shots */
+      #shotList {
+        width: 250px;
+        border-right: 1px solid var(--line);
+        padding: 6px 0;
+      }
+      .pl {
+        padding: 6px 10px 2px;
+        color: var(--dim);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        display: flex;
+        justify-content: space-between;
+      }
+      .sh {
+        padding: 3px 10px 3px 18px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .sh:hover {
+        background: var(--panel);
+      }
+      .sh.on {
+        background: var(--panel2);
+      }
+      .sh .sc {
+        font-variant-numeric: tabular-nums;
+      }
+      .stageCol {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 10px;
+        gap: 8px;
+      }
+      .stage {
+        position: relative;
+        flex: 1;
+        min-height: 240px;
+        background: #000;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .stage video,
+      .stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .stage video {
+        object-fit: contain;
+      }
+      .stage .empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: var(--dim);
+      }
+      .controls {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .controls input[type="range"] {
+        flex: 1;
+        min-width: 160px;
+      }
+      .kf {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        color: var(--text);
+        border-radius: 14px;
+        padding: 3px 10px;
+        cursor: pointer;
+        font: inherit;
+      }
+      .kf.on {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #000;
+        font-weight: 600;
+      }
+      .kf .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      #metricCol {
+        width: 560px;
+        border-left: 1px solid var(--line);
+        padding: 10px;
+      }
+      .scores {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .score {
+        background: var(--panel);
+        border-radius: 8px;
+        padding: 6px 8px;
+      }
+      .score .k {
+        color: var(--dim);
+        font-size: 11px;
+      }
+      .score .v {
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .score .was {
+        color: var(--dim);
+        font-size: 11px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 4px 6px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      th {
+        color: var(--dim);
+        font-weight: 600;
+        font-size: 11px;
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 1;
+      }
+      th.sort {
+        cursor: pointer;
+      }
+      th.sort:hover {
+        color: var(--text);
+      }
+      td.num,
+      th.num {
+        text-align: right;
+      }
+      tr.pick {
+        background: var(--panel2);
+      }
+      tbody tr.click {
+        cursor: pointer;
+      }
+      tbody tr.click:hover {
+        background: var(--panel);
+      }
+      .z {
+        display: inline-block;
+        min-width: 34px;
+        text-align: center;
+        border-radius: 4px;
+        padding: 0 4px;
+        font-weight: 600;
+        color: #000;
+      }
+      .z.g {
+        background: var(--green);
+      }
+      .z.y {
+        background: var(--yellow);
+      }
+      .z.r {
+        background: var(--red);
+      }
+      .z.n {
+        background: var(--panel2);
+        color: var(--dim);
+      }
+      .s100.g {
+        color: var(--green);
+      }
+      .s100.y {
+        color: var(--yellow);
+      }
+      .s100.r {
+        color: var(--red);
+      }
+      .dim {
+        color: var(--dim);
+      }
+      .up {
+        color: var(--green);
+      }
+      .down {
+        color: var(--red);
+      }
+      .note {
+        color: var(--dim);
+        font-size: 12px;
+        margin: 6px 0;
+      }
+      h3 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--dim);
+        margin: 14px 0 6px;
+      }
+      /* Windows */
+      #winMain {
+        flex: 1;
+        padding: 10px 14px;
+      }
+      #winSide {
+        width: 380px;
+        border-left: 1px solid var(--line);
+        padding: 10px;
+      }
+      .win {
+        background: var(--panel);
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .win .top {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .win .name {
+        font-weight: 600;
+        min-width: 190px;
+      }
+      .win .name small {
+        color: var(--dim);
+        font-weight: 400;
+        margin-left: 4px;
+      }
+      .win label {
+        color: var(--dim);
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .win .stats {
+        color: var(--dim);
+        font-size: 11px;
+        margin-left: auto;
+      }
+      .strip {
+        width: 100%;
+        height: 46px;
+        display: block;
+        margin-top: 6px;
+        touch-action: none;
+      }
+      .legend {
+        display: flex;
+        gap: 12px;
+        color: var(--dim);
+        font-size: 11px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 4px;
+        vertical-align: -1px;
+      }
+      /* Rankings */
+      #rankMain {
+        flex: 1;
+        padding: 10px 14px;
+      }
+      .filters {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+      .filters label {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+      }
+      dialog {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        min-width: 420px;
+        margin: auto;
+      }
+      dialog::backdrop {
+        background: rgb(0 0 0 / 55%);
+      }
+      dialog .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      dialog .row > span {
+        width: 110px;
+        color: var(--dim);
+      }
+      #toast {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        padding: 8px 14px;
+        border-radius: 8px;
+        display: none;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Metric tuning</h1>
+      <a href="/">Validator</a><a href="/pros">Pros</a>
+      <nav class="tabs">
+        <button data-tab="shots" class="on">Shots</button>
+        <button data-tab="windows">Windows</button>
+        <button data-tab="rankings">Rankings</button>
+      </nav>
+      <div class="spacer"></div>
+      <span>Changes <span id="changes" class="badge zero">0</span></span>
+      <button class="btn" id="reset" title="Back to the app's current windows">
+        Reset to app
+      </button>
+      <button class="btn" id="openLoad">Load poses…</button>
+      <button class="btn" id="openSaved">Saved tunings…</button>
+      <button class="btn primary" id="openExport">Export…</button>
+    </header>
+    <main>
+      <section class="view on" id="view-shots">
+        <div class="col" id="shotList"></div>
+        <div class="stageCol">
+          <div class="stage" id="stage">
+            <video id="video" muted playsinline preload="auto"></video>
+            <canvas id="canvas"></canvas>
+            <div class="empty" id="empty">Pick a shot</div>
+          </div>
+          <div class="controls" id="kfButtons"></div>
+          <div class="controls">
+            <button class="btn" id="prev">◀</button>
+            <button class="btn" id="play">▶</button>
+            <button class="btn" id="next">▶|</button>
+            <input type="range" id="range" min="0" max="0" value="0" />
+            <span id="frameNo" class="dim">—</span>
+            <label
+              class="btn"
+              title="A local video for this clip (stays in this tab)"
+              >Attach video
+              <input type="file" id="videoFile" accept="video/*" hidden
+            /></label>
+            <label class="dim"
+              ><input type="checkbox" id="showAll" checked /> all zones</label
+            >
+          </div>
+        </div>
+        <div class="col" id="metricCol"></div>
+      </section>
+      <section class="view" id="view-windows">
+        <div class="col" id="winMain"></div>
+        <div class="col" id="winSide"></div>
+      </section>
+      <section class="view" id="view-rankings">
+        <div class="col" id="rankMain"></div>
+      </section>
+    </main>
+
+    <dialog id="loadDlg">
+      <h3>Load pose data</h3>
+      <p class="note">
+        A poses.json from the extractor or the app. With a labels.json the
+        labeled shots are measured (approved ones, or all when none are
+        approved); without one, the app's live-practice core finds the shots.
+      </p>
+      <div class="row">
+        <span>Name</span
+        ><input type="text" id="ldName" placeholder="e.g. Me, 12 Dec" />
+      </div>
+      <div class="row">
+        <span>Shooting hand</span
+        ><select id="ldHand">
+          <option value="right">Right</option>
+          <option value="left">Left</option>
+        </select>
+      </div>
+      <div class="row">
+        <span>poses.json</span
+        ><input type="file" id="ldPoses" accept=".json,application/json" />
+      </div>
+      <div class="row">
+        <span>labels.json</span
+        ><input type="file" id="ldLabels" accept=".json,application/json" />
+      </div>
+      <div class="row">
+        <span>Video</span><input type="file" id="ldVideo" accept="video/*" />
+      </div>
+      <p class="note" id="ldMsg"></p>
+      <div class="row" style="justify-content: flex-end">
+        <button class="btn" id="ldCancel">Cancel</button
+        ><button class="btn primary" id="ldGo">Measure</button>
+      </div>
+    </dialog>
+
+    <dialog id="exportDlg">
+      <h3>Export windows</h3>
+      <p class="note">
+        Saves the windows, ideal bands, fault thresholds and score weights, with
+        what changed from the app and the rankings. Saved files go to
+        reference-data/tuning/ so they can be applied to the app.
+      </p>
+      <div class="row"><span>Name</span><input type="text" id="exName" /></div>
+      <div id="exChanges" class="note"></div>
+      <div class="row" style="justify-content: flex-end">
+        <button class="btn" id="exCancel">Cancel</button>
+        <button class="btn" id="exDownload">Download JSON</button>
+        <button class="btn primary" id="exSave">Save to repo</button>
+      </div>
+    </dialog>
+
+    <dialog id="savedDlg">
+      <h3>Saved tunings</h3>
+      <div id="savedList" class="note"></div>
+      <div class="row">
+        <span>From a file</span
+        ><input type="file" id="importFile" accept=".json,application/json" />
+      </div>
+      <div class="row" style="justify-content: flex-end">
+        <button class="btn" id="savedClose">Close</button>
+      </div>
+    </dialog>
+
+    <div id="toast"></div>
+    <script src="/dist/tune.js"></script>
+  </body>
+</html>

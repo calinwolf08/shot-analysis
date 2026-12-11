@@ -31,6 +31,11 @@
  *   POST /api/pros/files/<player>/<clip>/<file>   - Save poses.json / labels.json
  *                                                  (v2) / a video (raw body)
  *   GET  /app-static/<path>                 - App targets + wording (read-only)
+ *
+ * Metric tuning (tools/tune): view every validation shot's metrics, tweak the
+ * metric windows and see scores / rankings live, export the windows.
+ *   GET  /tune                              - The tuning page
+ *   GET  /api/tune/...                      - See tools/tune/server-routes.ts
  */
 
 import * as http from "http";
@@ -51,6 +56,7 @@ import {
   writeLabels,
   writePlayer,
 } from "./src/pro-reference/library";
+import { handleTune } from "./tools/tune/server-routes";
 
 const PORT = parseInt(process.argv[2] || "3000", 10);
 const VALIDATIONS_DIR = path.join(process.cwd(), "validations");
@@ -479,6 +485,9 @@ const server = http.createServer(async (req, res) => {
 
     // ---- Pro reference review --------------------------------------------
     if (await handlePros(req, res, url)) return;
+
+    // ---- Metric tuning ---------------------------------------------------
+    if (await handleTune(req, res, url)) return;
 
     // Save validation
     if (req.method === "POST" && url.pathname === "/api/save-validation") {

@@ -76,22 +76,45 @@ export const FAULT_POINTS = 40;
 /** Share of the shot score that is the worst item. */
 export const WORST_WEIGHT = 0.25;
 
+/**
+ * The scoring numbers, as one value: the app uses `DEFAULT_SCORING`; the
+ * validator's tuning page (/tune) passes its own to try other windows.
+ */
+export interface ScoringParams {
+  readonly ideal: Readonly<Record<string, readonly [number, number]>>;
+  readonly edgePoints: number;
+  readonly perRamp: number;
+  readonly faultPoints: number;
+  readonly worstWeight: number;
+}
+
+export const DEFAULT_SCORING: ScoringParams = {
+  ideal: IDEAL,
+  edgePoints: EDGE_POINTS,
+  perRamp: PER_RAMP,
+  faultPoints: FAULT_POINTS,
+  worstWeight: WORST_WEIGHT,
+};
+
 /** An item's points, 0–100 (see the file comment). */
-export function itemPoints(r: {
-  readonly id: string;
-  readonly value: number | null;
-  readonly score: number | null;
-  readonly passMin: number;
-  readonly passMax: number;
-}): number {
+export function itemPoints(
+  r: {
+    readonly id: string;
+    readonly value: number | null;
+    readonly score: number | null;
+    readonly passMin: number;
+    readonly passMax: number;
+  },
+  p: ScoringParams = DEFAULT_SCORING,
+): number {
   const s = r.score ?? 0;
-  if (s > 0) return Math.max(0, EDGE_POINTS - PER_RAMP * s);
-  const ideal = IDEAL[r.id];
+  if (s > 0) return Math.max(0, p.edgePoints - p.perRamp * s);
+  const ideal = p.ideal[r.id];
   const v = r.value;
   if (!ideal || v === null) return 100;
   const lo = Math.min(Math.max(ideal[0], r.passMin), r.passMax);
   const hi = Math.max(Math.min(ideal[1], r.passMax), r.passMin);
-  const span = 100 - EDGE_POINTS;
+  const span = 100 - p.edgePoints;
   if (v < lo && lo > r.passMin)
     return 100 - (span * (lo - Math.max(v, r.passMin))) / (lo - r.passMin);
   if (v > hi && r.passMax > hi)
@@ -100,10 +123,13 @@ export function itemPoints(r: {
 }
 
 /** ¾ × mean + ¼ × worst item, one decimal (null: no item). */
-export function shotScore(points: readonly number[]): number | null {
+export function shotScore(
+  points: readonly number[],
+  p: Pick<ScoringParams, "worstWeight"> = DEFAULT_SCORING,
+): number | null {
   if (points.length === 0) return null;
   const mean = points.reduce((a, b) => a + b, 0) / points.length;
-  const s = (1 - WORST_WEIGHT) * mean + WORST_WEIGHT * Math.min(...points);
+  const s = (1 - p.worstWeight) * mean + p.worstWeight * Math.min(...points);
   return Math.round(s * 10) / 10;
 }
 
@@ -249,6 +275,7 @@ export interface ShotScore {
 export function scoreShot(
   shot: ShotKeyframes,
   targets: KeyframeTargets,
+  params: ScoringParams = DEFAULT_SCORING,
 ): ShotScore {
   const t = withReleaseWindow(shot, targets);
   const all = ALL_CHECK_KEYS.map((id) => scoreOne(id, shot, t)).filter(
@@ -266,12 +293,14 @@ export function scoreShot(
   const faults = faultResults(shot, targets);
   const rel = standards.find((r) => r.id === "release.hand_height");
   const points = [
-    ...standards.filter((r) => r.score !== null).map(itemPoints),
-    ...faults.filter((f) => f.fails).map(() => FAULT_POINTS),
+    ...standards
+      .filter((r) => r.score !== null)
+      .map((r) => itemPoints(r, params)),
+    ...faults.filter((f) => f.fails).map(() => params.faultPoints),
   ];
   return {
     style: shot.sequencing?.style ?? null,
-    score: shotScore(points),
+    score: shotScore(points, params),
     arrival,
     keyframes: KEYFRAMES.filter((k) => arrival || k !== "arrival"),
     form: {

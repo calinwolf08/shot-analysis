@@ -88,6 +88,44 @@ async function build() {
   }
   console.log("Pro review bundle created: dist/pro-review.js");
 
+  // The metric tuning page (/tune): uses the app's own scoring, measurement
+  // and overlay code, so it resolves the app's `$lib` alias and the library
+  // from source.
+  const tune = await esbuild.build({
+    entryPoints: [path.join(process.cwd(), "tools/tune/main.ts")],
+    bundle: true,
+    minify: false,
+    sourcemap: true,
+    format: "iife",
+    outfile: path.join(process.cwd(), "dist/tune.js"),
+    platform: "browser",
+    target: ["es2020", "chrome90", "firefox88", "safari14"],
+    define: { "process.env.NODE_ENV": '"production"' },
+    alias: {
+      $lib: path.join(process.cwd(), "app/src/lib"),
+      "basketball-shot-analysis": path.join(process.cwd(), "src/index.ts"),
+    },
+    plugins: [
+      {
+        name: "node-externals",
+        setup(build) {
+          build.onResolve(
+            { filter: /^(node:)?(fs|path|os|child_process|crypto)(\/.*)?$/ },
+            () => ({ path: "empty", namespace: "node-empty" }),
+          );
+          build.onLoad({ filter: /.*/, namespace: "node-empty" }, () => ({
+            contents: "export default {}",
+          }));
+        },
+      },
+    ],
+  });
+  if (tune.errors.length > 0) {
+    console.error("Build errors (tune):", tune.errors);
+    process.exit(1);
+  }
+  console.log("Metric tuning bundle created: dist/tune.js");
+
   console.log("Browser bundle created: dist/shot-analysis.browser.js");
   console.log(
     'Include in HTML: <script src="dist/shot-analysis.browser.js"></script>',
