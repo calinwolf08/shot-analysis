@@ -120,6 +120,7 @@ def signals(shot, poses, frames):
         "wristY": (wr[:, 1] - sh[:, 1]) / torso,  # + = above the shoulder
         "hipY": (hip[:, 1] - an[:, 1]) / torso,
         "headY": (P("nose")[:, 1] - an[:, 1]) / torso,
+        "forearm": np.degrees(np.arctan2(wr[:, 0] - el[:, 0], wr[:, 1] - el[:, 1])),  # 0 = wrist over elbow, + = ahead
     }
     s = {k: smooth(v) for k, v in s.items()}
     v = {k: deriv(x, t) * 1000 for k, x in s.items()}  # per second
@@ -278,6 +279,30 @@ def features(shot, pos, t, s, v, k):
             jerk = np.gradient(np.gradient(sp, tt), tt)
             dur = tt[-1] - tt[0]
             f["smooth.norm_jerk"] = float(np.log(np.sqrt(0.5 * np.trapezoid(jerk ** 2, tt) * dur ** 5 / max(1e-6, (np.trapezoid(sp, tt)) ** 2))))
+    # Energy-transfer candidates (docs/movement-analysis.md, "Efficiency").
+    # Continuous lift: the slowest upward wrist speed between the lift getting
+    # going (first reaching 30 % of its peak after Load) and Release, as a
+    # share of the peak. 1 = never slows, 0 = stalls, < 0 = drops back.
+    lift = (pos >= k["load"]) & (pos <= k["release"])
+    wv = v["wristY"]
+    if lift.sum() >= 3:
+        pkv = wv[lift].max()
+        go = np.where(lift & (wv >= 0.3 * pkv))[0]
+        if len(go) and pkv > 0:
+            seg = (pos >= pos[go[0]]) & (pos <= k["release"])
+            f["eff.lift_continuity"] = float(wv[seg].min() / pkv)
+    # Body still rising at Release: hip upward speed at Release as a share of
+    # its peak (+ = legs still pushing, 0 = top of the rise, < 0 = falling).
+    hpk = v["hipY"][win].max()
+    if hpk > 0:
+        f["eff.hip_rise_at_release"] = at(pos, v["hipY"], k["release"]) / hpk
+    # Forearm under the ball: forearm angle from vertical when the elbow
+    # straightens fastest (0 = wrist straight above the elbow, + = wrist ahead).
+    pe = (pos >= k["setPoint"] - 2) & (pos <= k["release"] + 2)
+    if pe.sum() >= 2:
+        ie = np.where(pe)[0][int(np.argmax(v["elbow"][pe]))]
+        f["eff.forearm_tilt_at_peak_elbow"] = float(s["forearm"][ie])
+        f["eff.forearm_tilt_at_release"] = at(pos, s["forearm"], k["release"])
     # Dip: hip drop before load, and wrist dip below its setup height.
     f["dip.hip_drop"] = float(at(pos, s["hipY"], pos[0]) - at(pos, s["hipY"], k["load"]))
     return f

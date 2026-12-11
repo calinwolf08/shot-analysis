@@ -263,6 +263,100 @@ These don't survive the multiple-comparison check:
 The ratings can't tell us which movement makes a better shooter. They only
 show which players differ from Ben.
 
+## Step 4: energy-transfer checks (offline experiment)
+
+A question from review: would checks aimed at energy transfer (legs → arm →
+ball, without stops) rank players better, and are shallow-dip shooters
+(Curry, Klay, Hield) penalized for a small dip? `movement_features.py`
+now adds four `eff.*` features, and `efficiency_rank.ts` scores them with
+the app's own point rules (`itemPoints`, ¾ mean + ¼ worst). Nothing here
+changes the app.
+
+### The candidate checks
+
+| Check | Measure | Zone | Ramp | Ideal | Reliability (ICC, pros) |
+|---|---|---|---|---|---|
+| Legs-to-arm delay | Knee's fastest straightening → elbow's fastest (ms) | −40 to 250 | 30 | 30–180 | 0.38 |
+| Body still rising at release | Hip upward speed at Release ÷ its peak | −0.3 to 1.5 | 0.1 | 0–1.5 | 0.51 |
+| Continuous lift | Slowest upward wrist speed in the lift ÷ its peak | −0.35 to 1 | 0.1 | 0–1 | 0.47 |
+| Forearm at release (extra) | Forearm angle from vertical at Release (°) | 5–45 | 5 | 15–32 | 0.50 |
+
+**Forearm under the ball at peak elbow speed** was also measured, but its
+reliability is 0.28, so it was not scored. The fastest elbow frame moves by
+a frame or two at 30 fps, and the forearm turns fast there. At Release the
+forearm angle is steadier, but it mostly tracks the arc: 10° on the high-arc
+clip, 40° on the low-arc clip.
+
+### Variants
+
+| Variant | What changes |
+|---|---|
+| App now | The app's windows. |
+| No load-depth cap | Load depth zone and ideal extended to 1.00, so a shallow dip is not penalized. |
+| No cap + efficiency | Adds the three efficiency checks above as items. |
+| + energy ideals | Plus the energy-transfer ideal bands (arrival 15–45, set point legs 50–75, hold 0–8 %), with the zones unchanged. |
+| + energy zones | Plus the energy-transfer windows as hard zones (arrival 0–60, set point legs 35–85, hold 0–15 %). |
+| + forearm | No cap + efficiency, plus forearm at release. |
+
+### Rankings (player mean score, rank among the 13 rated players and the youth clip)
+
+| Player | Shots | App now | No cap | No cap + eff | + energy ideals | + energy zones | Efficiency only |
+|---|---|---|---|---|---|---|---|
+| Buddy Hield | 8 | 95.8 (1) | 95.8 (1) | 95.9 (1) | 95.4 (2) | 75.6 (5) | 99.1 (4) |
+| Youth | 3 | 95.6 (2) | 95.6 (3) | 95.9 (1) | 95.7 (1) | 83.4 (2) | 100 (1) |
+| Stephen Curry | 17 | 83.2 (8) | 95.7 (2) | 93.3 (3) | 92.9 (3) | 76.9 (4) | 93.1 (7) |
+| Duncan Robinson | 3 | 92.1 (3) | 92.1 (4) | 92.9 (4) | 91.5 (4) | 64.2 (9) | 99.6 (3) |
+| Victor Wembanyama | 11 | 90.9 (4) | 90.9 (5) | 90.7 (5) | 90.4 (5) | 72.6 (6) | 96.7 (5) |
+| Damian Lillard | 3 | 88.1 (6) | 88.1 (7) | 87.4 (6) | 86.5 (6) | 65.7 (8) | 89.6 (10) |
+| JJ Redick | 3 | 89.4 (5) | 89.4 (6) | 86.9 (7) | 86.3 (7) | 84.6 (1) | 87.8 (11) |
+| Russell Westbrook | 2 | 86.3 (7) | 86.3 (8) | 85.1 (8) | 83.9 (8) | 61.1 (10) | 83.5 (12) |
+| Klay Thompson | 2 | 79.4 (10) | 82.8 (9) | 83.5 (9) | 82.3 (9) | 70.7 (7) | 96.3 (6) |
+| Kevin Durant | 1 | 81.9 (9) | 81.9 (10) | 83.0 (10) | 82.3 (9) | 79.5 (3) | 100 (1) |
+| Luka Dončić | 3 | 76.2 (11) | 76.2 (11) | 77.3 (11) | 77.2 (11) | 60.8 (11) | 91.3 (9) |
+| Anthony Edwards | 1 | 72.3 (12) | 72.3 (13) | 74.5 (12) | 74.0 (12) | 59.5 (12) | 91.4 (8) |
+| Ben Simmons | 4 | 71.0 (13) | 75.0 (12) | 68.9 (13) | 68.4 (13) | 57.5 (13) | 62.6 (13) |
+
+Adding forearm at release changes no rank (within 0.6 points).
+
+| Fault clip | App now | No cap + eff | Efficiency only | What fires |
+|---|---|---|---|---|
+| clip-1 set point early | 67.8 | 70.8 | 97.8 | — |
+| clip-2 release late | 74.0 | 69.7 | 62.3 | Legs-to-arm delay (≈415 ms) |
+| clip-3 hands flip | 76.4 | 70.0 | 63.0 | Legs-to-arm delay (≈434 ms) |
+| clip-4 pull on rise | 84.0 | 84.9 | 97.1 | — |
+| clip-5 too deep | 85.5 | 86.3 | 97.8 | — |
+| clip-6 high arc | 98.4 | 90.8 | 84.6 | Legs-to-arm delay on one rep, release at the top of the jump |
+| clip-7 low arc | 95.8 | 94.7 | 95.3 | — |
+
+Spearman ρ of player score with the ratings (12 rated pros; p in brackets):
+app 0.32 (0.31), no cap 0.35, no cap + efficiency 0.42 (0.18), energy zones
+0.55 (0.06), efficiency only 0.51 (0.09). Without Ben: 0.06, 0.19, 0.19,
+0.39, 0.32. None is significant with 12 players.
+
+### What it shows
+
+1. **The shallow-dip penalty is the load depth cap.** Removing it moves
+   Curry from 8th to 2nd and Klay from 10th to 9th. Leg-drive windows don't
+   penalize a shallow dip, and the efficiency checks don't either: Klay
+   scores 96 and Curry 93 on efficiency.
+2. **The efficiency checks reward the one-motion shooters** (youth, Hield,
+   Robinson, Durant ≈ 99–100) and mark Westbrook (lift stalls), Redick and
+   Lillard (lift dips, Redick releases on the way down), and Ben (hips
+   falling at release, 32 points on that item).
+3. **They separate two sequencing fault clips the app scores well:**
+   release-late and hands-flip drop by 4–6 points, through legs-to-arm
+   delay. Clip-6 (high arc) also drops, from 98 to 91.
+4. **Added to the app's ten items they move rankings little.** Three items
+   near 100 for most pros barely change a mean of twelve.
+5. **The energy windows work as ideals, not zones.** As ideal bands they
+   cost 0.5–1.5 points. As hard zones they put most pros, including
+   Robinson (64), Lillard and Westbrook, in the red. That is the
+   theory-vs-pros gap seen before: most pros hold the ball longer and
+   finish the legs earlier than the theory window allows.
+6. **Reliability is moderate** (ICC 0.38–0.51), below the 0.7 used for
+   "reliable" in Step 1. Players with 1–3 shots (Durant, Edwards, Klay,
+   Westbrook) are uncertain. Fault clips were shot without a ball.
+
 ## What this means
 
 1. **The current checks already cover most of what 2D pose at 30 fps
@@ -293,4 +387,5 @@ python3 scripts/analysis/movement_features.py   # features + time-normalized cur
 python3 scripts/analysis/movement_stats.py      # reliability, overlap with app checks, fault and rating screens
 python3 scripts/analysis/movement_plots.py      # plots + PCA
 python3 scripts/analysis/movement_workbook.py   # docs/movement-features.xlsx
+npx tsx --tsconfig tools/tune/tsconfig.json scripts/analysis/efficiency_rank.ts   # Step 4 rankings → out/movement/efficiency.json
 ```

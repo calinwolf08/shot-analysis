@@ -25,3 +25,4 @@ reference-data/**/*.webm
 
 # Review screenshots awaiting confirmation (local only).
 review-to-confirm/
+__pycache__/
