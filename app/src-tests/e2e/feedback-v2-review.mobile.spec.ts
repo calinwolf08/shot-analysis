@@ -139,8 +139,9 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
     await expect(page.getByTestId("review-badge")).not.toBeEmpty();
     await shot(page, name, page.getByTestId("review-rows"));
   }
-  // Standard rows select their check on the body.
-  await page.getByTestId("review-icon-rise").click();
+  // Standard rows select their check on the body (Rise has none since ball
+  // path is hidden, D31).
+  await page.getByTestId("review-icon-setPoint").click();
   const std = page.locator(
     '[data-testid^="review-row-"][data-kind="standard"]',
   );

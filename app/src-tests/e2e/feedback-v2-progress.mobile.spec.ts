@@ -126,10 +126,10 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   await expect(page.getByTestId("progress-faults")).toContainText(
     "No faults in this range.",
   );
-  // Both base shots read Ball path just out (open question 17).
-  await expect(page.getByTestId("progress-least-rise.ball_path")).toContainText(
-    "In zone on 0% of 2 shots",
-  );
+  // Both base shots load too deep (open question 24).
+  await expect(
+    page.getByTestId("progress-least-load.load_depth"),
+  ).toContainText("In zone on 0% of 2 shots");
   // The style isn't shown.
   await expect(page.getByTestId("progress-styles")).toHaveCount(0);
 

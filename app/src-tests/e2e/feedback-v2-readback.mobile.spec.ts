@@ -20,14 +20,11 @@ interface Case {
 }
 
 /*
- * The base fixture (a real recorded shot) sits on the Ball path edge: 0.713
- * torso over the whole clip, 0.742 over the live rep window (the torso length
- * is estimated from the frames in the window; open question 17). Through the
- * practice loop it reads just outside, so the fixtures built from it carry
- * "Ball, at rise, too far out from body by 1." after their own item. The in-zone shot is the side-on shot of a real
- * clip (20190103_180930).
+ * The base fixture (a real recorded shot) read just outside the Ball path
+ * zone through the practice loop (open question 17). Ball path is hidden now
+ * (D31), so nothing about it is spoken or shown. The in-zone shot is the
+ * side-on shot of a real clip (20190103_180930).
  */
-const BP = "Ball, at rise, too far out from body by 1.";
 /** The base shot's load (0.640) is deeper than the 0.66 limit (open question 24). */
 const HIPS = "Hips, at load, too low by 1.";
 const CASES: Case[] = [
@@ -39,13 +36,13 @@ const CASES: Case[] = [
   },
   {
     fixture: "generated/seq-base",
-    line: `${HIPS} ${BP}`,
-    bands: ["yellow", "yellow"],
+    line: `${HIPS}`,
+    bands: ["yellow"],
   },
   {
     fixture: "generated/seq-dip-late",
-    line: `${HIPS} ${BP}`,
-    bands: ["yellow", "yellow"],
+    line: `${HIPS}`,
+    bands: ["yellow"],
   },
   {
     fixture: "generated/seq-release-late",
@@ -63,8 +60,8 @@ const CASES: Case[] = [
     // Set point early: in zone since the redesign (a short hold, legs low);
     // the head drift is a fixture artifact (open question 18).
     fixture: "generated/seq-set-point-early",
-    line: `Head, at release, drifted forward. ${HIPS} ${BP}`,
-    bands: ["red", "yellow", "yellow"],
+    line: `Head, at release, drifted forward. ${HIPS}`,
+    bands: ["red", "yellow"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",
@@ -79,13 +76,13 @@ const CASES: Case[] = [
   },
   {
     fixture: "generated/fault-head-drift",
-    line: `Head, at release, drifted forward. ${HIPS} ${BP}`,
-    bands: ["red", "yellow", "yellow"],
+    line: `Head, at release, drifted forward. ${HIPS}`,
+    bands: ["red", "yellow"],
   },
   {
     fixture: "generated/fault-lean-back",
-    line: `${HIPS} Leaning, at release, too far back by 1. ${BP}`,
-    bands: ["yellow", "yellow", "yellow"],
+    line: `${HIPS} Leaning, at release, too far back by 1.`,
+    bands: ["yellow", "yellow"],
     screenshot: "practice-card-form",
   },
   {

@@ -77,7 +77,7 @@ test("Release: only release items are spoken; review opens at Release", async ({
   await page.getByTestId("feedback-preset-release").click();
   await done(page);
 
-  // All feedback would also say the hips and the ball path; Release only the lean.
+  // All feedback would also say the hips; Release only the lean.
   const [lines] = await practiceShots(page, "generated/fault-lean-back", 1);
   expect(lines).toEqual([
     "Shot captured",
@@ -90,9 +90,9 @@ test("Release: only release items are spoken; review opens at Release", async ({
     "true",
   );
   // Out-of-focus rows are dimmed, not hidden.
-  await page.getByTestId("review-icon-rise").click();
+  await page.getByTestId("review-icon-load").click();
   await expect(
-    page.getByTestId("review-row-rise.ball_path").locator(".."),
+    page.getByTestId("review-row-load.load_depth").locator(".."),
   ).toHaveAttribute("data-focus", "off");
 });
 

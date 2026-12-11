@@ -106,10 +106,8 @@
      "view": "side-on"
     }
    ],
-   "expect": {
-    "check": "rise.ball_path",
-    "direction": "high"
-   }
+   "expect": null,
+   "notMeasured": "Ball path at rise, the check that flagged it, is hidden for now (D31): the reps read 0.77 and 0.84, inside good pros such as Klay Thompson (0.83-0.84) and Kevin Durant (0.86), so the measure can't tell the fault apart."
   },
   {
    "clip": "clip-5",

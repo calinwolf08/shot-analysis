@@ -99,8 +99,8 @@ describe("scores /100", () => {
   // near their ideal bands. Arrival is in zone, so it isn't shown or counted.
   it("the base shot: ¾ mean + ¼ worst (the load depth)", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.score).toBe(89.4);
-    expect(s.form.standards).toHaveLength(9);
+    expect(s.score).toBe(88.9);
+    expect(s.form.standards).toHaveLength(8);
     expect(s.arrival).toBe(false);
     expect(s.keyframes).not.toContain("arrival");
     expect(
@@ -120,7 +120,7 @@ describe("scores /100", () => {
     ).toBeGreaterThan(0);
     expect(s.arrival).toBe(true);
     expect(s.keyframes).toContain("arrival");
-    expect(s.score).toBe(69.3);
+    expect(s.score).toBe(68);
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -136,7 +136,7 @@ describe("scores /100", () => {
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(76.9);
+    expect(s.score).toBe(76);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -210,7 +210,7 @@ describe("readback focus", () => {
       form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
     };
     expect(spoken("seq-set-point-late", focus)).toBe(HIPS);
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(69.2);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(67.8);
   });
   it("faults off", () => {
     expect(
@@ -235,7 +235,7 @@ describe("readback focus", () => {
           ...shot.checks["release.hand_height"]!,
           value: 0.1,
         },
-        "load.load_depth": { ...shot.checks["load.load_depth"]!, value: 0.95 },
+        "load.load_depth": { ...shot.checks["load.load_depth"]!, value: 0.58 },
       },
     };
     const items = readbackItems(scoreShot(worse, targets), DEFAULT_FOCUS);

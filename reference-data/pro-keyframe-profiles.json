@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalog": "keyframes",
-  "builtAt": "2026-12-10T22:36:17.710Z",
+  "builtAt": "2026-12-11T01:51:12.195Z",
   "pros": [
     {
       "id": "anthony-edwards",
@@ -14,13 +14,13 @@
       ],
       "checks": {},
       "score": {
-        "overall": 2.05,
+        "overall": 0.57,
         "overallRange": [
-          2.05,
-          2.05
+          0.57,
+          0.57
         ],
-        "leaveOneOut": 2.05,
-        "checksAtZero": 0.6
+        "leaveOneOut": 0.57,
+        "checksAtZero": 0.75
       }
     },
     {
@@ -140,13 +140,13 @@
         }
       },
       "score": {
-        "overall": 0.03,
+        "overall": 0,
         "overallRange": [
           0,
-          0.13
+          0
         ],
-        "leaveOneOut": 0.03,
-        "checksAtZero": 0.942
+        "leaveOneOut": 0,
+        "checksAtZero": 1
       }
     },
     {
@@ -246,13 +246,13 @@
         }
       },
       "score": {
-        "overall": 0.4,
+        "overall": 0.07,
         "overallRange": [
-          0.33,
-          0.51
+          0,
+          0.18
         ],
-        "leaveOneOut": 0.4,
-        "checksAtZero": 0.808
+        "leaveOneOut": 0.07,
+        "checksAtZero": 0.913
       }
     },
     {
@@ -432,13 +432,13 @@
         }
       },
       "score": {
-        "overall": 0.05,
+        "overall": 0.04,
         "overallRange": [
           0,
-          0.08
+          0.11
         ],
-        "leaveOneOut": 0.05,
-        "checksAtZero": 0.933
+        "leaveOneOut": 0.04,
+        "checksAtZero": 0.963
       }
     },
     {
@@ -518,13 +518,13 @@
         }
       },
       "score": {
-        "overall": 0.26,
+        "overall": 0.18,
         "overallRange": [
           0,
-          0.42
+          0.53
         ],
-        "leaveOneOut": 0.26,
-        "checksAtZero": 0.913
+        "leaveOneOut": 0.18,
+        "checksAtZero": 0.95
       }
     },
     {
@@ -538,13 +538,13 @@
       ],
       "checks": {},
       "score": {
-        "overall": 1.85,
+        "overall": 0,
         "overallRange": [
-          1.85,
-          1.85
+          0,
+          0
         ],
-        "leaveOneOut": 1.85,
-        "checksAtZero": 0.833
+        "leaveOneOut": 0,
+        "checksAtZero": 1
       }
     },
     {
@@ -558,13 +558,13 @@
       ],
       "checks": {},
       "score": {
-        "overall": 0.95,
+        "overall": 0,
         "overallRange": [
-          0.87,
-          1.02
+          0,
+          0
         ],
-        "leaveOneOut": 0.95,
-        "checksAtZero": 0.778
+        "leaveOneOut": 0,
+        "checksAtZero": 1
       }
     },
     {
@@ -684,13 +684,13 @@
         }
       },
       "score": {
-        "overall": 0.28,
+        "overall": 0.03,
         "overallRange": [
-          0.1,
-          0.54
+          0,
+          0.28
         ],
-        "leaveOneOut": 0.28,
-        "checksAtZero": 0.784
+        "leaveOneOut": 0.03,
+        "checksAtZero": 0.953
       }
     }
   ],
@@ -700,7 +700,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 32.3,
-      "overall": 2.05,
+      "overall": 0.57,
       "values": {
         "setup.back": 14.0751,
         "setup.hips_over_knees": -0.4733,
@@ -800,7 +800,7 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 32,
-      "overall": 0.06,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.7249,
         "setup.back": 12.8232,
@@ -890,7 +890,7 @@
       "clip": "clip-1",
       "shot": 6,
       "angle": 35.6,
-      "overall": 0.07,
+      "overall": 0,
       "values": {
         "setup.back": 10.3203,
         "setup.hips_over_knees": -0.5522,
@@ -919,7 +919,7 @@
       "clip": "clip-1",
       "shot": 7,
       "angle": 36.3,
-      "overall": 0.13,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.737,
         "setup.back": 7.7161,
@@ -979,7 +979,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 17.4,
-      "overall": 0.33,
+      "overall": 0.18,
       "values": {
         "setup.leg_drive": -79.8465,
         "load.hand_height": 0.1942,
@@ -1021,7 +1021,7 @@
       "clip": "clip-1",
       "shot": 3,
       "angle": 24.3,
-      "overall": 0.51,
+      "overall": 0.04,
       "values": {
         "setup.hand_height": 0.5729,
         "setup.ball_close": 0.5686,
@@ -1066,7 +1066,7 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 25.6,
-      "overall": 0.37,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.6182,
         "setup.back": 12.748,
@@ -1096,7 +1096,7 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 11.9,
-      "overall": 0.08,
+      "overall": 0.11,
       "values": {
         "setup.hand_height": 0.2843,
         "setup.ball_close": 0.4871,
@@ -1144,7 +1144,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 23.3,
-      "overall": 0.06,
+      "overall": 0,
       "values": {
         "setup.leg_drive": -99.7747,
         "load.hand_height": 0.1844,
@@ -1228,7 +1228,7 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 20.7,
-      "overall": 0.42,
+      "overall": 0.53,
       "values": {
         "setup.hand_height": 0.3995,
         "setup.ball_close": 0.4727,
@@ -1272,7 +1272,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 21.8,
-      "overall": 0.37,
+      "overall": 0,
       "values": {
         "setup.leg_drive": -99.5661,
         "load.hand_height": 0.0687,
@@ -1341,7 +1341,7 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 33.1,
-      "overall": 1.85,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.512,
         "setup.back": 20.9341,
@@ -1371,7 +1371,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 23.6,
-      "overall": 1.02,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.9299,
         "setup.ball_close": 1.1101,
@@ -1419,7 +1419,7 @@
       "clip": "clip-1",
       "shot": 4,
       "angle": 5.5,
-      "overall": 0.87,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.9006,
         "setup.ball_close": 1.1161,
@@ -1465,7 +1465,7 @@
       "clip": "clip-2",
       "shot": 1,
       "angle": 30,
-      "overall": 0.54,
+      "overall": 0.28,
       "values": {
         "setup.hand_height": 0.5734,
         "setup.back": 16.0124,
@@ -1495,7 +1495,7 @@
       "clip": "clip-2",
       "shot": 2,
       "angle": 33.9,
-      "overall": 0.25,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.5744,
         "setup.back": 17.3034,
@@ -1525,7 +1525,7 @@
       "clip": "clip-2",
       "shot": 3,
       "angle": 34.9,
-      "overall": 0.28,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.5098,
         "setup.back": 17.669,
@@ -1555,7 +1555,7 @@
       "clip": "clip-2",
       "shot": 4,
       "angle": 31.9,
-      "overall": 0.1,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.541,
         "setup.back": 17.0418,
@@ -1585,7 +1585,7 @@
       "clip": "clip-2",
       "shot": 5,
       "angle": 32.5,
-      "overall": 0.22,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.6363,
         "setup.back": 20.1466,
@@ -1615,7 +1615,7 @@
       "clip": "clip-2",
       "shot": 6,
       "angle": 28.4,
-      "overall": 0.29,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.5078,
         "setup.back": 15.2798,
@@ -1645,7 +1645,7 @@
       "clip": "clip-2",
       "shot": 7,
       "angle": 27.8,
-      "overall": 0.28,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.41,
         "setup.back": 22.3326,
@@ -1675,7 +1675,7 @@
       "clip": "clip-2",
       "shot": 8,
       "angle": 29.8,
-      "overall": 0.27,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.526,
         "setup.back": 17.3365,
@@ -1705,7 +1705,7 @@
       "clip": "clip-2",
       "shot": 9,
       "angle": 34.7,
-      "overall": 0.35,
+      "overall": 0.1,
       "values": {
         "setup.hand_height": 0.5736,
         "setup.back": 19.0155,
@@ -1735,7 +1735,7 @@
       "clip": "clip-2",
       "shot": 10,
       "angle": 32.9,
-      "overall": 0.26,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.5564,
         "setup.back": 21.5749,
@@ -1765,7 +1765,7 @@
       "clip": "clip-2",
       "shot": 11,
       "angle": 32.2,
-      "overall": 0.2,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.6511,
         "setup.back": 22.3154,
@@ -1795,7 +1795,7 @@
       "clip": "clip-2",
       "shot": 12,
       "angle": 36.3,
-      "overall": 0.26,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.5489,
         "setup.back": 17.5839,
@@ -1825,7 +1825,7 @@
       "clip": "clip-2",
       "shot": 13,
       "angle": 34.1,
-      "overall": 0.44,
+      "overall": 0.1,
       "values": {
         "setup.hand_height": 0.6098,
         "setup.back": 17.7346,
@@ -1855,7 +1855,7 @@
       "clip": "clip-2",
       "shot": 14,
       "angle": 33.7,
-      "overall": 0.21,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.5286,
         "setup.back": 18.2329,
@@ -1885,7 +1885,7 @@
       "clip": "clip-2",
       "shot": 15,
       "angle": 34.7,
-      "overall": 0.31,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.5199,
         "setup.back": 20.896,
@@ -1915,7 +1915,7 @@
       "clip": "clip-2",
       "shot": 16,
       "angle": 32.4,
-      "overall": 0.35,
+      "overall": 0.06,
       "values": {
         "setup.hand_height": 0.4794,
         "setup.back": 20.5519,
@@ -1945,7 +1945,7 @@
       "clip": "clip-2",
       "shot": 17,
       "angle": 31.3,
-      "overall": 0.2,
+      "overall": 0,
       "values": {
         "setup.hand_height": 0.4918,
         "setup.back": 17.9196,

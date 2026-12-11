@@ -45,12 +45,13 @@ describe("tuning model", () => {
   it("reads the app's windows", () => {
     expect(app.checks["load.load_depth"]).toMatchObject({
       passMin: 0.66,
-      passMax: 0.88,
+      passMax: 1,
       rampSd: 0.03,
       scored: true,
-      ideal: [0.77, 0.88],
+      ideal: [0.77, 1],
     });
     expect(app.checks["release.hand_height"]?.scored).toBe(false);
+    expect(app.checks["rise.ball_path"]?.scored).toBe(false);
     expect(app.scoring.worstWeight).toBe(0.25);
   });
 
@@ -62,16 +63,23 @@ describe("tuning model", () => {
   });
 
   it("matches the offline experiments for Klay", () => {
-    expect(round1(klay(app).overall)).toBe(79.4);
+    // D31: no load depth upper limit, ball path hidden.
+    expect(round1(klay(app).overall)).toBe(97.4);
     expect(klay(app).sequencing).toBe(100);
-    near(klay(withCheck(app, "load.load_depth", { passMax: 0.95 })).overall, 81.3);
-    const noBp = withCheck(
-      withCheck(app, "load.load_depth", { passMax: 0.95 }),
+    // The windows before D31 give the earlier experiments' numbers.
+    const before = withCheck(
+      withCheck(app, "load.load_depth", { passMax: 0.88, ideal: [0.77, 0.88] }),
       "rise.ball_path",
-      { scored: false },
+      { scored: true },
     );
-    near(klay(noBp).overall, 93.1);
-    near(klay({ ...app, scoring: { ...app.scoring, worstWeight: 0 } }).overall, 89);
+    expect(round1(klay(before).overall)).toBe(79.4);
+    near(klay(withCheck(before, "load.load_depth", { passMax: 0.95 })).overall, 81.3);
+    near(
+      klay(withCheck(withCheck(before, "load.load_depth", { passMax: 0.95 }), "rise.ball_path", { scored: false }))
+        .overall,
+      93.1,
+    );
+    near(klay({ ...before, scoring: { ...before.scoring, worstWeight: 0 } }).overall, 89);
   });
 
   it("disabling a fault removes its threshold", () => {
@@ -93,8 +101,8 @@ describe("tuning model", () => {
   it("exports the changes and imports them back", () => {
     const tuned = withCheck(app, "load.load_depth", { passMax: 0.95, ideal: [0.77, 0.92] });
     expect(diffParams(app, tuned)).toEqual([
-      { id: "load.load_depth", field: "passMax", app: 0.88, tuned: 0.95 },
-      { id: "load.load_depth", field: "ideal", app: [0.77, 0.88], tuned: [0.77, 0.92] },
+      { id: "load.load_depth", field: "passMax", app: 1, tuned: 0.95 },
+      { id: "load.load_depth", field: "ideal", app: [0.77, 1], tuned: [0.77, 0.92] },
     ]);
     const off = { ...tuned, faults: { ...tuned.faults, head_drift: { ...tuned.faults.head_drift!, enabled: false } } };
     const x = JSON.parse(JSON.stringify(exportParams("t", app, off)));

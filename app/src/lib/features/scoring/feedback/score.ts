@@ -55,7 +55,7 @@ export function scoreBand(score: number | null): ScoreBand | null {
  * is never worse), so its ideal is the whole zone. Clamped to the zone.
  */
 export const IDEAL: Readonly<Record<string, readonly [number, number]>> = {
-  "load.load_depth": [0.77, 0.88],
+  "load.load_depth": [0.77, 1.0],
   "load.hips_over_knees": [-0.62, -0.3],
   "rise.ball_path": [-3, 0.72],
   "arrival.leg_drive": [14, 46],

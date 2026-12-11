@@ -3,9 +3,9 @@
   "checks": {
     "load.load_depth": {
       "passMin": 0.66,
-      "passMax": 0.88,
+      "passMax": 1.0,
       "rampSd": 0.03,
-      "reason": "Read at the deepest knee bend. Most pros and every youth / test shot bends to 0.70–0.87; Klay's 0.92–0.96 is a visibly shallow dip. Coach call: below 0.66 is too deep, even though Damian Lillard #2 (0.635) and Duncan Robinson #1 (0.642) go that deep — pros have form flaws too. The too-deep fault clips (reference-data/fault-clips/clip-5) read 0.630 and 0.582; normal reps 0.70–0.83.",
+      "reason": "Read at the deepest knee bend. Lower limit only (D31): below 0.66 is too deep (coach call), even though Damian Lillard #2 (0.635) and Duncan Robinson #1 (0.642) go that deep — pros have form flaws too. The too-deep fault clips (reference-data/fault-clips/clip-5) read 0.630 and 0.582; normal reps 0.70–0.83. No upper limit: a shallow, quick dip (Stephen Curry 0.93–0.97, Klay Thompson 0.92–0.96) is a style, not a fault, and the energy-transfer checks (docs/movement-analysis.md, Step 4) don't mark it as wasteful. 1.0 (straight legs) is a bound no real dip reaches.",
       "sheet": "review-to-confirm/coach-load-depth.png"
     },
     "load.hips_over_knees": {
@@ -19,8 +19,9 @@
       "passMin": -3,
       "passMax": 0.72,
       "rampSd": 0.04,
-      "reason": "Unchanged. Lillard (0.73–0.75), JJ #2 (0.74) and Klay (0.83–0.84) visibly push the ball out from the body; every other reference shot keeps it close.",
-      "sheet": "review-to-confirm/coach-ball-path.png"
+      "reason": "Lillard (0.73–0.75), JJ #2 (0.74) and Klay (0.83–0.84) visibly push the ball out from the body; every other reference shot keeps it close. HIDDEN for now (D31): the measure doesn't tell the pull-on-rise fault apart from good pros — the fault reps (reference-data/fault-clips/clip-4) read 0.77 and 0.84, inside Klay (0.83–0.84), Kevin Durant (0.86), Luka Doncic (0.83–0.86) and Anthony Edwards (0.83) — so it isn't scored, spoken or shown until it is measured better.",
+      "sheet": "review-to-confirm/coach-ball-path.png",
+      "hidden": true
     },
     "arrival.leg_drive": {
       "passMin": -5,
