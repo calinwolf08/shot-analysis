@@ -19,8 +19,15 @@ import {
 } from "basketball-shot-analysis";
 import { wholeScore, type CheckResult } from "../keyframes/score";
 import { DEFAULT_FOCUS, inFocus, type FeedbackFocus } from "./focus";
-import { itemBand, type ItemBand } from "./readback";
-import { FAULT_WORDS, type FaultResult, type ShotScore } from "./score";
+import { type ItemBand } from "./readback";
+import {
+  FAULT_WORDS,
+  IDEAL,
+  itemPoints,
+  pointsBand,
+  type FaultResult,
+  type ShotScore,
+} from "./score";
 
 /**
  * The keyframe the page opens on: its worst item in the focus (faults
@@ -79,12 +86,24 @@ export function standardValue(r: CheckResult): string {
   if (r.score === null)
     return r.note && SHOWN_NOTES.has(r.note) ? r.note : "not measured";
   const shown = wholeScore(r.score);
-  if (shown === 0) return "in zone";
-  const phrase = (r.phrase ?? "").replace(/\s*\(.*?\)\s*/g, " ").trim();
-  const i = phrase.indexOf(" too ");
-  const rest =
-    i > 0 ? phrase.slice(i + 1) : r.direction === "low" ? "low" : "high";
-  return `${rest} by ${shown}`;
+  const words = (phrase: string, dir: "low" | "high") => {
+    const p = phrase.replace(/\s*\(.*?\)\s*/g, " ").trim();
+    const i = p.indexOf(" too ");
+    return i > 0 ? p.slice(i + 1) : dir;
+  };
+  if (shown === 0) {
+    // Inside the limits but outside the ideal band: "slightly …" (D35).
+    if (itemPoints(r) >= 99.95 || r.value === null) return "in zone";
+    const ideal = IDEAL[r.id];
+    const dir = ideal && r.value < ideal[0] ? "low" : "high";
+    return `slightly ${words(CHECK_DEFS[r.check][dir], dir)}`;
+  }
+  return `${words(r.phrase ?? "", r.direction === "low" ? "low" : "high")} by ${shown}`;
+}
+
+/** A standard's color: green only inside its ideal band (D35). */
+export function standardBand(r: CheckResult): ItemBand | null {
+  return r.score === null ? null : pointsBand(itemPoints(r));
 }
 
 /**
@@ -149,7 +168,7 @@ export function formRows(score: ShotScore, k: Keyframe): FormRow[] {
         kind: "standard",
         label: STANDARD_NAME[r.id] ?? r.name,
         value: standardValue(r),
-        band: r.score === null ? null : itemBand(r.score),
+        band: standardBand(r),
         hint:
           r.id === "release.hand_height" && score.form.arcHint
             ? score.form.arcHint
@@ -174,10 +193,10 @@ export function formRows(score: ShotScore, k: Keyframe): FormRow[] {
 /** A keyframe chip's mark: its worst fault or standard (null: nothing scored). */
 export function keyframeBand(score: ShotScore, k: Keyframe): ItemBand | null {
   if (score.form.faults.some((f) => f.fails && f.keyframe === k)) return "red";
-  const scores = score.form.standards
+  const points = score.form.standards
     .filter((r) => r.keyframe === k && r.score !== null)
-    .map((r) => r.score!);
-  return scores.length ? itemBand(Math.max(...scores)) : null;
+    .map((r) => itemPoints(r));
+  return points.length ? pointsBand(Math.min(...points)) : null;
 }
 
 /** Keyframes with a failing fault (red marks on the chips and the scrubber). */

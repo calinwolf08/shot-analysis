@@ -70,7 +70,34 @@ export const IDEAL: Readonly<Record<string, readonly [number, number]>> = {
   "release.knee_bend": [140, 180],
   "release.elbow_bend": [152, 164],
   "release.back": [-3.8, 4.6],
+  // D35: the other checks at each keyframe (pros' 20th–80th).
+  "setup.hand_height": [0.54, 0.86],
+  "setup.ball_close": [0.54, 0.94],
+  "setup.elbow_bend": [52, 104],
+  "setup.hips_over_knees": [-0.47, -0.31],
+  "load.back": [14, 25],
+  "load.hand_height": [0.16, 0.34],
+  "load.ball_close": [0.6, 0.83],
+  "load.elbow_bend": [105, 135],
+  "arrival.back": [-2, 8],
+  "arrival.hips_over_knees": [-0.58, -0.31],
+  "setPoint.back": [-2, 6],
+  "setPoint.hips_over_knees": [-0.41, -0.21],
+  "setPoint.hand_height": [-0.1, 0.25],
+  "setPoint.elbow_bend": [54, 87],
 };
+
+/** The leg drive at Set point: below 0 the hips are still going down. */
+export const HIPS_DROPPING_ID = "arrival.leg_drive";
+/** Below this leg drive (% up) the hips are clearly still going down. */
+export const HIPS_DROPPING_BELOW = -10;
+
+/** An item's color from its points: green only inside the ideal band (D35). */
+export function pointsBand(points: number): "green" | "yellow" | "red" {
+  return points >= 99.95 ? "green" : points <= RED_POINTS ? "red" : "yellow";
+}
+/** At or below: far off (a failing fault, or 3.5+ ramps outside). */
+export const RED_POINTS = 45;
 
 /** An item at its zone edge. */
 export const EDGE_POINTS = 80;
@@ -113,6 +140,18 @@ export function itemPoints(
   p: ScoringParams = DEFAULT_SCORING,
 ): number {
   const s = r.score ?? 0;
+  // Hips clearly still going down as the ball reaches set point: the legs
+  // going the wrong way, at most a fault's points, less the further down
+  // (D35; Luka Doncic's −5 to −6 is the hips settling, not this).
+  if (
+    r.id === HIPS_DROPPING_ID &&
+    r.value !== null &&
+    r.value < HIPS_DROPPING_BELOW
+  )
+    return Math.min(
+      Math.max(0, p.edgePoints - p.perRamp * s),
+      Math.max(0, p.faultPoints - (HIPS_DROPPING_BELOW - r.value)),
+    );
   if (s > 0) return Math.max(0, p.edgePoints - p.perRamp * s);
   const ideal = p.ideal[r.id];
   const v = r.value;

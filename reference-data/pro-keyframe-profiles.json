@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalog": "keyframes",
-  "builtAt": "2026-12-12T09:03:10.845Z",
+  "builtAt": "2026-12-12T19:00:10.460Z",
   "pros": [
     {
       "id": "anthony-edwards",
@@ -14,13 +14,13 @@
       ],
       "checks": {},
       "score": {
-        "overall": 0.42,
+        "overall": 0.34,
         "overallRange": [
-          0.42,
-          0.42
+          0.34,
+          0.34
         ],
-        "leaveOneOut": 0.42,
-        "checksAtZero": 0.8
+        "leaveOneOut": 0.34,
+        "checksAtZero": 0.9
       }
     },
     {
@@ -39,9 +39,9 @@
           "n": 8
         },
         "setup.hips_over_knees": {
-          "value": -0.177,
-          "spread": 0.1532,
-          "n": 8
+          "value": -0.4386,
+          "spread": 0.1441,
+          "n": 3
         },
         "load.load_depth": {
           "value": 0.8189,
@@ -98,19 +98,9 @@
           "spread": 0.8792,
           "n": 8
         },
-        "setPoint.hips_over_knees": {
-          "value": -0.3247,
-          "spread": 0.0443,
-          "n": 8
-        },
         "release.back": {
           "value": -1.378,
           "spread": 0.2443,
-          "n": 8
-        },
-        "release.hips_over_knees": {
-          "value": -0.119,
-          "spread": 0.0144,
           "n": 8
         },
         "load.hand_height": {
@@ -128,10 +118,20 @@
           "spread": 0.0943,
           "n": 8
         },
+        "setPoint.hips_over_knees": {
+          "value": -0.3247,
+          "spread": 0.0443,
+          "n": 8
+        },
         "release.hand_height": {
           "value": 0.4739,
           "spread": 0.0198,
           "n": 8
+        },
+        "release.hips_over_knees": {
+          "value": -0.1271,
+          "spread": 0.0102,
+          "n": 5
         },
         "setup.hand_height": {
           "value": 0.7683,
@@ -214,11 +214,6 @@
           "spread": 1.4738,
           "n": 3
         },
-        "setPoint.hips_over_knees": {
-          "value": -0.2075,
-          "spread": 0.1476,
-          "n": 3
-        },
         "release.back": {
           "value": 2.955,
           "spread": 2.1882,
@@ -246,13 +241,13 @@
         }
       },
       "score": {
-        "overall": 0.04,
+        "overall": 0.01,
         "overallRange": [
           0,
-          0.13
+          0.04
         ],
-        "leaveOneOut": 0.04,
-        "checksAtZero": 0.963
+        "leaveOneOut": 0.01,
+        "checksAtZero": 0.983
       }
     },
     {
@@ -320,19 +315,9 @@
           "spread": 1.7328,
           "n": 3
         },
-        "setPoint.hips_over_knees": {
-          "value": -0.2443,
-          "spread": 0.0856,
-          "n": 3
-        },
         "release.back": {
           "value": 4.9004,
           "spread": 0.0429,
-          "n": 3
-        },
-        "release.hips_over_knees": {
-          "value": -0.2179,
-          "spread": 0.0085,
           "n": 3
         },
         "setup.leg_drive": {
@@ -427,13 +412,13 @@
         }
       },
       "score": {
-        "overall": 0.03,
+        "overall": 0.01,
         "overallRange": [
           0,
-          0.1
+          0.03
         ],
-        "leaveOneOut": 0.03,
-        "checksAtZero": 0.971
+        "leaveOneOut": 0.01,
+        "checksAtZero": 0.985
       }
     },
     {
@@ -501,14 +486,14 @@
           "spread": 3.6009,
           "n": 3
         },
-        "setPoint.hips_over_knees": {
-          "value": -0.2633,
-          "spread": 0.0472,
-          "n": 3
-        },
         "load.hand_height": {
           "value": 0.186,
           "spread": 0.0477,
+          "n": 3
+        },
+        "setPoint.hips_over_knees": {
+          "value": -0.2633,
+          "spread": 0.0472,
           "n": 3
         }
       },
@@ -519,7 +504,7 @@
           0.37
         ],
         "leaveOneOut": 0.12,
-        "checksAtZero": 0.929
+        "checksAtZero": 0.947
       }
     },
     {
@@ -553,13 +538,13 @@
       ],
       "checks": {},
       "score": {
-        "overall": 0.02,
+        "overall": 0.01,
         "overallRange": [
           0,
-          0.04
+          0.01
         ],
-        "leaveOneOut": 0.02,
-        "checksAtZero": 0.958
+        "leaveOneOut": 0.01,
+        "checksAtZero": 0.978
       }
     },
     {
@@ -578,9 +563,9 @@
           "n": 17
         },
         "setup.hips_over_knees": {
-          "value": -0.3971,
-          "spread": 0.0498,
-          "n": 17
+          "value": -0.4027,
+          "spread": 0.0473,
+          "n": 16
         },
         "load.load_depth": {
           "value": 0.9417,
@@ -603,9 +588,9 @@
           "n": 17
         },
         "rise.hips_over_knees": {
-          "value": -0.3629,
-          "spread": 0.039,
-          "n": 17
+          "value": -0.3715,
+          "spread": 0.0303,
+          "n": 15
         },
         "arrival.hand_height": {
           "value": 0.006,
@@ -622,29 +607,14 @@
           "spread": 1.1837,
           "n": 17
         },
-        "arrival.hips_over_knees": {
-          "value": -0.1311,
-          "spread": 0.0721,
-          "n": 17
-        },
         "setPoint.back": {
           "value": -1.8868,
           "spread": 1.1837,
           "n": 17
         },
-        "setPoint.hips_over_knees": {
-          "value": -0.1311,
-          "spread": 0.0721,
-          "n": 17
-        },
         "release.back": {
           "value": -3.8454,
           "spread": 2.1897,
-          "n": 17
-        },
-        "release.hips_over_knees": {
-          "value": 0.0543,
-          "spread": 0.0374,
           "n": 17
         },
         "load.hand_height": {
@@ -674,13 +644,13 @@
         }
       },
       "score": {
-        "overall": 0.03,
+        "overall": 0.02,
         "overallRange": [
           0,
-          0.28
+          0.17
         ],
-        "leaveOneOut": 0.03,
-        "checksAtZero": 0.942
+        "leaveOneOut": 0.02,
+        "checksAtZero": 0.979
       }
     }
   ],
@@ -690,7 +660,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 32.3,
-      "overall": 0.42,
+      "overall": 0.34,
       "values": {
         "setup.back": 14.0751,
         "setup.hips_over_knees": -0.4733,
@@ -705,9 +675,7 @@
         "arrival.back": -8.0658,
         "arrival.hips_over_knees": -0.3437,
         "setPoint.back": -9.9775,
-        "setPoint.hips_over_knees": -0.0363,
-        "release.back": -10.0946,
-        "release.hips_over_knees": 0.0045
+        "release.back": -10.0946
       }
     },
     {
@@ -720,7 +688,6 @@
         "setup.leg_drive": -96.2797,
         "setup.knee_bend": 166.6803,
         "setup.back": 11.7555,
-        "setup.hips_over_knees": 0.0315,
         "load.hand_height": 0.3233,
         "load.ball_close": 0.7654,
         "load.leg_drive": -49.7646,
@@ -763,7 +730,6 @@
       "values": {
         "setup.hand_height": 0.8934,
         "setup.back": 13.2757,
-        "setup.hips_over_knees": -0.0441,
         "load.hand_height": 0.3801,
         "load.load_depth": 0.8219,
         "load.back": 13.6223,
@@ -793,7 +759,6 @@
       "values": {
         "setup.hand_height": 0.7249,
         "setup.back": 12.8232,
-        "setup.hips_over_knees": -0.0496,
         "load.hand_height": 0.1877,
         "load.load_depth": 0.832,
         "load.back": 15.7844,
@@ -823,7 +788,6 @@
       "values": {
         "setup.hand_height": 0.7381,
         "setup.back": 9.0255,
-        "setup.hips_over_knees": 0.0171,
         "load.hand_height": 0.3486,
         "load.load_depth": 0.8272,
         "load.back": 14.8135,
@@ -853,7 +817,6 @@
       "values": {
         "setup.hand_height": 0.7244,
         "setup.back": 13.2115,
-        "setup.hips_over_knees": -0.1721,
         "load.hand_height": 0.4159,
         "load.load_depth": 0.8124,
         "load.back": 14.9225,
@@ -899,8 +862,7 @@
         "setPoint.back": 5.5513,
         "setPoint.hips_over_knees": -0.3523,
         "release.hand_height": 0.502,
-        "release.back": 0.3799,
-        "release.hips_over_knees": -0.0818
+        "release.back": 0.3799
       }
     },
     {
@@ -929,8 +891,7 @@
         "setPoint.back": 4.1545,
         "setPoint.hips_over_knees": -0.2302,
         "release.hand_height": 0.4752,
-        "release.back": -1.8073,
-        "release.hips_over_knees": -0.0888
+        "release.back": -1.8073
       }
     },
     {
@@ -959,8 +920,7 @@
         "setPoint.back": 4.6734,
         "setPoint.hips_over_knees": -0.3489,
         "release.hand_height": 0.4844,
-        "release.back": -1.4855,
-        "release.hips_over_knees": -0.1367
+        "release.back": -1.4855
       }
     },
     {
@@ -968,7 +928,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 17.4,
-      "overall": 0.13,
+      "overall": 0.04,
       "values": {
         "setup.leg_drive": -79.8465,
         "load.hand_height": 0.1942,
@@ -996,12 +956,10 @@
         "setPoint.leg_drive": 82.5575,
         "setPoint.elbow_bend": 99.7855,
         "setPoint.back": 12.9872,
-        "setPoint.hips_over_knees": -0.2,
         "release.hand_height": 0.3998,
         "release.elbow_bend": 163.8341,
         "release.knee_bend": 174.2115,
-        "release.back": 3.7322,
-        "release.hips_over_knees": -0.126
+        "release.back": 3.7322
       }
     },
     {
@@ -1042,7 +1000,6 @@
         "setPoint.leg_drive": 92.7216,
         "setPoint.elbow_bend": 71.9463,
         "setPoint.back": 14.2133,
-        "setPoint.hips_over_knees": -0.0936,
         "release.hand_height": 0.3724,
         "release.elbow_bend": 144.4998,
         "release.back": -0.1337
@@ -1074,8 +1031,7 @@
         "setPoint.back": 11.9576,
         "setPoint.hips_over_knees": -0.3323,
         "release.hand_height": 0.3353,
-        "release.back": 5.2395,
-        "release.hips_over_knees": -0.1033
+        "release.back": 5.2395
       }
     },
     {
@@ -1083,7 +1039,7 @@
       "clip": "clip-1",
       "shot": 1,
       "angle": 11.9,
-      "overall": 0.1,
+      "overall": 0.03,
       "values": {
         "setup.hand_height": 0.2843,
         "setup.ball_close": 0.4871,
@@ -1117,12 +1073,10 @@
         "setPoint.leg_drive": 94.4211,
         "setPoint.elbow_bend": 75.6595,
         "setPoint.back": 3.0058,
-        "setPoint.hips_over_knees": -0.242,
         "release.hand_height": 0.5332,
         "release.elbow_bend": 160.3355,
         "release.knee_bend": 157.5646,
-        "release.back": 4.6784,
-        "release.hips_over_knees": -0.2237
+        "release.back": 4.6784
       }
     },
     {
@@ -1158,12 +1112,10 @@
         "setPoint.leg_drive": 95.5686,
         "setPoint.elbow_bend": 67.967,
         "setPoint.back": 4.5699,
-        "setPoint.hips_over_knees": -0.1718,
         "release.hand_height": 0.5111,
         "release.elbow_bend": 159.1415,
         "release.knee_bend": 156.4567,
-        "release.back": 5.0106,
-        "release.hips_over_knees": -0.1969
+        "release.back": 5.0106
       }
     },
     {
@@ -1203,8 +1155,7 @@
         "release.hand_height": 0.5514,
         "release.elbow_bend": 168.3162,
         "release.knee_bend": 158.3526,
-        "release.back": 5.0209,
-        "release.hips_over_knees": -0.2302
+        "release.back": 5.0209
       }
     },
     {
@@ -1220,7 +1171,6 @@
         "setup.elbow_bend": 111.8178,
         "setup.knee_bend": 176.694,
         "setup.back": 13.19,
-        "setup.hips_over_knees": 0.1164,
         "load.hand_height": 0.2593,
         "load.ball_close": 0.7037,
         "load.leg_drive": -13.321,
@@ -1287,8 +1237,7 @@
         "release.hand_height": 0.326,
         "release.elbow_bend": 165.6565,
         "release.knee_bend": 167.5857,
-        "release.back": 10.2621,
-        "release.hips_over_knees": 0.0675
+        "release.back": 10.2621
       }
     },
     {
@@ -1300,7 +1249,6 @@
       "values": {
         "setup.hand_height": 0.7689,
         "setup.back": 18.2665,
-        "setup.hips_over_knees": 0.0547,
         "load.hand_height": 0.2331,
         "load.load_depth": 0.7942,
         "load.back": 29.0758,
@@ -1344,8 +1292,7 @@
         "setPoint.back": -2.8334,
         "setPoint.hips_over_knees": -0.1463,
         "release.hand_height": 0.6075,
-        "release.back": -4.4714,
-        "release.hips_over_knees": 0.0372
+        "release.back": -4.4714
       }
     },
     {
@@ -1353,7 +1300,7 @@
       "clip": "clip-1",
       "shot": 2,
       "angle": 23.6,
-      "overall": 0.04,
+      "overall": 0.01,
       "values": {
         "setup.hand_height": 0.9299,
         "setup.ball_close": 1.1101,
@@ -1361,7 +1308,6 @@
         "setup.elbow_bend": 101.7357,
         "setup.knee_bend": 172.8155,
         "setup.back": 12.8669,
-        "setup.hips_over_knees": -0.062,
         "load.hand_height": 0.064,
         "load.ball_close": 0.8685,
         "load.leg_drive": -70.91,
@@ -1386,12 +1332,10 @@
         "setPoint.leg_drive": 80.8137,
         "setPoint.elbow_bend": 74.6733,
         "setPoint.back": 4.3178,
-        "setPoint.hips_over_knees": -0.2122,
         "release.hand_height": 0.487,
         "release.elbow_bend": 148.5357,
         "release.knee_bend": 159.7344,
-        "release.back": 0.8125,
-        "release.hips_over_knees": -0.1985
+        "release.back": 0.8125
       }
     },
     {
@@ -1407,7 +1351,6 @@
         "setup.elbow_bend": 110.748,
         "setup.knee_bend": 167.9556,
         "setup.back": 12.2177,
-        "setup.hips_over_knees": -0.1226,
         "load.hand_height": 0.1747,
         "load.ball_close": 0.6807,
         "load.leg_drive": -47.4017,
@@ -1420,22 +1363,18 @@
         "rise.elbow_bend": 116.2792,
         "rise.knee_bend": 154.055,
         "rise.back": 12.801,
-        "rise.hips_over_knees": -0.3228,
         "arrival.hand_height": 0.0654,
         "arrival.hold": 23.2417,
         "arrival.leg_drive": 30.6103,
         "arrival.elbow_bend": 92.7483,
         "arrival.knee_bend": 157.7707,
         "arrival.back": 7.9867,
-        "arrival.hips_over_knees": -0.2965,
         "setPoint.leg_drive": 89.2726,
         "setPoint.back": 3.491,
-        "setPoint.hips_over_knees": -0.1193,
         "release.hand_height": 0.592,
         "release.elbow_bend": 158.4972,
         "release.knee_bend": 172.4445,
-        "release.back": 2.6167,
-        "release.hips_over_knees": -0.1726
+        "release.back": 2.6167
       }
     },
     {
@@ -1443,7 +1382,7 @@
       "clip": "clip-2",
       "shot": 1,
       "angle": 30,
-      "overall": 0.28,
+      "overall": 0.17,
       "values": {
         "setup.hand_height": 0.5734,
         "setup.back": 16.0124,
@@ -1454,17 +1393,13 @@
         "rise.hand_height": -0.714,
         "rise.ball_path": 0.6856,
         "rise.back": 13.9111,
-        "rise.hips_over_knees": -0.3197,
         "arrival.hand_height": 0.0631,
         "arrival.hold": 0,
         "arrival.back": -2.0362,
-        "arrival.hips_over_knees": -0.0742,
         "setPoint.hand_height": 0.0631,
         "setPoint.back": -2.0362,
-        "setPoint.hips_over_knees": -0.0742,
         "release.hand_height": 0.5031,
-        "release.back": -7.5061,
-        "release.hips_over_knees": 0.1409
+        "release.back": -7.5061
       }
     },
     {
@@ -1476,7 +1411,6 @@
       "values": {
         "setup.hand_height": 0.5744,
         "setup.back": 17.3034,
-        "setup.hips_over_knees": -0.3048,
         "load.hand_height": 0.2276,
         "load.load_depth": 0.9392,
         "load.back": 20.1176,
@@ -1487,13 +1421,10 @@
         "arrival.hand_height": 0.0028,
         "arrival.hold": 0,
         "arrival.back": -2.8254,
-        "arrival.hips_over_knees": -0.1893,
         "setPoint.hand_height": 0.0028,
         "setPoint.back": -2.8254,
-        "setPoint.hips_over_knees": -0.1893,
         "release.hand_height": 0.4389,
-        "release.back": -4.3866,
-        "release.hips_over_knees": 0.0424
+        "release.back": -4.3866
       }
     },
     {
@@ -1516,13 +1447,10 @@
         "arrival.hand_height": -0.1133,
         "arrival.hold": 0,
         "arrival.back": 0.605,
-        "arrival.hips_over_knees": -0.1641,
         "setPoint.hand_height": -0.1133,
         "setPoint.back": 0.605,
-        "setPoint.hips_over_knees": -0.1641,
         "release.hand_height": 0.4642,
-        "release.back": -0.9423,
-        "release.hips_over_knees": 0.0462
+        "release.back": -0.9423
       }
     },
     {
@@ -1545,13 +1473,10 @@
         "arrival.hand_height": 0.0475,
         "arrival.hold": 0,
         "arrival.back": -2.255,
-        "arrival.hips_over_knees": -0.1101,
         "setPoint.hand_height": 0.0475,
         "setPoint.back": -2.255,
-        "setPoint.hips_over_knees": -0.1101,
         "release.hand_height": 0.4906,
-        "release.back": -2.9883,
-        "release.hips_over_knees": 0.0202
+        "release.back": -2.9883
       }
     },
     {
@@ -1575,13 +1500,10 @@
         "arrival.hand_height": 0.0441,
         "arrival.hold": 0,
         "arrival.back": -3.256,
-        "arrival.hips_over_knees": -0.1943,
         "setPoint.hand_height": 0.0441,
         "setPoint.back": -3.256,
-        "setPoint.hips_over_knees": -0.1943,
         "release.hand_height": 0.4593,
-        "release.back": -4.5071,
-        "release.hips_over_knees": 0.0337
+        "release.back": -4.5071
       }
     },
     {
@@ -1604,13 +1526,10 @@
         "arrival.hand_height": -0.135,
         "arrival.hold": 0,
         "arrival.back": 4.3719,
-        "arrival.hips_over_knees": -0.2947,
         "setPoint.hand_height": -0.135,
         "setPoint.back": 4.3719,
-        "setPoint.hips_over_knees": -0.2947,
         "release.hand_height": 0.4815,
-        "release.back": -1.7293,
-        "release.hips_over_knees": 0.0575
+        "release.back": -1.7293
       }
     },
     {
@@ -1633,13 +1552,10 @@
         "arrival.hand_height": -0.1288,
         "arrival.hold": 0,
         "arrival.back": 2.2631,
-        "arrival.hips_over_knees": -0.2475,
         "setPoint.hand_height": -0.1288,
         "setPoint.back": 2.2631,
-        "setPoint.hips_over_knees": -0.2475,
         "release.hand_height": 0.483,
-        "release.back": -3.2848,
-        "release.hips_over_knees": 0.0273
+        "release.back": -3.2848
       }
     },
     {
@@ -1662,13 +1578,10 @@
         "arrival.hand_height": 0.1248,
         "arrival.hold": 0,
         "arrival.back": -2.7575,
-        "arrival.hips_over_knees": -0.1278,
         "setPoint.hand_height": 0.1248,
         "setPoint.back": -2.7575,
-        "setPoint.hips_over_knees": -0.1278,
         "release.hand_height": 0.4736,
-        "release.back": -2.1145,
-        "release.hips_over_knees": 0.0331
+        "release.back": -2.1145
       }
     },
     {
@@ -1676,7 +1589,7 @@
       "clip": "clip-2",
       "shot": 9,
       "angle": 34.7,
-      "overall": 0.1,
+      "overall": 0.06,
       "values": {
         "setup.hand_height": 0.5736,
         "setup.back": 19.0155,
@@ -1691,13 +1604,10 @@
         "arrival.hand_height": 0.0538,
         "arrival.hold": 0,
         "arrival.back": -5.2433,
-        "arrival.hips_over_knees": 0.02,
         "setPoint.hand_height": 0.0538,
         "setPoint.back": -5.2433,
-        "setPoint.hips_over_knees": 0.02,
         "release.hand_height": 0.4912,
-        "release.back": -5.8629,
-        "release.hips_over_knees": 0.0986
+        "release.back": -5.8629
       }
     },
     {
@@ -1720,13 +1630,10 @@
         "arrival.hand_height": 0.0291,
         "arrival.hold": 0,
         "arrival.back": -2.0626,
-        "arrival.hips_over_knees": -0.1461,
         "setPoint.hand_height": 0.0291,
         "setPoint.back": -2.0626,
-        "setPoint.hips_over_knees": -0.1461,
         "release.hand_height": 0.4674,
-        "release.back": -3.0892,
-        "release.hips_over_knees": 0.0523
+        "release.back": -3.0892
       }
     },
     {
@@ -1749,13 +1656,10 @@
         "arrival.hand_height": 0.0269,
         "arrival.hold": 0,
         "arrival.back": -5.532,
-        "arrival.hips_over_knees": -0.0289,
         "setPoint.hand_height": 0.0269,
         "setPoint.back": -5.532,
-        "setPoint.hips_over_knees": -0.0289,
         "release.hand_height": 0.3062,
-        "release.back": -5.0773,
-        "release.hips_over_knees": 0.0106
+        "release.back": -5.0773
       }
     },
     {
@@ -1778,13 +1682,10 @@
         "arrival.hand_height": -0.1108,
         "arrival.hold": 0,
         "arrival.back": -1.6155,
-        "arrival.hips_over_knees": -0.2197,
         "setPoint.hand_height": -0.1108,
         "setPoint.back": -1.6155,
-        "setPoint.hips_over_knees": -0.2197,
         "release.hand_height": 0.4789,
-        "release.back": -3.6155,
-        "release.hips_over_knees": -0.0053
+        "release.back": -3.6155
       }
     },
     {
@@ -1792,7 +1693,7 @@
       "clip": "clip-2",
       "shot": 13,
       "angle": 34.1,
-      "overall": 0.1,
+      "overall": 0.06,
       "values": {
         "setup.hand_height": 0.6098,
         "setup.back": 17.7346,
@@ -1803,17 +1704,13 @@
         "rise.hand_height": -0.7469,
         "rise.ball_path": 0.7261,
         "rise.back": 13.9304,
-        "rise.hips_over_knees": -0.2758,
         "arrival.hand_height": -0.0244,
         "arrival.hold": 0,
         "arrival.back": -1.7687,
-        "arrival.hips_over_knees": -0.1195,
         "setPoint.hand_height": -0.0244,
         "setPoint.back": -1.7687,
-        "setPoint.hips_over_knees": -0.1195,
         "release.hand_height": 0.4972,
-        "release.back": -5.8944,
-        "release.hips_over_knees": 0.1131
+        "release.back": -5.8944
       }
     },
     {
@@ -1836,13 +1733,10 @@
         "arrival.hand_height": 0.0385,
         "arrival.hold": 0,
         "arrival.back": -1.4674,
-        "arrival.hips_over_knees": -0.0715,
         "setPoint.hand_height": 0.0385,
         "setPoint.back": -1.4674,
-        "setPoint.hips_over_knees": -0.0715,
         "release.hand_height": 0.4778,
-        "release.back": -2.0521,
-        "release.hips_over_knees": 0.0119
+        "release.back": -2.0521
       }
     },
     {
@@ -1865,13 +1759,10 @@
         "arrival.hand_height": 0.0808,
         "arrival.hold": 0,
         "arrival.back": -2.2408,
-        "arrival.hips_over_knees": -0.0745,
         "setPoint.hand_height": 0.0808,
         "setPoint.back": -2.2408,
-        "setPoint.hips_over_knees": -0.0745,
         "release.hand_height": 0.4444,
-        "release.back": -2.9944,
-        "release.hips_over_knees": 0.0597
+        "release.back": -2.9944
       }
     },
     {
@@ -1879,7 +1770,7 @@
       "clip": "clip-2",
       "shot": 16,
       "angle": 32.4,
-      "overall": 0.06,
+      "overall": 0.03,
       "values": {
         "setup.hand_height": 0.4794,
         "setup.back": 20.5519,
@@ -1894,13 +1785,10 @@
         "arrival.hand_height": 0.074,
         "arrival.hold": 0,
         "arrival.back": -3.7803,
-        "arrival.hips_over_knees": -0.0995,
         "setPoint.hand_height": 0.074,
         "setPoint.back": -3.7803,
-        "setPoint.hips_over_knees": -0.0995,
         "release.hand_height": 0.494,
-        "release.back": -5.5065,
-        "release.hips_over_knees": 0.096
+        "release.back": -5.5065
       }
     },
     {
@@ -1923,13 +1811,10 @@
         "arrival.hand_height": 0.0318,
         "arrival.hold": 0,
         "arrival.back": -3.3497,
-        "arrival.hips_over_knees": -0.0652,
         "setPoint.hand_height": 0.0318,
         "setPoint.back": -3.3497,
-        "setPoint.hips_over_knees": -0.0652,
         "release.hand_height": 0.4579,
-        "release.back": -3.879,
-        "release.hips_over_knees": 0.0817
+        "release.back": -3.879
       }
     }
   ]

@@ -11,8 +11,10 @@
  *
  * Zones show the IDEAL band (full points) when the caller gives one, else
  * the pass limits (D34). Targets per check:
- *  - hand height: a box at the wrist spanning the height band;
- *  - ball close: a box at the wrist spanning the distance-in-front band;
+ *  - hand height, ball close, elbow bend: one box where the hand should be
+ *    when two or more are checked at the keyframe (D35): the height band,
+ *    the distance-in-front band, and the hand positions the elbow band
+ *    allows; alone, each its own box at the wrist;
  *  - wrist hinge: a box where the fingertip should point (forearm held);
  *  - knee bend: a box where the knee would be at the target angle (ankle
  *    planted, hip on the ankle→hip line);
@@ -311,6 +313,67 @@ export function checkGeometry(
 
   const early = (k: Keyframe) => k === "setup" || k === "load";
   const { wr, el, sh, kn, an, hc, sc } = J;
+  const band = (c: OverlayCheck) => c.ideal ?? [c.passMin, c.passMax];
+
+  // One box for where the hand should be (D35): hand height gives its
+  // height, ball close how far in front of the hips, the elbow bend the arc
+  // the hand can reach (the forearm turned about the elbow). Shared by every
+  // one of those checks at this keyframe.
+  const hh = checks.find((c) => c.check === "hand_height");
+  const bc = checks.find((c) => c.check === "ball_close");
+  const eb = checks.find((c) => c.check === "elbow_bend");
+  let wristZone: Zone | null = null;
+  if (wr && [hh, bc, eb].filter(Boolean).length >= 2) {
+    const k = (hh ?? bc ?? eb)!.keyframe;
+    const ref = early(k) ? hc : J.head;
+    const arc =
+      eb && sh && el
+        ? (() => {
+            const [lo, hi] = drawnDegrees(...band(eb), eb.value ?? null);
+            return steps(lo, hi).map((d) => endAt(el, sh, wr, d));
+          })()
+        : null;
+    let y: [number, number] | null = null;
+    if (hh && ref && torso) {
+      const [a, b] = band(hh);
+      y = [ref.y - b * torso, ref.y - a * torso];
+    }
+    let x: [number, number] | null = null;
+    if (bc && hc && torso) {
+      const [a, b] = band(bc).map((v) => hc.x + f * v * torso) as [
+        number,
+        number,
+      ];
+      x = [Math.min(a, b), Math.max(a, b)];
+    }
+    const inside = (arc ?? []).filter(
+      (p) =>
+        (!y || (p.y >= y[0] && p.y <= y[1])) &&
+        (!x || (p.x >= x[0] && p.x <= x[1])),
+    );
+    if (inside.length > 0) wristZone = boxOf(inside, "box", wr);
+    else {
+      const xs =
+        x ??
+        (arc
+          ? [Math.min(...arc.map((p) => p.x)), Math.max(...arc.map((p) => p.x))]
+          : [wr.x, wr.x]);
+      const ys =
+        y ??
+        (arc
+          ? [Math.min(...arc.map((p) => p.y)), Math.max(...arc.map((p) => p.y))]
+          : [wr.y, wr.y]);
+      wristZone = boxOf(
+        [
+          { x: xs[0], y: ys[0] },
+          { x: xs[1], y: ys[1] },
+        ],
+        "box",
+        wr,
+      );
+    }
+  }
+
   for (const c of checks) {
     /** The band drawn: the ideal one when given, else the pass limits. */
     const [zMin, zMax] = c.ideal ?? [c.passMin, c.passMax];
@@ -329,7 +392,8 @@ export function checkGeometry(
                 wr,
               )
             : null;
-        put(c, "wrist", wr, zone, [ref, wr]);
+        // No line to the head / hips: just the box (D35).
+        put(c, "wrist", wr, wristZone ?? zone, []);
         break;
       }
       case "ball_close": {
@@ -345,7 +409,7 @@ export function checkGeometry(
                 wr,
               )
             : null;
-        put(c, "wrist", wr, zone, [hc, wr]);
+        put(c, "wrist", wr, wristZone ?? zone, []);
         break;
       }
       case "ball_path": {
@@ -373,7 +437,7 @@ export function checkGeometry(
                 wr,
               )
             : null;
-        put(c, "elbow", el, zone, [sh, el, wr]);
+        put(c, "elbow", el, wristZone ?? zone, [sh, el, wr]);
         break;
       }
       case "knee_bend": {

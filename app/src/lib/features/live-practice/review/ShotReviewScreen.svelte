@@ -49,6 +49,7 @@
     scoreBand,
     scoreShot,
     IDEAL,
+    standardBand,
     type ChipBand,
   } from "$lib/features/scoring/feedback";
   import { scoreStoredShot } from "./scored-shots";
@@ -241,7 +242,7 @@
     return {
       left,
       width: Math.max(0.5, markerLeft(b) - left),
-      color: sevColor(r?.score ?? null),
+      color: sevColor(r),
     };
   });
   /** The phase the scrubber is in (the last keyframe reached). */
@@ -273,12 +274,9 @@
     style: "#60a5fa",
     none: "#98a2b3",
   };
-  const sevColor = (s: number | null) =>
-    s === null
-      ? BAND_COLOR.none
-      : BAND_COLOR[
-          s <= 0 ? "green" : Math.ceil(s - 1e-9) >= 4 ? "red" : "yellow"
-        ];
+  /** A check's color, the same as its row: green only in the ideal band. */
+  const sevColor = (r: CheckResult | null | undefined) =>
+    BAND_COLOR[(r && standardBand(r)) ?? "none"];
 
   // At a keyframe, the stage follows a tapped check to its own frame, and
   // back to the keyframe's frame for the others.
@@ -1044,7 +1042,7 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, 8.5, 0, 7);
         ctx.fill();
-        ctx.fillStyle = sevColor(byId.get(id)?.score ?? null);
+        ctx.fillStyle = sevColor(byId.get(id));
         ctx.beginPath();
         ctx.arc(p.x, p.y, 6.5, 0, 7);
         ctx.fill();

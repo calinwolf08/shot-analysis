@@ -64,7 +64,7 @@ function shot(values: Record<string, number> = {}): ShotKeyframes {
     };
   }
   return {
-    schemaVersion: 14,
+    schemaVersion: 15,
     keyframes: {
       setup: 1,
       load: 2,

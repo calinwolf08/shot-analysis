@@ -89,9 +89,10 @@ import {
  * point. 13 (D33): the hold measured at Arrival, as a % of Load → Release
  * (shown as Rise → Finish); Setup falls back to the knees starting to bend.
  * 14 (D34): no knee bend at Set point; hips over knees at Load not measured
- * while the knees are straighter than HIPS_OVER_KNEES_MAX_KNEE.
+ * while the knees are straighter than HIPS_OVER_KNEES_MAX_KNEE. 15 (D35):
+ * the same at every keyframe.
  */
-export const KEYFRAME_SCHEMA_VERSION = 14 as const;
+export const KEYFRAME_SCHEMA_VERSION = 15 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -501,20 +502,22 @@ export function keyframesFromSignals(
     }
   }
 
-  // Hips over knees at Load needs bent knees (D34).
-  const kneeAtLoad = checks[checkKey("load", "knee_bend")];
-  const hok = checks[checkKey("load", "hips_over_knees")];
-  if (
-    hok?.reliable &&
-    kneeAtLoad?.reliable &&
-    kneeAtLoad.value > HIPS_OVER_KNEES_MAX_KNEE
-  )
-    checks[checkKey("load", "hips_over_knees")] = {
-      ...hok,
-      value: NaN,
-      reliable: false,
-      note: "knees not bent yet",
-    };
+  // Hips over knees needs bent knees (D34 at Load; D35 at every keyframe):
+  // with straight legs the hips sit over the knees whatever the posture.
+  for (const k of KEYFRAMES) {
+    const key = checkKey(k, "hips_over_knees");
+    const hok = checks[key];
+    const x = kf[k];
+    if (!hok?.reliable || x === null) continue;
+    const knee = measureAt(k, "knee_bend", x);
+    if (knee !== null && knee > HIPS_OVER_KNEES_MAX_KNEE)
+      checks[key] = {
+        ...hok,
+        value: NaN,
+        reliable: false,
+        note: "knees not bent yet",
+      };
+  }
 
   return {
     schemaVersion: KEYFRAME_SCHEMA_VERSION,

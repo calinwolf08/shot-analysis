@@ -56,8 +56,9 @@ const asForm = (ids: readonly string[] | null) =>
  */
 export const RENAMED_CHECKS: Readonly<Record<string, readonly string[]>> = {
   "setPoint.hold": ["arrival.hold"],
-  "setPoint.hand_height": ["arrival.hand_height"],
-  "setPoint.elbow_bend": ["arrival.elbow_bend"],
+  // D35: scored at Release again too, so an old pick keeps both.
+  "setPoint.hand_height": ["arrival.hand_height", "setPoint.hand_height"],
+  "setPoint.elbow_bend": ["arrival.elbow_bend", "setPoint.elbow_bend"],
   "load.load_depth": ["load.knee_bend"],
   "rise.ball_path": [],
   // D34: the leg drive covers the legs at Release.

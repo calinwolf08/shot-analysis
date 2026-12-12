@@ -65,10 +65,14 @@ describe("the keyframes (D33)", () => {
     ]);
     const late = score("seq-release-late");
     const rows = formRows(late, "arrival");
+    // Inside the limits but outside the ideal band: yellow, "slightly" (D35).
     expect(rows.find((r) => r.id === "arrival.leg_drive")).toMatchObject({
       label: "Legs driving",
-      band: "green",
+      band: "yellow",
     });
+    expect(rows.find((r) => r.id === "arrival.leg_drive")!.value).toMatch(
+      /^slightly /,
+    );
     const bottom = score("style-two-motion-bottom");
     expect(
       formRows(bottom, "arrival").find((r) => r.id === "arrival.leg_drive"),
@@ -98,7 +102,14 @@ describe("form rows", () => {
     });
     expect(
       rows.filter((r) => r.kind === "standard").map((r) => r.label),
-    ).toEqual(["Knee bend", "Hips over knees"]);
+    ).toEqual([
+      "Hand height",
+      "Ball close to body",
+      "Elbow bend",
+      "Knee bend",
+      "Back posture",
+      "Hips over knees",
+    ]);
     expect(
       rows.filter((r) => r.kind === "style").every((r) => r.band === null),
     ).toBe(true);

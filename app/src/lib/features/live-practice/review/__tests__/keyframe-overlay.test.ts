@@ -232,7 +232,7 @@ describe("checkGeometry", () => {
     expect(inside(fine.zone!, lm[26]!)).toBe(true);
   });
 
-  it("hand height and ball close each get their own box at the wrist", () => {
+  it("hand height and ball close share one box where the hand should be (D35)", () => {
     const hc = { x: 0.48, y: 0.55 };
     const height = (hc.y - lm[16]!.y) / 0.25;
     const close = (lm[16]!.x - hc.x) / 0.25;
@@ -240,20 +240,29 @@ describe("checkGeometry", () => {
       check("load.hand_height", height - 0.1, height + 0.1),
       check("load.ball_close", close + 0.3, close + 0.5), // ball too close
     ]);
-    // Hand height in range: its box holds the wrist, whatever ball close says.
-    expect(inside(gs["load.hand_height"]!.zone!, lm[16]!)).toBe(true);
-    // Ball close out of range: its box is further forward, level with the wrist.
-    const bc = gs["load.ball_close"]!.zone!;
-    expect(inside(bc, lm[16]!)).toBe(false);
-    if (bc.kind === "box") {
-      expect(bc.x).toBeGreaterThan(lm[16]!.x);
-      expect(bc.y).toBeLessThan(lm[16]!.y);
-      expect(bc.y + bc.h).toBeGreaterThan(lm[16]!.y);
+    // One box for both: its height from hand height, how far forward from
+    // ball close.
+    expect(gs["load.hand_height"]!.zone).toEqual(gs["load.ball_close"]!.zone);
+    const box = gs["load.ball_close"]!.zone!;
+    expect(inside(box, lm[16]!)).toBe(false);
+    if (box.kind === "box") {
+      expect(box.x).toBeGreaterThan(lm[16]!.x);
+      expect(box.y).toBeLessThan(lm[16]!.y);
+      expect(box.y + box.h).toBeGreaterThan(lm[16]!.y);
     }
+    // Both in range: the box holds the wrist.
+    const ok = checkGeometry(lm, shot, [
+      check("load.hand_height", height - 0.1, height + 0.1),
+      check("load.ball_close", close - 0.1, close + 0.1),
+    ]);
+    expect(inside(ok["load.hand_height"]!.zone!, lm[16]!)).toBe(true);
+    // Hand height alone: its own box, which misses a hand too low.
     const low = checkGeometry(lm, shot, [
       check("load.hand_height", height + 0.3, height + 0.5),
     ]);
     expect(inside(low["load.hand_height"]!.zone!, lm[16]!)).toBe(false);
+    // No line to the head or hips: just the box.
+    expect(low["load.hand_height"]!.limbs).toEqual([]);
   });
 
   it("a tiny band is padded away from an out-of-range joint, never over it", () => {

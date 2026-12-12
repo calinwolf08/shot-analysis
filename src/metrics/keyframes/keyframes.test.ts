@@ -72,13 +72,16 @@ describe("keyframe catalog", () => {
     expect(CHECKS as readonly string[]).not.toContain("wrist_hinge");
   });
 
-  it("14 scored standards, all real checks; the rest are style", () => {
+  it("28 standards (27 scored), all real checks; the rest are style", () => {
     // D33: a knee bend floor at each shown keyframe, the form standards, and
     // sequencing as positions: the legs when the ball reaches set point and
     // when the release starts, and the hold. D34: the back at Load; no knee
-    // bend at Set point.
-    expect(STANDARD_CHECK_KEYS).toHaveLength(14);
+    // bend at Set point. D35: hand height, ball close, elbow, back and hips
+    // over knees at every position they apply to.
+    expect(STANDARD_CHECK_KEYS).toHaveLength(28);
     expect(STANDARD_CHECK_KEYS).toContain("setup.back");
+    expect(STANDARD_CHECK_KEYS).toContain("setPoint.elbow_bend");
+    expect(STANDARD_CHECK_KEYS).not.toContain("setup.leg_drive");
     for (const k of STANDARD_CHECK_KEYS) {
       expect(ALL_CHECK_KEYS, k).toContain(k);
       expect(checkKind(k)).toBe("standard");
@@ -141,8 +144,9 @@ describe("keyframe detection (Curry reference shots)", () => {
     for (const s of shots) {
       expect(Object.keys(s.checks).sort()).toEqual([...ALL_CHECK_KEYS].sort());
       const reliable = Object.values(s.checks).filter((c) => c.reliable).length;
-      // The shooting elbow / wrist can be hidden at Setup (ball in front of the body).
-      expect(reliable).toBeGreaterThanOrEqual(35);
+      // The shooting elbow / wrist can be hidden at Setup (ball in front of the
+      // body), and hips over knees is gated wherever the knees are straight (D35).
+      expect(reliable).toBeGreaterThanOrEqual(32);
       expect(s.checks["arrival.hold"]!.value).toBeGreaterThanOrEqual(0);
     }
   });

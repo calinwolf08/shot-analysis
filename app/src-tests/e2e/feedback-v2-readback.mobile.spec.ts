@@ -60,8 +60,8 @@ const CASES: Case[] = [
   {
     // Set point early; the head drift is a fixture artifact (open question 18).
     fixture: "generated/seq-set-point-early",
-    line: "Head, at finish, drifted forward. Knees, at finish, too bent by 5.",
-    bands: ["red", "red"],
+    line: "Head, at finish, drifted forward. Knees, at finish, too bent by 5. Hips, at release, too far back by 2.",
+    bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",

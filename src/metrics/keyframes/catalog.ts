@@ -248,18 +248,39 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
  * (internal arrival, setPoint) and the hold are the sequencing checks, as
  * positions (docs/sequencing-redesign-confirmation.md). The knee bend has a
  * "too bent" limit at every shown keyframe (D33), in place of load depth.
+ * D35: every meaningful check at each keyframe is scored (leg drive at
+ * Load and Rise, load depth and hips over knees at Finish stay style).
  */
 export const STANDARD_CHECK_KEYS: readonly string[] = [
+  // Load (internal setup)
   "setup.knee_bend",
   "setup.back",
+  "setup.hand_height",
+  "setup.ball_close",
+  "setup.elbow_bend",
+  "setup.hips_over_knees",
+  // Rise (load)
   "load.knee_bend",
   "load.hips_over_knees",
+  "load.back",
+  "load.hand_height",
+  "load.ball_close",
+  "load.elbow_bend",
+  // Set point (arrival)
   "arrival.knee_bend",
   "arrival.leg_drive",
   "arrival.hand_height",
   "arrival.hold",
   "arrival.elbow_bend",
+  "arrival.back",
+  "arrival.hips_over_knees",
+  // Release (setPoint)
   "setPoint.leg_drive",
+  "setPoint.back",
+  "setPoint.hips_over_knees",
+  "setPoint.hand_height",
+  "setPoint.elbow_bend",
+  // Finish (release)
   "release.knee_bend",
   "release.elbow_bend",
   "release.hand_height",
@@ -267,9 +288,9 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
 ];
 
 /**
- * Hips over knees at Load (shown as "Rise") is read only when the knees are
- * bent past this (degrees): with straight legs the hips sit over the knees
- * whatever the posture, so the check isn't measurable (D34).
+ * Hips over knees is read only when the knees are bent past this (degrees):
+ * with straight legs the hips sit over the knees whatever the posture, so
+ * the check isn't measurable (D34, every keyframe since D35).
  */
 export const HIPS_OVER_KNEES_MAX_KNEE = 150;
 
