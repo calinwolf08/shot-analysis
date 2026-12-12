@@ -57,7 +57,7 @@ function fixture(id: string): ShotKeyframes {
   return cache.get(id)!;
 }
 /** The fixtures' base shot loads past the 0.66 limit: said on every one. */
-const HIPS = "Hips, at load, too low by 1.";
+const HIPS = "Hips, at rise, too low by 1.";
 const spoken = (id: string, focus: FeedbackFocus = DEFAULT_FOCUS) =>
   readbackText(readbackItems(scoreShot(fixture(id), targets), focus));
 
@@ -96,13 +96,18 @@ describe("scores /100", () => {
 
   // The fixtures' base shot dips to 0.640 load depth: just past the 0.66
   // limit (73.5 points; release hands are hidden), the other items in or
-  // near their ideal bands. Arrival is in zone, so it isn't shown or counted.
+  // near their ideal bands; Set point (arrival) is always counted.
   it("the base shot: ¾ mean + ¼ worst (the load depth)", () => {
     const s = scoreShot(fixture("seq-base"), targets);
     expect(s.score).toBe(88.9);
-    expect(s.form.standards).toHaveLength(8);
-    expect(s.arrival).toBe(false);
-    expect(s.keyframes).not.toContain("arrival");
+    expect(s.form.standards).toHaveLength(9);
+    expect(s.keyframes).toEqual([
+      "setup",
+      "load",
+      "arrival",
+      "setPoint",
+      "release",
+    ]);
     expect(
       s.form.standards.find((r) => r.id === "load.load_depth")!.direction,
     ).toBe("low");
@@ -118,8 +123,6 @@ describe("scores /100", () => {
     expect(
       s.form.standards.find((r) => r.id === "setPoint.hold")!.score,
     ).toBeGreaterThan(0);
-    expect(s.arrival).toBe(true);
-    expect(s.keyframes).toContain("arrival");
     expect(s.score).toBe(68);
   });
 
@@ -128,7 +131,6 @@ describe("scores /100", () => {
     const legs = s.form.standards.find((r) => r.id === "arrival.leg_drive")!;
     expect(legs.value).toBeLessThan(0);
     expect(legs.direction).toBe("low");
-    expect(s.arrival).toBe(true);
   });
 
   it("a failing fault counts 40 points (and is the worst item)", () => {
@@ -136,7 +138,7 @@ describe("scores /100", () => {
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(76);
+    expect(s.score).toBe(76.4);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -174,29 +176,29 @@ describe("readback per fixture (Auto focus)", () => {
     // still going down.
     [
       "style-two-motion-bottom",
-      `Hold, at set point, too long by 10. Legs, at arrival, too slow by 5. ${HIPS}`,
+      `Hold, at release, too long by 10. Legs, at set point, too slow by 5. ${HIPS}`,
     ],
     [
       "seq-release-late",
-      `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. ${HIPS}`,
+      `Legs, at release, too far ahead by 6. Hold, at release, too long by 2. ${HIPS}`,
     ],
     // Set point 4 frames late: the legs are straight when the release starts.
-    ["seq-set-point-late", `Legs, at set point, too far ahead by 6. ${HIPS}`],
+    ["seq-set-point-late", `Legs, at release, too far ahead by 6. ${HIPS}`],
     // Set point early: in zone (a short hold, legs still low) since the
     // redesign; the release's head drift is the fault left.
-    ["seq-set-point-early", `Head, at release, drifted forward. ${HIPS}`],
+    ["seq-set-point-early", `Head, at finish, drifted forward. ${HIPS}`],
     [
       "style-set-and-hold",
-      `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 4. ${HIPS}`,
+      `Legs, at release, too far ahead by 6. Hold, at release, too long by 4. ${HIPS}`,
     ],
-    ["seq-rise-early", `Hold, at set point, too long by 4. ${HIPS}`],
-    ["fault-shoulder-shrug", `Shoulders, at load, shrugged. ${HIPS}`],
+    ["seq-rise-early", `Hold, at release, too long by 4. ${HIPS}`],
+    ["fault-shoulder-shrug", `Shoulders, at rise, shrugged. ${HIPS}`],
     [
       "fault-elbow-hitch",
-      `Elbow, at rise, hitched. Hold, at set point, too long by 3. ${HIPS}`,
+      `Elbow, at set point, hitched. Hold, at release, too long by 3. ${HIPS}`,
     ],
-    ["fault-head-drift", `Head, at release, drifted forward. ${HIPS}`],
-    ["fault-lean-back", `${HIPS} Leaning, at release, too far back by 1.`],
+    ["fault-head-drift", `Head, at finish, drifted forward. ${HIPS}`],
+    ["fault-lean-back", `${HIPS} Leaning, at finish, too far back by 1.`],
   ];
   it.each(cases)("%s", (id, line) => {
     expect(spoken(id)).toBe(line);
@@ -210,12 +212,12 @@ describe("readback focus", () => {
       form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
     };
     expect(spoken("seq-set-point-late", focus)).toBe(HIPS);
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(67.8);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(69.2);
   });
   it("faults off", () => {
     expect(
       spoken("fault-elbow-hitch", { ...DEFAULT_FOCUS, faults: false }),
-    ).toBe(`Hold, at set point, too long by 3. ${HIPS}`);
+    ).toBe(`Hold, at release, too long by 3. ${HIPS}`);
   });
   it("at most 3 items, one per body part, faults → form", () => {
     const shot = fixture("fault-elbow-hitch");
@@ -256,13 +258,13 @@ describe("form wording", () => {
     ({ phrase, keyframe, score, name: "x" }) as never;
   it("splits the catalog phrase and drops the aside", () => {
     expect(formText(r("Hands too low", "setPoint", 2.2))).toBe(
-      "Hands, at set point, too low by 3.",
+      "Hands, at release, too low by 3.",
     );
     expect(formText(r("Hips too low (dip too deep)", "load", 1))).toBe(
-      "Hips, at load, too low by 1.",
+      "Hips, at rise, too low by 1.",
     );
     expect(formText(r("Elbow too straight", "release", 30))).toBe(
-      "Elbow, at release, too straight by 10.",
+      "Elbow, at finish, too straight by 10.",
     );
   });
 });

@@ -221,7 +221,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "earcon:captured",
       `speak:${CAPTURED_TEXT}`,
       `speak:${ANALYZING_TEXT}`,
-      "speak:Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
+      "speak:Hands, at release, too low by 3. Elbow, at release, too bent by 3.",
       "earcon:ready",
     ]);
     expect(store.shots).toHaveLength(1);
@@ -255,7 +255,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
     expect(audio.sequence).toContain(
-      "speak:Hips, at load, too low by 3. Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
+      "speak:Hips, at rise, too low by 3. Hands, at release, too low by 3. Elbow, at release, too bent by 3.",
     );
     expect(store.feedback?.items.map((m) => m.id)).toEqual([
       "load.load_depth",
@@ -282,7 +282,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     await vi.waitFor(() => expect(focused.store.cycle).toBe("tracking"));
     // Only set-point checks: the hands issue is coached, the others aren't.
     expect(focused.audio.sequence).toContain(
-      "speak:Hands, at set point, too low by 3.",
+      "speak:Hands, at release, too low by 3.",
     );
     expect(focused.store.feedback?.items.map((m) => m.id)).toEqual([
       "setPoint.hand_height",
@@ -518,7 +518,7 @@ describe("LivePracticeStore — full-rate refinement", () => {
       "earcon:captured",
       `speak:${CAPTURED_TEXT}`,
       `speak:${ANALYZING_TEXT}`,
-      "speak:Hands, at set point, too low by 3.",
+      "speak:Hands, at release, too low by 3.",
       "earcon:ready",
     ]);
     expect(pipeline.process).toHaveBeenCalledTimes(1);

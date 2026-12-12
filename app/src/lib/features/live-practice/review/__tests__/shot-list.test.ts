@@ -98,7 +98,7 @@ describe("shotNote", () => {
     expect(shotNote(s, DEFAULT_FOCUS)).toBe(
       readbackItems(s, DEFAULT_FOCUS)[0]!.text,
     );
-    expect(shotNote(s, DEFAULT_FOCUS)).toMatch(/^Legs, at set point/);
+    expect(shotNote(s, DEFAULT_FOCUS)).toMatch(/^Legs, at release/);
   });
   it("follows the focus", () => {
     const s = score("seq-release-late");

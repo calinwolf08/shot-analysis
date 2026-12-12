@@ -53,17 +53,16 @@ describe("opening keyframe", () => {
   });
 });
 
-describe("the Arrival keyframe", () => {
-  it("shown only when the ball waits too long at set point or an arrival check fails", () => {
+describe("the keyframes (D33)", () => {
+  it("always the same five, Set point (internal arrival) included", () => {
     expect(score("seq-base").keyframes).toEqual([
       "setup",
       "load",
-      "rise",
+      "arrival",
       "setPoint",
       "release",
     ]);
     const late = score("seq-release-late");
-    expect(late.keyframes).toContain("arrival");
     const rows = formRows(late, "arrival");
     expect(rows.find((r) => r.id === "arrival.leg_drive")).toMatchObject({
       label: "Legs driving",
@@ -77,9 +76,10 @@ describe("the Arrival keyframe", () => {
     });
     expect(keyframeBand(bottom, "arrival")).toBe("red");
   });
-  it("an Arrival check in zone isn't counted when Arrival isn't shown", () => {
+  it("the ball passing the chest (internal rise) isn't shown or scored", () => {
     const s = score("seq-base");
-    expect(s.form.standards.some((r) => r.keyframe === "arrival")).toBe(false);
+    expect(s.form.standards.some((r) => r.keyframe === "rise")).toBe(false);
+    expect(s.form.style.some((r) => r.keyframe === "rise")).toBe(false);
   });
 });
 

@@ -336,7 +336,14 @@ export function keyframeSamples(
   const bound = rise ?? arrival ?? setPoint;
   const load =
     ordered(ev.ballRiseStart, bound) ?? ordered(ev.ballLowest ?? null, bound);
-  const setup = ordered(ev.ballDropStart, load);
+  // Setup (shown as "Load"): the ball starting to drop; when that isn't on
+  // camera, the knees starting to bend, else the sample before the rise.
+  const before = (a: number | null) =>
+    a !== null && load !== null && a < load ? a : null;
+  const setup =
+    before(ev.ballDropStart) ??
+    before(ev.kneesStartBending) ??
+    (load !== null && load > 0 ? Math.max(0, load - 1) : null);
   return { setup, load, rise, arrival, setPoint, release };
 }
 

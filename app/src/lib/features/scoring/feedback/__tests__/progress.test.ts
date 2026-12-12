@@ -112,7 +112,7 @@ describe("progress ranges", () => {
       id: "shoulder_shrug",
       count: 1,
       of: 9,
-      label: "Shoulder shrug, at load",
+      label: "Shoulder shrug, at rise",
     });
   });
 

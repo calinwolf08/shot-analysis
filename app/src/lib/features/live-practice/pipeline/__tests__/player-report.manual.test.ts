@@ -112,7 +112,6 @@ const METRICS: {
 /** A metric's value and whether it's outside its zone (null: not measured). */
 function valueOf(r: Row, id: string): { v: number; out: boolean } | null {
   if (id in r.excluded) return null;
-  // Arrival's checks aren't in the score while Arrival is hidden (in zone).
   const v = r.keyframes.checks[id]?.value ?? null;
   if (v === null) return null;
   const s = r.score.form.standards.find((x) => x.id === id);
@@ -208,8 +207,8 @@ it.skipIf(!OUT)("player metrics report", () => {
     "",
     "## Per shot",
     "",
-    "| Shot | Score | Arrival shown | Readback items |",
-    "|---|---|---|---|",
+    "| Shot | Score | Readback items |",
+    "|---|---|---|",
   );
   for (const r of rows) {
     const flag = (id: string) =>
@@ -223,7 +222,7 @@ it.skipIf(!OUT)("player metrics report", () => {
         ),
     ];
     lines.push(
-      `| ${r.id} | ${r.score.score ?? "–"} | ${r.score.arrival ? "yes" : ""} | ${items.join("; ") || "all in zone"} |`,
+      `| ${r.id} | ${r.score.score ?? "–"} | ${items.join("; ") || "all in zone"} |`,
     );
   }
   writeFileSync(OUT!, lines.join("\n") + "\n");

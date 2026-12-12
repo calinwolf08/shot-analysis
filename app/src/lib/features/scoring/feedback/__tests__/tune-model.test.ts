@@ -33,9 +33,6 @@ const app = paramsFromTargets(targets);
 const klay = (p: TuneParams) =>
   playerRows(scoreAll(shots, targets, p)).find((r) => r.player === "Klay Thompson")!;
 const round1 = (x: number | null) => Math.round(x! * 10) / 10;
-/** Within 0.1 (the offline sheets rounded half to even). */
-const near = (x: number | null, want: number) =>
-  expect(Math.abs(x! - want)).toBeLessThanOrEqual(0.1 + 1e-9);
 const withCheck = (p: TuneParams, id: string, w: Partial<TuneParams["checks"][string]>) => ({
   ...p,
   checks: { ...p.checks, [id]: { ...p.checks[id]!, ...w } },
@@ -63,23 +60,12 @@ describe("tuning model", () => {
   });
 
   it("matches the offline experiments for Klay", () => {
-    // D31: no load depth upper limit, ball path hidden.
-    expect(round1(klay(app).overall)).toBe(97.4);
+    // D31: no load depth upper limit, ball path hidden; D33: Set point always counted.
+    expect(round1(klay(app).overall)).toBe(97.5);
     expect(klay(app).sequencing).toBe(100);
-    // The windows before D31 give the earlier experiments' numbers.
-    const before = withCheck(
-      withCheck(app, "load.load_depth", { passMax: 0.88, ideal: [0.77, 0.88] }),
-      "rise.ball_path",
-      { scored: true },
-    );
-    expect(round1(klay(before).overall)).toBe(79.4);
-    near(klay(withCheck(before, "load.load_depth", { passMax: 0.95 })).overall, 81.3);
-    near(
-      klay(withCheck(withCheck(before, "load.load_depth", { passMax: 0.95 }), "rise.ball_path", { scored: false }))
-        .overall,
-      93.1,
-    );
-    near(klay({ ...before, scoring: { ...before.scoring, worstWeight: 0 } }).overall, 89);
+    // A narrower load depth window can only lower it.
+    const narrow = withCheck(app, "load.load_depth", { passMax: 0.88, ideal: [0.77, 0.88] });
+    expect(klay(narrow).overall!).toBeLessThan(klay(app).overall!);
   });
 
   it("disabling a fault removes its threshold", () => {

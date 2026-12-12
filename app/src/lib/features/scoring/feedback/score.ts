@@ -7,9 +7,9 @@
  *   on the set point height) and the faults (pass / fail). Sequencing is part
  *   of Form, as positions: the legs when the ball arrives at set point and
  *   when the release starts, and the hold at set point.
- * - Arrival (the ball slowing down at set point) is shown only when one of
- *   its checks or the hold fails; otherwise its checks are neither shown nor
- *   scored (with no pause it is the set point).
+ * - The review always shows the same five keyframes (SHOWN_KEYFRAMES, D33):
+ *   Load, Rise, Set point, Release, Finish. The ball passing the chest
+ *   (internal `rise`) isn't shown, scored or spoken.
  * - Score /100 (graded, docs/scoring-simulation.md): each item 0–100 — 100
  *   inside its ideal band (the pros' 20th–80th percentile), falling to 80 at
  *   the zone edge, then −10 per ramp outside the zone (floor 0); a FAILING
@@ -24,7 +24,7 @@ import {
   STANDARD_CHECK_KEYS,
   ALL_CHECK_KEYS,
   FAULTS,
-  KEYFRAMES,
+  SHOWN_KEYFRAMES,
   faultFails,
   releaseHandsMin,
   type FaultId,
@@ -158,7 +158,7 @@ export const FAULT_WORDS: Readonly<
   elbow_hitch: {
     name: "Elbow hitch",
     subject: "Elbow",
-    keyframe: "rise",
+    keyframe: "arrival",
     high: "hitched",
     low: "hitched",
   },
@@ -237,28 +237,11 @@ function withReleaseWindow(
 
 // ---- the shot -----------------------------------------------------------------
 
-/**
- * Whether the review shows Arrival as its own keyframe: the hold or one of
- * Arrival's standards fails (scored above 0).
- */
-export function showsArrival(results: readonly CheckResult[]): boolean {
-  return results.some(
-    (r) =>
-      STANDARD_CHECK_KEYS.includes(r.id) &&
-      r.scored &&
-      r.score !== null &&
-      r.score > 0 &&
-      (r.keyframe === "arrival" || r.id === "setPoint.hold"),
-  );
-}
-
 export interface ShotScore {
   /** Shot style (information only). */
   readonly style: ShotStyle | null;
   /** The shot's score /100 (null: nothing measured). */
   readonly score: number | null;
-  /** Arrival shown (and scored) as its own keyframe. */
-  readonly arrival: boolean;
   /** The keyframes the review shows, in shot order. */
   readonly keyframes: readonly Keyframe[];
   readonly form: {
@@ -281,9 +264,8 @@ export function scoreShot(
   const all = ALL_CHECK_KEYS.map((id) => scoreOne(id, shot, t)).filter(
     (r): r is CheckResult => r !== null,
   );
-  const arrival = showsArrival(all);
-  // Arrival's checks only when it's shown (with no pause it's the set point).
-  const results = all.filter((r) => arrival || r.keyframe !== "arrival");
+  // Only the shown keyframes' checks (not the ball passing the chest).
+  const results = all.filter((r) => SHOWN_KEYFRAMES.includes(r.keyframe));
   // A standard the coach targets hide (not scored) is left out entirely: not
   // scored, spoken or shown (release hands, the arc, for now).
   const standards = results.filter(
@@ -301,8 +283,7 @@ export function scoreShot(
   return {
     style: shot.sequencing?.style ?? null,
     score: shotScore(points, params),
-    arrival,
-    keyframes: KEYFRAMES.filter((k) => arrival || k !== "arrival"),
+    keyframes: SHOWN_KEYFRAMES,
     form: {
       standards,
       style,

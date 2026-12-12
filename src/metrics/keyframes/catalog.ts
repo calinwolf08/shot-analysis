@@ -78,7 +78,7 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     part: "hands",
     unit: "torso",
     keyframes: ALL,
-    help: "Where your hands are: against your hips at Setup and Load, against your head from Rise on.",
+    help: "Where your hands are: against your hips at Load and Rise, against your head from Set point on.",
     low: "Hands too low",
     high: "Hands too high",
   },
@@ -174,23 +174,40 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
   },
 };
 
+/**
+ * Player-facing keyframe names (D33). The internal ids are older names, one
+ * step behind: `setup` is when the ball starts dropping ("Load"), `load` when
+ * it starts rising ("Rise"), `arrival` when it reaches set point ("Set
+ * point"), `setPoint` when the push starts ("Release") and `release` when the
+ * arm is extended ("Finish"). Internal `rise` (the ball passing the chest) is
+ * not shown.
+ */
 export const KEYFRAME_NAME: Readonly<Record<Keyframe, string>> = {
-  setup: "Setup",
-  load: "Load",
-  rise: "Rise",
-  arrival: "Arrival",
-  setPoint: "Set point",
-  release: "Release",
+  setup: "Load",
+  load: "Rise",
+  rise: "Chest",
+  arrival: "Set point",
+  setPoint: "Release",
+  release: "Finish",
 };
+
+/** The keyframes the review shows, always all of them, in this order. */
+export const SHOWN_KEYFRAMES: readonly Keyframe[] = [
+  "setup",
+  "load",
+  "arrival",
+  "setPoint",
+  "release",
+];
 
 /** Spoken lead-in for a keyframe ("At release: hands too low by 1."). */
 export const KEYFRAME_LEAD_IN: Readonly<Record<Keyframe, string>> = {
-  setup: "At setup",
-  load: "In the load",
+  setup: "As the ball drops",
+  load: "As the ball starts up",
   rise: "As the ball passes your chest",
   arrival: "When the ball reaches set point",
-  setPoint: "At set point",
-  release: "At release",
+  setPoint: "As the release starts",
+  release: "At the finish",
 };
 
 export const BODY_PART_NAME: Readonly<Record<BodyPart, string>> = {

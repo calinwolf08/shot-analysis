@@ -3,8 +3,8 @@
    * Shot review, feedback v2 (docs/feedback-v2-plan.md, Phase 4): ONE Form
    * page with the shot's score out of 100
    * (docs/sequencing-redesign-confirmation.md). The clip (or a grey skeleton
-   * when this device has no clip) with a scrubber; keyframe chips (Arrival
-   * only when the ball waited at set point and that fails); the keyframe's
+   * when this device has no clip) with a scrubber; keyframe chips (always
+   * Load, Rise, Set point, Release, Finish: D33); the keyframe's
    * failing faults and standards (dots and target zones drawn on the body,
    * colored by score: where the hands, elbow, hips and legs should be), then
    * its style checks as plain values. Sequencing is part of it, as positions:
@@ -24,6 +24,7 @@
   import type { StoredShotAnalysis } from "$lib/features/analysis";
   import {
     KEYFRAMES,
+    SHOWN_KEYFRAMES,
     KEYFRAME_NAME,
     type Keyframe,
     type KeyframeTargets,
@@ -95,8 +96,8 @@
   /** Nothing is laid over the stage's bottom (the scrubber is below it). */
   const controlsH = 0;
   /**
-   * The keyframe last tapped: two keyframes can share a frame (Arrival and
-   * Set point), so the frame alone can't tell which one is shown.
+   * The keyframe last tapped: two keyframes can share a frame (Set point and
+   * Release, with no hold), so the frame alone can't tell which one is shown.
    */
   let chosenKf = $state<Keyframe | null>(null);
 
@@ -172,8 +173,8 @@
   const score = $derived(checks && targets ? scoreShot(checks, targets) : null);
   /** The feedback focus (from the filter until the Phase 5 sheet). */
   let focus = $state.raw<FeedbackFocus>(DEFAULT_FOCUS);
-  /** The keyframes shown (Arrival only when it fails). */
-  const shownKfs = $derived(score?.keyframes ?? KEYFRAMES);
+  /** The keyframes shown: always the same five, in shot order. */
+  const shownKfs = $derived(score?.keyframes ?? SHOWN_KEYFRAMES);
   const faultKfs = $derived(score ? faultKeyframes(score) : []);
 
   /** Each keyframe's pose frame (the nearest stored frame). */
