@@ -20,13 +20,12 @@ interface Case {
 }
 
 /*
- * The base fixture (a real recorded shot) read just outside the Ball path
- * zone through the practice loop (open question 17). Ball path is hidden now
- * (D31), so nothing about it is spoken or shown. The in-zone shot is the
- * side-on shot of a real clip (20190103_180930).
+ * The in-zone shot is the side-on shot of a real clip (20190103_180930). The
+ * generated fixtures are built from one real recorded shot whose knees stay
+ * a little bent at set point (under the 100° floor, D33), so most lines end
+ * with that.
  */
-/** The base shot's load (0.640) is deeper than the 0.66 limit (open question 24). */
-const HIPS = "Hips, at load, too low by 1.";
+const KNEES = "Knees, at set point, too bent by";
 const CASES: Case[] = [
   {
     fixture: "20190103_180930",
@@ -36,59 +35,58 @@ const CASES: Case[] = [
   },
   {
     fixture: "generated/seq-base",
-    line: `${HIPS}`,
+    line: `${KNEES} 2.`,
     bands: ["yellow"],
   },
   {
     fixture: "generated/seq-dip-late",
-    line: `${HIPS}`,
+    line: `${KNEES} 2.`,
     bands: ["yellow"],
   },
   {
     fixture: "generated/seq-release-late",
-    line: `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. ${HIPS}`,
+    line: `Legs, at release, too far ahead by 6. ${KNEES} 3. Hold, at set point, too long by 2.`,
     bands: ["red", "yellow", "yellow"],
     screenshot: "practice-card-timing",
   },
   {
     // Set point 4 frames late: the legs are straight as the release starts.
     fixture: "generated/seq-set-point-late",
-    line: `Legs, at set point, too far ahead by 6. ${HIPS}`,
-    bands: ["red", "yellow"],
+    line: `Legs, at release, too far ahead by 6. ${KNEES} 1. Hold, at set point, too long by 1.`,
+    bands: ["red", "yellow", "yellow"],
   },
   {
-    // Set point early: in zone since the redesign (a short hold, legs low);
-    // the head drift is a fixture artifact (open question 18).
+    // Set point early; the head drift is a fixture artifact (open question 18).
     fixture: "generated/seq-set-point-early",
-    line: `Head, at release, drifted forward. ${HIPS}`,
-    bands: ["red", "yellow"],
+    line: "Head, at finish, drifted forward. Knees, at finish, too bent by 5.",
+    bands: ["red", "red"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: `Shoulders, at load, shrugged. ${HIPS}`,
+    line: `Shoulders, at rise, shrugged. ${KNEES} 3.`,
     bands: ["red", "yellow"],
     screenshot: "practice-card-fault",
   },
   {
     fixture: "generated/fault-elbow-hitch",
-    line: `Elbow, at rise, hitched. Hold, at set point, too long by 3. ${HIPS}`,
+    line: `Elbow, at set point, hitched. ${KNEES} 3. Hold, at set point, too long by 1.`,
     bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/fault-head-drift",
-    line: `Head, at release, drifted forward. ${HIPS}`,
+    line: `Head, at finish, drifted forward. ${KNEES} 2.`,
     bands: ["red", "yellow"],
   },
   {
     fixture: "generated/fault-lean-back",
-    line: `${HIPS} Leaning, at release, too far back by 1.`,
+    line: `${KNEES} 2. Leaning, at finish, too far back by 1.`,
     bands: ["yellow", "yellow"],
     screenshot: "practice-card-form",
   },
   {
     fixture: "generated/seq-rise-early",
-    line: `Hold, at set point, too long by 5. ${HIPS}`,
-    bands: ["red", "yellow"],
+    line: `${KNEES} 3.`,
+    bands: ["yellow"],
   },
 ];
 

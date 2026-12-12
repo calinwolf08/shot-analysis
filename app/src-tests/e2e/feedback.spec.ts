@@ -51,7 +51,7 @@ test("the Focus pill picks an area, and it persists", async ({ page }) => {
 
   // Pick checks: turning one check off makes it a custom set.
   await page.getByTestId("feedback-tab-pick").click();
-  await page.getByTestId("feedback-chip-setPoint.elbow_bend").click();
+  await page.getByTestId("feedback-chip-arrival.elbow_bend").click();
   await page.getByTestId("feedback-tab-focus").click();
   await expect(page.getByTestId("focus-custom")).toBeVisible();
   await page.getByTestId("feedback-done").click();
@@ -68,14 +68,14 @@ test("Legs: the card and the voice only cover the legs' standards", async ({
   await expect(page.getByTestId("rep-feedback")).toBeVisible({
     timeout: 60_000,
   });
-  // The legs' standards: Load depth, Hips over knees and the leg drive at
-  // arrival and set point.
+  // The legs' standards: the knee bend at each keyframe, Hips over knees at
+  // Rise and the leg drive at Set point and Release.
   for (const t of await page.getByTestId("feedback-item").allTextContents()) {
-    expect(t.trim()).toMatch(/^(Hips, at load|Legs, at [a-z ]+), too /);
+    expect(t.trim()).toMatch(/^(Hips, at rise|(Legs|Knees), at [a-z ]+), too /);
   }
   await expect
     .poll(() => lastReadback(page))
     .toMatch(
-      /^((Hips, at load|Legs, at [a-z ]+), too [^.]+ by \d+\. ?)+$|^All in zone\.$/,
+      /^((Hips, at rise|(Legs|Knees), at [a-z ]+), too [^.]+ by \d+\. ?)+$|^All in zone\.$/,
     );
 });

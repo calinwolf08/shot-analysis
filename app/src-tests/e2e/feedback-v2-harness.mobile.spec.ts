@@ -29,7 +29,7 @@ const generated = JSON.parse(
 // shorter: it leaves room for browser chrome).
 test.use({ viewport: { width: 390, height: 844 } });
 
-const KEYFRAMES = ["setup", "load", "rise", "setPoint", "release"] as const;
+const KEYFRAMES = ["setup", "load", "arrival", "setPoint", "release"] as const;
 
 test("practice → hear → open the shot → review, with baseline screenshots", async ({
   page,

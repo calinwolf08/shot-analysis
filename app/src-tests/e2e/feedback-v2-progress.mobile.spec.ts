@@ -126,9 +126,9 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   await expect(page.getByTestId("progress-faults")).toContainText(
     "No faults in this range.",
   );
-  // Both base shots load too deep (open question 24).
+  // Both base shots keep the knees a little bent at set point (D33).
   await expect(
-    page.getByTestId("progress-least-load.load_depth"),
+    page.getByTestId("progress-least-arrival.knee_bend"),
   ).toContainText("In zone on 0% of 2 shots");
   // The style isn't shown.
   await expect(page.getByTestId("progress-styles")).toHaveCount(0);
@@ -142,14 +142,14 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   // Last 20: every shot, per shot.
   await check("last20", () => true, 3, 6, "range-last-20");
 
-  // All time: every shot, per day. Every fixture loads too deep (open
-  // question 24): Load depth is the least consistent.
+  // All time: every shot, per day. The fixtures share the base shot's bent
+  // knees at set point: the least consistent.
   await check("all", () => true, 3, 3, "range-all");
   await expect(page.getByTestId("progress-fault-shoulder_shrug")).toContainText(
     "1 of 6 shots",
   );
   await expect(
-    page.getByTestId("progress-least-load.load_depth"),
+    page.getByTestId("progress-least-arrival.knee_bend"),
   ).toContainText("In zone on 0% of 6 shots");
   // Legs at set point: out in the first half, in zone in the second.
   await expect(

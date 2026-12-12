@@ -160,7 +160,7 @@ test("review on a phone: tabs, stage and scrubber fit above the tab bar", async 
     "text-transform",
     "none",
   );
-  for (const k of ["setup", "load", "rise", "setPoint", "release"]) {
+  for (const k of ["setup", "load", "arrival", "setPoint", "release"]) {
     await page.getByTestId(`review-icon-${k}`).click();
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: screenPath("keyframes", `phone-${k}`) });

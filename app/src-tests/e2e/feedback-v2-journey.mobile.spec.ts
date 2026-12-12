@@ -19,17 +19,18 @@ import {
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-/** The base shot's load (0.640) is deeper than the 0.66 limit (open question 24). */
-const HIPS = "Hips, at load, too low by 1.";
-const LATE = `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. ${HIPS}`;
-const BOTTOM = `Hold, at set point, too long by 10. Legs, at arrival, too slow by 5. ${HIPS}`;
+/** The base shot's knees stay a little bent at set point (D33). */
+const KNEES = "Knees, at set point, too bent by 3.";
+const LATE = `Legs, at release, too far ahead by 6. ${KNEES} Hold, at set point, too long by 2.`;
+const BOTTOM =
+  "Legs, at set point, too slow by 5. Knees, at release, too bent by 4. Hold, at set point, too long by 1.";
 
 /**
- * The leg drive at arrival moves by a point between runs (5 or 6): the live
- * replay doesn't always land on the same frames. Compare it loosely.
+ * The leg drive at set point moves by a point between runs (5 or 6): the
+ * live replay doesn't always land on the same frames. Compare it loosely.
  */
 const steady = (line: string) =>
-  line.replace(/(at arrival, too slow by) [56]\./, "$1 5.");
+  line.replace(/(Legs, at set point, too slow by) [56]\./, "$1 5.");
 
 interface Step {
   fixture: string;
@@ -37,8 +38,6 @@ interface Step {
   line: string;
   /** The card items' areas, in order (the in-zone clip: checked in the drawer). */
   areas: string[] | null;
-  /** Whether the review shows the Arrival keyframe (the hold or arrival fails). */
-  arrival: boolean;
 }
 
 const STEPS: Step[] = [
@@ -48,19 +47,16 @@ const STEPS: Step[] = [
     fixture: "20190103_180930",
     line: "All in zone.",
     areas: null,
-    arrival: false,
   },
   {
     fixture: "generated/seq-release-late",
     line: LATE,
     areas: ["form", "form", "form"],
-    arrival: true,
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: `Shoulders, at load, shrugged. ${HIPS}`,
+    line: `Shoulders, at rise, shrugged. ${KNEES}`,
     areas: ["fault", "form"],
-    arrival: false,
   },
   // Set at the bottom: the ball waits at set point while the hips are still
   // going down.
@@ -68,7 +64,6 @@ const STEPS: Step[] = [
     fixture: "generated/style-two-motion-bottom",
     line: BOTTOM,
     areas: ["form", "form", "form"],
-    arrival: true,
   },
 ];
 
@@ -149,9 +144,10 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   const scores: number[] = [];
   for (const [i, step] of STEPS.entries()) {
     const row = drawer.getByTestId(`rep-row-${i + 1}`);
-    await expect(row.getByTestId("rep-row-note")).toHaveText(
-      step.line.split(/(?<=\.) /)[0]!,
-    );
+    await expect(row.getByTestId("rep-row-note")).toBeVisible();
+    expect(
+      steady((await row.getByTestId("rep-row-note").textContent())!.trim()),
+    ).toBe(step.line.split(/(?<=\.) /)[0]!);
     const f = score(await row.getByTestId("rep-row-score").textContent());
     scores.push(f!);
     await expect(row.getByTestId("rep-row-score")).toHaveAttribute(
@@ -183,9 +179,12 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   const newestFirst = [...STEPS].reverse();
   const scoresNewestFirst = [...scores].reverse();
   for (const [i, step] of newestFirst.entries()) {
-    await expect(rows.nth(i).getByTestId("shot-note")).toHaveText(
-      step.line.split(/(?<=\.) /)[0]!,
-    );
+    await expect(rows.nth(i).getByTestId("shot-note")).toBeVisible();
+    expect(
+      steady(
+        (await rows.nth(i).getByTestId("shot-note").textContent())!.trim(),
+      ),
+    ).toBe(step.line.split(/(?<=\.) /)[0]!);
     await expect(rows.nth(i).getByTestId("shot-score")).toHaveText(
       String(Math.round(scoresNewestFirst[i]!)),
     );
@@ -202,13 +201,9 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
     await expect(page.getByTestId("review-score")).toHaveText(
       scoresNewestFirst[i]!.toFixed(1),
     );
-    // Each keyframe moves the clip (Arrival only when it fails); the
-    // scrubber moves the frame.
-    await expect(page.getByTestId("review-icon-arrival")).toHaveCount(
-      step.arrival ? 1 : 0,
-    );
-    const kfs = ["setup", "load", "rise", "setPoint", "release"];
-    if (step.arrival) kfs.splice(3, 0, "arrival");
+    // Each of the five keyframes moves the clip; the scrubber moves the frame.
+    const kfs = ["setup", "load", "arrival", "setPoint", "release"];
+    await expect(page.locator('[data-testid^="review-icon-"]')).toHaveCount(5);
     for (const k of kfs) {
       await page.getByTestId(`review-icon-${k}`).click();
       await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
@@ -252,13 +247,12 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   expect(focused).toEqual([
     "Shot captured",
     "Analyzing",
-    "Leaning, at release, too far back by 1.",
+    "Leaning, at finish, too far back by 1.",
   ]);
   await checkCard(page, {
     fixture: "generated/fault-lean-back",
-    line: "Leaning, at release, too far back by 1.",
+    line: "Leaning, at finish, too far back by 1.",
     areas: ["form"],
-    arrival: false,
   });
   await screen(page, "phase7", "practice-focused");
   await expect(page.getByTestId("rep-feedback")).toHaveScreenshot(

@@ -3,11 +3,11 @@
  * one Form page shows for a scored shot
  * (docs/sequencing-redesign-confirmation.md). Pure.
  *
- * - Keyframe chips: Setup, Load, Rise, Arrival (only when the hold or one of
- *   its checks fails: the ball waited at set point), Set point, Release.
+ * - Keyframe chips, always these five in order (D33): Load, Rise, Set point,
+ *   Release, Finish (internal ids setup, load, arrival, setPoint, release).
  * - Per keyframe: its failing faults, its standards (colored; sequencing is
- *   among them, as positions: the legs when the ball arrives and when the
- *   release starts, and the hold), then its style checks as plain values.
+ *   among them, as positions: the legs at Set point and Release, and the
+ *   hold at Set point), then its style checks as plain values.
  * - Opens on the worst item in the focus (faults first).
  */
 import {

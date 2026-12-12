@@ -9,11 +9,11 @@ import { onboard, screenPath, startLiveLoop } from "./helpers";
  * The Sequencing tab: feedback-v2-review.mobile.spec.ts.
  */
 const KEYFRAMES = [
-  ["setup", "Setup"],
-  ["load", "Load"],
-  ["rise", "Rise"],
-  ["setPoint", "Set point"],
-  ["release", "Release"],
+  ["setup", "Load"],
+  ["load", "Rise"],
+  ["arrival", "Set point"],
+  ["setPoint", "Release"],
+  ["release", "Finish"],
 ] as const;
 
 interface Stack {

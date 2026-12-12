@@ -30,13 +30,13 @@ const shot = async (page: Page, name: string, el?: Locator) => {
   await screen(page, "phase4", name);
 };
 
-test("timing: legs at set point and the hold, drawn on the body; Arrival only when it fails", async ({
+test("timing: legs at release and the hold, drawn on the body", async ({
   page,
 }) => {
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/seq-release-late");
   expect(line).toBe(
-    "Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. Hips, at load, too low by 1.",
+    "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hold, at set point, too long by 2.",
   );
   // One score, no tabs.
   await expect(page.getByTestId("review-tab-sequencing")).toHaveCount(0);
@@ -46,35 +46,40 @@ test("timing: legs at set point and the hold, drawn on the body; Arrival only wh
     "data-band",
     n >= 80 ? "green" : n >= 60 ? "yellow" : "red",
   );
-  // Opens on the worst item: the legs straight when the release starts.
+  // Opens on the worst item: the legs straight when the release starts
+  // (the Release keyframe; internal id setPoint).
   await expect(page.getByTestId("review-icon-setPoint")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
+  await expect(page.getByTestId("review-badge")).toHaveText("Release");
   const legs = page.getByTestId("review-row-setPoint.leg_drive");
   await expect(legs).toContainText("Release before legs straight");
   await expect(legs).toHaveAttribute("data-band", "red");
   await legs.click();
   const stage = page.getByTestId("review-skeleton");
   await expect(stage).toHaveAttribute("data-selected", "setPoint.leg_drive");
-  // Where the leg should be: a ghost leg at the limit, and which way it's off.
-  await expect(stage).toHaveAttribute("data-zone", "ghost");
+  // Where the knees should be: a box, and which way they're off.
+  await expect(stage).toHaveAttribute("data-zone", "box");
   await expect(stage).toHaveAttribute("data-label", "knees too straight");
-  await shot(page, "timing-legs-at-set-point", page.getByTestId("review-rows"));
-  await expect(page.getByTestId("review-row-setPoint.hold")).toBeVisible();
+  await shot(page, "timing-legs-at-release", page.getByTestId("review-rows"));
 
-  // The hold fails, so Arrival is shown, between Rise and Set point.
-  const arrival = page.getByTestId("review-icon-arrival");
-  await expect(arrival).toBeVisible();
-  await arrival.click();
+  // The hold is a Set point check, shaded on the scrubber from Set point to
+  // Release.
+  const setPoint = page.getByTestId("review-icon-arrival");
+  await setPoint.click();
   await expect(stage).toHaveAttribute("data-keyframe", "arrival");
-  await expect(page.getByTestId("review-badge")).toHaveText("Arrival");
-  await page.getByTestId("review-row-arrival.leg_drive").click();
-  await expect(stage).toHaveAttribute("data-zone", "ghost");
-  await shot(page, "timing-arrival", page.getByTestId("review-rows"));
+  await expect(page.getByTestId("review-badge")).toHaveText("Set point");
+  await expect(page.getByTestId("review-row-arrival.hold")).toBeVisible();
+  await expect(page.getByTestId("review-hold-span")).toBeVisible();
+  // The knees under the Set point floor: a box at the limit.
+  await page.getByTestId("review-row-arrival.knee_bend").click();
+  await expect(stage).toHaveAttribute("data-zone", "box");
+  await expect(stage).toHaveAttribute("data-label", "knees too bent");
+  await shot(page, "timing-set-point", page.getByTestId("review-rows"));
 });
 
-test("timing: set at the bottom says the knees are still bending", async ({
+test("timing: set at the bottom says the hips are still dropping", async ({
   page,
 }) => {
   test.setTimeout(150_000);
@@ -83,19 +88,41 @@ test("timing: set at the bottom says the knees are still bending", async ({
   const row = page.getByTestId("review-row-arrival.leg_drive");
   await expect(row).toContainText("too slow");
   await row.click();
+  // Arrows: down where the hips are going, up where they should be going.
   await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
-    "data-label",
-    "knees still bending",
+    "data-zone",
+    "arrows",
   );
   await shot(page, "timing-still-going-down", page.getByTestId("review-rows"));
 });
 
-test("an in-zone shot has no Arrival keyframe", async ({ page }) => {
+test("the five keyframes are always shown, in order", async ({ page }) => {
   test.setTimeout(150_000);
   await practiceAndOpen(page, "generated/seq-base");
-  await expect(page.getByTestId("review-icon-setPoint")).toBeVisible();
-  await expect(page.getByTestId("review-icon-arrival")).toHaveCount(0);
-  await expect(page.getByTestId("review-tick-arrival")).toHaveCount(0);
+  const chips = page.locator('[data-testid^="review-icon-"]');
+  expect(
+    await chips.evaluateAll((els) =>
+      els.map((e) => e.getAttribute("data-testid")),
+    ),
+  ).toEqual([
+    "review-icon-setup",
+    "review-icon-load",
+    "review-icon-arrival",
+    "review-icon-setPoint",
+    "review-icon-release",
+  ]);
+  const names = ["Load", "Rise", "Set point", "Release", "Finish"];
+  for (const [i, k] of [
+    "setup",
+    "load",
+    "arrival",
+    "setPoint",
+    "release",
+  ].entries()) {
+    await page.getByTestId(`review-icon-${k}`).click();
+    await expect(page.getByTestId("review-badge")).toHaveText(names[i]!);
+    await expect(page.getByTestId(`review-tick-${k}`)).toHaveCount(1);
+  }
 });
 
 test("form: a fault is first on its keyframe and marks the chip and scrubber", async ({
@@ -104,18 +131,18 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/fault-shoulder-shrug");
   expect(line).toBe(
-    "Shoulders, at load, shrugged. Hips, at load, too low by 1.",
+    "Shoulders, at rise, shrugged. Knees, at set point, too bent by 3.",
   );
-  // The fault (red) is the worst item, so the review opens at Load.
-  const load = page.getByTestId("review-icon-load");
-  await expect(load).toHaveAttribute("aria-pressed", "true");
-  await expect(load).toHaveAttribute("data-fault", "true");
-  await expect(load).toHaveAttribute("data-band", "red");
+  // The fault (red) is the worst item, so the review opens at Rise.
+  const rise = page.getByTestId("review-icon-load");
+  await expect(rise).toHaveAttribute("aria-pressed", "true");
+  await expect(rise).toHaveAttribute("data-fault", "true");
+  await expect(rise).toHaveAttribute("data-band", "red");
   await expect(page.getByTestId("review-tick-load")).toHaveAttribute(
     "data-fault",
     "true",
   );
-  await expect(page.getByTestId("review-tick-rise")).toHaveAttribute(
+  await expect(page.getByTestId("review-tick-arrival")).toHaveAttribute(
     "data-fault",
     "false",
   );
@@ -123,13 +150,13 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
   await expect(first).toHaveAttribute("data-kind", "fault");
   await expect(first).toContainText("FAULT");
   await expect(first).toContainText("Shoulders");
-  await shot(page, "form-load-fault", page.getByTestId("review-rows"));
+  await shot(page, "form-rise-fault", page.getByTestId("review-rows"));
 
   // The keyframes: each one moves the clip and lists its rows.
   for (const [k, name] of [
-    ["setup", "form-setup"],
-    ["rise", "form-rise"],
-    ["setPoint", "form-set-point"],
+    ["setup", "form-load"],
+    ["arrival", "form-set-point"],
+    ["setPoint", "form-release"],
   ] as const) {
     await page.getByTestId(`review-icon-${k}`).click();
     await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
@@ -139,9 +166,7 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
     await expect(page.getByTestId("review-badge")).not.toBeEmpty();
     await shot(page, name, page.getByTestId("review-rows"));
   }
-  // Standard rows select their check on the body (Rise has none since ball
-  // path is hidden, D31).
-  await page.getByTestId("review-icon-setPoint").click();
+  // Standard rows select their check on the body.
   const std = page.locator(
     '[data-testid^="review-row-"][data-kind="standard"]',
   );
@@ -155,35 +180,19 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
     id,
   );
 
-  // A check measured on its own frame (Load depth: at the deepest knee bend,
-  // after the Load frame) moves the stage there, still at Load; the others
-  // go back to the Load frame (open question 12).
+  // Every check is measured on its keyframe: picking a row never moves the
+  // clip off the keyframe's frame.
   const scrub = page.getByTestId("review-scrubber");
   await page.getByTestId("review-icon-load").click();
   await page.getByTestId("review-row-load.hips_over_knees").click();
-  const loadFrame = Number(await scrub.inputValue());
-  await page.getByTestId("review-row-load.load_depth").click();
-  await expect
-    .poll(async () => Number(await scrub.inputValue()))
-    .toBeGreaterThan(loadFrame);
+  const riseFrame = Number(await scrub.inputValue());
+  await page.getByTestId("review-row-load.knee_bend").click();
   await expect(page.getByTestId("review-skeleton")).toHaveAttribute(
-    "data-keyframe",
-    "load",
+    "data-selected",
+    "load.knee_bend",
   );
-  await expect(page.getByTestId("review-badge")).toHaveText("Load");
-  await expect(page.getByTestId("review-icon-load")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await shot(
-    page,
-    "form-load-depth-own-frame",
-    page.getByTestId("review-rows"),
-  );
-  await page.getByTestId("review-row-load.hips_over_knees").click();
-  await expect
-    .poll(async () => Number(await scrub.inputValue()))
-    .toBe(loadFrame);
+  expect(Number(await scrub.inputValue())).toBe(riseFrame);
+  await expect(page.getByTestId("review-badge")).toHaveText("Rise");
 });
 
 test("form: release hand height is hidden (arc not measured yet)", async ({
@@ -227,9 +236,9 @@ test("play, focus pill, keyboard and axe", async ({ page }) => {
     "data-keyframe",
     "release",
   );
-  await shot(page, "form-release", page.getByTestId("review-rows"));
+  await shot(page, "form-finish", page.getByTestId("review-rows"));
   await page.getByTestId("review-icon-load").click();
-  await shot(page, "form-load", page.getByTestId("review-rows"));
+  await shot(page, "form-rise", page.getByTestId("review-rows"));
 
   const axe = await new AxeBuilder({ page })
     .include('[data-testid="shot-review"]')

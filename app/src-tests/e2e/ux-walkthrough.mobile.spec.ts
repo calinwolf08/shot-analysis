@@ -44,7 +44,7 @@ test(`walkthrough: ${FIXTURE}`, async ({ page }) => {
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
   await snap(page, "review-opens");
 
-  // Each keyframe shown (Arrival only when it fails), and each of its rows.
+  // Each of the five keyframes, and each of its rows.
   const icons = page.locator('[data-testid^="review-icon-"]');
   const kfs: string[] = [];
   for (let i = 0; i < (await icons.count()); i++)

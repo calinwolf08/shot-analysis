@@ -16,9 +16,9 @@ import {
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-const HIPS = "Hips, at load, too low by 1.";
-/** seq-release-late through the practice loop (Auto, every check). */
-const LATE = `Legs, at set point, too far ahead by 6. Hold, at set point, too long by 2. ${HIPS}`;
+/** seq-release-late through the practice loop (every check). */
+const LATE =
+  "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hold, at set point, too long by 2.";
 
 /** Opens the sheet from practice (the replay loop's camera view). */
 async function openFromPractice(page: Page) {
@@ -50,7 +50,7 @@ test("the sheet: presets, pick checks, Custom (screens)", async ({ page }) => {
 
   // Pick checks: a toggle per keyframe; an edit shows Custom.
   await page.getByTestId("feedback-tab-pick").click();
-  const chip = page.getByTestId("feedback-chip-setPoint.elbow_bend");
+  const chip = page.getByTestId("feedback-chip-arrival.elbow_bend");
   await expect(chip).toHaveAttribute("aria-pressed", "true");
   await chip.click();
   await expect(chip).toHaveAttribute("aria-pressed", "false");
@@ -77,12 +77,13 @@ test("Release: only release items are spoken; review opens at Release", async ({
   await page.getByTestId("feedback-preset-release").click();
   await done(page);
 
-  // All feedback would also say the hips; Release only the lean.
+  // All feedback would also say the knees; Release only the lean (spoken at
+  // the Finish keyframe, the release preset's frame).
   const [lines] = await practiceShots(page, "generated/fault-lean-back", 1);
   expect(lines).toEqual([
     "Shot captured",
     "Analyzing",
-    "Leaning, at release, too far back by 1.",
+    "Leaning, at finish, too far back by 1.",
   ]);
   await openShot(page);
   await expect(page.getByTestId("review-icon-release")).toHaveAttribute(
@@ -92,7 +93,7 @@ test("Release: only release items are spoken; review opens at Release", async ({
   // Out-of-focus rows are dimmed, not hidden.
   await page.getByTestId("review-icon-load").click();
   await expect(
-    page.getByTestId("review-row-load.load_depth").locator(".."),
+    page.getByTestId("review-row-load.knee_bend").locator(".."),
   ).toHaveAttribute("data-focus", "off");
 });
 
@@ -115,7 +116,7 @@ test("an unchecked check isn't spoken or highlighted; the score is unchanged", a
   [lines] = await practiceShots(page, "generated/seq-release-late", 1, {
     pause: false,
   });
-  expect(lines!.at(-1)).not.toContain("Legs, at set point");
+  expect(lines!.at(-1)).not.toContain("Legs, at release");
   expect(await score(page, "rep-score")).toBe(before);
 
   // Review: the row is still red, but dimmed (not highlighted).

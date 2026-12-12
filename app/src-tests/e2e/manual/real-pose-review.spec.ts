@@ -49,17 +49,17 @@ test("real shot: card, drawer, list and review screens", async ({ page }) => {
   await page.getByTestId("rep-row-1").click();
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
   await screen(page, phase, "review-open");
-  for (const k of ["setup", "load", "rise", "setPoint", "release"]) {
+  for (const k of ["setup", "load", "arrival", "setPoint", "release"]) {
     await page.getByTestId(`review-icon-${k}`).click();
     await page.getByTestId("review-rows").scrollIntoViewIfNeeded();
     await settle(page);
     await screen(page, phase, `review-form-${k}`);
   }
   await page.getByTestId("review-icon-load").click();
-  await page.getByTestId("review-row-load.load_depth").click();
+  await page.getByTestId("review-row-load.knee_bend").click();
   await page.getByTestId("review-skeleton").scrollIntoViewIfNeeded();
   await settle(page);
-  await screen(page, phase, "review-form-load-depth");
+  await screen(page, phase, "review-form-rise-knees");
 
   await page.getByTestId("tab-shots").click();
   await expect(page.locator('[data-testid^="shot-row-"]')).toHaveCount(1);
