@@ -90,7 +90,7 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await page.getByTestId(`shot-row-${id}`).click();
   await expect(page.getByTestId("review-skeleton")).toBeVisible();
   await page.getByTestId("review-icon-release").click();
-  await expect(page.getByTestId("review-badge")).toHaveText("Release");
+  await expect(page.getByTestId("review-badge")).toHaveText("Finish");
   await expect(page.getByTestId("review-rows")).toBeVisible();
   await page.screenshot({ path: screenPath("keyframes", "migrated-review") });
 

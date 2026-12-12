@@ -9,22 +9,24 @@
  * returned as landmark coordinates (0..1 of the frame), so the caller projects
  * it with the same transform as the video / skeleton.
  *
- * Targets per check:
+ * Zones show the IDEAL band (full points) when the caller gives one, else
+ * the pass limits (D34). Targets per check:
  *  - hand height: a box at the wrist spanning the height band;
  *  - ball close: a box at the wrist spanning the distance-in-front band;
  *  - wrist hinge: a box where the fingertip should point (forearm held);
- *  - elbow / knee bend: a box where the joint would be at the target angle
- *    with both limb ends held (knee: ankle planted, hip on the ankle→hip line;
- *    elbow: shoulder fixed, wrist on the shoulder→wrist line). A one-sided
- *    limit (the knee floors, 180° = straight; the elbow at set point, 0°)
- *    draws only the DEG_SPAN next to the limit, not out to the far end;
- *  - back: a narrow wedge from the hip centre (BACK_SPAN past the limit);
+ *  - knee bend: a box where the knee would be at the target angle (ankle
+ *    planted, hip on the ankle→hip line);
+ *  - elbow bend: a box where the hand would be (upper arm held, the forearm
+ *    turning about the elbow);
+ *    A one-sided band (the knee floors, 180° = straight; the elbow at set
+ *    point, 0°) draws DEG_SPAN next to the limit when off, or around the
+ *    joint's own angle when in zone, not out to the far end;
+ *  - back: a narrow wedge from the hip centre (at most BACK_SPAN wide);
  *  - hips over knees: a band at hip height, behind / over the knee;
  *  - load depth: a band of hip heights;
  *  - leg drive (D33): legs too straight → a box of knee positions just inside
- *    the limit (the knee bent a little more); hips still going down → two
- *    arrows at the hip, "hips still dropping" (yellow, down) and "should be
- *    rising here" (green, up).
+ *    the band (the knee bent a little more); hips still going down → one
+ *    arrow down at the hip, "hips still dropping".
  *
  * Pure.
  */
@@ -95,6 +97,8 @@ export interface OverlayCheck {
   readonly score: number | null;
   /** Measured value (leg drive: below 0 = the hips still going down). */
   readonly value?: number | null;
+  /** The full-points band, drawn instead of the pass limits (D34). */
+  readonly ideal?: readonly [number, number];
 }
 
 /** Smallest half-size of a box, frame heights (so it's always visible). */
@@ -107,21 +111,23 @@ export const BACK_SPAN = 30;
 export const DRIVE_SPAN = 25;
 
 /**
- * The part of an angle band to draw: a one-sided limit draws DEG_SPAN next
- * to the limit, stretched to the joint's own reading when that's in zone (so
- * an in-zone joint sits in its box).
+ * The part of an angle band to draw: a one-sided band draws DEG_SPAN next to
+ * the limit when the joint is outside it, or DEG_SPAN around the joint's
+ * own reading when inside (so an in-zone joint sits in a small box, D34).
  */
 export function drawnDegrees(
   lo: number,
   hi: number,
   value: number | null = null,
 ): [number, number] {
+  const oneSided = (hi >= 179 && lo > 1) || (lo <= 1 && hi < 179);
+  if (!oneSided) return [lo, hi];
   const v = value !== null && value >= lo && value <= hi ? value : null;
-  if (hi >= 179 && lo > 1)
-    return [lo, Math.min(hi, Math.max(lo + DEG_SPAN, (v ?? lo) + 5))];
-  if (lo <= 1 && hi < 179)
-    return [Math.max(lo, Math.min(hi - DEG_SPAN, (v ?? hi) - 5)), hi];
-  return [lo, hi];
+  if (v !== null) {
+    const a = Math.max(lo, Math.min(hi - DEG_SPAN, v - DEG_SPAN / 2));
+    return [a, Math.min(hi, a + DEG_SPAN)];
+  }
+  return hi >= 179 ? [lo, lo + DEG_SPAN] : [hi - DEG_SPAN, hi];
 }
 const VIS = 0.3;
 
@@ -306,6 +312,8 @@ export function checkGeometry(
   const early = (k: Keyframe) => k === "setup" || k === "load";
   const { wr, el, sh, kn, an, hc, sc } = J;
   for (const c of checks) {
+    /** The band drawn: the ideal one when given, else the pass limits. */
+    const [zMin, zMax] = c.ideal ?? [c.passMin, c.passMax];
     switch (c.check) {
       case "hand_height": {
         // Where the hands should be vertically (vs hips early, head later).
@@ -314,8 +322,8 @@ export function checkGeometry(
           wr && ref && torso
             ? boxOf(
                 [
-                  { x: wr.x, y: ref.y - c.passMax * torso },
-                  { x: wr.x, y: ref.y - c.passMin * torso },
+                  { x: wr.x, y: ref.y - zMax * torso },
+                  { x: wr.x, y: ref.y - zMin * torso },
                 ],
                 "box",
                 wr,
@@ -330,8 +338,8 @@ export function checkGeometry(
           wr && hc && torso
             ? boxOf(
                 [
-                  { x: hc.x + f * c.passMin * torso, y: wr.y },
-                  { x: hc.x + f * c.passMax * torso, y: wr.y },
+                  { x: hc.x + f * zMin * torso, y: wr.y },
+                  { x: hc.x + f * zMax * torso, y: wr.y },
                 ],
                 "box",
                 wr,
@@ -346,8 +354,8 @@ export function checkGeometry(
         let zone: Zone | null = null;
         if (hc && sc && torso) {
           const mid = (hc.x + sc.x) / 2;
-          const a = mid + f * c.passMin * torso;
-          const b = mid + f * c.passMax * torso;
+          const a = mid + f * zMin * torso;
+          const b = mid + f * zMax * torso;
           const [x0, x1] = pad(Math.min(a, b), Math.max(a, b), wr?.x ?? null);
           zone = { kind: "band", x: x0, y: sc.y, w: x1 - x0, h: hc.y - sc.y };
         }
@@ -355,21 +363,22 @@ export function checkGeometry(
         break;
       }
       case "elbow_bend": {
-        const [lo, hi] = drawnDegrees(c.passMin, c.passMax, c.value ?? null);
+        // Where the hand would be: the forearm turned about the elbow.
+        const [lo, hi] = drawnDegrees(zMin, zMax, c.value ?? null);
         const zone =
           sh && wr && el
             ? boxOf(
-                steps(lo, hi).map((d) => jointAt(sh, wr, el, d)),
+                steps(lo, hi).map((d) => endAt(el, sh, wr, d)),
                 "box",
-                el,
+                wr,
               )
             : null;
         put(c, "elbow", el, zone, [sh, el, wr]);
         break;
       }
       case "knee_bend": {
-        // Where the knee would be at the floor and a little straighter.
-        const [lo, hi] = drawnDegrees(c.passMin, c.passMax, c.value ?? null);
+        // Where the knee would be in the band.
+        const [lo, hi] = drawnDegrees(zMin, zMax, c.value ?? null);
         const zone =
           an && J.hip && kn
             ? boxOf(
@@ -395,8 +404,8 @@ export function checkGeometry(
             x: hc.x + f * R * Math.sin((deg * Math.PI) / 180),
             y: hc.y - R * Math.cos((deg * Math.PI) / 180),
           });
-          const lo = Math.max(c.passMin, -90);
-          const hi = Math.min(c.passMax, lo + BACK_SPAN, 90);
+          const lo = Math.max(zMin, -90);
+          const hi = Math.min(zMax, lo + BACK_SPAN, 90);
           zone = { kind: "wedge", pts: [hc, ray(lo), ray(hi)] };
         }
         put(c, "shoulders", sc, zone, [hc, sc]);
@@ -428,8 +437,8 @@ export function checkGeometry(
         const hp = J.hip;
         if (kn && hp && thigh) {
           // Where the hip may be, at hip height (not down to the floor).
-          const a = kn.x + f * c.passMin * thigh;
-          const b = kn.x + f * c.passMax * thigh;
+          const a = kn.x + f * zMin * thigh;
+          const b = kn.x + f * zMax * thigh;
           const [x0, x1] = pad(Math.min(a, b), Math.max(a, b), hp.x);
           const half = 0.2 * thigh;
           zone = {
@@ -473,13 +482,13 @@ export function checkGeometry(
           if (a > 0 && b > 0 && now > 0) {
             const [lo, hi] =
               failing && v !== null && v > c.passMax
-                ? [Math.max(c.passMin, c.passMax - DRIVE_SPAN), c.passMax]
+                ? [Math.max(zMin, zMax - DRIVE_SPAN), zMax]
                 : v !== null
                   ? [
-                      Math.max(c.passMin, Math.min(v, c.passMax) - 12),
-                      Math.min(c.passMax, Math.max(v, c.passMin) + 12),
+                      Math.max(zMin, Math.min(v, zMax) - 12),
+                      Math.min(zMax, Math.max(v, zMin) + 12),
                     ]
-                  : [c.passMin, c.passMax];
+                  : [zMin, zMax];
             const pts = steps(lo, hi)
               .map(kneeAt)
               .filter((p): p is Pt => p !== null);

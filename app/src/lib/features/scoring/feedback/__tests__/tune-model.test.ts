@@ -40,13 +40,14 @@ const withCheck = (p: TuneParams, id: string, w: Partial<TuneParams["checks"][st
 
 describe("tuning model", () => {
   it("reads the app's windows", () => {
-    // D33: a "too bent" knee floor at Rise replaces load depth.
+    // D33: a "too bent" knee floor at Rise replaces load depth; D34: and a
+    // "too straight" ceiling.
     expect(app.checks["load.knee_bend"]).toMatchObject({
       passMin: 90,
-      passMax: 180,
+      passMax: 165,
       rampSd: 8,
       scored: true,
-      ideal: [90, 180],
+      ideal: [120, 159],
     });
     expect(app.checks["load.load_depth"]).toBeUndefined();
     expect(app.checks["release.hand_height"]?.scored).toBe(false);
@@ -61,8 +62,9 @@ describe("tuning model", () => {
   });
 
   it("matches the offline experiments for Klay", () => {
-    // D31: no load depth upper limit, ball path hidden; D33: Set point always counted.
-    expect(round1(klay(app).overall)).toBe(97.6);
+    // D31: no load depth upper limit, ball path hidden; D33: Set point always
+    // counted; D34: #2's straight knees at Load (173°) count.
+    expect(round1(klay(app).overall)).toBe(94.6);
     expect(klay(app).sequencing).toBe(100);
     // A shorter hold limit can only lower it.
     const narrow = withCheck(app, "arrival.hold", { passMax: 5, ideal: [0, 5] });
@@ -86,10 +88,10 @@ describe("tuning model", () => {
   });
 
   it("exports the changes and imports them back", () => {
-    const tuned = withCheck(app, "load.knee_bend", { passMin: 95, ideal: [100, 180] });
+    const tuned = withCheck(app, "load.knee_bend", { passMin: 95, ideal: [100, 159] });
     expect(diffParams(app, tuned)).toEqual([
       { id: "load.knee_bend", field: "passMin", app: 90, tuned: 95 },
-      { id: "load.knee_bend", field: "ideal", app: [90, 180], tuned: [100, 180] },
+      { id: "load.knee_bend", field: "ideal", app: [120, 159], tuned: [100, 159] },
     ]);
     const off = { ...tuned, faults: { ...tuned.faults, head_drift: { ...tuned.faults.head_drift!, enabled: false } } };
     const x = JSON.parse(JSON.stringify(exportParams("t", app, off)));

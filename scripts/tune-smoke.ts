@@ -71,7 +71,7 @@ async function main(): Promise<void> {
     ).replace(/\s+/g, " ");
   await page.click('button[data-tab="rankings"]');
   const before = await klay();
-  if (!before.includes("97.6")) fail(`Klay not at the app's 97.6: ${before}`);
+  if (!before.includes("94.6")) fail(`Klay not at the app's 94.6: ${before}`);
 
   await page.click('button[data-tab="windows"]');
   await page.fill(

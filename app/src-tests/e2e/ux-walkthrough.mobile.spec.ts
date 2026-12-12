@@ -69,7 +69,12 @@ test(`walkthrough: ${FIXTURE}`, async ({ page }) => {
         "review-row-",
         "",
       );
-      if ((await rows.nth(r).getAttribute("data-band")) === "green") continue;
+      // In-zone rows too with UX_ALL_ROWS=1 (to check every drawing).
+      if (
+        !process.env.UX_ALL_ROWS &&
+        (await rows.nth(r).getAttribute("data-band")) === "green"
+      )
+        continue;
       await rows.nth(r).click();
       await snap(page, `row-${id}`);
     }

@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 8 pros, 38 reviewed shots",
   "shootingHand": "right",
   "shots": 38,
-  "generatedAt": "2026-12-12T00:16:54.760Z",
+  "generatedAt": "2026-12-12T09:03:10.845Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -101,7 +101,7 @@
       "styleRatio": null,
       "override": {
         "passMin": 125,
-        "passMax": 180,
+        "passMax": 170,
         "rampSd": 8,
         "scored": true
       }
@@ -121,7 +121,10 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "scored": false
+        "passMin": -5,
+        "passMax": 25,
+        "rampSd": 3,
+        "scored": true
       }
     },
     "setup.hips_over_knees": {
@@ -230,7 +233,7 @@
       "styleRatio": null,
       "override": {
         "passMin": 90,
-        "passMax": 180,
+        "passMax": 165,
         "rampSd": 8,
         "scored": true
       }
@@ -276,15 +279,15 @@
       "check": "hips_over_knees",
       "unit": "thigh",
       "scored": false,
-      "ideal": -0.5711201363822159,
-      "sd": 0.18962288564261076,
-      "passMin": -0.7787123716996062,
-      "passMax": -0.4019513197690217,
-      "rampSd": 0.21892610933820464,
-      "n": 34,
-      "players": 5,
+      "ideal": -0.6231238521270438,
+      "sd": 0.1601227028241916,
+      "passMin": -0.8062091638067025,
+      "passMax": -0.4610937969054058,
+      "rampSd": 0.2286287480974197,
+      "n": 17,
+      "players": 4,
       "style": true,
-      "styleRatio": 7.096750592939173,
+      "styleRatio": 2.6138332725627116,
       "override": {
         "passMin": -1,
         "passMax": -0.2,
@@ -596,27 +599,6 @@
       "styleRatio": null,
       "override": {
         "scored": false
-      }
-    },
-    "setPoint.knee_bend": {
-      "keyframe": "setPoint",
-      "check": "knee_bend",
-      "unit": "deg",
-      "scored": false,
-      "ideal": 151.5190523145338,
-      "sd": 2.438711512712884,
-      "passMin": 149.82538368555976,
-      "passMax": 155.0589673367116,
-      "rampSd": 3,
-      "n": 3,
-      "players": 1,
-      "style": false,
-      "styleRatio": null,
-      "override": {
-        "passMin": 110,
-        "passMax": 180,
-        "rampSd": 8,
-        "scored": true
       }
     },
     "setPoint.back": {

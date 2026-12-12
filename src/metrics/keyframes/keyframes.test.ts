@@ -45,9 +45,11 @@ const measure = (frames: F[], aspect = P.width / P.height) =>
 const shots: ShotKeyframes[] = L.shots.map((s) => measure(windowOf(s)));
 
 describe("keyframe catalog", () => {
-  it("has the agreed 39 checks, every one with a name, help and both phrases", () => {
-    // 30 form checks (five at Arrival too), leg drive at four keyframes.
-    expect(ALL_CHECK_KEYS).toHaveLength(39);
+  it("has the agreed 38 checks, every one with a name, help and both phrases", () => {
+    // 30 form checks (five at Arrival too), leg drive at four keyframes; no
+    // knee bend at Set point (D34: the leg drive says it).
+    expect(ALL_CHECK_KEYS).toHaveLength(38);
+    expect(ALL_CHECK_KEYS).not.toContain("setPoint.knee_bend");
     for (const c of CHECKS) {
       const d = CHECK_DEFS[c];
       expect(d.name, c).toBeTruthy();
@@ -73,8 +75,10 @@ describe("keyframe catalog", () => {
   it("14 scored standards, all real checks; the rest are style", () => {
     // D33: a knee bend floor at each shown keyframe, the form standards, and
     // sequencing as positions: the legs when the ball reaches set point and
-    // when the release starts, and the hold.
+    // when the release starts, and the hold. D34: the back at Load; no knee
+    // bend at Set point.
     expect(STANDARD_CHECK_KEYS).toHaveLength(14);
+    expect(STANDARD_CHECK_KEYS).toContain("setup.back");
     for (const k of STANDARD_CHECK_KEYS) {
       expect(ALL_CHECK_KEYS, k).toContain(k);
       expect(checkKind(k)).toBe("standard");

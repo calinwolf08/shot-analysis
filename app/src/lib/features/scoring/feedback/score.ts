@@ -55,16 +55,17 @@ export function scoreBand(score: number | null): ScoreBand | null {
  * ideal is the whole zone. Clamped to the zone.
  */
 export const IDEAL: Readonly<Record<string, readonly [number, number]>> = {
-  // Knee bend: a "too bent" floor only (D33), so the whole zone is ideal.
-  "setup.knee_bend": [125, 180],
-  "load.knee_bend": [90, 180],
+  // Knee bend: Load and Rise have both limits, ideal the pros' 20th–80th
+  // (D34); the others only a "too bent" floor, so their whole zone is ideal.
+  "setup.knee_bend": [140, 168],
+  "setup.back": [8, 20],
+  "load.knee_bend": [120, 159],
   "load.hips_over_knees": [-0.62, -0.3],
   "arrival.knee_bend": [100, 180],
   "arrival.leg_drive": [14, 46],
   "arrival.hand_height": [-0.14, 0.16],
   "arrival.hold": [0, 29],
   "arrival.elbow_bend": [55, 87],
-  "setPoint.knee_bend": [110, 180],
   "setPoint.leg_drive": [38, 90],
   "release.knee_bend": [140, 180],
   "release.elbow_bend": [152, 164],

@@ -48,6 +48,7 @@
     type FeedbackFocus,
     scoreBand,
     scoreShot,
+    IDEAL,
     type ChipBand,
   } from "$lib/features/scoring/feedback";
   import { scoreStoredShot } from "./scored-shots";
@@ -795,14 +796,12 @@
         : "rgb(64 132 255 / 50%)"
       : "rgb(56 120 235 / 13%)";
     if (z.kind === "arrows") {
-      // Hips still going down: what they do (yellow, down) and what they
-      // should (green, up), side by side at the hip.
+      // Hips still going down: one yellow arrow down, beside the hip (D34).
       const L = Math.max(28, Math.min(70, z.size));
       const gap = 13;
       const a = 0.92;
       const pairs: [string, number, number, string][] = [
         [`rgb(255 194 75 / ${on ? a : 0.4})`, -gap, 1, "hips still dropping"],
-        [`rgb(61 220 132 / ${on ? a : 0.4})`, gap, -1, "should be rising here"],
       ];
       ctx.setLineDash([]);
       for (const [color, dx, dir, words] of pairs) {
@@ -824,8 +823,7 @@
         ctx.closePath();
         ctx.fill();
         if (on) {
-          // Both labels right of the arrows (kept on the stage): the green
-          // by its head (top), the yellow by its head (bottom).
+          // The label right of the arrow, by its head (kept on the stage).
           ctx.font = "600 12px system-ui, sans-serif";
           const tw = ctx.measureText(words).width;
           const lx = Math.max(
@@ -945,7 +943,15 @@
     }
     if (!k || !shotChecks || results.length === 0) return;
 
-    const geo = checkGeometry(lm, shotChecks, results);
+    // Zones show the full-points band (D34); a check that wasn't measured
+    // (e.g. hips over knees with straight legs) draws nothing.
+    const geo = checkGeometry(
+      lm,
+      shotChecks,
+      results
+        .filter((r) => r.value !== null)
+        .map((r) => ({ ...r, ideal: IDEAL[r.id] })),
+    );
     const P = (p: Pt) => project(p);
     const selGeo = pick ? geo[pick] : undefined;
     // Zones: the others faint, the selected one bright and on top.
@@ -1023,7 +1029,8 @@
       ctx.textBaseline = "middle";
       ctx.fillText(selGeo.label, lx + 6, ly);
       c.dataset.label = selGeo.label;
-    } else if (sp && selZone) {
+    } else if (sp && selZone && selGeo?.joint !== "elbow") {
+      // (The elbow's box is where the hand would be: no arrow from the elbow.)
       const t = nearestOnZone(selZone, sp);
       if (t && Math.hypot(t.x - sp.x, t.y - sp.y) > 12) arrow(ctx, sp, t);
     }

@@ -90,10 +90,10 @@ describe("coach targets", () => {
         ...coach,
         checks: {
           ...coach.checks,
-          "setup.back": coach.checks["release.back"]!,
+          "load.back": coach.checks["release.back"]!,
         },
       }),
-    ).toThrow(/setup.back/);
+    ).toThrow(/load.back/);
   });
 
   it("release hands minimum follows set point height, clamped", () => {

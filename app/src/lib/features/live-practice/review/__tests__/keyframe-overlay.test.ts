@@ -124,16 +124,31 @@ describe("checkGeometry", () => {
   };
 
   it("a joint whose value is in the band sits in its box; out of band, outside", () => {
-    for (const [id, v, joint] of [
-      ["rise.knee_bend", raw.knee, 26],
-      ["rise.elbow_bend", raw.elbow, 14],
+    // The knee's box holds knee positions; the elbow's holds hand positions
+    // (the forearm turned about the elbow, D34).
+    for (const [id, v, joint, held] of [
+      ["rise.knee_bend", raw.knee, 26, 26],
+      ["rise.elbow_bend", raw.elbow, 14, 16],
     ] as const) {
+      const at = { x: lm[held]!.x, y: lm[held]!.y };
       const ok = checkGeometry(lm, shot, [check(id, v - 5, v + 5)])[id]!;
       expect(ok.dot).toEqual({ x: lm[joint]!.x, y: lm[joint]!.y });
-      expect(inside(ok.zone!, ok.dot!), id).toBe(true);
+      expect(inside(ok.zone!, at), id).toBe(true);
       const off = checkGeometry(lm, shot, [check(id, v + 30, v + 45)])[id]!;
-      expect(inside(off.zone!, off.dot!), id).toBe(false);
+      expect(inside(off.zone!, at), id).toBe(false);
     }
+  });
+
+  it("draws the ideal band when given, not the pass limits (D34)", () => {
+    const v = raw.knee;
+    const id = "rise.knee_bend";
+    // Pass limits hold the knee; the ideal band, well off it, doesn't.
+    const wide = checkGeometry(lm, shot, [check(id, v - 40, v + 5)])[id]!;
+    expect(inside(wide.zone!, lm[26]!)).toBe(true);
+    const ideal = checkGeometry(lm, shot, [
+      { ...check(id, v - 40, v + 5), ideal: [v - 40, v - 25] as const },
+    ])[id]!;
+    expect(inside(ideal.zone!, lm[26]!)).toBe(false);
   });
 
   it("load depth: dot on the hip, a band of hip heights above the ankle", () => {
@@ -199,9 +214,10 @@ describe("checkGeometry", () => {
   it("knee floors draw only the 30° next to the limit, labelled when too bent", () => {
     expect(drawnDegrees(100, 180)).toEqual([100, 130]);
     expect(drawnDegrees(0, 100)).toEqual([70, 100]);
-    // An in-zone reading stretches it to the joint.
-    expect(drawnDegrees(100, 180, 160)).toEqual([100, 165]);
-    expect(drawnDegrees(0, 100, 40)).toEqual([35, 100]);
+    // An in-zone reading: 30° around the joint's own angle (D34).
+    expect(drawnDegrees(100, 180, 160)).toEqual([145, 175]);
+    expect(drawnDegrees(100, 180, 178)).toEqual([150, 180]);
+    expect(drawnDegrees(0, 100, 40)).toEqual([25, 55]);
     expect(drawnDegrees(140, 170)).toEqual([140, 170]);
     const real = angle(lm[24]!, lm[26]!, lm[28]!);
     const g = (lo: number, value: number, score: number) =>

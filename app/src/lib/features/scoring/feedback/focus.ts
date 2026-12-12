@@ -60,6 +60,8 @@ export const RENAMED_CHECKS: Readonly<Record<string, readonly string[]>> = {
   "setPoint.elbow_bend": ["arrival.elbow_bend"],
   "load.load_depth": ["load.knee_bend"],
   "rise.ball_path": [],
+  // D34: the leg drive covers the legs at Release.
+  "setPoint.knee_bend": [],
 };
 
 const known = (ids: readonly string[] | null, all: readonly string[]) => {

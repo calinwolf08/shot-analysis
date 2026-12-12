@@ -129,7 +129,7 @@ describe("scores /100", () => {
     expect(
       s.form.standards.find((r) => r.id === "arrival.hold")!.score,
     ).toBeGreaterThan(0);
-    expect(s.score).toBe(71.2);
+    expect(s.score).toBe(70);
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -144,7 +144,7 @@ describe("scores /100", () => {
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(78.2);
+    expect(s.score).toBe(77.1);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -183,7 +183,7 @@ describe("readback per fixture (Auto focus)", () => {
     // point, and the knees still bent at the release and finish.
     [
       "style-two-motion-bottom",
-      "Legs, at set point, too slow by 5. Knees, at release, too bent by 4. Hold, at set point, too long by 1.",
+      "Legs, at set point, too slow by 5. Knees, at finish, too bent by 3. Hold, at set point, too long by 1.",
     ],
     [
       "seq-release-late",
@@ -339,7 +339,6 @@ describe("focus migration", () => {
       "arrival.hand_height",
       "arrival.hold",
       "arrival.elbow_bend",
-      "setPoint.knee_bend",
       "setPoint.leg_drive",
     ]);
   });

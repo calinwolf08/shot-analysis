@@ -59,6 +59,7 @@ import {
   CHECK_DEFS,
   KEYFRAMES,
   checkKey,
+  HIPS_OVER_KNEES_MAX_KNEE,
   type CheckId,
   type CheckUnit,
   type Keyframe,
@@ -87,8 +88,10 @@ import {
  * Setup / Load / Arrival / Set point, and % of the shot from the hips' lowest
  * point. 13 (D33): the hold measured at Arrival, as a % of Load → Release
  * (shown as Rise → Finish); Setup falls back to the knees starting to bend.
+ * 14 (D34): no knee bend at Set point; hips over knees at Load not measured
+ * while the knees are straighter than HIPS_OVER_KNEES_MAX_KNEE.
  */
-export const KEYFRAME_SCHEMA_VERSION = 13 as const;
+export const KEYFRAME_SCHEMA_VERSION = 14 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -497,6 +500,21 @@ export function keyframesFromSignals(
           : { ...base, value: v, reliable: true, frame };
     }
   }
+
+  // Hips over knees at Load needs bent knees (D34).
+  const kneeAtLoad = checks[checkKey("load", "knee_bend")];
+  const hok = checks[checkKey("load", "hips_over_knees")];
+  if (
+    hok?.reliable &&
+    kneeAtLoad?.reliable &&
+    kneeAtLoad.value > HIPS_OVER_KNEES_MAX_KNEE
+  )
+    checks[checkKey("load", "hips_over_knees")] = {
+      ...hok,
+      value: NaN,
+      reliable: false,
+      note: "knees not bent yet",
+    };
 
   return {
     schemaVersion: KEYFRAME_SCHEMA_VERSION,

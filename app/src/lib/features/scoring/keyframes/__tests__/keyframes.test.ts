@@ -64,7 +64,7 @@ function shot(values: Record<string, number> = {}): ShotKeyframes {
     };
   }
   return {
-    schemaVersion: 13,
+    schemaVersion: 14,
     keyframes: {
       setup: 1,
       load: 2,
@@ -195,7 +195,7 @@ describe("stored shots", () => {
     const first = ensureKeyframes({} as never, poses, "right")!;
     expect(first.recomputed).toBe(true);
     expect(hasKeyframes(first.analysis)).toBe(true);
-    expect(Object.keys(first.analysis.keyframes!.checks)).toHaveLength(39);
+    expect(Object.keys(first.analysis.keyframes!.checks)).toHaveLength(38);
     const again = ensureKeyframes(first.analysis, poses, "right")!;
     expect(again.recomputed).toBe(false);
     expect(ensureKeyframes({} as never, null, "right")).toBeNull();

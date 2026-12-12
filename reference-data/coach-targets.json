@@ -3,21 +3,27 @@
   "checks": {
     "setup.knee_bend": {
       "passMin": 125,
-      "passMax": 180,
+      "passMax": 170,
       "rampSd": 8,
-      "reason": "Too bent as the ball starts dropping (shown as Load, D33). Pros (58 shots, D33 keyframes): 128–179°, 10th–90th 136–174°; no fault clip goes below 157°. Floor only: straight legs here are fine."
+      "reason": "Load (as the ball starts dropping): too bent below 125°, too straight above 170° (the legs not loaded, D34). Pros (55 shots): 128–179°, 20th–80th 140–168°; above 170° are Ben Simmons (4), Redick #1/#2, Robinson #2 and Klay #2."
+    },
+    "setup.back": {
+      "passMin": -5,
+      "passMax": 25,
+      "rampSd": 3,
+      "reason": "Back at Load: straight to slightly forward (D34). Pros (58 shots): −8 to 23°, 20th–80th 11–18°; only Ben Simmons #2 and #4 lean back (below 0°)."
     },
     "load.knee_bend": {
       "passMin": 90,
-      "passMax": 180,
+      "passMax": 165,
       "rampSd": 8,
-      "reason": "Too bent as the ball starts rising (shown as Rise): the dip too deep. Replaces load depth (D33), read at this keyframe so the marker stays on it. Pros (58 shots, D33 keyframes): 83–174°, 10th–90th 104–165°. Below 90° flags the same shots as the old 0.66 load depth limit: Duncan Robinson #1 (83°), Damian Lillard #2 (85°) and the too-deep fault clip (clip-5: 87°, 74°)."
+      "reason": "Rise (as the ball starts rising): too bent below 90° (the dip too deep; flags Robinson #1, Lillard #2 and the too-deep fault clip), too straight above 165° (the ball going up before the legs load, D34). Pros (57 shots): 83–174°, 20th–80th 120–159°; above 165° are Ben Simmons (4) and Curry clip-2 #13."
     },
     "load.hips_over_knees": {
       "passMin": -1.0,
       "passMax": -0.2,
       "rampSd": 0.08,
-      "reason": "No reference shot shows the fault (knees far ahead with an upright back, or sitting far back). The plan's −0.85 to −0.35 failed Robinson #1's fine deep sit (−0.93) and Klay (−0.30, −0.25), whose straight legs Load depth already flags. Edges set just outside the good range.",
+      "reason": "No reference shot shows the fault (knees far ahead with an upright back, or sitting far back). The plan's −0.85 to −0.35 failed Robinson #1's fine deep sit (−0.93) and Klay (−0.30, −0.25), whose straight legs Load depth already flags. Edges set just outside the good range. Read only with the knees bent past 150° (D34): with straight legs the hips sit over the knees whatever the posture.",
       "sheet": "review-to-confirm/coach-hips-over-knees.png"
     },
     "arrival.knee_bend": {
@@ -49,12 +55,6 @@
       "passMax": 100,
       "rampSd": 8,
       "reason": "Elbow when the ball reaches set point (moved from the release start, D33). Pros (58 shots, D33 keyframes): 33–100° except Anthony Edwards #2 (139°, flagged as before). Upper limit only; a straighter arm at set point is a push."
-    },
-    "setPoint.knee_bend": {
-      "passMin": 110,
-      "passMax": 180,
-      "rampSd": 8,
-      "reason": "Too bent as the release starts (shown as Release). Pros (58 shots, D33 keyframes): 108–175°, 10th–90th 118–170°; Victor Wembanyama #1 (108°) is just under."
     },
     "setPoint.leg_drive": {
       "passMin": -5,

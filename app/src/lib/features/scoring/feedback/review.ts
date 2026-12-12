@@ -56,6 +56,7 @@ export type ChipBand = ItemBand | "style" | "none";
 /** The standards' names on the Form tab (the plan's names). */
 export const STANDARD_NAME: Readonly<Record<string, string>> = {
   "setup.knee_bend": "Knee bend",
+  "setup.back": "Back posture",
   "load.knee_bend": "Knee bend",
   "load.hips_over_knees": "Hips over knees",
   "arrival.knee_bend": "Knee bend",
@@ -63,7 +64,6 @@ export const STANDARD_NAME: Readonly<Record<string, string>> = {
   "arrival.hand_height": "Hands at head",
   "arrival.hold": "No wait at set point",
   "arrival.elbow_bend": "Elbow bent",
-  "setPoint.knee_bend": "Knee bend",
   "setPoint.leg_drive": "Release before legs straight",
   "release.knee_bend": "Knee bend",
   "release.elbow_bend": "Arm extension",
@@ -71,9 +71,13 @@ export const STANDARD_NAME: Readonly<Record<string, string>> = {
   "release.back": "No lean back",
 };
 
+/** Why a standard isn't scored, when that's worth saying (D34). */
+const SHOWN_NOTES = new Set(["knees not bent yet"]);
+
 /** A standard's value: "in zone", "too low by 4", "not measured". */
 export function standardValue(r: CheckResult): string {
-  if (r.score === null) return "not measured";
+  if (r.score === null)
+    return r.note && SHOWN_NOTES.has(r.note) ? r.note : "not measured";
   const shown = wholeScore(r.score);
   if (shown === 0) return "in zone";
   const phrase = (r.phrase ?? "").replace(/\s*\(.*?\)\s*/g, " ").trim();

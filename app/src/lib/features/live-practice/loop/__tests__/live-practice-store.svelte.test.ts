@@ -103,7 +103,7 @@ const targets: KeyframeTargets = {
 /** Stored keyframe checks: every check in range except `offs` (score 3 each). */
 function keyframes(offs: readonly string[]): ShotKeyframes {
   return {
-    schemaVersion: 13,
+    schemaVersion: 14,
     keyframes: {
       setup: 1,
       load: 2,
@@ -249,7 +249,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "release.hand_height", // hands again
       "arrival.elbow_bend",
       "release.back", // 4th body part: past the 3
-      "setup.back", // style: never spoken
+      "setup.elbow_bend", // style: never spoken
     ]);
     const { store, emit, audio } = makeStore([[shot]]);
     emit("repResult", repEvent());

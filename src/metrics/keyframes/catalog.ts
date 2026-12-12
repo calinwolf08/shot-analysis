@@ -137,8 +137,9 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     name: "Knee bend",
     part: "knees",
     unit: "deg",
-    keyframes: ALL,
-    help: "How bent your knees are (180° = straight). Each keyframe has its own limit for too bent: past it the dip is too deep, or the legs are late to drive.",
+    // Not at Set point (shown as "Release"): the leg drive there says it.
+    keyframes: KEYFRAMES.filter((k) => k !== "setPoint"),
+    help: "How bent your knees are (180° = straight). Each keyframe has its own limit for too bent (the dip too deep, or the legs late to drive); Load and Rise also have one for too straight (the legs not loaded).",
     low: "Knees too bent",
     high: "Knees too straight",
   },
@@ -250,6 +251,7 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
  */
 export const STANDARD_CHECK_KEYS: readonly string[] = [
   "setup.knee_bend",
+  "setup.back",
   "load.knee_bend",
   "load.hips_over_knees",
   "arrival.knee_bend",
@@ -257,13 +259,19 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "arrival.hand_height",
   "arrival.hold",
   "arrival.elbow_bend",
-  "setPoint.knee_bend",
   "setPoint.leg_drive",
   "release.knee_bend",
   "release.elbow_bend",
   "release.hand_height",
   "release.back",
 ];
+
+/**
+ * Hips over knees at Load (shown as "Rise") is read only when the knees are
+ * bent past this (degrees): with straight legs the hips sit over the knees
+ * whatever the posture, so the check isn't measurable (D34).
+ */
+export const HIPS_OVER_KNEES_MAX_KNEE = 150;
 
 export type CheckKind = "standard" | "style";
 

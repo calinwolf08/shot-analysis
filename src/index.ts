@@ -313,6 +313,7 @@ export {
   checkKey,
   checkKind,
   STANDARD_CHECK_KEYS,
+  HIPS_OVER_KNEES_MAX_KNEE,
   parseCheckKey,
   computeShotKeyframes,
   keyframesFromSignals,

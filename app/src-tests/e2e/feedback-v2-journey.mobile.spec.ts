@@ -23,7 +23,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 const KNEES = "Knees, at set point, too bent by 3.";
 const LATE = `Legs, at release, too far ahead by 6. ${KNEES} Hold, at set point, too long by 2.`;
 const BOTTOM =
-  "Legs, at set point, too slow by 5. Knees, at release, too bent by 4. Hold, at set point, too long by 1.";
+  "Legs, at set point, too slow by 5. Knees, at finish, too bent by 3. Hold, at set point, too long by 1.";
 
 /**
  * The leg drive at set point moves by a point between runs (5 or 6): the
@@ -45,7 +45,7 @@ const STEPS: Step[] = [
   // so this one pauses before it (the card is checked in the drawer instead).
   {
     fixture: "20190103_180930",
-    line: "All in zone.",
+    line: "Knees, at load, too straight by 1.",
     areas: null,
   },
   {

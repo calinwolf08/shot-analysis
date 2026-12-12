@@ -20,7 +20,8 @@ interface Case {
 }
 
 /*
- * The in-zone shot is the side-on shot of a real clip (20190103_180930). The
+ * The real clip's side-on shot (20190103_180930) is in zone but for its
+ * straight legs at Load. The
  * generated fixtures are built from one real recorded shot whose knees stay
  * a little bent at set point (under the 100° floor, D33), so most lines end
  * with that.
@@ -28,10 +29,11 @@ interface Case {
 const KNEES = "Knees, at set point, too bent by";
 const CASES: Case[] = [
   {
+    // Nearly in zone: straight legs at Load (D34's too-straight limit).
     fixture: "20190103_180930",
-    line: "All in zone.",
-    bands: [],
-    screenshot: "practice-card-in-zone",
+    line: "Knees, at load, too straight by 1.",
+    bands: ["yellow"],
+    screenshot: "practice-card-near-zone",
   },
   {
     fixture: "generated/seq-base",
