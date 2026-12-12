@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   BACK_SPAN,
   checkGeometry,
-  drawnDegrees,
   dotStacks,
   endAt,
   jointAt,
@@ -25,13 +24,18 @@ const angle = (a: Pt, j: Pt, b: Pt) => {
 const inside = (z: Zone, p: Pt) => {
   if (z.kind === "ghost" || z.kind === "arrows") return false;
   if (z.kind === "wedge") {
-    const [a, b, c] = z.pts;
-    const s = (p1: Pt, p2: Pt, p3: Pt) =>
-      (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y);
-    const d1 = s(p, a, b);
-    const d2 = s(p, b, c);
-    const d3 = s(p, c, a);
-    return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+    let c = false;
+    const q = z.pts;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+      const a = q[i]!;
+      const b = q[j]!;
+      if (
+        a.y > p.y !== b.y > p.y &&
+        p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x
+      )
+        c = !c;
+    }
+    return c;
   }
   return (
     p.x >= z.x - 1e-9 &&
@@ -74,6 +78,10 @@ const shot = {
   lengths: { torso: 0.25, thigh: 0.17 },
   centreLine: true,
 };
+const midOf = (a: Pt, b: Pt): Pt => ({
+  x: (a.x + b.x) / 2,
+  y: (a.y + b.y) / 2,
+});
 const check = (id: string, passMin: number, passMax: number): OverlayCheck => {
   const [keyframe, c] = id.split(".") as [
     OverlayCheck["keyframe"],
@@ -123,32 +131,36 @@ describe("checkGeometry", () => {
     hinge: angle(lm[14]!, lm[16]!, lm[20]!),
   };
 
-  it("a joint whose value is in the band sits in its box; out of band, outside", () => {
-    // The knee's box holds knee positions; the elbow's holds hand positions
-    // (the forearm turned about the elbow, D34).
-    for (const [id, v, joint, held] of [
-      ["rise.knee_bend", raw.knee, 26, 26],
+  it("angle checks: a wedge at the joint holding the limb when in the band (D36)", () => {
+    // The knee's wedge holds the shin directions (thigh held); the elbow's
+    // the forearm directions (upper arm held).
+    for (const [id, v, joint, end] of [
+      ["rise.knee_bend", raw.knee, 26, 28],
       ["rise.elbow_bend", raw.elbow, 14, 16],
     ] as const) {
-      const at = { x: lm[held]!.x, y: lm[held]!.y };
+      const limb = midOf(lm[joint]!, lm[end]!);
       const ok = checkGeometry(lm, shot, [check(id, v - 5, v + 5)])[id]!;
       expect(ok.dot).toEqual({ x: lm[joint]!.x, y: lm[joint]!.y });
-      expect(inside(ok.zone!, at), id).toBe(true);
+      expect(ok.zone!.kind).toBe("wedge");
+      if (ok.zone!.kind === "wedge")
+        expect(ok.zone!.pts[0]).toEqual({ x: lm[joint]!.x, y: lm[joint]!.y });
+      expect(inside(ok.zone!, limb), id).toBe(true);
       const off = checkGeometry(lm, shot, [check(id, v + 30, v + 45)])[id]!;
-      expect(inside(off.zone!, at), id).toBe(false);
+      expect(inside(off.zone!, limb), id).toBe(false);
     }
   });
 
-  it("draws the ideal band when given, not the pass limits (D34)", () => {
+  it("draws the ideal band when given, not the pass limits", () => {
     const v = raw.knee;
     const id = "rise.knee_bend";
-    // Pass limits hold the knee; the ideal band, well off it, doesn't.
+    const shin = midOf(lm[26]!, lm[28]!);
+    // Pass limits hold the shin; the ideal band, well off it, doesn't.
     const wide = checkGeometry(lm, shot, [check(id, v - 40, v + 5)])[id]!;
-    expect(inside(wide.zone!, lm[26]!)).toBe(true);
+    expect(inside(wide.zone!, shin)).toBe(true);
     const ideal = checkGeometry(lm, shot, [
       { ...check(id, v - 40, v + 5), ideal: [v - 40, v - 25] as const },
     ])[id]!;
-    expect(inside(ideal.zone!, lm[26]!)).toBe(false);
+    expect(inside(ideal.zone!, shin)).toBe(false);
   });
 
   it("load depth: dot on the hip, a band of hip heights above the ankle", () => {
@@ -173,7 +185,7 @@ describe("checkGeometry", () => {
     ).toBeNull();
   });
 
-  it("leg drive: legs too straight → a box of knee positions just inside the limit; still going down → arrows", () => {
+  it("leg drive: on the hip, a box of hip heights; still going down → arrows (D36)", () => {
     const leg =
       Math.hypot(lm[24]!.x - lm[26]!.x, lm[24]!.y - lm[26]!.y) +
       Math.hypot(lm[26]!.x - lm[28]!.x, lm[26]!.y - lm[28]!.y);
@@ -189,47 +201,51 @@ describe("checkGeometry", () => {
       checkGeometry(lm, { ...shot, legDrive }, [
         { ...check("setPoint.leg_drive", lo, hi), value, score },
       ])["setPoint.leg_drive"]!;
-    // Too straight (limit 40, reading 50): the knee belongs a little more
-    // bent, a box below / behind the real knee (not containing it).
+    const hip = { x: lm[24]!.x, y: lm[24]!.y };
+    // Too straight (limit 40, reading 50): the hips belong lower.
     const straight = at(50, 1, -5, 40);
-    expect(straight.joint).toBe("knee");
+    expect(straight.joint).toBe("hip");
+    expect(straight.dot).toEqual(hip);
     expect(straight.zone!.kind).toBe("box");
-    expect(inside(straight.zone!, lm[26]!)).toBe(false);
-    expect(straight.label).toBe("knees too straight");
-    // In zone: a box around the knee's own reading, no label.
+    expect(inside(straight.zone!, hip)).toBe(false);
+    if (straight.zone!.kind === "box")
+      expect(straight.zone!.y).toBeGreaterThan(hip.y);
+    expect(straight.label).toBe("legs too straight");
+    // In zone: the box holds the hip, no label.
     const ok = at(50, 0);
-    expect(ok.zone!.kind).toBe("box");
-    expect(inside(ok.zone!, lm[26]!)).toBe(true);
+    expect(inside(ok.zone!, hip)).toBe(true);
     expect(ok.label).toBeUndefined();
     // Hips still going down: arrows at the hip, no box.
     const down = at(-20);
     expect(down.zone!.kind).toBe("arrows");
     if (down.zone!.kind === "arrows") {
-      expect(down.zone!.at).toEqual({ x: lm[24]!.x, y: lm[24]!.y });
+      expect(down.zone!.at).toEqual(hip);
       expect(down.zone!.size).toBeGreaterThan(0);
     }
-    expect(down.dot).toEqual({ x: lm[24]!.x, y: lm[24]!.y });
+    expect(down.dot).toEqual(hip);
+    // With hips over knees: one shared box.
+    const both = checkGeometry(lm, { ...shot, legDrive }, [
+      { ...check("setPoint.leg_drive", -5, 97), value: 50, score: 0 },
+      check("setPoint.hips_over_knees", -0.6, -0.4),
+    ]);
+    expect(both["setPoint.leg_drive"]!.zone).toEqual(
+      both["setPoint.hips_over_knees"]!.zone,
+    );
   });
 
-  it("knee floors draw only the 30° next to the limit, labelled when too bent", () => {
-    expect(drawnDegrees(100, 180)).toEqual([100, 130]);
-    expect(drawnDegrees(0, 100)).toEqual([70, 100]);
-    // An in-zone reading: 30° around the joint's own angle (D34).
-    expect(drawnDegrees(100, 180, 160)).toEqual([145, 175]);
-    expect(drawnDegrees(100, 180, 178)).toEqual([150, 180]);
-    expect(drawnDegrees(0, 100, 40)).toEqual([25, 55]);
-    expect(drawnDegrees(140, 170)).toEqual([140, 170]);
+  it("knee bend: labelled when too bent, the shin outside the wedge", () => {
     const real = angle(lm[24]!, lm[26]!, lm[28]!);
+    const shin = midOf(lm[26]!, lm[28]!);
     const g = (lo: number, value: number, score: number) =>
       checkGeometry(lm, shot, [
         { ...check("arrival.knee_bend", lo, 180), value, score },
       ])["arrival.knee_bend"]!;
     const bent = g(real + 20, real, 2);
     expect(bent.label).toBe("knees too bent");
-    expect(inside(bent.zone!, lm[26]!)).toBe(false);
+    expect(inside(bent.zone!, shin)).toBe(false);
     const fine = g(real - 10, real, 0);
     expect(fine.label).toBeUndefined();
-    expect(inside(fine.zone!, lm[26]!)).toBe(true);
+    expect(inside(fine.zone!, shin)).toBe(true);
   });
 
   it("hand height and ball close share one box where the hand should be (D35)", () => {
@@ -266,10 +282,11 @@ describe("checkGeometry", () => {
   });
 
   it("a tiny band is padded away from an out-of-range joint, never over it", () => {
-    // Knee just outside a 1° band: the padded box must not swallow it.
+    // Hand just below a tiny height band: the padded box must not swallow it.
+    const height = (0.55 - lm[16]!.y) / 0.25;
     const g = checkGeometry(lm, shot, [
-      check("rise.knee_bend", raw.knee + 1.5, raw.knee + 2.5),
-    ])["rise.knee_bend"]!;
+      check("load.hand_height", height + 0.01, height + 0.02),
+    ])["load.hand_height"]!;
     expect(inside(g.zone!, g.dot!)).toBe(false);
   });
 
@@ -304,7 +321,7 @@ describe("checkGeometry", () => {
     expect(g.dot).toEqual({ x: 0.7, y: 0.3 });
   });
 
-  it("back: a narrow wedge from the hip centre; hips: a band at hip height", () => {
+  it("back: a narrow wedge from the hip centre; hips: a box at hip height", () => {
     const lean = (Math.atan2(0.5 - 0.48, 0.55 - 0.3) * 180) / Math.PI;
     const g = checkGeometry(lm, shot, [
       check("rise.back", lean - 3, lean + 3),
@@ -317,13 +334,13 @@ describe("checkGeometry", () => {
     ]!.zone!;
     expect(wide.kind).toBe("wedge");
     if (wide.kind === "wedge") {
-      const [o, a, b] = wide.pts;
+      const [o, a, b] = wide.pts as [Pt, Pt, Pt];
       const deg = (q: Pt) => (Math.atan2(q.x - o.x, o.y - q.y) * 180) / Math.PI;
       expect(Math.abs(deg(b) - deg(a))).toBeCloseTo(BACK_SPAN, 0);
     }
     const band = g["rise.hips_over_knees"]!.zone!;
-    expect(band.kind).toBe("band");
-    if (band.kind === "band") {
+    expect(band.kind).toBe("box");
+    if (band.kind === "box") {
       expect(band.y).toBeLessThan(lm[24]!.y);
       expect(band.y + band.h).toBeGreaterThan(lm[24]!.y);
       expect(band.y + band.h).toBeLessThan(lm[26]!.y); // not down to the floor

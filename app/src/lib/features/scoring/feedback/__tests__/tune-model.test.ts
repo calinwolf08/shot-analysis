@@ -22,7 +22,10 @@ import {
 
 const ROOT = resolve(process.cwd(), "..");
 const targets = JSON.parse(
-  readFileSync(join(ROOT, "app/static/reference/live-targets-keyframes.json"), "utf8"),
+  readFileSync(
+    join(ROOT, "app/static/reference/live-targets-keyframes.json"),
+    "utf8",
+  ),
 ) as KeyframeTargets;
 const cache = JSON.parse(
   readFileSync(join(ROOT, "reference-data/metric-cache.json"), "utf8"),
@@ -31,9 +34,15 @@ const shots = Object.values(cache.sources).flatMap((s) => s.shots);
 const app = paramsFromTargets(targets);
 
 const klay = (p: TuneParams) =>
-  playerRows(scoreAll(shots, targets, p)).find((r) => r.player === "Klay Thompson")!;
+  playerRows(scoreAll(shots, targets, p)).find(
+    (r) => r.player === "Klay Thompson",
+  )!;
 const round1 = (x: number | null) => Math.round(x! * 10) / 10;
-const withCheck = (p: TuneParams, id: string, w: Partial<TuneParams["checks"][string]>) => ({
+const withCheck = (
+  p: TuneParams,
+  id: string,
+  w: Partial<TuneParams["checks"][string]>,
+) => ({
   ...p,
   checks: { ...p.checks, [id]: { ...p.checks[id]!, ...w } },
 });
@@ -41,13 +50,14 @@ const withCheck = (p: TuneParams, id: string, w: Partial<TuneParams["checks"][st
 describe("tuning model", () => {
   it("reads the app's windows", () => {
     // D33: a "too bent" knee floor at Rise replaces load depth; D34: and a
-    // "too straight" ceiling.
+    // "too straight" ceiling; D36: the zone is the pros' 10th–90th
+    // percentile, and no ideal band (the whole zone is full points).
     expect(app.checks["load.knee_bend"]).toMatchObject({
-      passMin: 90,
-      passMax: 165,
+      passMin: 105,
+      passMax: 160,
       rampSd: 8,
       scored: true,
-      ideal: [120, 159],
+      ideal: [105, 160],
     });
     expect(app.checks["load.load_depth"]).toBeUndefined();
     expect(app.checks["release.hand_height"]?.scored).toBe(false);
@@ -64,15 +74,24 @@ describe("tuning model", () => {
   it("matches the offline experiments for Klay", () => {
     // D31: no load depth upper limit, ball path hidden; D33: Set point always
     // counted; D34: #2's straight knees at Load (173°) count.
-    expect(round1(klay(app).overall)).toBe(94.6);
+    expect(round1(klay(app).overall)).toBe(98.6);
     expect(klay(app).sequencing).toBe(100);
     // A shorter hold limit can only lower it.
-    const narrow = withCheck(app, "arrival.hold", { passMax: 5, ideal: [0, 5] });
+    const narrow = withCheck(app, "arrival.hold", {
+      passMax: 5,
+      ideal: [0, 5],
+    });
     expect(klay(narrow).overall!).toBeLessThan(klay(app).overall!);
   });
 
   it("disabling a fault removes its threshold", () => {
-    const p = { ...app, faults: { ...app.faults, elbow_hitch: { ...app.faults.elbow_hitch!, enabled: false } } };
+    const p = {
+      ...app,
+      faults: {
+        ...app.faults,
+        elbow_hitch: { ...app.faults.elbow_hitch!, enabled: false },
+      },
+    };
     expect(applyParams(targets, p).faults?.elbow_hitch).toBeUndefined();
   });
 
@@ -82,18 +101,38 @@ describe("tuning model", () => {
     expect(Math.min(...(ranks as number[]))).toBe(1);
     // Ties (equal to one decimal) share a rank.
     const fake = (player: string, overall: number) =>
-      ({ shot: { player, group: "pro" }, overall, sequencing: null, form: null, items: [] }) as never;
+      ({
+        shot: { player, group: "pro" },
+        overall,
+        sequencing: null,
+        form: null,
+        items: [],
+      }) as never;
     const t = playerRows([fake("a", 90.04), fake("b", 89.96), fake("c", 80)]);
     expect(t.map((r) => r.rank.overall)).toEqual([1, 1, 3]);
   });
 
   it("exports the changes and imports them back", () => {
-    const tuned = withCheck(app, "load.knee_bend", { passMin: 95, ideal: [100, 159] });
+    const tuned = withCheck(app, "load.knee_bend", {
+      passMin: 95,
+      ideal: [100, 159],
+    });
     expect(diffParams(app, tuned)).toEqual([
-      { id: "load.knee_bend", field: "passMin", app: 90, tuned: 95 },
-      { id: "load.knee_bend", field: "ideal", app: [120, 159], tuned: [100, 159] },
+      { id: "load.knee_bend", field: "passMin", app: 105, tuned: 95 },
+      {
+        id: "load.knee_bend",
+        field: "ideal",
+        app: [105, 160],
+        tuned: [100, 159],
+      },
     ]);
-    const off = { ...tuned, faults: { ...tuned.faults, head_drift: { ...tuned.faults.head_drift!, enabled: false } } };
+    const off = {
+      ...tuned,
+      faults: {
+        ...tuned.faults,
+        head_drift: { ...tuned.faults.head_drift!, enabled: false },
+      },
+    };
     const x = JSON.parse(JSON.stringify(exportParams("t", app, off)));
     expect(x.disabledFaults).toEqual(["head_drift"]);
     expect(importParams(app, x)).toEqual(off);

@@ -102,11 +102,9 @@ describe("progress ranges", () => {
       shot("fault-shoulder-shrug", 1, 9),
     ];
     const p = summarizeProgress(s, "all", NOW);
-    // The fixtures sit deep: the knees at Set point are out on every shot.
-    expect(p.leastConsistent[0]).toMatchObject({
-      id: "arrival.knee_bend",
-      inZone: 0,
-    });
+    // The fixtures sit deep: the knees at Set point (and, D36, other
+    // checks) are out on every shot.
+    expect(p.leastConsistent[0]!.inZone).toBe(0);
     const imp = p.mostImproved.find((x) => x.id === "setPoint.leg_drive");
     expect(imp).toBeDefined();
     expect(imp!.was).toBe(0);

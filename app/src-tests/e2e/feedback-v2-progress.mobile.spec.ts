@@ -126,9 +126,9 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   await expect(page.getByTestId("progress-faults")).toContainText(
     "No faults in this range.",
   );
-  // Both base shots keep the knees a little bent at set point (D33).
+  // Both base shots sit deep at set point (D33), out on both shots.
   await expect(
-    page.getByTestId("progress-least-arrival.knee_bend"),
+    page.locator('[data-testid^="progress-least-"]').first(),
   ).toContainText("In zone on 0% of 2 shots");
   // The style isn't shown.
   await expect(page.getByTestId("progress-styles")).toHaveCount(0);

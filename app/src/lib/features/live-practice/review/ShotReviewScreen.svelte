@@ -32,6 +32,7 @@
   } from "basketball-shot-analysis";
   import {
     loadKeyframeTargets,
+    wholeScore,
     type CheckResult,
   } from "$lib/features/scoring/keyframes";
   import {
@@ -48,7 +49,6 @@
     type FeedbackFocus,
     scoreBand,
     scoreShot,
-    IDEAL,
     standardBand,
     type ChipBand,
   } from "$lib/features/scoring/feedback";
@@ -941,14 +941,12 @@
     }
     if (!k || !shotChecks || results.length === 0) return;
 
-    // Zones show the full-points band (D34); a check that wasn't measured
-    // (e.g. hips over knees with straight legs) draws nothing.
+    // Zones show where each check scores 0 (D36); a check that wasn't
+    // measured (e.g. hips over knees with straight legs) draws nothing.
     const geo = checkGeometry(
       lm,
       shotChecks,
-      results
-        .filter((r) => r.value !== null)
-        .map((r) => ({ ...r, ideal: IDEAL[r.id] })),
+      results.filter((r) => r.value !== null),
     );
     const P = (p: Pt) => project(p);
     const selGeo = pick ? geo[pick] : undefined;
@@ -1027,44 +1025,40 @@
       ctx.textBaseline = "middle";
       ctx.fillText(selGeo.label, lx + 6, ly);
       c.dataset.label = selGeo.label;
-    } else if (sp && selZone && selGeo?.joint !== "elbow") {
-      // (The elbow's box is where the hand would be: no arrow from the elbow.)
+    } else if (sp && selZone) {
       const t = nearestOnZone(selZone, sp);
       if (t && Math.hypot(t.x - sp.x, t.y - sp.y) > 12) arrow(ctx, sp, t);
     }
     for (const s of stacks) {
-      // One circle per joint: the selected check, else the worst.
+      // One circle per joint: the selected check, else the worst. A miss
+      // shows its number (1–10) in the circle (D36).
       const top = Math.max(0, pick ? s.ids.indexOf(pick) : 0);
-      for (const i of [top]) {
-        const p = s.pos[i]!;
-        const id = s.ids[i]!;
-        ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 8.5, 0, 7);
-        ctx.fill();
-        ctx.fillStyle = sevColor(byId.get(id));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 6.5, 0, 7);
-        ctx.fill();
-        if (id === pick) {
-          ctx.strokeStyle = "#fff";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 13, 0, 7);
-          ctx.stroke();
-        }
-      }
-      if (s.ids.length > 1) {
-        const p = s.pos[top]!;
+      const p = s.pos[top]!;
+      const id = s.ids[top]!;
+      const r = byId.get(id);
+      const n = r?.score != null ? wholeScore(r.score) : 0;
+      const rad = n > 0 ? 10 : 8.5;
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rad, 0, 7);
+      ctx.fill();
+      ctx.fillStyle = sevColor(r);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rad - 2, 0, 7);
+      ctx.fill();
+      if (n > 0) {
         ctx.fillStyle = "#10131a";
-        ctx.beginPath();
-        ctx.arc(p.x + 9, p.y - 9, 6.5, 0, 7);
-        ctx.fill();
-        ctx.fillStyle = "#fff";
-        ctx.font = "700 9px system-ui, sans-serif";
+        ctx.font = "800 11px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(String(s.ids.length), p.x + 9, p.y - 8.5);
+        ctx.fillText(n >= 10 ? "10" : String(n), p.x, p.y + 0.5);
+      }
+      if (id === pick) {
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad + 4.5, 0, 7);
+        ctx.stroke();
       }
     }
     // Test hook: each joint's checks and where its stack sits (stage px).

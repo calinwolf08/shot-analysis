@@ -19,18 +19,19 @@ import {
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-/** The base shot's knees stay a little bent at set point (D33). */
-const KNEES = "Knees, at set point, too bent by 3.";
-const LATE = `Legs, at release, too far ahead by 6. ${KNEES} Hold, at set point, too long by 2.`;
+/** The base shot sits deep, the hips back, at set point (D36 zones). */
+const KNEES = "Knees, at set point, too bent by 4.";
+const HIPS = "Hips, at set point, too far back by 2.";
+const LATE = `Legs, at release, too far ahead by 6. ${KNEES} ${HIPS}`;
 const BOTTOM =
-  "Legs, at set point, too slow by 5. Knees, at finish, too bent by 3. Hips, at release, too far back by 2.";
+  "Legs, at set point, too slow by 10. Knees, at finish, too bent by 5. Leaning, at set point, too far forward by 5.";
 
 /**
- * The leg drive at set point moves by a point between runs (5 or 6): the
+ * The leg drive at set point moves by a point between runs (9 or 10): the
  * live replay doesn't always land on the same frames. Compare it loosely.
  */
 const steady = (line: string) =>
-  line.replace(/(Legs, at set point, too slow by) [56]\./, "$1 5.");
+  line.replace(/(Legs, at set point, too slow by) (9|10)\./, "$1 10.");
 
 interface Step {
   fixture: string;
@@ -45,7 +46,7 @@ const STEPS: Step[] = [
   // so this one pauses before it (the card is checked in the drawer instead).
   {
     fixture: "20190103_180930",
-    line: "Knees, at load, too straight by 1.",
+    line: "Leaning, at load, too far back by 3. Hips, at set point, too far forward by 2. Knees, at load, too straight by 1.",
     areas: null,
   },
   {
@@ -55,8 +56,8 @@ const STEPS: Step[] = [
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: `Shoulders, at rise, shrugged. ${KNEES}`,
-    areas: ["fault", "form"],
+    line: `Shoulders, at rise, shrugged. ${KNEES} ${HIPS}`,
+    areas: ["fault", "form", "form"],
   },
   // Set at the bottom: the ball waits at set point while the hips are still
   // going down.

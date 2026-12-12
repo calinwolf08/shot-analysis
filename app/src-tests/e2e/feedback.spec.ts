@@ -71,11 +71,13 @@ test("Legs: the card and the voice only cover the legs' standards", async ({
   // The legs' standards: the knee bend at each keyframe, Hips over knees at
   // Rise and the leg drive at Set point and Release.
   for (const t of await page.getByTestId("feedback-item").allTextContents()) {
-    expect(t.trim()).toMatch(/^(Hips, at rise|(Legs|Knees), at [a-z ]+), too /);
+    expect(t.trim()).toMatch(
+      /^(Hips, at [a-z ]+|(Legs|Knees), at [a-z ]+), too /,
+    );
   }
   await expect
     .poll(() => lastReadback(page))
     .toMatch(
-      /^((Hips, at rise|(Legs|Knees), at [a-z ]+), too [^.]+ by \d+\. ?)+$|^All in zone\.$/,
+      /^((Hips, at [a-z ]+|(Legs|Knees), at [a-z ]+), too [^.]+ by \d+\. ?)+$|^All in zone\.$/,
     );
 });

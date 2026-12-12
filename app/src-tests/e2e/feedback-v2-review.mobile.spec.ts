@@ -36,7 +36,7 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/seq-release-late");
   expect(line).toBe(
-    "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hold, at set point, too long by 2.",
+    "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at set point, too far back by 2.",
   );
   // One score, no tabs.
   await expect(page.getByTestId("review-tab-sequencing")).toHaveCount(0);
@@ -59,9 +59,9 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   await legs.click();
   const stage = page.getByTestId("review-skeleton");
   await expect(stage).toHaveAttribute("data-selected", "setPoint.leg_drive");
-  // Where the knees should be: a box, and which way they're off.
+  // Where the hips should be: a box, and which way they're off.
   await expect(stage).toHaveAttribute("data-zone", "box");
-  await expect(stage).toHaveAttribute("data-label", "knees too straight");
+  await expect(stage).toHaveAttribute("data-label", "legs too straight");
   await shot(page, "timing-legs-at-release", page.getByTestId("review-rows"));
 
   // The hold is a Set point check, shaded on the scrubber from Set point to
@@ -72,9 +72,9 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   await expect(page.getByTestId("review-badge")).toHaveText("Set point");
   await expect(page.getByTestId("review-row-arrival.hold")).toBeVisible();
   await expect(page.getByTestId("review-hold-span")).toBeVisible();
-  // The knees under the Set point floor: a box at the limit.
+  // The knees too bent at Set point: a wedge of shin directions (D36).
   await page.getByTestId("review-row-arrival.knee_bend").click();
-  await expect(stage).toHaveAttribute("data-zone", "box");
+  await expect(stage).toHaveAttribute("data-zone", "wedge");
   await expect(stage).toHaveAttribute("data-label", "knees too bent");
   await shot(page, "timing-set-point", page.getByTestId("review-rows"));
 });
@@ -131,7 +131,7 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/fault-shoulder-shrug");
   expect(line).toBe(
-    "Shoulders, at rise, shrugged. Knees, at set point, too bent by 3.",
+    "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Hips, at set point, too far back by 2.",
   );
   // The fault (red) is the worst item, so the review opens at Rise.
   const rise = page.getByTestId("review-icon-load");

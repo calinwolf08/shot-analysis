@@ -65,20 +65,18 @@ describe("the keyframes (D33)", () => {
     ]);
     const late = score("seq-release-late");
     const rows = formRows(late, "arrival");
-    // Inside the limits but outside the ideal band: yellow, "slightly" (D35).
+    // Inside the zone: green, "in zone" (D36: no "slightly").
     expect(rows.find((r) => r.id === "arrival.leg_drive")).toMatchObject({
       label: "Legs driving",
-      band: "yellow",
+      band: "green",
+      value: "in zone",
     });
-    expect(rows.find((r) => r.id === "arrival.leg_drive")!.value).toMatch(
-      /^slightly /,
-    );
     const bottom = score("style-two-motion-bottom");
     expect(
       formRows(bottom, "arrival").find((r) => r.id === "arrival.leg_drive"),
     ).toMatchObject({
       id: "arrival.leg_drive",
-      value: "too slow by 5",
+      value: "too slow by 10",
       band: "red",
     });
     expect(keyframeBand(bottom, "arrival")).toBe("red");

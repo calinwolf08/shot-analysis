@@ -2,95 +2,95 @@
   "note": "Coach-set targets for the scored form standards (docs/feedback-v2-plan.md, Phase 2). Set by judgment and checked against screenshot sheets of the reference shots (reference-data/coach-reference.json, `npm run targets:measure`); reasons in docs/coach-targets.md. `npm run targets:build:pros:keyframes` applies them as overrides; every other check is style (unscored, display only). A one-sided target uses a bound no real value reaches.",
   "checks": {
     "setup.knee_bend": {
-      "passMin": 125,
-      "passMax": 170,
+      "passMin": 136,
+      "passMax": 169,
       "rampSd": 8,
-      "reason": "Load (as the ball starts dropping): too bent below 125°, too straight above 170° (the legs not loaded, D34). Pros (55 shots): 128–179°, 20th–80th 140–168°; above 170° are Ben Simmons (4), Redick #1/#2, Robinson #2 and Klay #2."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 51 shots); each 8 outside adds 1. Was 125 to 170."
     },
     "setup.back": {
-      "passMin": -5,
-      "passMax": 25,
+      "passMin": 11,
+      "passMax": 20,
       "rampSd": 3,
-      "reason": "Back at Load: straight to slightly forward (D34). Pros (58 shots): −8 to 23°, 20th–80th 11–18°; only Ben Simmons #2 and #4 lean back (below 0°)."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -5 to 25."
     },
     "setup.hand_height": {
-      "passMin": 0.04,
-      "passMax": 1.29,
+      "passMin": 0.5,
+      "passMax": 0.93,
       "rampSd": 0.1,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th 0.54 to 0.86. Fault-clip reps outside: 3 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.04 to 1.29."
     },
     "setup.ball_close": {
-      "passMin": 0.21,
-      "passMax": 1.27,
+      "passMin": 0.47,
+      "passMax": 1.07,
       "rampSd": 0.1,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th 0.54 to 0.94. Fault-clip reps outside: 0 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.21 to 1.27."
     },
     "setup.elbow_bend": {
-      "passMin": 15.0,
-      "passMax": 180,
+      "passMin": 49,
+      "passMax": 112,
       "rampSd": 8,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 46 shots; ideal = pros' 20th–80th 52.0 to 104.0. Fault-clip reps outside: 0 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 46 shots); each 8 outside adds 1. Was 15.0 to 180."
     },
     "setup.hips_over_knees": {
-      "passMin": -0.69,
-      "passMax": 0.07,
+      "passMin": -0.51,
+      "passMax": -0.24,
       "rampSd": 0.08,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 34 shots; ideal = pros' 20th–80th -0.47 to -0.31. Fault-clip reps outside: 0 of 0."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 34 shots); each 0.08 outside adds 1. Was -0.69 to 0.07."
     },
     "load.knee_bend": {
-      "passMin": 90,
-      "passMax": 165,
+      "passMin": 105,
+      "passMax": 160,
       "rampSd": 8,
-      "reason": "Rise (as the ball starts rising): too bent below 90° (the dip too deep; flags Robinson #1, Lillard #2 and the too-deep fault clip), too straight above 165° (the ball going up before the legs load, D34). Pros (57 shots): 83–174°, 20th–80th 120–159°; above 165° are Ben Simmons (4) and Curry clip-2 #13."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 53 shots); each 8 outside adds 1. Was 90 to 165."
     },
     "load.hips_over_knees": {
-      "passMin": -1.0,
-      "passMax": -0.2,
+      "passMin": -0.67,
+      "passMax": -0.4,
       "rampSd": 0.08,
-      "reason": "No reference shot shows the fault (knees far ahead with an upright back, or sitting far back). The plan's −0.85 to −0.35 failed Robinson #1's fine deep sit (−0.93) and Klay (−0.30, −0.25), whose straight legs Load depth already flags. Edges set just outside the good range. Read only with the knees bent past 150° (D34): with straight legs the hips sit over the knees whatever the posture.",
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 35 shots); each 0.08 outside adds 1. Was -1.0 to -0.2.",
       "sheet": "review-to-confirm/coach-hips-over-knees.png"
     },
     "load.back": {
-      "passMin": 4.0,
-      "passMax": 34.0,
+      "passMin": 13,
+      "passMax": 28,
       "rampSd": 3,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th 14.0 to 25.0. Fault-clip reps outside: 1 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was 4.0 to 34.0."
     },
     "load.hand_height": {
-      "passMin": -0.11,
-      "passMax": 1.37,
+      "passMin": 0.11,
+      "passMax": 0.4,
       "rampSd": 0.1,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th 0.16 to 0.34. Fault-clip reps outside: 0 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was -0.11 to 1.37."
     },
     "load.ball_close": {
-      "passMin": 0.51,
-      "passMax": 1.06,
+      "passMin": 0.59,
+      "passMax": 0.89,
       "rampSd": 0.1,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th 0.6 to 0.83. Fault-clip reps outside: 1 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.51 to 1.06."
     },
     "load.elbow_bend": {
-      "passMin": 78.0,
-      "passMax": 180,
+      "passMin": 93,
+      "passMax": 141,
       "rampSd": 8,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 42 shots; ideal = pros' 20th–80th 105.0 to 135.0. Fault-clip reps outside: 1 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 42 shots); each 8 outside adds 1. Was 78.0 to 180."
     },
     "arrival.knee_bend": {
-      "passMin": 100,
-      "passMax": 180,
+      "passMin": 111,
+      "passMax": 168,
       "rampSd": 8,
-      "reason": "Too bent when the ball reaches set point (shown as Set point): the legs late to drive. Pros (58 shots, D33 keyframes): 106–174°, 10th–90th 111–168°. Below 100° flags clip-1 #2 (90°), clip-2 (98–99°) and clip-7 #4 (98°)."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 8 outside adds 1. Was 100 to 180."
     },
     "arrival.leg_drive": {
       "passMin": -5,
       "passMax": 90,
-      "rampSd": 5,
-      "reason": "Sequencing as a position (docs/sequencing-redesign-confirmation.md): where the legs are when the ball arrives at set point (0 = hips at their lowest, 100 = highest). Pros read -2 to 57 (Buddy Hield's one-motion shot arrives with the legs still at the bottom, -2 to 37). The set-point-early fault reps (reference-data/fault-clips/clip-1) read -29 and -4: the ball waits at set point while the legs are still going down; the long hold flags both. Upper edge kept loose (90): the youth shooter (58 to 87) and my too-deep reps (81, 89) arrive with the legs well into their drive, and a late set point isn't a coach-set fault yet (open question 28). D35: below −10 (the hips clearly still going down; Luka Doncic's −5 to −6 is settling) scores at most 40 points, less the further down."
+      "rampSd": 1.5,
+      "reason": "Where the legs are (0 = the dip bottom, 100 = straight) when the ball reaches set point. Below −5 the hips are still going down; each 1.5 below adds 1 (D36), so −10 reads 4 (red) and Luka Doncic's −5 to −6 reads 1. Above 90 the legs are already straight. Pros −2 to 57, youth 58–87."
     },
     "arrival.hand_height": {
-      "passMin": -0.45,
-      "passMax": 0.5,
+      "passMin": -0.19,
+      "passMax": 0.19,
       "rampSd": 0.1,
-      "reason": "Hands when the ball reaches set point (moved from the release start, D33), against the head in torso lengths. Pros (58 shots, D33 keyframes): −0.41 to 0.30 (Buddy Hield's one-motion set below the chin, Wembanyama above the head); every fault rep −0.09 to 0.16. Same band as before."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was -0.45 to 0.5."
     },
     "arrival.hold": {
       "passMin": 0,
@@ -99,22 +99,22 @@
       "reason": "How long the ball waits at set point (D33): from the ball reaching set point to the release starting, as a % of Rise → Finish (internal load → release; the old dip-bottom ruler was as short as 12 frames and moved shot scores by 20 points between 20 and 30 fps). Pros 0–37% (Anthony Edwards #2) except Ben Simmons (42%, 44%); the release-late fault reps (clip-8) read 39.5–45%, clip-2 38–41%."
     },
     "arrival.elbow_bend": {
-      "passMin": 0,
-      "passMax": 100,
+      "passMin": 46,
+      "passMax": 94,
       "rampSd": 8,
-      "reason": "Elbow when the ball reaches set point (moved from the release start, D33). Pros (58 shots, D33 keyframes): 33–100° except Anthony Edwards #2 (139°, flagged as before). Upper limit only; a straighter arm at set point is a push."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 8 outside adds 1. Was 0 to 100."
     },
     "arrival.back": {
-      "passMin": -10.0,
-      "passMax": 26.0,
+      "passMin": -2,
+      "passMax": 16,
       "rampSd": 3,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th -2.0 to 8.0. Fault-clip reps outside: 0 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -10.0 to 26.0."
     },
     "arrival.hips_over_knees": {
-      "passMin": -0.85,
-      "passMax": 0.0,
+      "passMin": -0.61,
+      "passMax": -0.28,
       "rampSd": 0.08,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 36 shots; ideal = pros' 20th–80th -0.58 to -0.31. Fault-clip reps outside: 0 of 20."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 36 shots); each 0.08 outside adds 1. Was -0.85 to 0.0."
     },
     "setPoint.leg_drive": {
       "passMin": -5,
@@ -123,40 +123,40 @@
       "reason": "Where the legs are when the release starts (0 = hips at their lowest, 100 = highest). Pros -2 to 96 (Robinson 92-96: release as the legs finish). Every release-late fault rep (reference-data/fault-clips/clip-2, clip-3) reads 99-100: the legs are already straight. A thin margin, so the ramp is steep (0.5): 99 is a 4 (red)."
     },
     "setPoint.back": {
-      "passMin": -11.0,
-      "passMax": 18.0,
+      "passMin": -3,
+      "passMax": 11,
       "rampSd": 3,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th -2.0 to 6.0. Fault-clip reps outside: 0 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -11.0 to 18.0."
     },
     "setPoint.hips_over_knees": {
-      "passMin": -0.63,
-      "passMax": -0.02,
+      "passMin": -0.44,
+      "passMax": -0.17,
       "rampSd": 0.08,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 28 shots; ideal = pros' 20th–80th -0.41 to -0.21. Fault-clip reps outside: 0 of 11."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 28 shots); each 0.08 outside adds 1. Was -0.63 to -0.02."
     },
     "setPoint.hand_height": {
-      "passMin": -0.63,
-      "passMax": 0.4,
+      "passMin": -0.19,
+      "passMax": 0.26,
       "rampSd": 0.1,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th -0.1 to 0.25. Fault-clip reps outside: 0 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was -0.63 to 0.4."
     },
     "setPoint.elbow_bend": {
-      "passMin": 23.0,
-      "passMax": 140.0,
+      "passMin": 46,
+      "passMax": 95,
       "rampSd": 8,
-      "reason": "Scored since D35 (was style). Limits: the pros' range (Ben Simmons left out) widened by 10 % each side, 54 shots; ideal = pros' 20th–80th 54.0 to 87.0. Fault-clip reps outside: 0 of 23."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 8 outside adds 1. Was 23.0 to 140.0."
     },
     "release.knee_bend": {
-      "passMin": 140,
+      "passMin": 150,
       "passMax": 180,
       "rampSd": 8,
-      "reason": "Too bent with the arm extended (shown as Finish): the shot finished before the legs. Pros (58 shots, D33 keyframes): 145–180°, 10th–90th 150–179°. 140° passes every pro (Wembanyama #13: 145°)."
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots), no upper limit (straighter is fine); each 8 outside adds 1. Was 140 to 180."
     },
     "release.elbow_bend": {
-      "passMin": 140,
+      "passMin": 150,
       "passMax": 180,
       "rampSd": 8,
-      "reason": "The shots reading 145–150° (Lillard #3, Buddy #2 and #4, Klay #2) all show a fully extended arm: an arm angled toward the camera reads short in 2D. 140° passes those and fails an arm that stops short (~120–130°).",
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots), no upper limit (straighter is fine); each 8 outside adds 1. Was 140 to 180.",
       "sheet": "review-to-confirm/coach-release-elbow.png"
     },
     "release.hand_height": {
@@ -168,10 +168,10 @@
       "hidden": true
     },
     "release.back": {
-      "passMin": -5,
-      "passMax": 90,
+      "passMin": -6,
+      "passMax": 5,
       "rampSd": 3,
-      "reason": "Unchanged (≥ −5°). Every reference shot is between −3° and +13°: upright or leaning slightly into the shot.",
+      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -5 to 90.",
       "sheet": "review-to-confirm/coach-release-back.png"
     }
   },

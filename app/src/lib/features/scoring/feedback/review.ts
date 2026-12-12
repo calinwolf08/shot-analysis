@@ -19,15 +19,8 @@ import {
 } from "basketball-shot-analysis";
 import { wholeScore, type CheckResult } from "../keyframes/score";
 import { DEFAULT_FOCUS, inFocus, type FeedbackFocus } from "./focus";
-import { type ItemBand } from "./readback";
-import {
-  FAULT_WORDS,
-  IDEAL,
-  itemPoints,
-  pointsBand,
-  type FaultResult,
-  type ShotScore,
-} from "./score";
+import { itemBand, type ItemBand } from "./readback";
+import { FAULT_WORDS, type FaultResult, type ShotScore } from "./score";
 
 /**
  * The keyframe the page opens on: its worst item in the focus (faults
@@ -91,19 +84,13 @@ export function standardValue(r: CheckResult): string {
     const i = p.indexOf(" too ");
     return i > 0 ? p.slice(i + 1) : dir;
   };
-  if (shown === 0) {
-    // Inside the limits but outside the ideal band: "slightly …" (D35).
-    if (itemPoints(r) >= 99.95 || r.value === null) return "in zone";
-    const ideal = IDEAL[r.id];
-    const dir = ideal && r.value < ideal[0] ? "low" : "high";
-    return `slightly ${words(CHECK_DEFS[r.check][dir], dir)}`;
-  }
+  if (shown === 0) return "in zone";
   return `${words(r.phrase ?? "", r.direction === "low" ? "low" : "high")} by ${shown}`;
 }
 
-/** A standard's color: green only inside its ideal band (D35). */
+/** A standard's color from its shown number: 0 green, 1–3 yellow, 4+ red (D36). */
 export function standardBand(r: CheckResult): ItemBand | null {
-  return r.score === null ? null : pointsBand(itemPoints(r));
+  return r.score === null ? null : itemBand(r.score);
 }
 
 /**
@@ -193,10 +180,10 @@ export function formRows(score: ShotScore, k: Keyframe): FormRow[] {
 /** A keyframe chip's mark: its worst fault or standard (null: nothing scored). */
 export function keyframeBand(score: ShotScore, k: Keyframe): ItemBand | null {
   if (score.form.faults.some((f) => f.fails && f.keyframe === k)) return "red";
-  const points = score.form.standards
+  const scores = score.form.standards
     .filter((r) => r.keyframe === k && r.score !== null)
-    .map((r) => itemPoints(r));
-  return points.length ? pointsBand(Math.min(...points)) : null;
+    .map((r) => r.score!);
+  return scores.length ? itemBand(Math.max(...scores)) : null;
 }
 
 /** Keyframes with a failing fault (red marks on the chips and the scrubber). */

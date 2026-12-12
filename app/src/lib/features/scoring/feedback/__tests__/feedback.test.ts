@@ -13,7 +13,7 @@ import {
   formText,
   itemBand,
   itemPoints,
-  pointsBand,
+  IDEAL,
   readbackItems,
   readbackText,
   resolveFocus,
@@ -61,7 +61,8 @@ function fixture(id: string): ShotKeyframes {
  * The fixtures' base shot sits deep: its knees at Set point (84°) are past
  * the 100° floor (D33), said on most of them.
  */
-const KNEES = "Knees, at set point, too bent by 2.";
+const KNEES = "Knees, at set point, too bent by 4.";
+const HIPS = "Hips, at set point, too far back by 3.";
 const spoken = (id: string, focus: FeedbackFocus = DEFAULT_FOCUS) =>
   readbackText(readbackItems(scoreShot(fixture(id), targets), focus));
 
@@ -74,23 +75,12 @@ describe("scores /100", () => {
       passMin: -5,
       passMax: 97,
     });
-    // setPoint.leg_drive: ideal 38–90, zone −5 to 97.
+    // D36: 100 in the zone (no ideal bands), −10 per ramp outside.
     expect(itemPoints(item("setPoint.leg_drive", 60))).toBe(100);
-    expect(itemPoints(item("setPoint.leg_drive", 97))).toBeCloseTo(80);
-    expect(itemPoints(item("setPoint.leg_drive", 93.5))).toBeCloseTo(90);
-    expect(itemPoints(item("setPoint.leg_drive", 16.5))).toBeCloseTo(90);
-    expect(itemPoints(item("setPoint.leg_drive", 100, 6))).toBeCloseTo(20);
+    expect(itemPoints(item("setPoint.leg_drive", 97))).toBe(100);
+    expect(itemPoints(item("setPoint.leg_drive", 100, 1))).toBe(90);
+    expect(itemPoints(item("setPoint.leg_drive", 100, 6))).toBe(40);
     expect(itemPoints(item("setPoint.leg_drive", 120, 46))).toBe(0);
-    // No ideal band: 100 anywhere in the zone.
-    expect(itemPoints(item("load.load_depth", 0.8))).toBe(100);
-    // D35: hips clearly still going down at set point (below −10): at most
-    // a fault's points, less the further down.
-    expect(itemPoints(item("arrival.leg_drive", -19, 2.8))).toBe(31);
-    expect(itemPoints(item("arrival.leg_drive", -6, 0.2))).toBeCloseTo(78);
-    // Colors follow the ideal band: green only inside it.
-    expect(pointsBand(100)).toBe("green");
-    expect(pointsBand(90)).toBe("yellow");
-    expect(pointsBand(40)).toBe("red");
     // ¾ mean + ¼ worst.
     expect(shotScore([100, 60])).toBe(75);
     expect(shotScore([100, 100, 90])).toBe(95);
@@ -104,6 +94,7 @@ describe("scores /100", () => {
     expect(itemBand(0.2)).toBe("yellow");
     expect(itemBand(3)).toBe("yellow");
     expect(itemBand(3.1)).toBe("red");
+    expect(IDEAL).toEqual({});
   });
 
   // The fixtures' base shot sits deep: knees 84° at Set point (past the
@@ -111,7 +102,7 @@ describe("scores /100", () => {
   // the other items in or near their ideal bands.
   it("the base shot: ¾ mean + ¼ worst (the knees at set point)", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.score).toBe(85.9);
+    expect(s.score).toBe(88);
     expect(s.form.standards).toHaveLength(27);
     expect(s.keyframes).toEqual([
       "setup",
@@ -138,7 +129,7 @@ describe("scores /100", () => {
     expect(
       s.form.standards.find((r) => r.id === "arrival.hold")!.score,
     ).toBeGreaterThan(0);
-    expect(s.score).toBe(73.8);
+    expect(s.score).toBe(80.2);
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -153,7 +144,7 @@ describe("scores /100", () => {
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(79.9);
+    expect(s.score).toBe(80.3);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -181,49 +172,63 @@ describe("scores /100", () => {
 });
 
 describe("readback per fixture (Auto focus)", () => {
+  // D36: the zone is the pros' 10th–90th percentile. The fixtures' base
+  // shot sits deep (knees 84° at Set point) with the hips back and the trunk
+  // forward there, said on most of them.
   const cases: [string, string][] = [
-    // The base shot's deep sit (knees 84° at Set point) is in most fixtures.
-    ["seq-base", KNEES],
-    ["seq-dip-early", KNEES],
-    ["seq-dip-late", KNEES],
+    [
+      "seq-base",
+      `${KNEES} ${HIPS} Leaning, at set point, too far forward by 2.`,
+    ],
+    ["seq-dip-early", `${KNEES} ${HIPS} Leaning, at load, too far back by 2.`],
+    [
+      "seq-dip-late",
+      `${KNEES} Hips, at set point, too far back by 2. Leaning, at set point, too far forward by 2.`,
+    ],
     // The rise starts later, deeper in the dip: the knees at Rise instead.
-    ["seq-rise-late", "Knees, at rise, too bent by 1."],
+    [
+      "seq-rise-late",
+      "Knees, at rise, too bent by 3. Hips, at rise, too far back by 2. Leaning, at finish, too far forward by 1.",
+    ],
     // Set at the bottom: the hips still going down as the ball reaches set
-    // point, and the knees still bent at the release and finish.
+    // point (red: each 1.5 below −5 adds 1).
     [
       "style-two-motion-bottom",
-      "Legs, at set point, too slow by 5. Knees, at finish, too bent by 3. Hips, at release, too far back by 2.",
+      "Legs, at set point, too slow by 10. Hips, at release, too far back by 5. Leaning, at set point, too far forward by 5.",
     ],
     [
       "seq-release-late",
-      "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hold, at set point, too long by 2.",
+      `Legs, at release, too far ahead by 6. ${KNEES} ${HIPS}`,
     ],
     // Set point 4 frames late: the legs are straight when the release starts.
     [
       "seq-set-point-late",
-      "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 1. Hold, at set point, too long by 1.",
+      "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hips, at rise, too far back by 2.",
     ],
     // Set point early: the head drifts, and the knees are still bent at the
     // finish.
     [
       "seq-set-point-early",
-      "Head, at finish, drifted forward. Knees, at finish, too bent by 5. Hips, at release, too far back by 2.",
+      "Head, at finish, drifted forward. Knees, at finish, too bent by 7. Hips, at release, too far back by 5.",
     ],
     [
       "style-set-and-hold",
-      "Legs, at release, too far ahead by 6. Hold, at set point, too long by 4. Knees, at set point, too bent by 3.",
+      `Legs, at release, too far ahead by 6. Hold, at set point, too long by 4. ${KNEES}`,
     ],
-    ["seq-rise-early", "Knees, at set point, too bent by 3."],
     [
-      "fault-shoulder-shrug",
-      "Shoulders, at rise, shrugged. Knees, at set point, too bent by 3.",
+      "seq-rise-early",
+      `${KNEES} Leaning, at set point, too far forward by 3. ${HIPS}`,
     ],
+    ["fault-shoulder-shrug", `Shoulders, at rise, shrugged. ${KNEES} ${HIPS}`],
     [
       "fault-elbow-hitch",
-      "Elbow, at set point, hitched. Knees, at set point, too bent by 3. Hold, at set point, too long by 1.",
+      `Elbow, at set point, hitched. ${KNEES} Leaning, at set point, too far forward by 3.`,
     ],
-    ["fault-head-drift", `Head, at finish, drifted forward. ${KNEES}`],
-    ["fault-lean-back", `${KNEES} Leaning, at finish, too far back by 1.`],
+    ["fault-head-drift", `Head, at finish, drifted forward. ${KNEES} ${HIPS}`],
+    [
+      "fault-lean-back",
+      `${KNEES} ${HIPS} Leaning, at set point, too far forward by 2.`,
+    ],
   ];
   it.each(cases)("%s", (id, line) => {
     expect(spoken(id)).toBe(line);
@@ -237,14 +242,14 @@ describe("readback focus", () => {
       form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
     };
     expect(spoken("seq-set-point-late", focus)).toBe(
-      "Knees, at set point, too bent by 1. Hold, at set point, too long by 1.",
+      "Knees, at set point, too bent by 3. Hips, at rise, too far back by 2. Leaning, at finish, too far forward by 1.",
     );
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(74.2);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(80.8);
   });
   it("faults off", () => {
     expect(
       spoken("fault-elbow-hitch", { ...DEFAULT_FOCUS, faults: false }),
-    ).toBe("Knees, at set point, too bent by 3. Hold, at set point, too long by 1.");
+    ).toBe(`${KNEES} Leaning, at set point, too far forward by 3. ${HIPS}`);
   });
   it("at most 3 items, one per body part, faults → form", () => {
     const shot = fixture("fault-elbow-hitch");
@@ -269,13 +274,13 @@ describe("readback focus", () => {
     };
     const items = readbackItems(scoreShot(worse, targets), DEFAULT_FOCUS);
     expect(items.map((i) => i.area)).toEqual(["fault", "form", "form"]);
-    // The elbow fault takes the elbow; the knees at Rise (60°, 3.75 out)
-    // before one hands item (set point −0.8 is 3.5 out; release hands are
-    // hidden).
+    // The elbow fault takes the elbow; one hands item (set point −0.8 is
+    // 6.1 out; release hands are hidden) before the knees at Rise (60°, 5.6
+    // out).
     expect(items.map((i) => i.id)).toEqual([
       "elbow_hitch",
-      "load.knee_bend",
       "arrival.hand_height",
+      "load.knee_bend",
     ]);
     expect(items[0]!.band).toBe("red");
   });

@@ -19,76 +19,70 @@ interface Case {
   screenshot?: string;
 }
 
-/*
- * The real clip's side-on shot (20190103_180930) is in zone but for its
- * straight legs at Load. The
- * generated fixtures are built from one real recorded shot whose knees stay
- * a little bent at set point (under the 100° floor, D33), so most lines end
- * with that.
- */
-const KNEES = "Knees, at set point, too bent by";
+// D36: the zone is the pros' 10th–90th percentile (1–3 yellow, 4+ red).
+// The generated fixtures' base shot sits deep, with the hips back, at set
+// point; the real side-on clip is upright at Load.
+const KNEES = "Knees, at set point, too bent by 4.";
+const HIPS = "Hips, at set point, too far back by 2.";
 const CASES: Case[] = [
   {
-    // Nearly in zone: straight legs at Load (D34's too-straight limit).
     fixture: "20190103_180930",
-    line: "Knees, at load, too straight by 1.",
-    bands: ["yellow"],
+    line: "Leaning, at load, too far back by 3. Hips, at set point, too far forward by 2. Knees, at load, too straight by 1.",
+    bands: ["yellow", "yellow", "yellow"],
     screenshot: "practice-card-near-zone",
   },
   {
     fixture: "generated/seq-base",
-    line: `${KNEES} 2.`,
-    bands: ["yellow"],
+    line: `${KNEES} ${HIPS} Hands, at load, too low by 2.`,
+    bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/seq-dip-late",
-    line: `${KNEES} 2.`,
-    bands: ["yellow"],
+    line: `${KNEES} ${HIPS} Leaning, at set point, too far forward by 2.`,
+    bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/seq-release-late",
-    line: `Legs, at release, too far ahead by 6. ${KNEES} 3. Hold, at set point, too long by 2.`,
-    bands: ["red", "yellow", "yellow"],
+    line: `Legs, at release, too far ahead by 6. ${KNEES} ${HIPS}`,
+    bands: ["red", "red", "yellow"],
     screenshot: "practice-card-timing",
   },
   {
-    // Set point 4 frames late: the legs are straight as the release starts.
     fixture: "generated/seq-set-point-late",
-    line: `Legs, at release, too far ahead by 6. ${KNEES} 1. Hold, at set point, too long by 1.`,
+    line: "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hips, at rise, too far back by 2.",
     bands: ["red", "yellow", "yellow"],
   },
   {
-    // Set point early; the head drift is a fixture artifact (open question 18).
     fixture: "generated/seq-set-point-early",
-    line: "Head, at finish, drifted forward. Knees, at finish, too bent by 5. Hips, at release, too far back by 2.",
-    bands: ["red", "red", "yellow"],
+    line: "Head, at finish, drifted forward. Knees, at finish, too bent by 7. Hips, at release, too far back by 5.",
+    bands: ["red", "red", "red"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: `Shoulders, at rise, shrugged. ${KNEES} 3.`,
-    bands: ["red", "yellow"],
+    line: `Shoulders, at rise, shrugged. ${KNEES} ${HIPS}`,
+    bands: ["red", "red", "yellow"],
     screenshot: "practice-card-fault",
   },
   {
     fixture: "generated/fault-elbow-hitch",
-    line: `Elbow, at set point, hitched. ${KNEES} 3. Hold, at set point, too long by 1.`,
-    bands: ["red", "yellow", "yellow"],
+    line: `Elbow, at set point, hitched. ${KNEES} Leaning, at set point, too far forward by 3.`,
+    bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/fault-head-drift",
-    line: `Head, at finish, drifted forward. ${KNEES} 2.`,
-    bands: ["red", "yellow"],
+    line: `Head, at finish, drifted forward. ${KNEES} ${HIPS}`,
+    bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/fault-lean-back",
-    line: `${KNEES} 2. Leaning, at finish, too far back by 1.`,
-    bands: ["yellow", "yellow"],
+    line: `${KNEES} ${HIPS} Hands, at load, too low by 2.`,
+    bands: ["red", "yellow", "yellow"],
     screenshot: "practice-card-form",
   },
   {
     fixture: "generated/seq-rise-early",
-    line: `${KNEES} 3.`,
-    bands: ["yellow"],
+    line: `${KNEES} Hands, at load, too low by 4. Leaning, at set point, too far forward by 3.`,
+    bands: ["red", "red", "yellow"],
   },
 ];
 
@@ -133,7 +127,14 @@ test("view check: a shot filmed from the front isn't scored", async ({
 }) => {
   test.setTimeout(120_000);
   await onboard(page, "?e2e=replay", "View");
-  // The clip's second shot faces the camera.
+  // The clip's second shot faces the camera. The flash shows for 2.5 s, while
+  // the first shot's readback may still be speaking: catch it as it shows.
+  const flash = page.getByTestId("practice-wrong-angle");
+  const seen = flash.waitFor({ timeout: 110_000 }).then(async () => {
+    const text = await flash.textContent();
+    await screen(page, "phase3", "practice-move-camera");
+    return text?.trim();
+  });
   const shots = await practiceShots(page, "20190103_180930", 2, {
     pause: false,
   });
@@ -142,8 +143,5 @@ test("view check: a shot filmed from the front isn't scored", async ({
     "Analyzing",
     "Move the camera to your shooting-arm side.",
   ]);
-  await expect(page.getByTestId("practice-wrong-angle")).toHaveText(
-    "Move the camera to your shooting-arm side.",
-  );
-  await screen(page, "phase3", "practice-move-camera");
+  expect(await seen).toBe("Move the camera to your shooting-arm side.");
 });
