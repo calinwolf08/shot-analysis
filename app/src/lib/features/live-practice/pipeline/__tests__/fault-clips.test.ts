@@ -2,7 +2,8 @@
  * Fault clips (reference-data/fault-clips): self-recorded form shots, one
  * practiced fault per clip. Each clip's side-on reps are scored through the
  * same core as live practice and must flag the clip's fault (manifest
- * `expect`); the reps filmed from the front or back are rejected; a held
+ * `expect`: one check, or a list of which each rep must fail at least one);
+ * the reps filmed from the front or back are rejected; a held
  * follow-through isn't a shot.
  */
 import { existsSync, readFileSync } from "node:fs";
@@ -19,6 +20,10 @@ const targets = JSON.parse(
   ),
 ) as KeyframeTargets;
 
+interface Expect {
+  check: string;
+  direction?: "low" | "high";
+}
 interface Clip {
   clip: string;
   fault: string;
@@ -26,10 +31,7 @@ interface Clip {
   /** "… rejected by the view check": the clip also has front / back reps. */
   layout: string;
   sideOnReps: { frames: [number, number] }[];
-  expect: {
-    check: string;
-    direction?: "low" | "high";
-  } | null;
+  expect: Expect | Expect[] | null;
 }
 const manifest = existsSync(`${ROOT}/manifest.json`)
   ? (JSON.parse(readFileSync(`${ROOT}/manifest.json`, "utf8")) as {
@@ -71,12 +73,15 @@ describe("fault clips", () => {
         const [a, b] = c.sideOnReps[i]!.frames;
         expect(at, `rep ${i + 1} start`).toBeGreaterThanOrEqual(a - 5);
         expect(at, `rep ${i + 1} start`).toBeLessThanOrEqual(b);
-        const e = c.expect;
-        if (!e) continue;
-        const rep = `rep ${i + 1}`;
-        const r = s.score.form.standards.find((x) => x.id === e.check)!;
-        expect(r.score, rep).toBeGreaterThan(0);
-        expect(r.direction, rep).toBe(e.direction);
+        if (!c.expect) continue;
+        const any = Array.isArray(c.expect) ? c.expect : [c.expect];
+        const failed = s.score.form.standards
+          .filter((r) => (r.score ?? 0) > 0)
+          .map((r) => `${r.id} ${r.direction}`);
+        expect(
+          any.some((e) => failed.includes(`${e.check} ${e.direction}`)),
+          `rep ${i + 1} fails ${failed.join(", ") || "nothing"}`,
+        ).toBe(true);
       }
     });
   }

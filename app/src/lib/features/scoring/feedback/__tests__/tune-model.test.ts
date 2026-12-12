@@ -40,15 +40,16 @@ const withCheck = (p: TuneParams, id: string, w: Partial<TuneParams["checks"][st
 
 describe("tuning model", () => {
   it("reads the app's windows", () => {
-    expect(app.checks["load.load_depth"]).toMatchObject({
-      passMin: 0.66,
-      passMax: 1,
-      rampSd: 0.03,
+    // D33: a "too bent" knee floor at Rise replaces load depth.
+    expect(app.checks["load.knee_bend"]).toMatchObject({
+      passMin: 90,
+      passMax: 180,
+      rampSd: 8,
       scored: true,
-      ideal: [0.77, 1],
+      ideal: [90, 180],
     });
+    expect(app.checks["load.load_depth"]).toBeUndefined();
     expect(app.checks["release.hand_height"]?.scored).toBe(false);
-    expect(app.checks["rise.ball_path"]?.scored).toBe(false);
     expect(app.scoring.worstWeight).toBe(0.25);
   });
 
@@ -61,10 +62,10 @@ describe("tuning model", () => {
 
   it("matches the offline experiments for Klay", () => {
     // D31: no load depth upper limit, ball path hidden; D33: Set point always counted.
-    expect(round1(klay(app).overall)).toBe(97.5);
+    expect(round1(klay(app).overall)).toBe(97.6);
     expect(klay(app).sequencing).toBe(100);
-    // A narrower load depth window can only lower it.
-    const narrow = withCheck(app, "load.load_depth", { passMax: 0.88, ideal: [0.77, 0.88] });
+    // A shorter hold limit can only lower it.
+    const narrow = withCheck(app, "arrival.hold", { passMax: 5, ideal: [0, 5] });
     expect(klay(narrow).overall!).toBeLessThan(klay(app).overall!);
   });
 
@@ -85,10 +86,10 @@ describe("tuning model", () => {
   });
 
   it("exports the changes and imports them back", () => {
-    const tuned = withCheck(app, "load.load_depth", { passMax: 0.95, ideal: [0.77, 0.92] });
+    const tuned = withCheck(app, "load.knee_bend", { passMin: 95, ideal: [100, 180] });
     expect(diffParams(app, tuned)).toEqual([
-      { id: "load.load_depth", field: "passMax", app: 1, tuned: 0.95 },
-      { id: "load.load_depth", field: "ideal", app: [0.77, 1], tuned: [0.77, 0.92] },
+      { id: "load.knee_bend", field: "passMin", app: 90, tuned: 95 },
+      { id: "load.knee_bend", field: "ideal", app: [90, 180], tuned: [100, 180] },
     ]);
     const off = { ...tuned, faults: { ...tuned.faults, head_drift: { ...tuned.faults.head_drift!, enabled: false } } };
     const x = JSON.parse(JSON.stringify(exportParams("t", app, off)));

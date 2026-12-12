@@ -55,14 +55,17 @@ export type ChipBand = ItemBand | "style" | "none";
 
 /** The standards' names on the Form tab (the plan's names). */
 export const STANDARD_NAME: Readonly<Record<string, string>> = {
-  "load.load_depth": "Load depth",
+  "setup.knee_bend": "Knee bend",
+  "load.knee_bend": "Knee bend",
   "load.hips_over_knees": "Hips over knees",
-  "rise.ball_path": "Ball path",
+  "arrival.knee_bend": "Knee bend",
   "arrival.leg_drive": "Legs driving",
-  "setPoint.hand_height": "Hands at head",
-  "setPoint.hold": "No wait at set point",
+  "arrival.hand_height": "Hands at head",
+  "arrival.hold": "No wait at set point",
+  "arrival.elbow_bend": "Elbow bent",
+  "setPoint.knee_bend": "Knee bend",
   "setPoint.leg_drive": "Release before legs straight",
-  "setPoint.elbow_bend": "Elbow bent",
+  "release.knee_bend": "Knee bend",
   "release.elbow_bend": "Arm extension",
   "release.hand_height": "Hands",
   "release.back": "No lean back",

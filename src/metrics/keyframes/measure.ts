@@ -48,11 +48,7 @@ import {
   type Side,
 } from "../v3/signals";
 import { overrideEvents } from "../v3/metrics";
-import {
-  sequencingFromSignals,
-  shotSpanMs,
-  type ShotSequencing,
-} from "../sequencing/core";
+import { sequencingFromSignals, type ShotSequencing } from "../sequencing/core";
 import {
   ballArrival,
   legDrive,
@@ -89,9 +85,10 @@ import {
  * keyframe (the ball slowing down at set point), Rise where the wrist passes
  * chest height, the hold from Arrival, leg drive (hips lowest → highest) at
  * Setup / Load / Arrival / Set point, and % of the shot from the hips' lowest
- * point.
+ * point. 13 (D33): the hold measured at Arrival, as a % of Load → Release
+ * (shown as Rise → Finish); Setup falls back to the knees starting to bend.
  */
-export const KEYFRAME_SCHEMA_VERSION = 12 as const;
+export const KEYFRAME_SCHEMA_VERSION = 13 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -423,13 +420,18 @@ export function keyframesFromSignals(
         return h === null || leg === null || leg <= 0 ? null : h / leg;
       }
       case "hold": {
-        // Arrival → the release starting, as a % of the shot (a slow shot
-        // doesn't read as a longer hold).
-        const a = kf.arrival;
-        const span = shotSpanMs(sig, ev);
-        return a === null || span === null
+        // Set point (arrival) → the release starting, as a % of Rise →
+        // Finish (internal load → release): a slow shot doesn't read as a
+        // longer hold, and the ruler is long enough to be stable at 20 fps
+        // (D33; the old dip-bottom ruler could be 12 frames).
+        const sp = kf.setPoint;
+        const from = kf.load;
+        const to = kf.release;
+        if (sp === null || from === null || to === null) return null;
+        const span = timeAt(sig, to) - timeAt(sig, from);
+        return span <= 0
           ? null
-          : (100 * (timeAt(sig, x) - timeAt(sig, a)) * 1000) / span;
+          : (100 * Math.max(0, timeAt(sig, sp) - timeAt(sig, x))) / span;
       }
       case "leg_drive":
         return drive(x);

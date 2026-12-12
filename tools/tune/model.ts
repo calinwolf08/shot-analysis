@@ -34,7 +34,7 @@ import {
 
 export const SEQUENCING_KEYS: readonly string[] = [
   "arrival.leg_drive",
-  "setPoint.hold",
+  "arrival.hold",
   "setPoint.leg_drive",
 ];
 

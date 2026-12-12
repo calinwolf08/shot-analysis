@@ -1,12 +1,17 @@
 {
   "note": "Coach-set targets for the scored form standards (docs/feedback-v2-plan.md, Phase 2). Set by judgment and checked against screenshot sheets of the reference shots (reference-data/coach-reference.json, `npm run targets:measure`); reasons in docs/coach-targets.md. `npm run targets:build:pros:keyframes` applies them as overrides; every other check is style (unscored, display only). A one-sided target uses a bound no real value reaches.",
   "checks": {
-    "load.load_depth": {
-      "passMin": 0.66,
-      "passMax": 1.0,
-      "rampSd": 0.03,
-      "reason": "Read at the deepest knee bend. Lower limit only (D31): below 0.66 is too deep (coach call), even though Damian Lillard #2 (0.635) and Duncan Robinson #1 (0.642) go that deep — pros have form flaws too. The too-deep fault clips (reference-data/fault-clips/clip-5) read 0.630 and 0.582; normal reps 0.70–0.83. No upper limit: a shallow, quick dip (Stephen Curry 0.93–0.97, Klay Thompson 0.92–0.96) is a style, not a fault, and the energy-transfer checks (docs/movement-analysis.md, Step 4) don't mark it as wasteful. 1.0 (straight legs) is a bound no real dip reaches.",
-      "sheet": "review-to-confirm/coach-load-depth.png"
+    "setup.knee_bend": {
+      "passMin": 125,
+      "passMax": 180,
+      "rampSd": 8,
+      "reason": "Too bent as the ball starts dropping (shown as Load, D33). Pros (58 shots, D33 keyframes): 128–179°, 10th–90th 136–174°; no fault clip goes below 157°. Floor only: straight legs here are fine."
+    },
+    "load.knee_bend": {
+      "passMin": 90,
+      "passMax": 180,
+      "rampSd": 8,
+      "reason": "Too bent as the ball starts rising (shown as Rise): the dip too deep. Replaces load depth (D33), read at this keyframe so the marker stays on it. Pros (58 shots, D33 keyframes): 83–174°, 10th–90th 104–165°. Below 90° flags the same shots as the old 0.66 load depth limit: Duncan Robinson #1 (83°), Damian Lillard #2 (85°) and the too-deep fault clip (clip-5: 87°, 74°)."
     },
     "load.hips_over_knees": {
       "passMin": -1.0,
@@ -15,13 +20,11 @@
       "reason": "No reference shot shows the fault (knees far ahead with an upright back, or sitting far back). The plan's −0.85 to −0.35 failed Robinson #1's fine deep sit (−0.93) and Klay (−0.30, −0.25), whose straight legs Load depth already flags. Edges set just outside the good range.",
       "sheet": "review-to-confirm/coach-hips-over-knees.png"
     },
-    "rise.ball_path": {
-      "passMin": -3,
-      "passMax": 0.72,
-      "rampSd": 0.04,
-      "reason": "Lillard (0.73–0.75), JJ #2 (0.74) and Klay (0.83–0.84) visibly push the ball out from the body; every other reference shot keeps it close. HIDDEN for now (D31): the measure doesn't tell the pull-on-rise fault apart from good pros — the fault reps (reference-data/fault-clips/clip-4) read 0.77 and 0.84, inside Klay (0.83–0.84), Kevin Durant (0.86), Luka Doncic (0.83–0.86) and Anthony Edwards (0.83) — so it isn't scored, spoken or shown until it is measured better.",
-      "sheet": "review-to-confirm/coach-ball-path.png",
-      "hidden": true
+    "arrival.knee_bend": {
+      "passMin": 100,
+      "passMax": 180,
+      "rampSd": 8,
+      "reason": "Too bent when the ball reaches set point (shown as Set point): the legs late to drive. Pros (58 shots, D33 keyframes): 106–174°, 10th–90th 111–168°. Below 100° flags clip-1 #2 (90°), clip-2 (98–99°) and clip-7 #4 (98°)."
     },
     "arrival.leg_drive": {
       "passMin": -5,
@@ -29,18 +32,29 @@
       "rampSd": 5,
       "reason": "Sequencing as a position (docs/sequencing-redesign-confirmation.md): where the legs are when the ball arrives at set point (0 = hips at their lowest, 100 = highest). Pros read -2 to 57 (Buddy Hield's one-motion shot arrives with the legs still at the bottom, -2 to 37). The set-point-early fault reps (reference-data/fault-clips/clip-1) read -29 and -4: the ball waits at set point while the legs are still going down; the long hold flags both. Upper edge kept loose (90): the youth shooter (58 to 87) and my too-deep reps (81, 89) arrive with the legs well into their drive, and a late set point isn't a coach-set fault yet (open question 28)."
     },
-    "setPoint.hand_height": {
+    "arrival.hand_height": {
       "passMin": -0.45,
       "passMax": 0.5,
       "rampSd": 0.1,
-      "reason": "The set point keyframe is where the elbow starts to extend. In a one-motion shot that happens while the ball is still rising past the chin (Buddy, the youth player: −0.41 to −0.18, poses checked against the video), so the plan's ≥ −0.10 would fail the one-motion shot everyone is graded against. −0.45 passes it and fails a release that starts from the chest (about −0.8). Upper limit +0.5 (user): above the highest pro (+0.26), flags hands set well above the head.",
-      "sheet": "review-to-confirm/coach-set-point-hands.png"
+      "reason": "Hands when the ball reaches set point (moved from the release start, D33), against the head in torso lengths. Pros (58 shots, D33 keyframes): −0.41 to 0.30 (Buddy Hield's one-motion set below the chin, Wembanyama above the head); every fault rep −0.09 to 0.16. Same band as before."
     },
-    "setPoint.hold": {
+    "arrival.hold": {
       "passMin": 0,
-      "passMax": 47,
+      "passMax": 38,
       "rampSd": 4,
-      "reason": "How long the ball waits at set point, % of the shot (hips lowest -> arm extended): from the ball slowing to half its peak upward speed (wrist against the head) to the release starting. Pros 0 to 47 (Edwards #2, a 134 ms hold in a fast shot; Lillard 38-43); youth 0. The set-point-early reps read 58 and 98, release-late 52-55, the pull-on-rise reps 45-48 and one of my clean low-arc reps 52 (clip-7 #3, a visible pause)."
+      "reason": "How long the ball waits at set point (D33): from the ball reaching set point to the release starting, as a % of Rise → Finish (internal load → release; the old dip-bottom ruler was as short as 12 frames and moved shot scores by 20 points between 20 and 30 fps). Pros 0–37% (Anthony Edwards #2) except Ben Simmons (42%, 44%); the release-late fault reps (clip-8) read 39.5–45%, clip-2 38–41%."
+    },
+    "arrival.elbow_bend": {
+      "passMin": 0,
+      "passMax": 100,
+      "rampSd": 8,
+      "reason": "Elbow when the ball reaches set point (moved from the release start, D33). Pros (58 shots, D33 keyframes): 33–100° except Anthony Edwards #2 (139°, flagged as before). Upper limit only; a straighter arm at set point is a push."
+    },
+    "setPoint.knee_bend": {
+      "passMin": 110,
+      "passMax": 180,
+      "rampSd": 8,
+      "reason": "Too bent as the release starts (shown as Release). Pros (58 shots, D33 keyframes): 108–175°, 10th–90th 118–170°; Victor Wembanyama #1 (108°) is just under."
     },
     "setPoint.leg_drive": {
       "passMin": -5,
@@ -48,12 +62,11 @@
       "rampSd": 0.5,
       "reason": "Where the legs are when the release starts (0 = hips at their lowest, 100 = highest). Pros -2 to 96 (Robinson 92-96: release as the legs finish). Every release-late fault rep (reference-data/fault-clips/clip-2, clip-3) reads 99-100: the legs are already straight. A thin margin, so the ramp is steep (0.5): 99 is a 4 (red)."
     },
-    "setPoint.elbow_bend": {
-      "passMin": 0,
-      "passMax": 100,
+    "release.knee_bend": {
+      "passMin": 140,
+      "passMax": 180,
       "rampSd": 8,
-      "reason": "Unchanged (≤ 100°). Every reference shot folds the elbow to 33–99°; a straighter arm at set point is a push.",
-      "sheet": "review-to-confirm/coach-set-point-elbow.png"
+      "reason": "Too bent with the arm extended (shown as Finish): the shot finished before the legs. Pros (58 shots, D33 keyframes): 145–180°, 10th–90th 150–179°. 140° passes every pro (Wembanyama #13: 145°)."
     },
     "release.elbow_bend": {
       "passMin": 140,

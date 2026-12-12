@@ -8,7 +8,6 @@
  */
 import {
   ALL_CHECK_KEYS,
-  KEYFRAMES,
   checkKey,
   parseCheckKey,
   type CheckId,
@@ -49,9 +48,10 @@ function pick(
   });
 }
 
-const LEGS: readonly Keyframe[] = [
+/** The keyframes the review shows (D33): Load, Rise, Set point, Release, Finish. */
+const SHOWN: readonly Keyframe[] = [
+  "setup",
   "load",
-  "rise",
   "arrival",
   "setPoint",
   "release",
@@ -68,34 +68,31 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
     id: "legs",
     name: "Legs",
     description:
-      "Knees, hips and leg drive from Load to Release: are your legs driving as the ball reaches set point?",
+      "Knees, hips and leg drive from Load to Finish: are your legs driving as the ball reaches set point?",
     checks: pick(
       ["knee_bend", "load_depth", "hips_over_knees", "leg_drive"],
-      LEGS,
+      SHOWN,
     ),
   },
   {
     id: "timing",
     name: "Timing",
     description:
-      "Where your legs are when the ball arrives at set point and when the release starts, and how long the ball waits there.",
+      "Where your legs are when the ball reaches set point and when the release starts, and how long the ball waits there.",
     checks: pick(["leg_drive", "hold"], ["arrival", "setPoint"]),
   },
   {
     id: "set-point",
     name: "Set point",
     description:
-      "Hands and elbow as the ball arrives at set point, the ball's path on the way up, and how long you hold it.",
-    checks: pick(
-      ["hand_height", "ball_path", "elbow_bend", "hold"],
-      ["rise", "arrival", "setPoint"],
-    ),
+      "Hands and elbow as the ball reaches set point, and how long you hold it.",
+    checks: pick(["hand_height", "elbow_bend", "hold"], ["arrival"]),
   },
   {
     id: "dip",
     name: "Dip & load",
     description:
-      "Where the ball goes and how you sit into the shot at Setup and Load.",
+      "Where the ball goes and how you sit into the shot at Load and Rise.",
     checks: pick(
       ["hand_height", "ball_close", "knee_bend", "load_depth", "back"],
       ["setup", "load"],
@@ -104,14 +101,14 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
   {
     id: "release",
     name: "Release",
-    description: "Hands and elbow at the release, plus staying tall.",
+    description: "Arm extension, hands and staying tall at the finish.",
     checks: pick(["hand_height", "elbow_bend", "back"], ["release"]),
   },
   {
     id: "posture",
     name: "Posture",
     description: "Back and hips through the whole shot.",
-    checks: pick(["back", "hips_over_knees"], KEYFRAMES),
+    checks: pick(["back", "hips_over_knees"], SHOWN),
   },
 ];
 
@@ -135,7 +132,7 @@ const AREA_KEYFRAMES: Readonly<Record<string, readonly Keyframe[]>> = {
 export function checksForAreas(areaIds: readonly string[]): string[] {
   const out = new Set<string>();
   for (const a of normalizeAreas(areaIds)) {
-    if (a === "rhythm") out.add(checkKey("setPoint", "hold"));
+    if (a === "rhythm") out.add(checkKey("arrival", "hold"));
     for (const k of AREA_KEYFRAMES[a] ?? []) {
       for (const id of ALL_CHECK_KEYS)
         if (parseCheckKey(id)!.keyframe === k) out.add(id);

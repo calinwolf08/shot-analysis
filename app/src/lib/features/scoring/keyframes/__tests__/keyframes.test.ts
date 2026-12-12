@@ -64,7 +64,7 @@ function shot(values: Record<string, number> = {}): ShotKeyframes {
     };
   }
   return {
-    schemaVersion: 12,
+    schemaVersion: 13,
     keyframes: {
       setup: 1,
       load: 2,
@@ -148,7 +148,7 @@ describe("old feedback filter (read into the focus)", () => {
       load.every((id) => id.startsWith("setup.") || id.startsWith("load.")),
     ).toBe(true);
     expect(load).toContain("load.knee_bend");
-    expect(checksForAreas(["rhythm"])).toEqual(["setPoint.hold"]);
+    expect(checksForAreas(["rhythm"])).toEqual(["arrival.hold"]);
     expect(checksForAreas(["elbow"])).toEqual(checksForAreas(["set-point"])); // legacy id
     expect(checksForAreas([])).toEqual([]);
   });

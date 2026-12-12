@@ -45,7 +45,8 @@ describe("opening keyframe", () => {
   it("the worst item's keyframe", () => {
     expect(openingKeyframe(score("fault-shoulder-shrug"))).toBe("load");
     expect(openingKeyframe(score("fault-head-drift"))).toBe("release");
-    expect(openingKeyframe(score("seq-base"))).toBe("load");
+    // The base shot's knees at Set point (84°, past the 100° floor).
+    expect(openingKeyframe(score("seq-base"))).toBe("arrival");
     // Legs straight before the release starts: Set point.
     expect(openingKeyframe(score("seq-set-point-late"), DEFAULT_FOCUS)).toBe(
       "setPoint",
@@ -69,7 +70,9 @@ describe("the keyframes (D33)", () => {
       band: "green",
     });
     const bottom = score("style-two-motion-bottom");
-    expect(formRows(bottom, "arrival")[0]).toMatchObject({
+    expect(
+      formRows(bottom, "arrival").find((r) => r.id === "arrival.leg_drive"),
+    ).toMatchObject({
       id: "arrival.leg_drive",
       value: "too slow by 5",
       band: "red",
@@ -95,7 +98,7 @@ describe("form rows", () => {
     });
     expect(
       rows.filter((r) => r.kind === "standard").map((r) => r.label),
-    ).toEqual(["Load depth", "Hips over knees"]);
+    ).toEqual(["Knee bend", "Hips over knees"]);
     expect(
       rows.filter((r) => r.kind === "style").every((r) => r.band === null),
     ).toBe(true);

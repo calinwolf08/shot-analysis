@@ -51,18 +51,22 @@ export function scoreBand(score: number | null): ScoreBand | null {
 /**
  * Ideal bands: the pros' 20th–80th percentile, each pro weighted equally
  * (docs/scoring-simulation.md). Comparison players (player.json
- * "bands": false) are left out. Ball path is one-sided (closer to the body
- * is never worse), so its ideal is the whole zone. Clamped to the zone.
+ * "bands": false) are left out. The knee bend floors are one-sided, so their
+ * ideal is the whole zone. Clamped to the zone.
  */
 export const IDEAL: Readonly<Record<string, readonly [number, number]>> = {
-  "load.load_depth": [0.77, 1.0],
+  // Knee bend: a "too bent" floor only (D33), so the whole zone is ideal.
+  "setup.knee_bend": [125, 180],
+  "load.knee_bend": [90, 180],
   "load.hips_over_knees": [-0.62, -0.3],
-  "rise.ball_path": [-3, 0.72],
+  "arrival.knee_bend": [100, 180],
   "arrival.leg_drive": [14, 46],
-  "setPoint.hand_height": [-0.01, 0.21],
-  "setPoint.hold": [0, 37],
+  "arrival.hand_height": [-0.14, 0.16],
+  "arrival.hold": [0, 29],
+  "arrival.elbow_bend": [55, 87],
+  "setPoint.knee_bend": [110, 180],
   "setPoint.leg_drive": [38, 90],
-  "setPoint.elbow_bend": [56, 79],
+  "release.knee_bend": [140, 180],
   "release.elbow_bend": [152, 164],
   "release.back": [-3.8, 4.6],
 };

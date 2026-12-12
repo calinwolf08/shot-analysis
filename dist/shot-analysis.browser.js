@@ -9227,14 +9227,30 @@ var ShotAnalysis = (() => {
     }
   };
   var DEFAULT_WASM_BASE_PATH = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm";
-  function detectWebGLSupport() {
-    if (typeof document === "undefined") {
-      return false;
-    }
+  var SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+  function isHardware(gl) {
+    if (!gl) return false;
     try {
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
+      return !SOFTWARE_RENDERER.test(renderer);
+    } catch {
+      return true;
+    }
+  }
+  function detectWebGLSupport() {
+    try {
+      if (typeof document === "undefined") {
+        if (typeof OffscreenCanvas === "undefined") return false;
+        const c2 = new OffscreenCanvas(1, 1);
+        return isHardware(
+          c2.getContext("webgl2") ?? c2.getContext("webgl")
+        );
+      }
       const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-      return gl !== null;
+      return isHardware(
+        canvas.getContext("webgl2") ?? canvas.getContext("webgl")
+      );
     } catch {
       return false;
     }
@@ -9243,12 +9259,15 @@ var ShotAnalysis = (() => {
     /**
      * Private constructor. Use createMediaPipeBrowserDetector() factory function.
      */
-    constructor(landmarker, runningMode) {
+    constructor(landmarker, runningMode, delegate) {
       __publicField(this, "landmarker");
       __publicField(this, "runningMode");
+      /** Where detection actually runs (after any fallback). */
+      __publicField(this, "delegate");
       __publicField(this, "closed", false);
       this.landmarker = landmarker;
       this.runningMode = runningMode;
+      this.delegate = delegate;
     }
     /**
      * Creates a new MediaPipeBrowserDetector instance.
@@ -9294,18 +9313,26 @@ var ShotAnalysis = (() => {
         );
       }
       let landmarker;
+      const createWith = (d2) => nh.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: modelPath,
+          delegate: d2
+        },
+        runningMode,
+        numPoses: 1,
+        minPoseDetectionConfidence: minDetectionConfidence,
+        minTrackingConfidence,
+        minPosePresenceConfidence: minPresenceConfidence
+      });
       try {
-        landmarker = await nh.createFromOptions(vision, {
-          baseOptions: {
-            modelAssetPath: modelPath,
-            delegate: actualDelegate
-          },
-          runningMode,
-          numPoses: 1,
-          minPoseDetectionConfidence: minDetectionConfidence,
-          minTrackingConfidence,
-          minPosePresenceConfidence: minPresenceConfidence
-        });
+        try {
+          landmarker = await createWith(actualDelegate);
+        } catch (gpuError) {
+          if (actualDelegate !== "GPU" /* GPU */ || webglFallback !== "AUTO" /* AUTO */)
+            throw gpuError;
+          actualDelegate = "CPU" /* CPU */;
+          landmarker = await createWith(actualDelegate);
+        }
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
         if (errorMessage.includes("404") || errorMessage.includes("not found") || errorMessage.includes("Failed to load") || errorMessage.includes("Failed to fetch") || errorMessage.includes("ENOENT") || errorMessage.includes("no such file")) {
@@ -9316,7 +9343,11 @@ var ShotAnalysis = (() => {
           error instanceof Error ? error : void 0
         );
       }
-      return new _MediaPipeBrowserDetector(landmarker, runningMode);
+      return new _MediaPipeBrowserDetector(
+        landmarker,
+        runningMode,
+        actualDelegate === "GPU" /* GPU */ ? "GPU" : "CPU"
+      );
     }
     /**
      * Detects body pose landmarks in a video frame.
@@ -16925,6 +16956,7 @@ DEBUG findDipStart: upwardStartFrame=${upwardStartFrame}`);
   }
   function violatesOrder(id, value, band) {
     if (!id.startsWith("seq.")) return false;
+    if (value >= band[0] && value <= band[1]) return false;
     const mid = (band[0] + band[1]) / 2;
     if (mid > 0) return value <= 0;
     if (mid < 0) return value >= 0;

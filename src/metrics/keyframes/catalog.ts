@@ -107,8 +107,8 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     name: "Hold at set point",
     part: "hands",
     unit: "pct",
-    keyframes: ["setPoint"],
-    help: "How long the ball waits at set point: from the ball slowing down there to the release starting, as a % of the shot. A one-motion shot doesn't wait.",
+    keyframes: ["arrival"],
+    help: "How long the ball waits at set point: from the ball reaching set point to the release starting, as a % of the shot (Rise to Finish). A one-motion shot doesn't wait.",
     low: "Hold too short",
     high: "Hold too long",
   },
@@ -138,7 +138,7 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     part: "knees",
     unit: "deg",
     keyframes: ALL,
-    help: "How bent your knees are. Bent knees at Rise or Set point mean the legs are late.",
+    help: "How bent your knees are (180° = straight). Each keyframe has its own limit for too bent: past it the dip is too deep, or the legs are late to drive.",
     low: "Knees too bent",
     high: "Knees too straight",
   },
@@ -243,19 +243,23 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
 /**
  * Scored standards (docs/feedback-v2-plan.md, Form changes): only measures
  * that hold up from side-on to 35° off it. Every other check is style:
- * shown with its value, not scored. The legs at Arrival and Set point and the
- * hold are the sequencing checks, as positions
- * (docs/sequencing-redesign-confirmation.md).
+ * shown with its value, not scored. The legs at Set point and Release
+ * (internal arrival, setPoint) and the hold are the sequencing checks, as
+ * positions (docs/sequencing-redesign-confirmation.md). The knee bend has a
+ * "too bent" limit at every shown keyframe (D33), in place of load depth.
  */
 export const STANDARD_CHECK_KEYS: readonly string[] = [
-  "load.load_depth",
+  "setup.knee_bend",
+  "load.knee_bend",
   "load.hips_over_knees",
-  "rise.ball_path",
+  "arrival.knee_bend",
   "arrival.leg_drive",
-  "setPoint.hand_height",
-  "setPoint.hold",
+  "arrival.hand_height",
+  "arrival.hold",
+  "arrival.elbow_bend",
+  "setPoint.knee_bend",
   "setPoint.leg_drive",
-  "setPoint.elbow_bend",
+  "release.knee_bend",
   "release.elbow_bend",
   "release.hand_height",
   "release.back",

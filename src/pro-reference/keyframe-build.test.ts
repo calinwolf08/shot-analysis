@@ -43,7 +43,7 @@ describe("keyframe angle limits", () => {
     expect(keyframeAngleLimit("load.knee_bend")).toBe(25);
     expect(keyframeAngleLimit("setPoint.elbow_bend")).toBe(15);
     expect(keyframeAngleLimit("release.elbow_bend")).toBe(15);
-    expect(keyframeAngleLimit("setPoint.hold")).toBe(25);
+    expect(keyframeAngleLimit("arrival.hold")).toBe(25);
     expect(keyframeAngleLimit("load.knee_bend", { "load.knee_bend": 10 })).toBe(
       10,
     );

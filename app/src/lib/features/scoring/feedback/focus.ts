@@ -42,16 +42,29 @@ export const DEFAULT_FOCUS: FeedbackFocus = {
 
 /** The Form checks each older sequencing check became. */
 export const SEQUENCING_AS_FORM: Readonly<Record<string, readonly string[]>> = {
-  "seq.set_point": ["arrival.leg_drive", "setPoint.hold"],
+  "seq.set_point": ["arrival.leg_drive", "arrival.hold"],
   "seq.release": ["setPoint.leg_drive"],
 };
 const ALL_SEQUENCING = Object.keys(SEQUENCING_AS_FORM);
 const asForm = (ids: readonly string[] | null) =>
   (ids ?? ALL_SEQUENCING).flatMap((id) => SEQUENCING_AS_FORM[id] ?? []);
 
+/**
+ * Standards that moved or were replaced (D33): the hold, hands and elbow
+ * moved to the ball reaching set point; load depth became the knee bend at
+ * Rise; ball path left with the chest keyframe.
+ */
+export const RENAMED_CHECKS: Readonly<Record<string, readonly string[]>> = {
+  "setPoint.hold": ["arrival.hold"],
+  "setPoint.hand_height": ["arrival.hand_height"],
+  "setPoint.elbow_bend": ["arrival.elbow_bend"],
+  "load.load_depth": ["load.knee_bend"],
+  "rise.ball_path": [],
+};
+
 const known = (ids: readonly string[] | null, all: readonly string[]) => {
   if (!ids) return null;
-  const set = new Set(ids);
+  const set = new Set(ids.flatMap((id) => RENAMED_CHECKS[id] ?? [id]));
   return all.filter((id) => set.has(id));
 };
 
@@ -81,7 +94,10 @@ export function resolveFocus(
       faults: stored.faults,
     };
   }
-  const old = resolveEnabled(feedbackChecks, legacyAreas);
+  const old = resolveEnabled(
+    feedbackChecks?.flatMap((id) => RENAMED_CHECKS[id] ?? [id]) ?? null,
+    legacyAreas,
+  );
   if (!old) return DEFAULT_FOCUS;
   // The old filter only limited Form; the checks that were Sequencing stay on.
   const seq = new Set(asForm(null));

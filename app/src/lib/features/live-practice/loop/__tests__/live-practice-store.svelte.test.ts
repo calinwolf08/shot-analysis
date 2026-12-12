@@ -103,7 +103,7 @@ const targets: KeyframeTargets = {
 /** Stored keyframe checks: every check in range except `offs` (score 3 each). */
 function keyframes(offs: readonly string[]): ShotKeyframes {
   return {
-    schemaVersion: 12,
+    schemaVersion: 13,
     keyframes: {
       setup: 1,
       load: 2,
@@ -212,7 +212,7 @@ function repEvent(): CoordinatorEvents["repResult"] {
 describe("LivePracticeStore — per-shot cycle", () => {
   it("captured → analyzing → readback → ready, strictly in order", async () => {
     const { store, emit, audio, coordinator } = makeStore([
-      [processed("s1", ["setPoint.elbow_bend", "setPoint.hand_height"])],
+      [processed("s1", ["arrival.elbow_bend", "arrival.hand_height"])],
     ]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
@@ -221,14 +221,14 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "earcon:captured",
       `speak:${CAPTURED_TEXT}`,
       `speak:${ANALYZING_TEXT}`,
-      "speak:Hands, at release, too low by 3. Elbow, at release, too bent by 3.",
+      "speak:Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
       "earcon:ready",
     ]);
     expect(store.shots).toHaveLength(1);
     // The shot's score (score.ts), carried to the card.
     expect(store.feedback?.score).toBe(
       scoreShot(
-        keyframes(["setPoint.elbow_bend", "setPoint.hand_height"]),
+        keyframes(["arrival.elbow_bend", "arrival.hand_height"]),
         targets,
       ).score,
     );
@@ -243,31 +243,31 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("speaks up to 3 standards (one per body part), in the screen's words", async () => {
     const shot = processed("s1", [
-      "load.load_depth",
-      "load.hips_over_knees", // hips again: one per body part
-      "setPoint.hand_height",
+      "load.knee_bend",
+      "arrival.knee_bend", // knees again: one per body part
+      "arrival.hand_height",
       "release.hand_height", // hands again
-      "setPoint.elbow_bend",
+      "arrival.elbow_bend",
       "release.back", // 4th body part: past the 3
-      "rise.knee_bend", // style: never spoken
+      "setup.back", // style: never spoken
     ]);
     const { store, emit, audio } = makeStore([[shot]]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
     expect(audio.sequence).toContain(
-      "speak:Hips, at rise, too low by 3. Hands, at release, too low by 3. Elbow, at release, too bent by 3.",
+      "speak:Knees, at rise, too bent by 3. Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
     );
     expect(store.feedback?.items.map((m) => m.id)).toEqual([
-      "load.load_depth",
-      "setPoint.hand_height",
-      "setPoint.elbow_bend",
+      "load.knee_bend",
+      "arrival.hand_height",
+      "arrival.elbow_bend",
     ]);
   });
 
   it("the feedback focus limits the voice and the card, not the scores", async () => {
     const offs = [
-      "load.load_depth",
-      "setPoint.hand_height",
+      "load.knee_bend",
+      "arrival.hand_height",
       "release.elbow_bend",
     ];
     const focused = makeStore([[processed("s1", offs)]]);
@@ -275,17 +275,17 @@ describe("LivePracticeStore — per-shot cycle", () => {
     focused.store.setFocus({
       lead: "auto",
       sequencing: null,
-      form: ["rise.ball_path", "setPoint.hand_height", "setPoint.elbow_bend"],
+      form: ["arrival.hand_height", "arrival.elbow_bend", "arrival.hold"],
       faults: true,
     });
     focused.emit("repResult", repEvent());
     await vi.waitFor(() => expect(focused.store.cycle).toBe("tracking"));
     // Only set-point checks: the hands issue is coached, the others aren't.
     expect(focused.audio.sequence).toContain(
-      "speak:Hands, at release, too low by 3.",
+      "speak:Hands, at set point, too low by 3.",
     );
     expect(focused.store.feedback?.items.map((m) => m.id)).toEqual([
-      "setPoint.hand_height",
+      "arrival.hand_height",
     ]);
 
     const unfiltered = makeStore([[processed("s1", offs)]]);
@@ -301,7 +301,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("holds shot detection until the readback has FINISHED", async () => {
     const { store, emit, audio, coordinator } = makeStore(
-      [[processed("s1", ["setPoint.hand_height"])]],
+      [[processed("s1", ["arrival.hand_height"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());
@@ -394,7 +394,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("pausing mid-cycle abandons it without resuming tracking", async () => {
     const { store, emit, audio, coordinator } = makeStore(
-      [[processed("s1", ["setPoint.hand_height"])]],
+      [[processed("s1", ["arrival.hand_height"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());
@@ -411,7 +411,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("'Not a shot?' excludes, re-averages, and cuts its readback short", async () => {
     const { store, emit, audio, excluded } = makeStore(
-      [[processed("s1", ["setPoint.elbow_bend"])]],
+      [[processed("s1", ["arrival.elbow_bend"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());
@@ -503,7 +503,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 describe("LivePracticeStore — full-rate refinement", () => {
   it("announces when the quick pass sees a shot, scores only from the full-rate result", async () => {
     const { store, emit, audio, pipeline } = makeStore([
-      [processed("s1", ["setPoint.hand_height"])],
+      [processed("s1", ["arrival.hand_height"])],
     ]);
     emit("repRefining", { quickShots: 1 });
     await vi.waitFor(() => expect(store.cycle).toBe("analyzing"));
@@ -518,7 +518,7 @@ describe("LivePracticeStore — full-rate refinement", () => {
       "earcon:captured",
       `speak:${CAPTURED_TEXT}`,
       `speak:${ANALYZING_TEXT}`,
-      "speak:Hands, at release, too low by 3.",
+      "speak:Hands, at set point, too low by 3.",
       "earcon:ready",
     ]);
     expect(pipeline.process).toHaveBeenCalledTimes(1);

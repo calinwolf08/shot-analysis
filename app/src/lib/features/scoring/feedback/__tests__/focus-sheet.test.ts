@@ -75,8 +75,8 @@ describe("focus presets", () => {
     ]);
     // Timing: where the legs are when the ball arrives and leaves, and the hold.
     expect([...preset("timing").checks].sort()).toEqual([
+      "arrival.hold",
       "arrival.leg_drive",
-      "setPoint.hold",
       "setPoint.leg_drive",
     ]);
   });
@@ -112,9 +112,9 @@ describe("focus presets", () => {
     };
     const f = resolveFocus(both, null);
     expect([...f.form!].sort()).toEqual([
+      "arrival.hold",
       "arrival.leg_drive",
       "release.back",
-      "setPoint.hold",
       "setPoint.leg_drive",
     ]);
     expect(f.faults).toBe(false);

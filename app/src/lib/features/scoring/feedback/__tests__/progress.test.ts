@@ -102,8 +102,11 @@ describe("progress ranges", () => {
       shot("fault-shoulder-shrug", 1, 9),
     ];
     const p = summarizeProgress(s, "all", NOW);
-    const rel = p.leastConsistent.find((x) => x.id === "setPoint.leg_drive");
-    expect(rel?.inZone).toBeCloseTo(5 / 9, 5);
+    // The fixtures sit deep: the knees at Set point are out on every shot.
+    expect(p.leastConsistent[0]).toMatchObject({
+      id: "arrival.knee_bend",
+      inZone: 0,
+    });
     const imp = p.mostImproved.find((x) => x.id === "setPoint.leg_drive");
     expect(imp).toBeDefined();
     expect(imp!.was).toBe(0);

@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 8 pros, 38 reviewed shots",
   "shootingHand": "right",
   "shots": 38,
-  "generatedAt": "2026-12-11T01:51:12.195Z",
+  "generatedAt": "2026-12-12T00:16:54.760Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -100,7 +100,10 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "scored": false
+        "passMin": 125,
+        "passMax": 180,
+        "rampSd": 8,
+        "scored": true
       }
     },
     "setup.back": {
@@ -226,7 +229,10 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "scored": false
+        "passMin": 90,
+        "passMax": 180,
+        "rampSd": 8,
+        "scored": true
       }
     },
     "load.load_depth": {
@@ -244,10 +250,7 @@
       "style": true,
       "styleRatio": 6.876315853485117,
       "override": {
-        "passMin": 0.66,
-        "passMax": 1,
-        "rampSd": 0.03,
-        "scored": true
+        "scored": false
       }
     },
     "load.back": {
@@ -322,9 +325,6 @@
       "style": false,
       "styleRatio": 1.1886608976905142,
       "override": {
-        "passMin": -3,
-        "passMax": 0.72,
-        "rampSd": 0.04,
         "scored": false
       }
     },
@@ -415,7 +415,31 @@
       "style": false,
       "styleRatio": 0.4163349450773129,
       "override": {
-        "scored": false
+        "passMin": -0.45,
+        "passMax": 0.5,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "arrival.hold": {
+      "keyframe": "arrival",
+      "check": "hold",
+      "unit": "pct",
+      "scored": false,
+      "ideal": 1.5828306362724383,
+      "sd": 13.366081145802566,
+      "passMin": 0,
+      "passMax": 25.86686487950721,
+      "rampSd": 2.346704701337517,
+      "n": 34,
+      "players": 5,
+      "style": true,
+      "styleRatio": 4.838266981590585,
+      "override": {
+        "passMin": 0,
+        "passMax": 38,
+        "rampSd": 4,
+        "scored": true
       }
     },
     "arrival.leg_drive": {
@@ -454,7 +478,10 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "scored": false
+        "passMin": 0,
+        "passMax": 100,
+        "rampSd": 8,
+        "scored": true
       }
     },
     "arrival.knee_bend": {
@@ -472,7 +499,10 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "scored": false
+        "passMin": 100,
+        "passMax": 180,
+        "rampSd": 8,
+        "scored": true
       }
     },
     "arrival.back": {
@@ -526,31 +556,7 @@
       "style": true,
       "styleRatio": 2.080104391906852,
       "override": {
-        "passMin": -0.45,
-        "passMax": 0.5,
-        "rampSd": 0.1,
-        "scored": true
-      }
-    },
-    "setPoint.hold": {
-      "keyframe": "setPoint",
-      "check": "hold",
-      "unit": "pct",
-      "scored": false,
-      "ideal": 3.183005277759598,
-      "sd": 15.516419892756147,
-      "passMin": 0,
-      "passMax": 27.40471971829105,
-      "rampSd": 4.71912362480638,
-      "n": 34,
-      "players": 5,
-      "style": true,
-      "styleRatio": 3.1430181787493527,
-      "override": {
-        "passMin": 0,
-        "passMax": 47,
-        "rampSd": 4,
-        "scored": true
+        "scored": false
       }
     },
     "setPoint.leg_drive": {
@@ -589,10 +595,7 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "passMin": 0,
-        "passMax": 100,
-        "rampSd": 8,
-        "scored": true
+        "scored": false
       }
     },
     "setPoint.knee_bend": {
@@ -610,7 +613,10 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "scored": false
+        "passMin": 110,
+        "passMax": 180,
+        "rampSd": 8,
+        "scored": true
       }
     },
     "setPoint.back": {
@@ -706,7 +712,10 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "scored": false
+        "passMin": 140,
+        "passMax": 180,
+        "rampSd": 8,
+        "scored": true
       }
     },
     "release.back": {

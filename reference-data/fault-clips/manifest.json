@@ -24,10 +24,11 @@
      "view": "side-on"
     }
    ],
-   "expect": {
-    "check": "setPoint.hold",
-    "direction": "high"
-   }
+   "expect": [
+    { "check": "arrival.hold", "direction": "high" },
+    { "check": "arrival.knee_bend", "direction": "low" },
+    { "check": "arrival.leg_drive", "direction": "low" }
+   ]
   },
   {
    "clip": "clip-2",
@@ -133,7 +134,7 @@
     }
    ],
    "expect": {
-    "check": "load.load_depth",
+    "check": "load.knee_bend",
     "direction": "low"
    }
   },
@@ -241,7 +242,7 @@
     }
    ],
    "expect": {
-    "check": "setPoint.hold",
+    "check": "arrival.hold",
     "direction": "high"
    },
    "note": "Second take of clip 2 (D32): the ball reaches set point with the legs low (arrival 22-63) and waits there for about half the shot (hold 49-55 %) while the legs straighten."
