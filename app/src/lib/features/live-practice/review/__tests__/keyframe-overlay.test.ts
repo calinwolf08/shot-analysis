@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  BACK_SPAN,
   checkGeometry,
+  drawnDegrees,
   dotStacks,
   endAt,
   jointAt,
@@ -21,7 +23,7 @@ const angle = (a: Pt, j: Pt, b: Pt) => {
   );
 };
 const inside = (z: Zone, p: Pt) => {
-  if (z.kind === "ghost") return false;
+  if (z.kind === "ghost" || z.kind === "arrows") return false;
   if (z.kind === "wedge") {
     const [a, b, c] = z.pts;
     const s = (p1: Pt, p2: Pt, p3: Pt) =>
@@ -156,7 +158,7 @@ describe("checkGeometry", () => {
     ).toBeNull();
   });
 
-  it("leg drive: a ghost leg at the limit; the knee shows what the hips barely do", () => {
+  it("leg drive: legs too straight → a box of knee positions just inside the limit; still going down → arrows", () => {
     const leg =
       Math.hypot(lm[24]!.x - lm[26]!.x, lm[24]!.y - lm[26]!.y) +
       Math.hypot(lm[26]!.x - lm[28]!.x, lm[26]!.y - lm[28]!.y);
@@ -168,42 +170,50 @@ describe("checkGeometry", () => {
       top: now + 0.1,
       pre: now + 0.05,
     };
-    const at = (value: number) =>
+    const at = (value: number, score = 1, lo = -5, hi = 97) =>
       checkGeometry(lm, { ...shot, legDrive }, [
-        { ...check("setPoint.leg_drive", -5, 97), value, score: 1 },
+        { ...check("setPoint.leg_drive", lo, hi), value, score },
       ])["setPoint.leg_drive"]!;
-    const kneeDeg = (z: Zone) =>
-      z.kind === "ghost" ? angle(z.pts[0], z.pts[1], z.pts[2]) : NaN;
-    const top = at(50);
-    expect(top.joint).toBe("knee");
-    expect(top.zone!.kind).toBe("ghost");
-    if (top.zone!.kind !== "ghost") return;
-    // The ghost keeps the ankle and the limb lengths.
-    expect(top.zone!.pts[2]).toEqual({ x: lm[28]!.x, y: lm[28]!.y });
-    const [h, k, a] = top.zone!.pts;
-    expect(Math.hypot(h.x - k.x, h.y - k.y)).toBeCloseTo(
-      Math.hypot(lm[24]!.x - lm[26]!.x, lm[24]!.y - lm[26]!.y),
-      4,
-    );
-    expect(Math.hypot(k.x - a.x, k.y - a.y)).toBeCloseTo(
-      Math.hypot(lm[26]!.x - lm[28]!.x, lm[26]!.y - lm[28]!.y),
-      4,
-    );
-    // Legs straighter at the limit (97) than now (50): a more open knee.
-    const real = angle(lm[24]!, lm[26]!, lm[28]!);
-    expect(kneeDeg(top.zone!)).toBeGreaterThan(real);
-    // Score 1 (failing) but value in range here: the label only says the way.
-    expect(top.label).toBe("knees too straight");
-    // Still going down: the ghost bends deeper (the bottom limit).
+    // Too straight (limit 40, reading 50): the knee belongs a little more
+    // bent, a box below / behind the real knee (not containing it).
+    const straight = at(50, 1, -5, 40);
+    expect(straight.joint).toBe("knee");
+    expect(straight.zone!.kind).toBe("box");
+    expect(inside(straight.zone!, lm[26]!)).toBe(false);
+    expect(straight.label).toBe("knees too straight");
+    // In zone: a box around the knee's own reading, no label.
+    const ok = at(50, 0);
+    expect(ok.zone!.kind).toBe("box");
+    expect(inside(ok.zone!, lm[26]!)).toBe(true);
+    expect(ok.label).toBeUndefined();
+    // Hips still going down: arrows at the hip, no box.
     const down = at(-20);
-    expect(down.label).toBe("knees still bending");
-    // In zone (score 0): no label.
-    expect(
-      checkGeometry(lm, { ...shot, legDrive }, [
-        { ...check("setPoint.leg_drive", -5, 97), value: 50, score: 0 },
-      ])["setPoint.leg_drive"]!.label,
-    ).toBeUndefined();
-    expect(kneeDeg(down.zone!)).toBeLessThan(real);
+    expect(down.zone!.kind).toBe("arrows");
+    if (down.zone!.kind === "arrows") {
+      expect(down.zone!.at).toEqual({ x: lm[24]!.x, y: lm[24]!.y });
+      expect(down.zone!.size).toBeGreaterThan(0);
+    }
+    expect(down.dot).toEqual({ x: lm[24]!.x, y: lm[24]!.y });
+  });
+
+  it("knee floors draw only the 30° next to the limit, labelled when too bent", () => {
+    expect(drawnDegrees(100, 180)).toEqual([100, 130]);
+    expect(drawnDegrees(0, 100)).toEqual([70, 100]);
+    // An in-zone reading stretches it to the joint.
+    expect(drawnDegrees(100, 180, 160)).toEqual([100, 165]);
+    expect(drawnDegrees(0, 100, 40)).toEqual([35, 100]);
+    expect(drawnDegrees(140, 170)).toEqual([140, 170]);
+    const real = angle(lm[24]!, lm[26]!, lm[28]!);
+    const g = (lo: number, value: number, score: number) =>
+      checkGeometry(lm, shot, [
+        { ...check("arrival.knee_bend", lo, 180), value, score },
+      ])["arrival.knee_bend"]!;
+    const bent = g(real + 20, real, 2);
+    expect(bent.label).toBe("knees too bent");
+    expect(inside(bent.zone!, lm[26]!)).toBe(false);
+    const fine = g(real - 10, real, 0);
+    expect(fine.label).toBeUndefined();
+    expect(inside(fine.zone!, lm[26]!)).toBe(true);
   });
 
   it("hand height and ball close each get their own box at the wrist", () => {
@@ -269,18 +279,29 @@ describe("checkGeometry", () => {
     expect(g.dot).toEqual({ x: 0.7, y: 0.3 });
   });
 
-  it("back: a wedge from the hip centre; hips: a band down to the ground", () => {
+  it("back: a narrow wedge from the hip centre; hips: a band at hip height", () => {
     const lean = (Math.atan2(0.5 - 0.48, 0.55 - 0.3) * 180) / Math.PI;
     const g = checkGeometry(lm, shot, [
       check("rise.back", lean - 3, lean + 3),
       check("rise.hips_over_knees", -0.6, -0.4),
     ]);
     expect(inside(g["rise.back"]!.zone!, g["rise.back"]!.dot!)).toBe(true);
+    // A one-sided limit (−5..90) draws only BACK_SPAN of it.
+    const wide = checkGeometry(lm, shot, [check("release.back", -5, 90)])[
+      "release.back"
+    ]!.zone!;
+    expect(wide.kind).toBe("wedge");
+    if (wide.kind === "wedge") {
+      const [o, a, b] = wide.pts;
+      const deg = (q: Pt) => (Math.atan2(q.x - o.x, o.y - q.y) * 180) / Math.PI;
+      expect(Math.abs(deg(b) - deg(a))).toBeCloseTo(BACK_SPAN, 0);
+    }
     const band = g["rise.hips_over_knees"]!.zone!;
     expect(band.kind).toBe("band");
     if (band.kind === "band") {
       expect(band.y).toBeLessThan(lm[24]!.y);
-      expect(band.y + band.h).toBeCloseTo(0.87, 6); // the lowest foot point
+      expect(band.y + band.h).toBeGreaterThan(lm[24]!.y);
+      expect(band.y + band.h).toBeLessThan(lm[26]!.y); // not down to the floor
       // hip − knee = −0.08 = −0.47 thighs: inside −0.6..−0.4.
       expect(inside(band, { x: lm[24]!.x, y: lm[24]!.y })).toBe(true);
     }
@@ -305,7 +326,7 @@ describe("checkGeometry", () => {
 });
 
 describe("dot stacks, arrows and the callout", () => {
-  it("stacks dots on the same joint, worst first, side by side", () => {
+  it("stacks dots on the same joint, worst first, one circle (no overlap)", () => {
     const s = dotStacks([
       { id: "a", at: { x: 100, y: 100 }, score: 0 },
       { id: "b", at: { x: 104, y: 102 }, score: 3 },
@@ -313,7 +334,7 @@ describe("dot stacks, arrows and the callout", () => {
     ]);
     expect(s).toHaveLength(2);
     expect(s[0]!.ids).toEqual(["b", "a"]);
-    expect(s[0]!.pos[0]!.x).toBeLessThan(s[0]!.pos[1]!.x);
+    expect(s[0]!.pos[0]).toEqual(s[0]!.pos[1]);
     expect(s[1]!.ids).toEqual(["c"]);
   });
 

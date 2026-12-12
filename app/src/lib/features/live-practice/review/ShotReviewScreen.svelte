@@ -227,6 +227,22 @@
       ? chosenKf
       : (shownKfs.find((k) => kfFrame[k] === current) ?? null),
   );
+  /**
+   * The hold at set point on the scrubber: Set point → Release (internal
+   * arrival → setPoint), colored by the hold check (null: no hold).
+   */
+  const holdSpan = $derived.by(() => {
+    const a = kfFrame.arrival;
+    const b = kfFrame.setPoint;
+    if (a === null || b === null || b <= a) return null;
+    const r = score?.form.standards.find((x) => x.id === "arrival.hold");
+    const left = markerLeft(a);
+    return {
+      left,
+      width: Math.max(0.5, markerLeft(b) - left),
+      color: sevColor(r?.score ?? null),
+    };
+  });
   /** The phase the scrubber is in (the last keyframe reached). */
   const phaseNow = $derived.by((): Keyframe => {
     if (atKeyframe) return atKeyframe;
@@ -754,6 +770,11 @@
   function toStageZone(z: Zone, P: (l: Pt) => Pt): StageZone {
     if (z.kind === "wedge") return { kind: "poly", pts: z.pts.map(P) };
     if (z.kind === "ghost") return { kind: "ghost", pts: z.pts.map(P) };
+    if (z.kind === "arrows") {
+      const at = P(z.at);
+      const end = P({ x: z.at.x, y: z.at.y + z.size });
+      return { kind: "arrows", at, size: Math.abs(end.y - at.y) };
+    }
     const a = P({ x: z.x, y: z.y });
     const b = P({ x: z.x + z.w, y: z.y + z.h });
     return { kind: "rect", x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y };
@@ -773,7 +794,56 @@
         ? "rgb(36 84 200 / 82%)"
         : "rgb(64 132 255 / 50%)"
       : "rgb(56 120 235 / 13%)";
-    if (z.kind === "ghost") {
+    if (z.kind === "arrows") {
+      // Hips still going down: what they do (yellow, down) and what they
+      // should (green, up), side by side at the hip.
+      const L = Math.max(28, Math.min(70, z.size));
+      const gap = 13;
+      const a = 0.92;
+      const pairs: [string, number, number, string][] = [
+        [`rgb(255 194 75 / ${on ? a : 0.4})`, -gap, 1, "hips still dropping"],
+        [`rgb(61 220 132 / ${on ? a : 0.4})`, gap, -1, "should be rising here"],
+      ];
+      ctx.setLineDash([]);
+      for (const [color, dx, dir, words] of pairs) {
+        const x = z.at.x + dx;
+        const y0 = z.at.y - (dir * L) / 2;
+        const y1 = z.at.y + (dir * L) / 2;
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = on ? 5 : 3;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x, y0);
+        ctx.lineTo(x, y1 - dir * 10);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, y1);
+        ctx.lineTo(x - 9, y1 - dir * 13);
+        ctx.lineTo(x + 9, y1 - dir * 13);
+        ctx.closePath();
+        ctx.fill();
+        if (on) {
+          // Both labels right of the arrows (kept on the stage): the green
+          // by its head (top), the yellow by its head (bottom).
+          ctx.font = "600 12px system-ui, sans-serif";
+          const tw = ctx.measureText(words).width;
+          const lx = Math.max(
+            4,
+            Math.min(z.at.x + gap + 14, (stageW || 300) - tw - 16),
+          );
+          const ly = y1 - dir * 4;
+          ctx.fillStyle = "rgb(16 19 26 / 85%)";
+          ctx.beginPath();
+          ctx.roundRect(lx, ly - 10, tw + 12, 20, 10);
+          ctx.fill();
+          ctx.fillStyle = color;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(words, lx + 6, ly);
+        }
+      }
+    } else if (z.kind === "ghost") {
       // The target leg: a wide translucent limb, the knee ringed.
       ctx.setLineDash([]);
       ctx.lineCap = "round";
@@ -958,10 +1028,9 @@
       if (t && Math.hypot(t.x - sp.x, t.y - sp.y) > 12) arrow(ctx, sp, t);
     }
     for (const s of stacks) {
-      const order = s.ids
-        .map((_, i) => i)
-        .sort((a, b) => Number(s.ids[a] === pick) - Number(s.ids[b] === pick));
-      for (const i of order) {
+      // One circle per joint: the selected check, else the worst.
+      const top = Math.max(0, pick ? s.ids.indexOf(pick) : 0);
+      for (const i of [top]) {
         const p = s.pos[i]!;
         const id = s.ids[i]!;
         ctx.fillStyle = "#fff";
@@ -981,7 +1050,7 @@
         }
       }
       if (s.ids.length > 1) {
-        const p = s.pos[s.ids.length - 1]!;
+        const p = s.pos[top]!;
         ctx.fillStyle = "#10131a";
         ctx.beginPath();
         ctx.arc(p.x + 9, p.y - 9, 6.5, 0, 7);
@@ -1174,6 +1243,14 @@
     {#if poses && poses.frames.length > 0}
       <div class="scrubber">
         <div class="track">
+          {#if holdSpan}
+            <span
+              class="hold"
+              data-testid="review-hold-span"
+              style="left:{holdSpan.left}%;width:{holdSpan.width}%;background:{holdSpan.color}"
+              title="Hold at set point"
+            ></span>
+          {/if}
           {#each shownKfs as k (k)}
             {#if kfFrame[k] !== null}
               <span
@@ -1285,9 +1362,9 @@
           </p>
         {/if}
         <p class="legend" aria-hidden="true">
-          <span><i style="background:{BAND_COLOR.green}"></i>0 in zone</span>
-          <span><i style="background:{BAND_COLOR.yellow}"></i>1–3 close</span>
-          <span><i style="background:{BAND_COLOR.red}"></i>4+ far</span>
+          <span><i style="background:{BAND_COLOR.green}"></i>In zone</span>
+          <span><i style="background:{BAND_COLOR.yellow}"></i>Close</span>
+          <span><i style="background:{BAND_COLOR.red}"></i>Far off</span>
         </p>
       </div>
     {/if}
@@ -1510,6 +1587,13 @@
     margin-left: -1.5px;
     border-radius: 2px;
     background: rgb(255 255 255 / 45%);
+  }
+  .hold {
+    position: absolute;
+    top: 2px;
+    height: 6px;
+    border-radius: 3px;
+    opacity: 0.55;
   }
   .tick.fault {
     background: var(--bad);
