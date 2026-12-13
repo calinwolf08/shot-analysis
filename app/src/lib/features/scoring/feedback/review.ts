@@ -63,10 +63,8 @@ export const STANDARD_NAME: Readonly<Record<string, string>> = {
   "arrival.leg_drive": "Legs driving",
   "arrival.hand_height": "Hands at head",
   "arrival.hold": "No wait at set point",
-  "arrival.elbow_bend": "Elbow bent",
   "setPoint.leg_drive": "Release before legs straight",
   "release.knee_bend": "Knee bend",
-  "release.elbow_bend": "Arm extension",
   "release.hand_height": "Hands",
   "release.back": "No lean back",
 };

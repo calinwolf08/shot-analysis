@@ -74,7 +74,8 @@ describe("tuning model", () => {
   it("matches the offline experiments for Klay", () => {
     // D31: no load depth upper limit, ball path hidden; D33: Set point always
     // counted; D34: #2's straight knees at Load (173°) count.
-    expect(round1(klay(app).overall)).toBe(98.6);
+    // D37: elbow and hand positions (95.9).
+    expect(round1(klay(app).overall)).toBe(95.9);
     expect(klay(app).sequencing).toBe(100);
     // A shorter hold limit can only lower it.
     const narrow = withCheck(app, "arrival.hold", {

@@ -232,8 +232,8 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
     }
   }
 
-  // 4. Change the focus (Release) and practice again: only the release item
-  // is spoken.
+  // 4. Change the focus (Release) and practice again: only the release items
+  // are spoken.
   await page.goto("/practice?e2e=replay");
   await startLiveLoop(page);
   await page.getByTestId("practice-feedback").click();
@@ -248,12 +248,12 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   expect(focused).toEqual([
     "Shot captured",
     "Analyzing",
-    "Leaning, at finish, too far back by 1.",
+    "Elbow, at finish, too high by 1. Hands, at finish, too high by 1. Leaning, at finish, too far back by 1.",
   ]);
   await checkCard(page, {
     fixture: "generated/fault-lean-back",
-    line: "Leaning, at finish, too far back by 1.",
-    areas: ["form"],
+    line: "Elbow, at finish, too high by 1. Hands, at finish, too high by 1. Leaning, at finish, too far back by 1.",
+    areas: ["form", "form", "form"],
   });
   await screen(page, "phase7", "practice-focused");
   await expect(page.getByTestId("rep-feedback")).toHaveScreenshot(

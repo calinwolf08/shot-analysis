@@ -102,8 +102,8 @@ describe("scores /100", () => {
   // the other items in or near their ideal bands.
   it("the base shot: ¾ mean + ¼ worst (the knees at set point)", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.score).toBe(88);
-    expect(s.form.standards).toHaveLength(27);
+    expect(s.score).toBe(88.7);
+    expect(s.form.standards).toHaveLength(36);
     expect(s.keyframes).toEqual([
       "setup",
       "load",
@@ -129,7 +129,7 @@ describe("scores /100", () => {
     expect(
       s.form.standards.find((r) => r.id === "arrival.hold")!.score,
     ).toBeGreaterThan(0);
-    expect(s.score).toBe(80.2);
+    expect(s.score).toBe(81.5);
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -144,7 +144,7 @@ describe("scores /100", () => {
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(80.3);
+    expect(s.score).toBe(81.3);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -244,7 +244,7 @@ describe("readback focus", () => {
     expect(spoken("seq-set-point-late", focus)).toBe(
       "Knees, at set point, too bent by 3. Hips, at rise, too far back by 2. Leaning, at finish, too far forward by 1.",
     );
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(80.8);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(81.8);
   });
   it("faults off", () => {
     expect(
@@ -336,7 +336,10 @@ describe("focus migration", () => {
         "arrival.hold",
         "setPoint.leg_drive",
         "release.knee_bend",
-        "release.elbow_bend",
+        "release.hand_reach",
+        "release.hand_forward",
+        "release.elbow_height",
+        "release.elbow_forward",
         "release.hand_height",
         "release.back",
       ],
@@ -351,15 +354,19 @@ describe("focus migration", () => {
       "arrival.knee_bend",
       "arrival.leg_drive",
       "arrival.hand_height",
+      "arrival.hand_forward",
       "arrival.hold",
-      "arrival.elbow_bend",
+      "arrival.elbow_height",
+      "arrival.elbow_forward",
       "arrival.back",
       "arrival.hips_over_knees",
       "setPoint.leg_drive",
       "setPoint.back",
       "setPoint.hips_over_knees",
       "setPoint.hand_height",
-      "setPoint.elbow_bend",
+      "setPoint.hand_forward",
+      "setPoint.elbow_height",
+      "setPoint.elbow_forward",
     ]);
   });
   it("a saved Sequencing focus is read as its Form checks; unknown ids dropped", () => {

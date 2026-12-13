@@ -50,14 +50,16 @@ test("the sheet: presets, pick checks, Custom (screens)", async ({ page }) => {
 
   // Pick checks: a toggle per keyframe; an edit shows Custom.
   await page.getByTestId("feedback-tab-pick").click();
-  const chip = page.getByTestId("feedback-chip-arrival.elbow_bend");
+  const chip = page.getByTestId("feedback-chip-arrival.elbow_height");
   await expect(chip).toHaveAttribute("aria-pressed", "true");
   await chip.click();
   await expect(chip).toHaveAttribute("aria-pressed", "false");
   await expect(
     page.getByTestId("feedback-chip-release.hand_height"),
   ).toHaveAttribute("aria-pressed", "false");
-  await page.getByTestId("feedback-check-elbow_bend").scrollIntoViewIfNeeded();
+  await page
+    .getByTestId("feedback-check-elbow_height")
+    .scrollIntoViewIfNeeded();
   await screen(page, "phase5", "pick-checks");
   await page.getByTestId("feedback-tab-focus").click();
   await expect(page.getByTestId("focus-custom")).toBeVisible();
@@ -83,7 +85,7 @@ test("Release: only release items are spoken; review opens at Release", async ({
   expect(lines).toEqual([
     "Shot captured",
     "Analyzing",
-    "Leaning, at finish, too far back by 1.",
+    "Elbow, at finish, too high by 1. Hands, at finish, too high by 1. Leaning, at finish, too far back by 1.",
   ]);
   await openShot(page);
   await expect(page.getByTestId("review-icon-release")).toHaveAttribute(

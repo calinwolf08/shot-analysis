@@ -86,7 +86,10 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
     name: "Set point",
     description:
       "Hands and elbow as the ball reaches set point, and how long you hold it.",
-    checks: pick(["hand_height", "elbow_bend", "hold"], ["arrival"]),
+    checks: pick(
+      ["hand_height", "hand_forward", "elbow_height", "elbow_forward", "hold"],
+      ["arrival"],
+    ),
   },
   {
     id: "dip",
@@ -101,8 +104,11 @@ export const FEEDBACK_PRESETS: readonly FeedbackPreset[] = [
   {
     id: "release",
     name: "Release",
-    description: "Arm extension, hands and staying tall at the finish.",
-    checks: pick(["hand_height", "elbow_bend", "back"], ["release"]),
+    description: "Elbow, hands and staying tall at the finish.",
+    checks: pick(
+      ["hand_reach", "hand_forward", "elbow_height", "elbow_forward", "back"],
+      ["release"],
+    ),
   },
   {
     id: "posture",

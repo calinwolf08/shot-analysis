@@ -142,14 +142,14 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   // Last 20: every shot, per shot.
   await check("last20", () => true, 3, 6, "range-last-20");
 
-  // All time: every shot, per day. The fixtures share the base shot's bent
-  // knees at set point: the least consistent.
+  // All time: every shot, per day. The fixtures share the base shot's
+  // misses (bent knees at set point, elbow and hands): out on every shot.
   await check("all", () => true, 3, 3, "range-all");
   await expect(page.getByTestId("progress-fault-shoulder_shrug")).toContainText(
     "1 of 6 shots",
   );
   await expect(
-    page.getByTestId("progress-least-arrival.knee_bend"),
+    page.locator('[data-testid^="progress-least-"]').first(),
   ).toContainText("In zone on 0% of 6 shots");
   // Legs at set point: out in the first half, in zone in the second.
   await expect(

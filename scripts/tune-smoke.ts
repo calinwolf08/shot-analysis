@@ -71,12 +71,12 @@ async function main(): Promise<void> {
     ).replace(/\s+/g, " ");
   await page.click('button[data-tab="rankings"]');
   const before = await klay();
-  if (!before.includes("98.5")) fail(`Klay not at the app's 98.5: ${before}`);
+  if (!before.includes("95.8")) fail(`Klay not at the app's 95.8: ${before}`);
 
   await page.click('button[data-tab="windows"]');
   await page.fill(
-    'input[data-id="release.elbow_bend"][data-f="passMin"]',
-    "165",
+    'input[data-id="release.elbow_height"][data-f="passMin"]',
+    "0.38",
   );
   await page.waitForTimeout(300);
   if ((await page.textContent("#changes")) !== "1") fail("edit not counted");
@@ -93,7 +93,7 @@ async function main(): Promise<void> {
     fs.readFileSync(path.join(tuning, "smoke.json"), "utf8"),
   );
   if (
-    saved.checks["release.elbow_bend"].passMin !== 165 ||
+    saved.checks["release.elbow_height"].passMin !== 0.38 ||
     saved.changes.length !== 1
   )
     fail("export content");

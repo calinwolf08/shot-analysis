@@ -103,10 +103,11 @@ describe("form rows", () => {
     ).toEqual([
       "Hand height",
       "Ball close to body",
-      "Elbow bend",
       "Knee bend",
       "Back posture",
       "Hips over knees",
+      "Elbow height",
+      "Elbow forward",
     ]);
     expect(
       rows.filter((r) => r.kind === "style").every((r) => r.band === null),
@@ -122,10 +123,15 @@ describe("form rows", () => {
       value: "too far back by 1",
       band: "yellow",
     });
-    expect(rows.find((r) => r.id === "release.elbow_bend")).toMatchObject({
-      label: "Arm extension",
+    expect(rows.find((r) => r.id === "release.elbow_forward")).toMatchObject({
+      label: "Elbow forward",
       value: "in zone",
       band: "green",
+    });
+    // The elbow angle is style since D37: shown, not scored.
+    expect(rows.find((r) => r.id === "release.elbow_bend")).toMatchObject({
+      kind: "style",
+      band: null,
     });
   });
   it("release Hands (the arc) is hidden: no row or hint", () => {

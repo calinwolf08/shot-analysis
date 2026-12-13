@@ -58,7 +58,22 @@ export const RENAMED_CHECKS: Readonly<Record<string, readonly string[]>> = {
   "setPoint.hold": ["arrival.hold"],
   // D35: scored at Release again too, so an old pick keeps both.
   "setPoint.hand_height": ["arrival.hand_height", "setPoint.hand_height"],
-  "setPoint.elbow_bend": ["arrival.elbow_bend", "setPoint.elbow_bend"],
+  // D37: the elbow as a position (height and forward against the shoulder).
+  "setPoint.elbow_bend": [
+    "arrival.elbow_height",
+    "arrival.elbow_forward",
+    "setPoint.elbow_height",
+    "setPoint.elbow_forward",
+  ],
+  "setup.elbow_bend": ["setup.elbow_height", "setup.elbow_forward"],
+  "load.elbow_bend": ["load.elbow_height", "load.elbow_forward"],
+  "arrival.elbow_bend": ["arrival.elbow_height", "arrival.elbow_forward"],
+  "release.elbow_bend": [
+    "release.elbow_height",
+    "release.elbow_forward",
+    "release.hand_reach",
+    "release.hand_forward",
+  ],
   "load.load_depth": ["load.knee_bend"],
   "rise.ball_path": [],
   // D34: the leg drive covers the legs at Release.

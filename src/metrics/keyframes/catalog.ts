@@ -28,6 +28,10 @@ export const CHECKS = [
   "load_depth",
   "back",
   "hips_over_knees",
+  "elbow_height",
+  "elbow_forward",
+  "hand_forward",
+  "hand_reach",
 ] as const;
 export type CheckId = (typeof CHECKS)[number];
 
@@ -173,6 +177,47 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     low: "Hips too far back",
     high: "Hips too far forward",
   },
+  // D37: the elbow and the hand as positions (a box where each should be).
+  elbow_height: {
+    id: "elbow_height",
+    name: "Elbow height",
+    part: "elbow",
+    unit: "torso",
+    keyframes: ALL,
+    help: "How high your shooting elbow is against your shoulder.",
+    low: "Elbow too low",
+    high: "Elbow too high",
+  },
+  elbow_forward: {
+    id: "elbow_forward",
+    name: "Elbow forward",
+    part: "elbow",
+    unit: "torso",
+    keyframes: ALL,
+    help: "How far your shooting elbow is in front of your shoulder.",
+    low: "Elbow too far back",
+    high: "Elbow too far forward",
+  },
+  hand_forward: {
+    id: "hand_forward",
+    name: "Hand forward",
+    part: "hands",
+    unit: "torso",
+    keyframes: ["arrival", "setPoint", "release"],
+    help: "How far your shooting hand is in front of your head (Set point, Release) or your shoulder (Finish).",
+    low: "Hands too far back",
+    high: "Hands too far forward",
+  },
+  hand_reach: {
+    id: "hand_reach",
+    name: "Hand height",
+    part: "hands",
+    unit: "torso",
+    keyframes: ["release"],
+    help: "How high your shooting hand finishes above your shoulder.",
+    low: "Hands too low",
+    high: "Hands too high",
+  },
 };
 
 /**
@@ -250,6 +295,9 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
  * "too bent" limit at every shown keyframe (D33), in place of load depth.
  * D35: every meaningful check at each keyframe is scored (leg drive at
  * Load and Rise, load depth and hips over knees at Finish stay style).
+ * D37: the elbow and the hand as positions (elbow height / forward against
+ * the shoulder; hand forward, and hand height at Finish); the elbow angle is
+ * style (the two positions set it).
  */
 export const STANDARD_CHECK_KEYS: readonly string[] = [
   // Load (internal setup)
@@ -257,7 +305,8 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "setup.back",
   "setup.hand_height",
   "setup.ball_close",
-  "setup.elbow_bend",
+  "setup.elbow_height",
+  "setup.elbow_forward",
   "setup.hips_over_knees",
   // Rise (load)
   "load.knee_bend",
@@ -265,13 +314,16 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "load.back",
   "load.hand_height",
   "load.ball_close",
-  "load.elbow_bend",
+  "load.elbow_height",
+  "load.elbow_forward",
   // Set point (arrival)
   "arrival.knee_bend",
   "arrival.leg_drive",
   "arrival.hand_height",
+  "arrival.hand_forward",
   "arrival.hold",
-  "arrival.elbow_bend",
+  "arrival.elbow_height",
+  "arrival.elbow_forward",
   "arrival.back",
   "arrival.hips_over_knees",
   // Release (setPoint)
@@ -279,10 +331,15 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "setPoint.back",
   "setPoint.hips_over_knees",
   "setPoint.hand_height",
-  "setPoint.elbow_bend",
+  "setPoint.hand_forward",
+  "setPoint.elbow_height",
+  "setPoint.elbow_forward",
   // Finish (release)
   "release.knee_bend",
-  "release.elbow_bend",
+  "release.hand_reach",
+  "release.hand_forward",
+  "release.elbow_height",
+  "release.elbow_forward",
   "release.hand_height",
   "release.back",
 ];

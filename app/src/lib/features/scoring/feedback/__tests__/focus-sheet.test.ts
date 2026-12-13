@@ -69,8 +69,10 @@ describe("focus presets", () => {
     const keys = FORM_PRESETS.map((p) => [...p.checks].sort().join());
     expect(new Set(keys).size).toBe(keys.length);
     expect(preset("release").checks).toEqual([
-      "release.elbow_bend",
-      "release.hand_height",
+      "release.hand_reach",
+      "release.hand_forward",
+      "release.elbow_height",
+      "release.elbow_forward",
       "release.back",
     ]);
     // Timing: where the legs are when the ball arrives and leaves, and the hold.

@@ -78,10 +78,6 @@ const shot = {
   lengths: { torso: 0.25, thigh: 0.17 },
   centreLine: true,
 };
-const midOf = (a: Pt, b: Pt): Pt => ({
-  x: (a.x + b.x) / 2,
-  y: (a.y + b.y) / 2,
-});
 const check = (id: string, passMin: number, passMax: number): OverlayCheck => {
   const [keyframe, c] = id.split(".") as [
     OverlayCheck["keyframe"],
@@ -131,36 +127,71 @@ describe("checkGeometry", () => {
     hinge: angle(lm[14]!, lm[16]!, lm[20]!),
   };
 
-  it("angle checks: a wedge at the joint holding the limb when in the band (D36)", () => {
-    // The knee's wedge holds the shin directions (thigh held); the elbow's
-    // the forearm directions (upper arm held).
-    for (const [id, v, joint, end] of [
-      ["rise.knee_bend", raw.knee, 26, 28],
-      ["rise.elbow_bend", raw.elbow, 14, 16],
-    ] as const) {
-      const limb = midOf(lm[joint]!, lm[end]!);
-      const ok = checkGeometry(lm, shot, [check(id, v - 5, v + 5)])[id]!;
-      expect(ok.dot).toEqual({ x: lm[joint]!.x, y: lm[joint]!.y });
-      expect(ok.zone!.kind).toBe("wedge");
-      if (ok.zone!.kind === "wedge")
-        expect(ok.zone!.pts[0]).toEqual({ x: lm[joint]!.x, y: lm[joint]!.y });
-      expect(inside(ok.zone!, limb), id).toBe(true);
-      const off = checkGeometry(lm, shot, [check(id, v + 30, v + 45)])[id]!;
-      expect(inside(off.zone!, limb), id).toBe(false);
-    }
-  });
-
-  it("draws the ideal band when given, not the pass limits", () => {
+  it("knee bend: a box of knee positions, forward when it should bend more (D37)", () => {
     const v = raw.knee;
     const id = "rise.knee_bend";
-    const shin = midOf(lm[26]!, lm[28]!);
-    // Pass limits hold the shin; the ideal band, well off it, doesn't.
-    const wide = checkGeometry(lm, shot, [check(id, v - 40, v + 5)])[id]!;
-    expect(inside(wide.zone!, shin)).toBe(true);
-    const ideal = checkGeometry(lm, shot, [
-      { ...check(id, v - 40, v + 5), ideal: [v - 40, v - 25] as const },
-    ])[id]!;
-    expect(inside(ideal.zone!, shin)).toBe(false);
+    const knee = { x: lm[26]!.x, y: lm[26]!.y };
+    const ok = checkGeometry(lm, shot, [check(id, v - 5, v + 5)])[id]!;
+    expect(ok.dot).toEqual(knee);
+    expect(ok.zone!.kind).toBe("box");
+    expect(inside(ok.zone!, knee)).toBe(true);
+    // More bent: the knee belongs further forward (screen-right) and lower.
+    const bent = checkGeometry(lm, shot, [check(id, v - 40, v - 25)])[id]!;
+    expect(inside(bent.zone!, knee)).toBe(false);
+    if (bent.zone!.kind === "box") expect(bent.zone!.x).toBeGreaterThan(knee.x);
+    // Straighter: back toward the ankle → hip line.
+    const straight = checkGeometry(lm, shot, [check(id, v + 25, v + 40)])[id]!;
+    expect(inside(straight.zone!, knee)).toBe(false);
+    if (straight.zone!.kind === "box")
+      expect(straight.zone!.x + straight.zone!.w).toBeLessThan(knee.x);
+  });
+
+  it("elbow angle is style: no dot or zone (D37)", () => {
+    const g = checkGeometry(lm, shot, [
+      check("rise.elbow_bend", raw.elbow - 5, raw.elbow + 5),
+    ])["rise.elbow_bend"]!;
+    expect(g.dot).toBeNull();
+    expect(g.zone).toBeNull();
+  });
+
+  it("elbow height and forward share one box, against the shoulder (D37)", () => {
+    const el = lm[14]!;
+    const sh = lm[12]!;
+    const up = (sh.y - el.y) / 0.25;
+    const fwd = (el.x - sh.x) / 0.25;
+    const ok = checkGeometry(lm, shot, [
+      check("arrival.elbow_height", up - 0.1, up + 0.1),
+      check("arrival.elbow_forward", fwd - 0.1, fwd + 0.1),
+    ]);
+    expect(ok["arrival.elbow_height"]!.zone).toEqual(
+      ok["arrival.elbow_forward"]!.zone,
+    );
+    expect(ok["arrival.elbow_height"]!.joint).toBe("elbow");
+    expect(inside(ok["arrival.elbow_height"]!.zone!, el)).toBe(true);
+    // Elbow should be higher: the box sits above it.
+    const low = checkGeometry(lm, shot, [
+      check("arrival.elbow_height", up + 0.3, up + 0.5),
+      check("arrival.elbow_forward", fwd - 0.1, fwd + 0.1),
+    ])["arrival.elbow_height"]!.zone!;
+    expect(inside(low, el)).toBe(false);
+    if (low.kind === "box") expect(low.y + low.h).toBeLessThan(el.y);
+  });
+
+  it("hand forward and hand height at Set point: one box vs the head (D37)", () => {
+    const wr = lm[16]!;
+    const head = lm[8]!;
+    const up = (head.y - wr.y) / 0.25;
+    const fwd = (wr.x - head.x) / 0.25;
+    const g = checkGeometry(lm, shot, [
+      check("setPoint.hand_height", up - 0.1, up + 0.1),
+      check("setPoint.hand_forward", fwd + 0.2, fwd + 0.4), // too far back
+    ]);
+    expect(g["setPoint.hand_height"]!.zone).toEqual(
+      g["setPoint.hand_forward"]!.zone,
+    );
+    const box = g["setPoint.hand_forward"]!.zone!;
+    expect(inside(box, wr)).toBe(false);
+    if (box.kind === "box") expect(box.x).toBeGreaterThan(wr.x);
   });
 
   it("load depth: dot on the hip, a band of hip heights above the ankle", () => {
@@ -233,9 +264,9 @@ describe("checkGeometry", () => {
     );
   });
 
-  it("knee bend: labelled when too bent, the shin outside the wedge", () => {
+  it("knee bend: labelled when too bent, the knee outside the box", () => {
     const real = angle(lm[24]!, lm[26]!, lm[28]!);
-    const shin = midOf(lm[26]!, lm[28]!);
+    const shin = lm[26]!;
     const g = (lo: number, value: number, score: number) =>
       checkGeometry(lm, shot, [
         { ...check("arrival.knee_bend", lo, 180), value, score },
@@ -321,22 +352,29 @@ describe("checkGeometry", () => {
     expect(g.dot).toEqual({ x: 0.7, y: 0.3 });
   });
 
-  it("back: a narrow wedge from the hip centre; hips: a box at hip height", () => {
+  it("back: a box of shoulder positions; hips: a box at hip height", () => {
     const lean = (Math.atan2(0.5 - 0.48, 0.55 - 0.3) * 180) / Math.PI;
     const g = checkGeometry(lm, shot, [
       check("rise.back", lean - 3, lean + 3),
       check("rise.hips_over_knees", -0.6, -0.4),
     ]);
+    expect(g["rise.back"]!.zone!.kind).toBe("box");
     expect(inside(g["rise.back"]!.zone!, g["rise.back"]!.dot!)).toBe(true);
-    // A one-sided limit (−5..90) draws only BACK_SPAN of it.
+    // Should lean further forward: the box is in front of the shoulders.
+    const fwd = checkGeometry(lm, shot, [
+      check("rise.back", lean + 10, lean + 20),
+    ])["rise.back"]!.zone!;
+    expect(inside(fwd, lm[12]!)).toBe(false);
+    if (fwd.kind === "box") expect(fwd.x).toBeGreaterThan(lm[12]!.x);
+    // A one-sided limit (−5..90) draws only BACK_SPAN of it: the box spans
+    // the shoulder positions from −5° to −5° + BACK_SPAN.
     const wide = checkGeometry(lm, shot, [check("release.back", -5, 90)])[
       "release.back"
     ]!.zone!;
-    expect(wide.kind).toBe("wedge");
-    if (wide.kind === "wedge") {
-      const [o, a, b] = wide.pts as [Pt, Pt, Pt];
-      const deg = (q: Pt) => (Math.atan2(q.x - o.x, o.y - q.y) * 180) / Math.PI;
-      expect(Math.abs(deg(b) - deg(a))).toBeCloseTo(BACK_SPAN, 0);
+    const R = Math.hypot(0.5 - 0.48, 0.55 - 0.3);
+    if (wide.kind === "box") {
+      const sin = (d: number) => Math.sin((d * Math.PI) / 180);
+      expect(wide.w).toBeCloseTo(R * (sin(-5 + BACK_SPAN) - sin(-5)), 2);
     }
     const band = g["rise.hips_over_knees"]!.zone!;
     expect(band.kind).toBe("box");

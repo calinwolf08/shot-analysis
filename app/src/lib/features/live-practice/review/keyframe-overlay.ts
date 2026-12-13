@@ -9,18 +9,22 @@
  * returned as landmark coordinates (0..1 of the frame), so the caller projects
  * it with the same transform as the video / skeleton.
  *
- * Every scored joint gets one circle and one zone, the area where its
- * checks score 0 (D36: the pros' 10th–90th percentile; the caller may pass
- * an `ideal` band instead):
- *  - the hand: one box, its height from hand height (vs the hips at Load and
- *    Rise, the head later), how far in front from ball close; with only one
- *    of them, a band across the other direction;
- *  - the elbow: a wedge at the elbow, the forearm directions in the zone;
- *  - the knee: a wedge at the knee, the shin directions in the zone;
- *  - the back: a narrow wedge from the hip centre (at most BACK_SPAN wide);
- *  - the hips: one box, across from hips over knees, up and down from the
- *    leg drive (the hip heights its band allows); hips still going down → an
- *    arrow down at the hip, "hips still dropping";
+ * Every scored joint gets one circle and one zone, a box of where that
+ * joint should be for its checks to score 0 (D36: the pros' 10th–90th
+ * percentile; the caller may pass an `ideal` band instead). D37: boxes
+ * everywhere, so the zone says which way to move:
+ *  - the hand: its height from hand height (vs the hips at Load and Rise,
+ *    the head at Set point and Release) or hand reach (vs the shoulder at
+ *    Finish), how far in front from ball close (vs the hips) or hand
+ *    forward (vs the head; the shoulder at Finish);
+ *  - the elbow: height and how far in front, both vs the shoulder;
+ *  - the knee: the knee positions across the band, the foot planted and the
+ *    hips dropping on the ankle → hip line (more bent = further forward);
+ *  - the back: the shoulder-centre positions leaning from the hip centre
+ *    through the band (at most BACK_SPAN of it);
+ *  - the hips: across from hips over knees, up and down from the leg drive
+ *    (the hip heights its band allows); hips still going down → an arrow
+ *    down at the hip;
  *  - load depth (style): a band of hip heights.
  *
  * Pure.
@@ -187,6 +191,26 @@ export function jointAt(A: Pt, B: Pt, J: Pt, deg: number): Pt {
   return { x: A.x + u.x * a + n.x * h, y: A.y + u.y * a + n.y * h };
 }
 
+/**
+ * Where the knee is when its angle is `deg`: the ankle A planted, the hip on
+ * the ankle → hip line, the knee forward of that line (toward facing `f`).
+ */
+export function kneeAt(A: Pt, H: Pt, K: Pt, deg: number, f: 1 | -1): Pt {
+  const la = len(sub(K, A));
+  const lb = len(sub(H, K));
+  const u = unit(sub(H, A));
+  // The normal (−u.y, u.x) × side points toward facing.
+  const side = -u.y * f >= 0 ? 1 : -1;
+  const t = (clampDeg(deg) * Math.PI) / 180;
+  const D = Math.sqrt(
+    Math.max(0, la * la + lb * lb - 2 * la * lb * Math.cos(t)),
+  );
+  const a = D > 0 ? (la * la - lb * lb + D * D) / (2 * D) : 0;
+  const h = Math.sqrt(Math.max(0, la * la - a * a));
+  const n = { x: -u.y * side, y: u.x * side };
+  return { x: A.x + u.x * a + n.x * h, y: A.y + u.y * a + n.y * h };
+}
+
 /** Where the end of a limb from J points when the angle at J is `deg` (ref direction J→R held). */
 export function endAt(J: Pt, R: Pt, E: Pt, deg: number): Pt {
   const u = unit(sub(R, J));
@@ -288,80 +312,108 @@ export function checkGeometry(
   const band = (c: OverlayCheck): [number, number] =>
     c.ideal ? [c.ideal[0], c.ideal[1]] : [c.passMin, c.passMax];
   const find = (id: CheckId) => checks.find((c) => c.check === id);
-  /** A wedge at J: the limb J→E turned through [lo, hi]° from J→R. */
-  const sector = (Jt: Pt, R: Pt, E: Pt, lo: number, hi: number): Zone => ({
-    kind: "wedge",
-    pts: [Jt, ...steps(lo, hi).map((d) => endAt(Jt, R, E, d))],
-  });
-
-  // The hand (D36): one box, its height from hand height (vs the hips
-  // early, the head later), how far in front from ball close. With only one
-  // of them, a band across the other direction.
-  const hh = find("hand_height");
-  const bc = find("ball_close");
-  let handZone: Zone | null = null;
-  if (wr && torso && (hh || bc)) {
-    const ref = hh ? (early(hh.keyframe) ? hc : J.head) : null;
-    let ys: [number, number] = [wr.y - 0.25 * torso, wr.y + 0.25 * torso];
-    if (hh && ref) {
-      const [a, b] = band(hh);
-      ys = [ref.y - b * torso, ref.y - a * torso];
-    }
-    let xs: [number, number] = [wr.x - 0.25 * torso, wr.x + 0.25 * torso];
-    if (bc && hc) {
-      const [a, b] = band(bc).map((v) => hc.x + f * v * torso) as [
-        number,
-        number,
-      ];
-      xs = [Math.min(a, b), Math.max(a, b)];
-    }
-    handZone = boxOf(
+  /** A box from x / y ranges (padded away from `avoid` when tiny). */
+  const rect = (
+    xs: readonly [number, number],
+    ys: readonly [number, number],
+    avoid: Pt | null,
+  ): Zone =>
+    boxOf(
       [
-        { x: xs[0], y: ys[0] },
-        { x: xs[1], y: ys[1] },
+        { x: Math.min(...xs), y: Math.min(...ys) },
+        { x: Math.max(...xs), y: Math.max(...ys) },
       ],
       "box",
-      wr,
+      avoid,
     );
+  /** [ref + lo, ref + hi] forward of `ref` (torso units → frame). */
+  const across = (ref: number, [a, b]: [number, number], unit: number) =>
+    [ref + f * a * unit, ref + f * b * unit] as [number, number];
+  /** Heights [lo, hi] above `ref` (torso units → frame y). */
+  const upFrom = (ref: number, [a, b]: [number, number], unit: number) =>
+    [ref - b * unit, ref - a * unit] as [number, number];
+
+  // Every zone is a box where that joint should be (D37).
+
+  // The hand: height from hand height (vs the hips at Load / Rise, the head
+  // at Set point / Release) or hand reach (vs the shoulder, Finish); how far
+  // in front from ball close (vs the hips) or hand forward (vs the head, the
+  // shoulder at Finish). With only one of them, a band across the other.
+  let handZone: Zone | null = null;
+  {
+    const hh = find("hand_height");
+    const reach = find("hand_reach");
+    const bc = find("ball_close");
+    const hf = find("hand_forward");
+    if (wr && torso && (hh || reach || bc || hf)) {
+      let ys: [number, number] = [wr.y - 0.25 * torso, wr.y + 0.25 * torso];
+      const yRef = hh ? (early(hh.keyframe) ? hc : J.head) : reach ? sh : null;
+      const yc = hh ?? reach;
+      if (yc && yRef) ys = upFrom(yRef.y, band(yc), torso);
+      let xs: [number, number] = [wr.x - 0.25 * torso, wr.x + 0.25 * torso];
+      const xRef = bc
+        ? hc
+        : hf
+          ? hf.keyframe === "release"
+            ? sh
+            : J.head
+          : null;
+      const xc = bc ?? hf;
+      if (xc && xRef) xs = across(xRef.x, band(xc), torso);
+      handZone = rect(xs, ys, wr);
+    }
   }
 
-  // The hips (D36): one box, across from hips over knees (behind / over the
-  // knee), up and down from the leg drive (the hip heights its band allows).
+  // The elbow: height and how far in front, both against the shoulder.
+  let elbowZone: Zone | null = null;
+  {
+    const eh = find("elbow_height");
+    const ef = find("elbow_forward");
+    if (el && sh && torso && (eh || ef)) {
+      const ys: [number, number] = eh
+        ? upFrom(sh.y, band(eh), torso)
+        : [el.y - 0.15 * torso, el.y + 0.15 * torso];
+      const xs: [number, number] = ef
+        ? across(sh.x, band(ef), torso)
+        : [el.x - 0.15 * torso, el.x + 0.15 * torso];
+      elbowZone = rect(xs, ys, el);
+    }
+  }
+
+  // The hips: across from hips over knees (behind / over the knee), up and
+  // down from the leg drive (the hip heights its band allows).
   const hk = find("hips_over_knees");
   const ld = find("leg_drive");
   const scale = shot.legDrive ?? null;
   let hipZone: Zone | null = null;
   if (hp && thigh && (hk || ld)) {
     let xs: [number, number] = [hp.x - 0.2 * thigh, hp.x + 0.2 * thigh];
-    if (hk && kn) {
-      const [a, b] = band(hk).map((v) => kn.x + f * v * thigh) as [
-        number,
-        number,
-      ];
-      xs = [Math.min(a, b), Math.max(a, b)];
-    }
+    if (hk && kn) xs = across(kn.x, band(hk), thigh);
     let ys: [number, number] = [hp.y - 0.2 * thigh, hp.y + 0.2 * thigh];
     if (ld && kn && an && scale && scale.signal === "ratio") {
       const leg = len(sub(hp, kn)) + len(sub(kn, an));
       const [a, b] = band(ld).map((d) => an.y - legHeightAt(scale, d) * leg);
       ys = [Math.min(a!, b!), Math.max(a!, b!)];
     }
-    hipZone = boxOf(
-      [
-        { x: xs[0], y: ys[0] },
-        { x: xs[1], y: ys[1] },
-      ],
-      "box",
-      hp,
-    );
+    hipZone = rect(xs, ys, hp);
   }
 
   for (const c of checks) {
     const [zMin, zMax] = band(c);
     switch (c.check) {
       case "hand_height":
+      case "hand_reach":
       case "ball_close":
+      case "hand_forward":
         put(c, "wrist", wr, handZone, []);
+        break;
+      case "elbow_height":
+      case "elbow_forward":
+        put(c, "elbow", el, elbowZone, [sh, el]);
+        break;
+      case "elbow_bend":
+        // Style since D37 (the elbow's position covers it): no dot.
+        put(c, null, null, null, []);
         break;
       case "ball_path": {
         // How far in front of the body the ball may travel on the way up:
@@ -377,45 +429,39 @@ export function checkGeometry(
         put(c, "wrist", wr, zone, [hc, sc]);
         break;
       }
-      case "elbow_bend":
-        // The forearm directions in the zone, the upper arm held.
-        put(
-          c,
-          "elbow",
-          el,
-          el && sh && wr ? sector(el, sh, wr, zMin, zMax) : null,
-          [sh, el, wr],
-        );
-        break;
       case "knee_bend": {
-        // The shin directions in the zone, the thigh held.
+        // Where the knee would be: the foot planted, the hips dropping on the
+        // ankle → hip line, the knee coming forward as it bends.
         const label =
           (c.score ?? 0) > 0
             ? c.value !== undefined && c.value !== null && c.value < c.passMin
               ? "knees too bent"
               : "knees too straight"
             : undefined;
-        put(
-          c,
-          "knee",
-          kn,
-          kn && hp && an ? sector(kn, hp, an, zMin, zMax) : null,
-          [hp, kn, an],
-          label,
-        );
+        const zone =
+          kn && hp && an
+            ? boxOf(
+                steps(zMin, zMax).map((d) => kneeAt(an, hp, kn, d, f)),
+                "box",
+                kn,
+              )
+            : null;
+        put(c, "knee", kn, zone, [hp, kn, an], label);
         break;
       }
       case "back": {
+        // Where the shoulders would be: leaning from the hips through the
+        // band (at most BACK_SPAN wide).
         let zone: Zone | null = null;
-        if (hc && torso) {
-          const R = torso * 1.15;
-          const ray = (deg: number): Pt => ({
-            x: hc.x + f * R * Math.sin((deg * Math.PI) / 180),
-            y: hc.y - R * Math.cos((deg * Math.PI) / 180),
-          });
+        if (hc && sc) {
+          const R = len(sub(sc, hc));
           const lo = Math.max(zMin, -90);
           const hi = Math.min(zMax, lo + BACK_SPAN, 90);
-          zone = { kind: "wedge", pts: [hc, ray(lo), ray(hi)] };
+          const pts = steps(lo, hi).map((deg) => ({
+            x: hc.x + f * R * Math.sin((deg * Math.PI) / 180),
+            y: hc.y - R * Math.cos((deg * Math.PI) / 180),
+          }));
+          zone = boxOf(pts, "box", sc);
         }
         put(c, "shoulders", sc, zone, [hc, sc]);
         break;

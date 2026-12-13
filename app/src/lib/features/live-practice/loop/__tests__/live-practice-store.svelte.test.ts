@@ -103,7 +103,7 @@ const targets: KeyframeTargets = {
 /** Stored keyframe checks: every check in range except `offs` (score 3 each). */
 function keyframes(offs: readonly string[]): ShotKeyframes {
   return {
-    schemaVersion: 15,
+    schemaVersion: 16,
     keyframes: {
       setup: 1,
       load: 2,
@@ -212,7 +212,7 @@ function repEvent(): CoordinatorEvents["repResult"] {
 describe("LivePracticeStore — per-shot cycle", () => {
   it("captured → analyzing → readback → ready, strictly in order", async () => {
     const { store, emit, audio, coordinator } = makeStore([
-      [processed("s1", ["arrival.elbow_bend", "arrival.hand_height"])],
+      [processed("s1", ["arrival.elbow_height", "arrival.hand_height"])],
     ]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
@@ -221,14 +221,14 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "earcon:captured",
       `speak:${CAPTURED_TEXT}`,
       `speak:${ANALYZING_TEXT}`,
-      "speak:Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
+      "speak:Hands, at set point, too low by 3. Elbow, at set point, too low by 3.",
       "earcon:ready",
     ]);
     expect(store.shots).toHaveLength(1);
     // The shot's score (score.ts), carried to the card.
     expect(store.feedback?.score).toBe(
       scoreShot(
-        keyframes(["arrival.elbow_bend", "arrival.hand_height"]),
+        keyframes(["arrival.elbow_height", "arrival.hand_height"]),
         targets,
       ).score,
     );
@@ -247,7 +247,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "arrival.knee_bend", // knees again: one per body part
       "arrival.hand_height",
       "release.hand_height", // hands again
-      "arrival.elbow_bend",
+      "arrival.elbow_height",
       "release.back", // 4th body part: past the 3
       "setup.leg_drive", // style: never spoken
     ]);
@@ -255,12 +255,12 @@ describe("LivePracticeStore — per-shot cycle", () => {
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
     expect(audio.sequence).toContain(
-      "speak:Knees, at rise, too bent by 3. Hands, at set point, too low by 3. Elbow, at set point, too bent by 3.",
+      "speak:Knees, at rise, too bent by 3. Hands, at set point, too low by 3. Elbow, at set point, too low by 3.",
     );
     expect(store.feedback?.items.map((m) => m.id)).toEqual([
       "load.knee_bend",
       "arrival.hand_height",
-      "arrival.elbow_bend",
+      "arrival.elbow_height",
     ]);
   });
 
@@ -268,14 +268,14 @@ describe("LivePracticeStore — per-shot cycle", () => {
     const offs = [
       "load.knee_bend",
       "arrival.hand_height",
-      "release.elbow_bend",
+      "release.elbow_height",
     ];
     const focused = makeStore([[processed("s1", offs)]]);
     // Form → Set point area (the focus sheet's preset).
     focused.store.setFocus({
       lead: "auto",
       sequencing: null,
-      form: ["arrival.hand_height", "arrival.elbow_bend", "arrival.hold"],
+      form: ["arrival.hand_height", "arrival.elbow_height", "arrival.hold"],
       faults: true,
     });
     focused.emit("repResult", repEvent());
@@ -411,7 +411,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("'Not a shot?' excludes, re-averages, and cuts its readback short", async () => {
     const { store, emit, audio, excluded } = makeStore(
-      [[processed("s1", ["arrival.elbow_bend"])]],
+      [[processed("s1", ["arrival.elbow_height"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());

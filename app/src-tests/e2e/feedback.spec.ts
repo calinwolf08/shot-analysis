@@ -51,7 +51,7 @@ test("the Focus pill picks an area, and it persists", async ({ page }) => {
 
   // Pick checks: turning one check off makes it a custom set.
   await page.getByTestId("feedback-tab-pick").click();
-  await page.getByTestId("feedback-chip-arrival.elbow_bend").click();
+  await page.getByTestId("feedback-chip-arrival.elbow_height").click();
   await page.getByTestId("feedback-tab-focus").click();
   await expect(page.getByTestId("focus-custom")).toBeVisible();
   await page.getByTestId("feedback-done").click();

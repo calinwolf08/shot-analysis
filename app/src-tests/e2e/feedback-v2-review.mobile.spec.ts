@@ -72,9 +72,9 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   await expect(page.getByTestId("review-badge")).toHaveText("Set point");
   await expect(page.getByTestId("review-row-arrival.hold")).toBeVisible();
   await expect(page.getByTestId("review-hold-span")).toBeVisible();
-  // The knees too bent at Set point: a wedge of shin directions (D36).
+  // The knees too bent at Set point: a box of knee positions (D37).
   await page.getByTestId("review-row-arrival.knee_bend").click();
-  await expect(stage).toHaveAttribute("data-zone", "wedge");
+  await expect(stage).toHaveAttribute("data-zone", "box");
   await expect(stage).toHaveAttribute("data-label", "knees too bent");
   await shot(page, "timing-set-point", page.getByTestId("review-rows"));
 });

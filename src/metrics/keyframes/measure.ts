@@ -90,9 +90,11 @@ import {
  * (shown as Rise → Finish); Setup falls back to the knees starting to bend.
  * 14 (D34): no knee bend at Set point; hips over knees at Load not measured
  * while the knees are straighter than HIPS_OVER_KNEES_MAX_KNEE. 15 (D35):
- * the same at every keyframe.
+ * the same at every keyframe. 16 (D37): elbow height / forward against the
+ * shoulder, hand forward (head; shoulder at Finish) and hand height above
+ * the shoulder at Finish.
  */
-export const KEYFRAME_SCHEMA_VERSION = 15 as const;
+export const KEYFRAME_SCHEMA_VERSION = 16 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -457,6 +459,16 @@ export function keyframesFromSignals(
       }
       case "hips_over_knees":
         return norm(fwd("hip", "knee", x), seg.thigh);
+      case "elbow_height":
+        return norm(above("elbow", "shoulder", x), seg.torso);
+      case "elbow_forward":
+        return norm(fwd("elbow", "shoulder", x), seg.torso);
+      case "hand_forward":
+        return k === "release"
+          ? norm(fwd("wrist", "shoulder", x), seg.torso)
+          : norm(fwd("wrist", "head", x), seg.torso);
+      case "hand_reach":
+        return norm(above("wrist", "shoulder", x), seg.torso);
     }
   };
 

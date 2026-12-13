@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 8 pros, 38 reviewed shots",
   "shootingHand": "right",
   "shots": 38,
-  "generatedAt": "2026-12-12T22:01:29.391Z",
+  "generatedAt": "2026-12-13T01:09:05.535Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -88,10 +88,7 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "passMin": 49,
-        "passMax": 112,
-        "rampSd": 8,
-        "scored": true
+        "scored": false
       }
     },
     "setup.knee_bend": {
@@ -154,6 +151,48 @@
         "passMin": -0.51,
         "passMax": -0.24,
         "rampSd": 0.08,
+        "scored": true
+      }
+    },
+    "setup.elbow_height": {
+      "keyframe": "setup",
+      "check": "elbow_height",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -0.51,
+        "passMax": -0.33,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "setup.elbow_forward": {
+      "keyframe": "setup",
+      "check": "elbow_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -0.02,
+        "passMax": 0.39,
+        "rampSd": 0.1,
         "scored": true
       }
     },
@@ -232,10 +271,7 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "passMin": 93,
-        "passMax": 141,
-        "rampSd": 8,
-        "scored": true
+        "scored": false
       }
     },
     "load.knee_bend": {
@@ -316,6 +352,48 @@
         "passMin": -0.67,
         "passMax": -0.4,
         "rampSd": 0.08,
+        "scored": true
+      }
+    },
+    "load.elbow_height": {
+      "keyframe": "load",
+      "check": "elbow_height",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -0.52,
+        "passMax": -0.44,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "load.elbow_forward": {
+      "keyframe": "load",
+      "check": "elbow_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -0.1,
+        "passMax": 0.1,
+        "rampSd": 0.1,
         "scored": true
       }
     },
@@ -427,6 +505,42 @@
         "scored": false
       }
     },
+    "rise.elbow_height": {
+      "keyframe": "rise",
+      "check": "elbow_height",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "scored": false
+      }
+    },
+    "rise.elbow_forward": {
+      "keyframe": "rise",
+      "check": "elbow_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "scored": false
+      }
+    },
     "arrival.hand_height": {
       "keyframe": "arrival",
       "check": "hand_height",
@@ -505,10 +619,7 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "passMin": 46,
-        "passMax": 94,
-        "rampSd": 8,
-        "scored": true
+        "scored": false
       }
     },
     "arrival.knee_bend": {
@@ -574,6 +685,69 @@
         "scored": true
       }
     },
+    "arrival.elbow_height": {
+      "keyframe": "arrival",
+      "check": "elbow_height",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -0.25,
+        "passMax": 0.13,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "arrival.elbow_forward": {
+      "keyframe": "arrival",
+      "check": "elbow_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.34,
+        "passMax": 0.49,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "arrival.hand_forward": {
+      "keyframe": "arrival",
+      "check": "hand_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.28,
+        "passMax": 0.49,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
     "setPoint.hand_height": {
       "keyframe": "setPoint",
       "check": "hand_height",
@@ -589,8 +763,8 @@
       "style": true,
       "styleRatio": 2.080104391906852,
       "override": {
-        "passMin": -0.19,
-        "passMax": 0.26,
+        "passMin": -0.06,
+        "passMax": 0.21,
         "rampSd": 0.1,
         "scored": true
       }
@@ -631,10 +805,7 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "passMin": 46,
-        "passMax": 95,
-        "rampSd": 8,
-        "scored": true
+        "scored": false
       }
     },
     "setPoint.back": {
@@ -679,6 +850,69 @@
         "scored": true
       }
     },
+    "setPoint.elbow_height": {
+      "keyframe": "setPoint",
+      "check": "elbow_height",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -0.26,
+        "passMax": 0.19,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "setPoint.elbow_forward": {
+      "keyframe": "setPoint",
+      "check": "elbow_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.3,
+        "passMax": 0.47,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "setPoint.hand_forward": {
+      "keyframe": "setPoint",
+      "check": "hand_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.13,
+        "passMax": 0.4,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
     "release.hand_height": {
       "keyframe": "release",
       "check": "hand_height",
@@ -715,10 +949,7 @@
       "style": false,
       "styleRatio": null,
       "override": {
-        "passMin": 150,
-        "passMax": 180,
-        "rampSd": 8,
-        "scored": true
+        "scored": false
       }
     },
     "release.knee_bend": {
@@ -779,6 +1010,90 @@
       "styleRatio": null,
       "override": {
         "scored": false
+      }
+    },
+    "release.elbow_height": {
+      "keyframe": "release",
+      "check": "elbow_height",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.24,
+        "passMax": 0.4,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "release.elbow_forward": {
+      "keyframe": "release",
+      "check": "elbow_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.26,
+        "passMax": 0.4,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "release.hand_forward": {
+      "keyframe": "release",
+      "check": "hand_forward",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 0.03,
+      "n": 0,
+      "players": 0,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.37,
+        "passMax": 0.65,
+        "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "release.hand_reach": {
+      "keyframe": "release",
+      "check": "hand_reach",
+      "unit": "torso",
+      "scored": false,
+      "ideal": 0.7352245538576747,
+      "sd": 0.0206003973969441,
+      "passMin": 0.7137933429143121,
+      "passMax": 0.7592391268406903,
+      "rampSd": 0.0369331001305507,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": 0.61,
+        "passMax": 0.87,
+        "rampSd": 0.1,
+        "scored": true
       }
     }
   },
