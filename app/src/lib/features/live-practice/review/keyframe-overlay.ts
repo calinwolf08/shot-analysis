@@ -13,11 +13,12 @@
  * joint should be for its checks to score 0 (D36: the pros' 10th–90th
  * percentile; the caller may pass an `ideal` band instead). D37: boxes
  * everywhere, so the zone says which way to move:
- *  - the hand: its height from hand height (vs the hips at Load and Rise,
+ *  - the hand (in the player's own arm lengths, D38): its height from hand height (vs the hips at Load and Rise,
  *    the head at Set point and Release) or hand reach (vs the shoulder at
  *    Finish), how far in front from ball close (vs the hips) or hand
  *    forward (vs the head; the shoulder at Finish);
- *  - the elbow: height and how far in front, both vs the shoulder;
+ *  - the elbow: the elbow positions the upper arm's angle band allows, at
+ *    the player's own upper arm length (D38);
  *  - the knee: the knee positions across the band, the foot planted and the
  *    hips dropping on the ankle → hip line (more bent = further forward);
  *  - the back: the shoulder-centre positions leaning from the hip centre
@@ -275,6 +276,8 @@ export function checkGeometry(
   };
   const torso = shot.lengths.torso;
   const thigh = shot.lengths.thigh;
+  // The hand checks' unit (D38): the player's own arm.
+  const arm = shot.lengths.arm ?? null;
   const f = shot.facing;
   const out: Record<string, CheckGeometry> = {};
   const put = (
@@ -345,12 +348,12 @@ export function checkGeometry(
     const reach = find("hand_reach");
     const bc = find("ball_close");
     const hf = find("hand_forward");
-    if (wr && torso && (hh || reach || bc || hf)) {
-      let ys: [number, number] = [wr.y - 0.25 * torso, wr.y + 0.25 * torso];
+    if (wr && arm && (hh || reach || bc || hf)) {
+      let ys: [number, number] = [wr.y - 0.25 * arm, wr.y + 0.25 * arm];
       const yRef = hh ? (early(hh.keyframe) ? hc : J.head) : reach ? sh : null;
       const yc = hh ?? reach;
-      if (yc && yRef) ys = upFrom(yRef.y, band(yc), torso);
-      let xs: [number, number] = [wr.x - 0.25 * torso, wr.x + 0.25 * torso];
+      if (yc && yRef) ys = upFrom(yRef.y, band(yc), arm);
+      let xs: [number, number] = [wr.x - 0.25 * arm, wr.x + 0.25 * arm];
       const xRef = bc
         ? hc
         : hf
@@ -359,24 +362,29 @@ export function checkGeometry(
             : J.head
           : null;
       const xc = bc ?? hf;
-      if (xc && xRef) xs = across(xRef.x, band(xc), torso);
+      if (xc && xRef) xs = across(xRef.x, band(xc), arm);
       handZone = rect(xs, ys, wr);
     }
   }
 
-  // The elbow: height and how far in front, both against the shoulder.
+  // The elbow: the upper arm's angle (0° down, 90° forward, 180° up), drawn
+  // at the player's own upper arm length: the elbow positions the band
+  // allows (D38).
   let elbowZone: Zone | null = null;
   {
-    const eh = find("elbow_height");
-    const ef = find("elbow_forward");
-    if (el && sh && torso && (eh || ef)) {
-      const ys: [number, number] = eh
-        ? upFrom(sh.y, band(eh), torso)
-        : [el.y - 0.15 * torso, el.y + 0.15 * torso];
-      const xs: [number, number] = ef
-        ? across(sh.x, band(ef), torso)
-        : [el.x - 0.15 * torso, el.x + 0.15 * torso];
-      elbowZone = rect(xs, ys, el);
+    const lift = find("elbow_lift");
+    if (lift && el && sh) {
+      const L = len(sub(el, sh));
+      const [lo, hi] = band(lift);
+      if (L > 0)
+        elbowZone = boxOf(
+          steps(Math.max(lo, -180), Math.min(hi, 180)).map((deg) => ({
+            x: sh.x + f * L * Math.sin((deg * Math.PI) / 180),
+            y: sh.y + L * Math.cos((deg * Math.PI) / 180),
+          })),
+          "box",
+          el,
+        );
     }
   }
 
@@ -407,8 +415,7 @@ export function checkGeometry(
       case "hand_forward":
         put(c, "wrist", wr, handZone, []);
         break;
-      case "elbow_height":
-      case "elbow_forward":
+      case "elbow_lift":
         put(c, "elbow", el, elbowZone, [sh, el]);
         break;
       case "elbow_bend":

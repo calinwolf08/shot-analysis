@@ -36,7 +36,7 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/seq-release-late");
   expect(line).toBe(
-    "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at set point, too far back by 2.",
+    "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
   );
   // One score, no tabs.
   await expect(page.getByTestId("review-tab-sequencing")).toHaveCount(0);
@@ -131,7 +131,7 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/fault-shoulder-shrug");
   expect(line).toBe(
-    "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Hips, at set point, too far back by 2.",
+    "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
   );
   // The fault (red) is the worst item, so the review opens at Rise.
   const rise = page.getByTestId("review-icon-load");

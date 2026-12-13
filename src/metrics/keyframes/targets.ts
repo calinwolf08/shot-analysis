@@ -41,6 +41,7 @@ export const MIN_RAMP: Readonly<Record<CheckUnit, number>> = {
   deg: 3,
   torso: 0.03,
   thigh: 0.04,
+  arm: 0.03,
   pct: 2,
   ratio: 0.02,
   drive: 2,

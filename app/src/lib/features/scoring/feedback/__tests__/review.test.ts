@@ -107,7 +107,6 @@ describe("form rows", () => {
       "Back posture",
       "Hips over knees",
       "Elbow height",
-      "Elbow forward",
     ]);
     expect(
       rows.filter((r) => r.kind === "style").every((r) => r.band === null),
@@ -123,8 +122,8 @@ describe("form rows", () => {
       value: "too far back by 1",
       band: "yellow",
     });
-    expect(rows.find((r) => r.id === "release.elbow_forward")).toMatchObject({
-      label: "Elbow forward",
+    expect(rows.find((r) => r.id === "release.hand_reach")).toMatchObject({
+      label: "Hand height",
       value: "in zone",
       band: "green",
     });

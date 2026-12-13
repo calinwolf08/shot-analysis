@@ -103,7 +103,7 @@ const targets: KeyframeTargets = {
 /** Stored keyframe checks: every check in range except `offs` (score 3 each). */
 function keyframes(offs: readonly string[]): ShotKeyframes {
   return {
-    schemaVersion: 16,
+    schemaVersion: 17,
     keyframes: {
       setup: 1,
       load: 2,
@@ -212,7 +212,7 @@ function repEvent(): CoordinatorEvents["repResult"] {
 describe("LivePracticeStore — per-shot cycle", () => {
   it("captured → analyzing → readback → ready, strictly in order", async () => {
     const { store, emit, audio, coordinator } = makeStore([
-      [processed("s1", ["arrival.elbow_height", "arrival.hand_height"])],
+      [processed("s1", ["arrival.elbow_lift", "arrival.hand_height"])],
     ]);
     emit("repResult", repEvent());
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
@@ -228,7 +228,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     // The shot's score (score.ts), carried to the card.
     expect(store.feedback?.score).toBe(
       scoreShot(
-        keyframes(["arrival.elbow_height", "arrival.hand_height"]),
+        keyframes(["arrival.elbow_lift", "arrival.hand_height"]),
         targets,
       ).score,
     );
@@ -247,7 +247,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "arrival.knee_bend", // knees again: one per body part
       "arrival.hand_height",
       "release.hand_height", // hands again
-      "arrival.elbow_height",
+      "arrival.elbow_lift",
       "release.back", // 4th body part: past the 3
       "setup.leg_drive", // style: never spoken
     ]);
@@ -260,7 +260,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     expect(store.feedback?.items.map((m) => m.id)).toEqual([
       "load.knee_bend",
       "arrival.hand_height",
-      "arrival.elbow_height",
+      "arrival.elbow_lift",
     ]);
   });
 
@@ -268,14 +268,14 @@ describe("LivePracticeStore — per-shot cycle", () => {
     const offs = [
       "load.knee_bend",
       "arrival.hand_height",
-      "release.elbow_height",
+      "release.elbow_lift",
     ];
     const focused = makeStore([[processed("s1", offs)]]);
     // Form → Set point area (the focus sheet's preset).
     focused.store.setFocus({
       lead: "auto",
       sequencing: null,
-      form: ["arrival.hand_height", "arrival.elbow_height", "arrival.hold"],
+      form: ["arrival.hand_height", "arrival.elbow_lift", "arrival.hold"],
       faults: true,
     });
     focused.emit("repResult", repEvent());
@@ -411,7 +411,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
 
   it("'Not a shot?' excludes, re-averages, and cuts its readback short", async () => {
     const { store, emit, audio, excluded } = makeStore(
-      [[processed("s1", ["arrival.elbow_height"])]],
+      [[processed("s1", ["arrival.elbow_lift"])]],
       { holdSpeech: true },
     );
     emit("repResult", repEvent());

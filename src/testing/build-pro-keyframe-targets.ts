@@ -71,6 +71,7 @@ const UNIT: Record<string, string> = {
   deg: "°",
   torso: " torso",
   thigh: " thigh",
+  arm: " arm",
   s: " s",
 };
 const digits = (unit: string) => (unit === "deg" ? 0 : 2);

@@ -58,22 +58,24 @@ export const RENAMED_CHECKS: Readonly<Record<string, readonly string[]>> = {
   "setPoint.hold": ["arrival.hold"],
   // D35: scored at Release again too, so an old pick keeps both.
   "setPoint.hand_height": ["arrival.hand_height", "setPoint.hand_height"],
-  // D37: the elbow as a position (height and forward against the shoulder).
-  "setPoint.elbow_bend": [
-    "arrival.elbow_height",
-    "arrival.elbow_forward",
-    "setPoint.elbow_height",
-    "setPoint.elbow_forward",
-  ],
-  "setup.elbow_bend": ["setup.elbow_height", "setup.elbow_forward"],
-  "load.elbow_bend": ["load.elbow_height", "load.elbow_forward"],
-  "arrival.elbow_bend": ["arrival.elbow_height", "arrival.elbow_forward"],
+  // D37: the elbow as a position; D38: one upper-arm angle (elbow_lift).
+  "setPoint.elbow_bend": ["arrival.elbow_lift", "setPoint.elbow_lift"],
+  "setup.elbow_bend": ["setup.elbow_lift"],
+  "load.elbow_bend": ["load.elbow_lift"],
+  "arrival.elbow_bend": ["arrival.elbow_lift"],
   "release.elbow_bend": [
-    "release.elbow_height",
-    "release.elbow_forward",
+    "release.elbow_lift",
     "release.hand_reach",
     "release.hand_forward",
   ],
+  ...Object.fromEntries(
+    ["setup", "load", "arrival", "setPoint", "release"].flatMap((k) => [
+      [`${k}.elbow_height`, [`${k}.elbow_lift`]],
+      [`${k}.elbow_forward`, [`${k}.elbow_lift`]],
+    ]),
+  ),
+  // D38: hand height at Load is style.
+  "setup.hand_height": [],
   "load.load_depth": ["load.knee_bend"],
   "rise.ball_path": [],
   // D34: the leg drive covers the legs at Release.

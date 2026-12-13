@@ -22,34 +22,33 @@ interface Case {
 // D36: the zone is the pros' 10th–90th percentile (1–3 yellow, 4+ red).
 // The generated fixtures' base shot sits deep, with the hips back, at set
 // point; the real side-on clip is upright at Load.
-const KNEES = "Knees, at set point, too bent by 4.";
-const HIPS = "Hips, at set point, too far back by 2.";
+// D38: hips over knees is measured with straight legs too.
 const CASES: Case[] = [
   {
     fixture: "20190103_180930",
-    line: "Leaning, at load, too far back by 3. Hips, at set point, too far forward by 2. Knees, at load, too straight by 1.",
+    line: "Leaning, at load, too far back by 3. Ball, at load, too close to body by 2. Knees, at load, too straight by 1.",
     bands: ["yellow", "yellow", "yellow"],
     screenshot: "practice-card-near-zone",
   },
   {
     fixture: "generated/seq-base",
-    line: `${KNEES} ${HIPS} Hands, at load, too low by 2.`,
+    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Leaning, at set point, too far forward by 2.",
     bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/seq-dip-late",
-    line: `${KNEES} ${HIPS} Leaning, at set point, too far forward by 2.`,
+    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Leaning, at set point, too far forward by 2.",
     bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/seq-release-late",
-    line: `Legs, at release, too far ahead by 6. ${KNEES} ${HIPS}`,
+    line: "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
     bands: ["red", "red", "yellow"],
     screenshot: "practice-card-timing",
   },
   {
     fixture: "generated/seq-set-point-late",
-    line: "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hips, at rise, too far back by 2.",
+    line: "Legs, at release, too far ahead by 6. Hips, at rise, too far back by 3. Knees, at set point, too bent by 3.",
     bands: ["red", "yellow", "yellow"],
   },
   {
@@ -59,30 +58,30 @@ const CASES: Case[] = [
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: `Shoulders, at rise, shrugged. ${KNEES} ${HIPS}`,
+    line: "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
     bands: ["red", "red", "yellow"],
     screenshot: "practice-card-fault",
   },
   {
     fixture: "generated/fault-elbow-hitch",
-    line: `Elbow, at set point, hitched. ${KNEES} Leaning, at set point, too far forward by 3.`,
+    line: "Elbow, at set point, hitched. Knees, at set point, too bent by 4. Hips, at set point, too far back by 3.",
     bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/fault-head-drift",
-    line: `Head, at finish, drifted forward. ${KNEES} ${HIPS}`,
+    line: "Head, at finish, drifted forward. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
     bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/fault-lean-back",
-    line: `${KNEES} ${HIPS} Hands, at load, too low by 2.`,
+    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Leaning, at set point, too far forward by 2.",
     bands: ["red", "yellow", "yellow"],
     screenshot: "practice-card-form",
   },
   {
     fixture: "generated/seq-rise-early",
-    line: `${KNEES} Hands, at load, too low by 4. Leaning, at set point, too far forward by 3.`,
-    bands: ["red", "red", "yellow"],
+    line: "Knees, at set point, too bent by 4. Leaning, at set point, too far forward by 3. Hips, at set point, too far back by 3.",
+    bands: ["red", "yellow", "yellow"],
   },
 ];
 

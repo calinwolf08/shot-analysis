@@ -71,8 +71,7 @@ describe("focus presets", () => {
     expect(preset("release").checks).toEqual([
       "release.hand_reach",
       "release.hand_forward",
-      "release.elbow_height",
-      "release.elbow_forward",
+      "release.elbow_lift",
       "release.back",
     ]);
     // Timing: where the legs are when the ball arrives and leaves, and the hold.

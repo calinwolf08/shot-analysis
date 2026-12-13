@@ -59,7 +59,6 @@ import {
   CHECK_DEFS,
   KEYFRAMES,
   checkKey,
-  HIPS_OVER_KNEES_MAX_KNEE,
   type CheckId,
   type CheckUnit,
   type Keyframe,
@@ -92,9 +91,11 @@ import {
  * while the knees are straighter than HIPS_OVER_KNEES_MAX_KNEE. 15 (D35):
  * the same at every keyframe. 16 (D37): elbow height / forward against the
  * shoulder, hand forward (head; shoulder at Finish) and hand height above
- * the shoulder at Finish.
+ * the shoulder at Finish. 17 (D38): the elbow as the upper arm's angle
+ * (`elbow_lift`); the hand checks in the player's own arm lengths
+ * (`lengths.arm`); hips over knees measured whatever the knee bend.
  */
-export const KEYFRAME_SCHEMA_VERSION = 16 as const;
+export const KEYFRAME_SCHEMA_VERSION = 17 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -158,6 +159,8 @@ export interface ShotKeyframes {
     thigh: number | null;
     /** Hip → knee → ankle length at Load (Load depth's 1.0: straight legs). */
     leg?: number | null;
+    /** Shoulder → elbow → wrist (median upper arm + forearm), D38. */
+    arm?: number | null;
   }>;
   readonly centreLine: boolean;
   /** The smoothed joints each keyframe's checks were measured from. */
@@ -356,6 +359,12 @@ export function keyframesFromSignals(
 ): ShotKeyframes {
   const kf = keyframeSamples(sig, ev);
   const seg = sig.segments;
+  // The hand checks' unit (D38): the player's own arm, so long or short arms
+  // don't move the hands' zone.
+  const arm =
+    seg.upperArm !== null && seg.forearm !== null
+      ? seg.upperArm + seg.forearm
+      : null;
   const P = sig.pos;
   const f = sig.facing;
   const at = (s: Series, x: number) => valueAt(s, x);
@@ -411,10 +420,10 @@ export function keyframesFromSignals(
     switch (c) {
       case "hand_height":
         return k === "setup" || k === "load"
-          ? norm(above("wrist", "hipCentre", x), seg.torso)
-          : norm(above("wrist", "head", x), seg.torso);
+          ? norm(above("wrist", "hipCentre", x), arm)
+          : norm(above("wrist", "head", x), arm);
       case "ball_close":
-        return norm(fwd("wrist", "hipCentre", x), seg.torso);
+        return norm(fwd("wrist", "hipCentre", x), arm);
       case "ball_path":
         return bp?.value ?? null;
       case "load_depth": {
@@ -459,16 +468,22 @@ export function keyframesFromSignals(
       }
       case "hips_over_knees":
         return norm(fwd("hip", "knee", x), seg.thigh);
-      case "elbow_height":
-        return norm(above("elbow", "shoulder", x), seg.torso);
-      case "elbow_forward":
-        return norm(fwd("elbow", "shoulder", x), seg.torso);
+      case "elbow_lift": {
+        // The upper arm's angle from hanging straight down (0°) through
+        // pointing forward (90°) to straight up (180°); behind the shoulder
+        // is negative. An angle, so arm length doesn't matter (D38).
+        const up = above("elbow", "shoulder", x);
+        const fw = fwd("elbow", "shoulder", x);
+        return up === null || fw === null
+          ? null
+          : (Math.atan2(fw, -up) * 180) / Math.PI;
+      }
       case "hand_forward":
         return k === "release"
-          ? norm(fwd("wrist", "shoulder", x), seg.torso)
-          : norm(fwd("wrist", "head", x), seg.torso);
+          ? norm(fwd("wrist", "shoulder", x), arm)
+          : norm(fwd("wrist", "head", x), arm);
       case "hand_reach":
-        return norm(above("wrist", "shoulder", x), seg.torso);
+        return norm(above("wrist", "shoulder", x), arm);
     }
   };
 
@@ -514,23 +529,6 @@ export function keyframesFromSignals(
     }
   }
 
-  // Hips over knees needs bent knees (D34 at Load; D35 at every keyframe):
-  // with straight legs the hips sit over the knees whatever the posture.
-  for (const k of KEYFRAMES) {
-    const key = checkKey(k, "hips_over_knees");
-    const hok = checks[key];
-    const x = kf[k];
-    if (!hok?.reliable || x === null) continue;
-    const knee = measureAt(k, "knee_bend", x);
-    if (knee !== null && knee > HIPS_OVER_KNEES_MAX_KNEE)
-      checks[key] = {
-        ...hok,
-        value: NaN,
-        reliable: false,
-        note: "knees not bent yet",
-      };
-  }
-
   return {
     schemaVersion: KEYFRAME_SCHEMA_VERSION,
     keyframes: Object.fromEntries(
@@ -541,7 +539,7 @@ export function keyframesFromSignals(
     nearSide: sig.nearSide,
     shootingSide: sig.shootingSide,
     xScale: sig.aspect,
-    lengths: { torso: seg.torso, thigh: seg.thigh, leg: legAtLoad },
+    lengths: { torso: seg.torso, thigh: seg.thigh, leg: legAtLoad, arm },
     sequencing: sequencingFromSignals(sig, ev),
     legDrive: legs.scale,
     faults: Object.fromEntries(

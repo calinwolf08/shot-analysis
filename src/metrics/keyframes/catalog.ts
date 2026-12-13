@@ -28,8 +28,7 @@ export const CHECKS = [
   "load_depth",
   "back",
   "hips_over_knees",
-  "elbow_height",
-  "elbow_forward",
+  "elbow_lift",
   "hand_forward",
   "hand_reach",
 ] as const;
@@ -38,7 +37,15 @@ export type CheckId = (typeof CHECKS)[number];
 /** `ratio`: a share of the same distance elsewhere in the shot (0–1). */
 /** `pct`: % of the shot (hips lowest → arm extended), so shot speed doesn't matter. */
 /** `drive`: where the hips are in the player's own dip (0 = lowest, 100 = highest, −100 = before the dip). */
-export type CheckUnit = "deg" | "torso" | "thigh" | "pct" | "ratio" | "drive";
+/** `arm`: the player's own arm length (shoulder → elbow → wrist), D38. */
+export type CheckUnit =
+  | "deg"
+  | "torso"
+  | "thigh"
+  | "arm"
+  | "pct"
+  | "ratio"
+  | "drive";
 
 export const BODY_PARTS = [
   "hands",
@@ -80,7 +87,7 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     id: "hand_height",
     name: "Hand height",
     part: "hands",
-    unit: "torso",
+    unit: "arm",
     keyframes: ALL,
     help: "Where your hands are: against your hips at Load and Rise, against your head from Set point on.",
     low: "Hands too low",
@@ -90,7 +97,7 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     id: "ball_close",
     name: "Ball close to body",
     part: "hands",
-    unit: "torso",
+    unit: "arm",
     keyframes: ["setup", "load"],
     help: "How far the ball is in front of your hips while you start the shot.",
     low: "Ball too close to body",
@@ -178,31 +185,22 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     high: "Hips too far forward",
   },
   // D37: the elbow and the hand as positions (a box where each should be).
-  elbow_height: {
-    id: "elbow_height",
+  // D38: the elbow as the upper arm's angle, so arm length doesn't matter.
+  elbow_lift: {
+    id: "elbow_lift",
     name: "Elbow height",
     part: "elbow",
-    unit: "torso",
+    unit: "deg",
     keyframes: ALL,
-    help: "How high your shooting elbow is against your shoulder.",
+    help: "The angle of your upper arm from your shoulder: 0° hanging straight down, 90° pointing straight forward, 180° straight up.",
     low: "Elbow too low",
     high: "Elbow too high",
-  },
-  elbow_forward: {
-    id: "elbow_forward",
-    name: "Elbow forward",
-    part: "elbow",
-    unit: "torso",
-    keyframes: ALL,
-    help: "How far your shooting elbow is in front of your shoulder.",
-    low: "Elbow too far back",
-    high: "Elbow too far forward",
   },
   hand_forward: {
     id: "hand_forward",
     name: "Hand forward",
     part: "hands",
-    unit: "torso",
+    unit: "arm",
     keyframes: ["arrival", "setPoint", "release"],
     help: "How far your shooting hand is in front of your head (Set point, Release) or your shoulder (Finish).",
     low: "Hands too far back",
@@ -212,7 +210,7 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     id: "hand_reach",
     name: "Hand height",
     part: "hands",
-    unit: "torso",
+    unit: "arm",
     keyframes: ["release"],
     help: "How high your shooting hand finishes above your shoulder.",
     low: "Hands too low",
@@ -303,10 +301,8 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   // Load (internal setup)
   "setup.knee_bend",
   "setup.back",
-  "setup.hand_height",
   "setup.ball_close",
-  "setup.elbow_height",
-  "setup.elbow_forward",
+  "setup.elbow_lift",
   "setup.hips_over_knees",
   // Rise (load)
   "load.knee_bend",
@@ -314,16 +310,14 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "load.back",
   "load.hand_height",
   "load.ball_close",
-  "load.elbow_height",
-  "load.elbow_forward",
+  "load.elbow_lift",
   // Set point (arrival)
   "arrival.knee_bend",
   "arrival.leg_drive",
   "arrival.hand_height",
   "arrival.hand_forward",
   "arrival.hold",
-  "arrival.elbow_height",
-  "arrival.elbow_forward",
+  "arrival.elbow_lift",
   "arrival.back",
   "arrival.hips_over_knees",
   // Release (setPoint)
@@ -332,24 +326,15 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "setPoint.hips_over_knees",
   "setPoint.hand_height",
   "setPoint.hand_forward",
-  "setPoint.elbow_height",
-  "setPoint.elbow_forward",
+  "setPoint.elbow_lift",
   // Finish (release)
   "release.knee_bend",
   "release.hand_reach",
   "release.hand_forward",
-  "release.elbow_height",
-  "release.elbow_forward",
+  "release.elbow_lift",
   "release.hand_height",
   "release.back",
 ];
-
-/**
- * Hips over knees is read only when the knees are bent past this (degrees):
- * with straight legs the hips sit over the knees whatever the posture, so
- * the check isn't measurable (D34, every keyframe since D35).
- */
-export const HIPS_OVER_KNEES_MAX_KNEE = 150;
 
 export type CheckKind = "standard" | "style";
 

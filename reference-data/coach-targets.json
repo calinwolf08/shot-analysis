@@ -13,23 +13,17 @@
       "rampSd": 3,
       "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -5 to 25."
     },
-    "setup.hand_height": {
-      "passMin": 0.5,
-      "passMax": 0.93,
-      "rampSd": 0.1,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.04 to 1.29."
-    },
     "setup.ball_close": {
-      "passMin": 0.47,
-      "passMax": 1.07,
+      "passMin": 0.6,
+      "passMax": 1.11,
       "rampSd": 0.1,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.21 to 1.27."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.47 to 1.07 torso."
     },
     "setup.hips_over_knees": {
-      "passMin": -0.51,
-      "passMax": -0.24,
+      "passMin": -0.49,
+      "passMax": 0.02,
       "rampSd": 0.08,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 34 shots); each 0.08 outside adds 1. Was -0.69 to 0.07."
+      "reason": "D38: measured whatever the knee bend (straight legs can still lean at the ankles). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.08 outside adds 1. Was -0.51 to -0.24."
     },
     "load.knee_bend": {
       "passMin": 105,
@@ -38,11 +32,10 @@
       "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 53 shots); each 8 outside adds 1. Was 90 to 165."
     },
     "load.hips_over_knees": {
-      "passMin": -0.67,
-      "passMax": -0.4,
+      "passMin": -0.62,
+      "passMax": -0.26,
       "rampSd": 0.08,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 35 shots); each 0.08 outside adds 1. Was -1.0 to -0.2.",
-      "sheet": "review-to-confirm/coach-hips-over-knees.png"
+      "reason": "D38: measured whatever the knee bend (straight legs can still lean at the ankles). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.08 outside adds 1. Was -0.67 to -0.4."
     },
     "load.back": {
       "passMin": 13,
@@ -51,16 +44,16 @@
       "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was 4.0 to 34.0."
     },
     "load.hand_height": {
-      "passMin": 0.11,
-      "passMax": 0.4,
+      "passMin": 0.14,
+      "passMax": 0.41,
       "rampSd": 0.1,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was -0.11 to 1.37."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.11 to 0.4 torso."
     },
     "load.ball_close": {
-      "passMin": 0.59,
-      "passMax": 0.89,
+      "passMin": 0.68,
+      "passMax": 1.0,
       "rampSd": 0.1,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.51 to 1.06."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.59 to 0.89 torso."
     },
     "arrival.knee_bend": {
       "passMin": 111,
@@ -75,10 +68,10 @@
       "reason": "Where the legs are (0 = the dip bottom, 100 = straight) when the ball reaches set point. Below −5 the hips are still going down; each 1.5 below adds 1 (D36), so −10 reads 4 (red) and Luka Doncic's −5 to −6 reads 1. Above 90 the legs are already straight. Pros −2 to 57, youth 58–87."
     },
     "arrival.hand_height": {
-      "passMin": -0.19,
-      "passMax": 0.19,
+      "passMin": -0.24,
+      "passMax": 0.21,
       "rampSd": 0.1,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was -0.45 to 0.5."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was -0.19 to 0.19 torso."
     },
     "arrival.hold": {
       "passMin": 0,
@@ -93,10 +86,10 @@
       "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -10.0 to 26.0."
     },
     "arrival.hips_over_knees": {
-      "passMin": -0.61,
-      "passMax": -0.28,
+      "passMin": -0.59,
+      "passMax": -0.1,
       "rampSd": 0.08,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 36 shots); each 0.08 outside adds 1. Was -0.85 to 0.0."
+      "reason": "D38: measured whatever the knee bend (straight legs can still lean at the ankles). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.08 outside adds 1. Was -0.61 to -0.28."
     },
     "setPoint.leg_drive": {
       "passMin": -5,
@@ -111,16 +104,16 @@
       "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -11.0 to 18.0."
     },
     "setPoint.hips_over_knees": {
-      "passMin": -0.44,
-      "passMax": -0.17,
+      "passMin": -0.41,
+      "passMax": -0.07,
       "rampSd": 0.08,
-      "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 28 shots); each 0.08 outside adds 1. Was -0.63 to -0.02."
+      "reason": "D38: measured whatever the knee bend (straight legs can still lean at the ankles). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.08 outside adds 1. Was -0.44 to -0.17."
     },
     "setPoint.hand_height": {
       "passMin": -0.06,
-      "passMax": 0.21,
+      "passMax": 0.23,
       "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 25th–75th percentile (Ben Simmons left out, 54 shots), the middle half, so the Release hand box is smaller; each 0.1 outside adds 1. Was -0.19 to 0.26."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 25th–75th percentile (Ben Simmons left out, 54 shots), the middle half, so the Release hand box is smaller; each 0.1 outside adds 1. Was -0.06 to 0.21 torso."
     },
     "release.knee_bend": {
       "passMin": 150,
@@ -129,10 +122,10 @@
       "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots), no upper limit (straighter is fine); each 8 outside adds 1. Was 140 to 180."
     },
     "release.hand_height": {
-      "passMin": 0.3,
+      "passMin": 0.34,
       "passMax": 3,
       "rampSd": 0.05,
-      "reason": "Every reference release reads 0.33–0.67 and looks good. The minimum depends on set point height (releaseHands below); passMin here is its value for a set point at the head (0). Release height barely follows set point height in the reference shots (r = 0.15), so the slope is small. HIDDEN for now (arc): hand height at release doesn't tell a high or low arc apart on the fault clips (reference-data/fault-clips/clip-6, clip-7), so it isn't scored, spoken or shown until an arc measure is settled.",
+      "reason": "Every reference release reads 0.33–0.67 and looks good. The minimum depends on set point height (releaseHands below); passMin here is its value for a set point at the head (0). Release height barely follows set point height in the reference shots (r = 0.15), so the slope is small. HIDDEN for now (arc): hand height at release doesn't tell a high or low arc apart on the fault clips (reference-data/fault-clips/clip-6, clip-7), so it isn't scored, spoken or shown until an arc measure is settled. D38: in arm lengths (torso values × 1.12, the pros' median torso ÷ arm).",
       "sheet": "review-to-confirm/coach-release-hands.png",
       "hidden": true
     },
@@ -143,97 +136,67 @@
       "reason": "D36: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 3 outside adds 1. Was -5 to 90.",
       "sheet": "review-to-confirm/coach-release-back.png"
     },
-    "setup.elbow_height": {
-      "passMin": -0.51,
-      "passMax": -0.33,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 46 shots); each 0.1 torso outside adds 1."
-    },
-    "setup.elbow_forward": {
-      "passMin": -0.02,
-      "passMax": 0.39,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 46 shots); each 0.1 torso outside adds 1."
-    },
-    "load.elbow_height": {
-      "passMin": -0.52,
-      "passMax": -0.44,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 42 shots); each 0.1 torso outside adds 1."
-    },
-    "load.elbow_forward": {
-      "passMin": -0.1,
-      "passMax": 0.1,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 42 shots); each 0.1 torso outside adds 1."
-    },
-    "arrival.elbow_height": {
-      "passMin": -0.25,
-      "passMax": 0.13,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
-    },
-    "arrival.elbow_forward": {
-      "passMin": 0.34,
-      "passMax": 0.49,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
-    },
-    "setPoint.elbow_height": {
-      "passMin": -0.26,
-      "passMax": 0.19,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
-    },
-    "setPoint.elbow_forward": {
-      "passMin": 0.3,
-      "passMax": 0.47,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
-    },
-    "release.elbow_height": {
-      "passMin": 0.24,
-      "passMax": 0.4,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
-    },
-    "release.elbow_forward": {
-      "passMin": 0.26,
-      "passMax": 0.4,
-      "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
-    },
     "arrival.hand_forward": {
-      "passMin": 0.28,
-      "passMax": 0.49,
+      "passMin": 0.3,
+      "passMax": 0.53,
       "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.28 to 0.49 torso."
     },
     "setPoint.hand_forward": {
-      "passMin": 0.13,
-      "passMax": 0.4,
+      "passMin": 0.17,
+      "passMax": 0.46,
       "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1. (Its middle half, 0.27–0.37, would make the box narrower than the joint's circle.)"
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.13 to 0.4 torso."
     },
     "release.hand_forward": {
-      "passMin": 0.37,
-      "passMax": 0.65,
+      "passMin": 0.43,
+      "passMax": 0.69,
       "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.37 to 0.65 torso."
     },
     "release.hand_reach": {
-      "passMin": 0.61,
-      "passMax": 0.87,
+      "passMin": 0.73,
+      "passMax": 0.96,
       "rampSd": 0.1,
-      "reason": "D37: the 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 torso outside adds 1."
+      "reason": "D38: in the player's own arm lengths (shoulder → elbow → wrist). The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 0.1 outside adds 1. Was 0.61 to 0.87 torso."
+    },
+    "setup.elbow_lift": {
+      "passMin": -2,
+      "passMax": 50,
+      "rampSd": 8,
+      "reason": "D38: the upper arm's angle (0° down, 90° forward, 180° up), so arm length doesn't matter. The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 46 shots); each 8 outside adds 1."
+    },
+    "load.elbow_lift": {
+      "passMin": -12,
+      "passMax": 13,
+      "rampSd": 8,
+      "reason": "D38: the upper arm's angle (0° down, 90° forward, 180° up), so arm length doesn't matter. The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 42 shots); each 8 outside adds 1."
+    },
+    "arrival.elbow_lift": {
+      "passMin": 55,
+      "passMax": 105,
+      "rampSd": 8,
+      "reason": "D38: the upper arm's angle (0° down, 90° forward, 180° up), so arm length doesn't matter. The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 8 outside adds 1."
+    },
+    "setPoint.elbow_lift": {
+      "passMin": 55,
+      "passMax": 119,
+      "rampSd": 8,
+      "reason": "D38: the upper arm's angle (0° down, 90° forward, 180° up), so arm length doesn't matter. The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 8 outside adds 1."
+    },
+    "release.elbow_lift": {
+      "passMin": 125,
+      "passMax": 144,
+      "rampSd": 8,
+      "reason": "D38: the upper arm's angle (0° down, 90° forward, 180° up), so arm length doesn't matter. The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 8 outside adds 1."
     }
   },
   "releaseHands": {
-    "intercept": 0.3,
+    "intercept": 0.34,
     "slope": 0.1,
-    "setPointMin": -0.45,
-    "setPointMax": 0.3,
-    "reason": "release.hand_height passMin = intercept + slope × set point hand height (clamped to setPointMin..setPointMax): a lower set point needs a slightly lower release for a good arc. Scored in Phase 3."
+    "setPointMin": -0.5,
+    "setPointMax": 0.34,
+    "reason": "release.hand_height passMin = intercept + slope × set point hand height (clamped to setPointMin..setPointMax): a lower set point needs a slightly lower release for a good arc. Scored in Phase 3. D38: in arm lengths (× 1.12)."
   },
   "sequencing": {
     "seq.set_point": {

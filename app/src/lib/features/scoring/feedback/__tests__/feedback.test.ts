@@ -57,12 +57,6 @@ function fixture(id: string): ShotKeyframes {
   }
   return cache.get(id)!;
 }
-/**
- * The fixtures' base shot sits deep: its knees at Set point (84°) are past
- * the 100° floor (D33), said on most of them.
- */
-const KNEES = "Knees, at set point, too bent by 4.";
-const HIPS = "Hips, at set point, too far back by 3.";
 const spoken = (id: string, focus: FeedbackFocus = DEFAULT_FOCUS) =>
   readbackText(readbackItems(scoreShot(fixture(id), targets), focus));
 
@@ -102,8 +96,8 @@ describe("scores /100", () => {
   // the other items in or near their ideal bands.
   it("the base shot: ¾ mean + ¼ worst (the knees at set point)", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.score).toBe(88.7);
-    expect(s.form.standards).toHaveLength(36);
+    expect(s.score).toBe(87.8);
+    expect(s.form.standards).toHaveLength(30);
     expect(s.keyframes).toEqual([
       "setup",
       "load",
@@ -129,7 +123,7 @@ describe("scores /100", () => {
     expect(
       s.form.standards.find((r) => r.id === "arrival.hold")!.score,
     ).toBeGreaterThan(0);
-    expect(s.score).toBe(81.5);
+    expect(s.score).toBe(80.6);
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -144,7 +138,7 @@ describe("scores /100", () => {
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(81.3);
+    expect(s.score).toBe(80.3);
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -175,59 +169,64 @@ describe("readback per fixture (Auto focus)", () => {
   // D36: the zone is the pros' 10th–90th percentile. The fixtures' base
   // shot sits deep (knees 84° at Set point) with the hips back and the trunk
   // forward there, said on most of them.
+  // D38: hips over knees measured with straight legs too (the hips back at
+  // Rise on most), and the hands in arm lengths (the ball close at Load).
   const cases: [string, string][] = [
     [
       "seq-base",
-      `${KNEES} ${HIPS} Leaning, at set point, too far forward by 2.`,
+      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at load, too close to body by 2.",
     ],
-    ["seq-dip-early", `${KNEES} ${HIPS} Leaning, at load, too far back by 2.`],
+    [
+      "seq-dip-early",
+      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at load, too close to body by 2.",
+    ],
     [
       "seq-dip-late",
-      `${KNEES} Hips, at set point, too far back by 2. Leaning, at set point, too far forward by 2.`,
+      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Leaning, at set point, too far forward by 2.",
     ],
-    // The rise starts later, deeper in the dip: the knees at Rise instead.
     [
       "seq-rise-late",
-      "Knees, at rise, too bent by 3. Hips, at rise, too far back by 2. Leaning, at finish, too far forward by 1.",
+      "Knees, at rise, too bent by 3. Hips, at rise, too far back by 3. Ball, at load, too close to body by 2.",
     ],
-    // Set at the bottom: the hips still going down as the ball reaches set
-    // point (red: each 1.5 below −5 adds 1).
     [
       "style-two-motion-bottom",
       "Legs, at set point, too slow by 10. Hips, at release, too far back by 5. Leaning, at set point, too far forward by 5.",
     ],
     [
       "seq-release-late",
-      `Legs, at release, too far ahead by 6. ${KNEES} ${HIPS}`,
+      "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
     ],
-    // Set point 4 frames late: the legs are straight when the release starts.
     [
       "seq-set-point-late",
-      "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 3. Hips, at rise, too far back by 2.",
+      "Legs, at release, too far ahead by 6. Hips, at rise, too far back by 3. Knees, at set point, too bent by 3.",
     ],
-    // Set point early: the head drifts, and the knees are still bent at the
-    // finish.
     [
       "seq-set-point-early",
       "Head, at finish, drifted forward. Knees, at finish, too bent by 7. Hips, at release, too far back by 5.",
     ],
     [
       "style-set-and-hold",
-      `Legs, at release, too far ahead by 6. Hold, at set point, too long by 4. ${KNEES}`,
+      "Legs, at release, too far ahead by 6. Hold, at set point, too long by 4. Knees, at set point, too bent by 4.",
     ],
     [
       "seq-rise-early",
-      `${KNEES} Leaning, at set point, too far forward by 3. ${HIPS}`,
+      "Knees, at set point, too bent by 4. Leaning, at set point, too far forward by 3. Hips, at set point, too far back by 3.",
     ],
-    ["fault-shoulder-shrug", `Shoulders, at rise, shrugged. ${KNEES} ${HIPS}`],
+    [
+      "fault-shoulder-shrug",
+      "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    ],
     [
       "fault-elbow-hitch",
-      `Elbow, at set point, hitched. ${KNEES} Leaning, at set point, too far forward by 3.`,
+      "Elbow, at set point, hitched. Knees, at set point, too bent by 4. Hips, at set point, too far back by 3.",
     ],
-    ["fault-head-drift", `Head, at finish, drifted forward. ${KNEES} ${HIPS}`],
+    [
+      "fault-head-drift",
+      "Head, at finish, drifted forward. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    ],
     [
       "fault-lean-back",
-      `${KNEES} ${HIPS} Leaning, at set point, too far forward by 2.`,
+      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at load, too close to body by 2.",
     ],
   ];
   it.each(cases)("%s", (id, line) => {
@@ -242,14 +241,16 @@ describe("readback focus", () => {
       form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
     };
     expect(spoken("seq-set-point-late", focus)).toBe(
-      "Knees, at set point, too bent by 3. Hips, at rise, too far back by 2. Leaning, at finish, too far forward by 1.",
+      "Hips, at rise, too far back by 3. Knees, at set point, too bent by 3. Ball, at load, too close to body by 2.",
     );
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(81.8);
+    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(80.9);
   });
   it("faults off", () => {
     expect(
       spoken("fault-elbow-hitch", { ...DEFAULT_FOCUS, faults: false }),
-    ).toBe(`${KNEES} Leaning, at set point, too far forward by 3. ${HIPS}`);
+    ).toBe(
+      "Knees, at set point, too bent by 4. Hips, at set point, too far back by 3. Leaning, at set point, too far forward by 3.",
+    );
   });
   it("at most 3 items, one per body part, faults → form", () => {
     const shot = fixture("fault-elbow-hitch");
@@ -274,13 +275,13 @@ describe("readback focus", () => {
     };
     const items = readbackItems(scoreShot(worse, targets), DEFAULT_FOCUS);
     expect(items.map((i) => i.area)).toEqual(["fault", "form", "form"]);
-    // The elbow fault takes the elbow; one hands item (set point −0.8 is
-    // 6.1 out; release hands are hidden) before the knees at Rise (60°, 5.6
-    // out).
+    // The elbow fault takes the elbow; the knees at Rise (60°, 5.6 out)
+    // before one hands item (set point −0.8 arm lengths; release hands are
+    // hidden).
     expect(items.map((i) => i.id)).toEqual([
       "elbow_hitch",
-      "arrival.hand_height",
       "load.knee_bend",
+      "arrival.hand_height",
     ]);
     expect(items[0]!.band).toBe("red");
   });
@@ -338,8 +339,7 @@ describe("focus migration", () => {
         "release.knee_bend",
         "release.hand_reach",
         "release.hand_forward",
-        "release.elbow_height",
-        "release.elbow_forward",
+        "release.elbow_lift",
         "release.hand_height",
         "release.back",
       ],
@@ -356,8 +356,7 @@ describe("focus migration", () => {
       "arrival.hand_height",
       "arrival.hand_forward",
       "arrival.hold",
-      "arrival.elbow_height",
-      "arrival.elbow_forward",
+      "arrival.elbow_lift",
       "arrival.back",
       "arrival.hips_over_knees",
       "setPoint.leg_drive",
@@ -365,8 +364,7 @@ describe("focus migration", () => {
       "setPoint.hips_over_knees",
       "setPoint.hand_height",
       "setPoint.hand_forward",
-      "setPoint.elbow_height",
-      "setPoint.elbow_forward",
+      "setPoint.elbow_lift",
     ]);
   });
   it("a saved Sequencing focus is read as its Form checks; unknown ids dropped", () => {

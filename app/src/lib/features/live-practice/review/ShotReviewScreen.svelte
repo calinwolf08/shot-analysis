@@ -942,16 +942,11 @@
     if (!k || !shotChecks || results.length === 0) return;
 
     // Zones show where each check scores 0 (D36). A check that wasn't
-    // measured draws nothing, except hips over knees with straight legs: its
-    // box still shows where the hips go, on a grey circle (D37).
+    // measured draws nothing.
     const geo = checkGeometry(
       lm,
       shotChecks,
-      results.filter(
-        (r) =>
-          r.value !== null ||
-          (r.check === "hips_over_knees" && r.note === "knees not bent yet"),
-      ),
+      results.filter((r) => r.value !== null),
     );
     const P = (p: Pt) => project(p);
     const selGeo = pick ? geo[pick] : undefined;

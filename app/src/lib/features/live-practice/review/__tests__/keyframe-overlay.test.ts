@@ -75,7 +75,7 @@ const shot = {
   nearSide: "right" as const,
   shootingSide: "right" as const,
   xScale: 1,
-  lengths: { torso: 0.25, thigh: 0.17 },
+  lengths: { torso: 0.25, thigh: 0.17, arm: 0.2 },
   centreLine: true,
 };
 const check = (id: string, passMin: number, passMax: number): OverlayCheck => {
@@ -154,34 +154,37 @@ describe("checkGeometry", () => {
     expect(g.zone).toBeNull();
   });
 
-  it("elbow height and forward share one box, against the shoulder (D37)", () => {
+  it("elbow: the upper arm's angle, drawn at the player's own arm (D38)", () => {
     const el = lm[14]!;
     const sh = lm[12]!;
-    const up = (sh.y - el.y) / 0.25;
-    const fwd = (el.x - sh.x) / 0.25;
+    // Shoulder → elbow points 45° from straight down (forward and down).
+    const lift = (Math.atan2(el.x - sh.x, el.y - sh.y) * 180) / Math.PI;
+    expect(lift).toBeCloseTo(45, 6);
     const ok = checkGeometry(lm, shot, [
-      check("arrival.elbow_height", up - 0.1, up + 0.1),
-      check("arrival.elbow_forward", fwd - 0.1, fwd + 0.1),
-    ]);
-    expect(ok["arrival.elbow_height"]!.zone).toEqual(
-      ok["arrival.elbow_forward"]!.zone,
-    );
-    expect(ok["arrival.elbow_height"]!.joint).toBe("elbow");
-    expect(inside(ok["arrival.elbow_height"]!.zone!, el)).toBe(true);
-    // Elbow should be higher: the box sits above it.
-    const low = checkGeometry(lm, shot, [
-      check("arrival.elbow_height", up + 0.3, up + 0.5),
-      check("arrival.elbow_forward", fwd - 0.1, fwd + 0.1),
-    ])["arrival.elbow_height"]!.zone!;
+      check("arrival.elbow_lift", lift - 10, lift + 10),
+    ])["arrival.elbow_lift"]!;
+    expect(ok.joint).toBe("elbow");
+    expect(ok.zone!.kind).toBe("box");
+    expect(inside(ok.zone!, el)).toBe(true);
+    // Elbow should be higher (pointing forward, 80–100°): the box is above
+    // the elbow, at the shoulder's height, one upper arm in front.
+    const low = checkGeometry(lm, shot, [check("arrival.elbow_lift", 80, 100)])[
+      "arrival.elbow_lift"
+    ]!.zone!;
     expect(inside(low, el)).toBe(false);
-    if (low.kind === "box") expect(low.y + low.h).toBeLessThan(el.y);
+    if (low.kind === "box") {
+      expect(low.y + low.h).toBeLessThan(el.y);
+      const L = Math.hypot(el.x - sh.x, el.y - sh.y);
+      // Holds the elbow pointing straight forward.
+      expect(inside(low, { x: sh.x + L, y: sh.y })).toBe(true);
+    }
   });
 
   it("hand forward and hand height at Set point: one box vs the head (D37)", () => {
     const wr = lm[16]!;
     const head = lm[8]!;
-    const up = (head.y - wr.y) / 0.25;
-    const fwd = (wr.x - head.x) / 0.25;
+    const up = (head.y - wr.y) / 0.2;
+    const fwd = (wr.x - head.x) / 0.2;
     const g = checkGeometry(lm, shot, [
       check("setPoint.hand_height", up - 0.1, up + 0.1),
       check("setPoint.hand_forward", fwd + 0.2, fwd + 0.4), // too far back
@@ -281,8 +284,9 @@ describe("checkGeometry", () => {
 
   it("hand height and ball close share one box where the hand should be (D35)", () => {
     const hc = { x: 0.48, y: 0.55 };
-    const height = (hc.y - lm[16]!.y) / 0.25;
-    const close = (lm[16]!.x - hc.x) / 0.25;
+    // In arm lengths (D38).
+    const height = (hc.y - lm[16]!.y) / 0.2;
+    const close = (lm[16]!.x - hc.x) / 0.2;
     const gs = checkGeometry(lm, shot, [
       check("load.hand_height", height - 0.1, height + 0.1),
       check("load.ball_close", close + 0.3, close + 0.5), // ball too close
@@ -314,7 +318,7 @@ describe("checkGeometry", () => {
 
   it("a tiny band is padded away from an out-of-range joint, never over it", () => {
     // Hand just below a tiny height band: the padded box must not swallow it.
-    const height = (0.55 - lm[16]!.y) / 0.25;
+    const height = (0.55 - lm[16]!.y) / 0.2;
     const g = checkGeometry(lm, shot, [
       check("load.hand_height", height + 0.01, height + 0.02),
     ])["load.hand_height"]!;

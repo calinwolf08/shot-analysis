@@ -21,10 +21,10 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 /** The base shot sits deep, the hips back, at set point (D36 zones). */
 const KNEES = "Knees, at set point, too bent by 4.";
-const HIPS = "Hips, at set point, too far back by 2.";
+const HIPS = "Hips, at rise, too far back by 3.";
 const LATE = `Legs, at release, too far ahead by 6. ${KNEES} ${HIPS}`;
 const BOTTOM =
-  "Legs, at set point, too slow by 10. Knees, at finish, too bent by 5. Leaning, at set point, too far forward by 5.";
+  "Legs, at set point, too slow by 10. Hips, at release, too far back by 5. Knees, at finish, too bent by 5.";
 
 /**
  * The leg drive at set point moves by a point between runs (9 or 10): the
@@ -46,7 +46,7 @@ const STEPS: Step[] = [
   // so this one pauses before it (the card is checked in the drawer instead).
   {
     fixture: "20190103_180930",
-    line: "Leaning, at load, too far back by 3. Hips, at set point, too far forward by 2. Knees, at load, too straight by 1.",
+    line: "Leaning, at load, too far back by 3. Ball, at load, too close to body by 2. Knees, at load, too straight by 1.",
     areas: null,
   },
   {
@@ -248,11 +248,11 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   expect(focused).toEqual([
     "Shot captured",
     "Analyzing",
-    "Elbow, at finish, too high by 1. Hands, at finish, too high by 1. Leaning, at finish, too far back by 1.",
+    "Elbow, at finish, too high by 1. Leaning, at finish, too far back by 1. Hands, at finish, too high by 1.",
   ]);
   await checkCard(page, {
     fixture: "generated/fault-lean-back",
-    line: "Elbow, at finish, too high by 1. Hands, at finish, too high by 1. Leaning, at finish, too far back by 1.",
+    line: "Elbow, at finish, too high by 1. Leaning, at finish, too far back by 1. Hands, at finish, too high by 1.",
     areas: ["form", "form", "form"],
   });
   await screen(page, "phase7", "practice-focused");

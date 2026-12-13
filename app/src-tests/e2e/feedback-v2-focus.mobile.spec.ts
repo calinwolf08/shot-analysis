@@ -18,7 +18,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 /** seq-release-late through the practice loop (every check). */
 const LATE =
-  "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at set point, too far back by 2.";
+  "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.";
 
 /** Opens the sheet from practice (the replay loop's camera view). */
 async function openFromPractice(page: Page) {
@@ -50,16 +50,14 @@ test("the sheet: presets, pick checks, Custom (screens)", async ({ page }) => {
 
   // Pick checks: a toggle per keyframe; an edit shows Custom.
   await page.getByTestId("feedback-tab-pick").click();
-  const chip = page.getByTestId("feedback-chip-arrival.elbow_height");
+  const chip = page.getByTestId("feedback-chip-arrival.elbow_lift");
   await expect(chip).toHaveAttribute("aria-pressed", "true");
   await chip.click();
   await expect(chip).toHaveAttribute("aria-pressed", "false");
   await expect(
     page.getByTestId("feedback-chip-release.hand_height"),
   ).toHaveAttribute("aria-pressed", "false");
-  await page
-    .getByTestId("feedback-check-elbow_height")
-    .scrollIntoViewIfNeeded();
+  await page.getByTestId("feedback-check-elbow_lift").scrollIntoViewIfNeeded();
   await screen(page, "phase5", "pick-checks");
   await page.getByTestId("feedback-tab-focus").click();
   await expect(page.getByTestId("focus-custom")).toBeVisible();
@@ -85,7 +83,7 @@ test("Release: only release items are spoken; review opens at Release", async ({
   expect(lines).toEqual([
     "Shot captured",
     "Analyzing",
-    "Elbow, at finish, too high by 1. Hands, at finish, too high by 1. Leaning, at finish, too far back by 1.",
+    "Elbow, at finish, too high by 1. Leaning, at finish, too far back by 1. Hands, at finish, too high by 1.",
   ]);
   await openShot(page);
   await expect(page.getByTestId("review-icon-release")).toHaveAttribute(

@@ -45,12 +45,13 @@ const measure = (frames: F[], aspect = P.width / P.height) =>
 const shots: ShotKeyframes[] = L.shots.map((s) => measure(windowOf(s)));
 
 describe("keyframe catalog", () => {
-  it("has the agreed 54 checks, every one with a name, help and both phrases", () => {
+  it("has the agreed 48 checks, every one with a name, help and both phrases", () => {
     // 30 form checks (five at Arrival too), leg drive at four keyframes; no
     // knee bend at Set point (D34: the leg drive says it).
     // D37: elbow position (height, forward) everywhere, hand forward at the
-    // last three, and hand height vs shoulder at Finish.
-    expect(ALL_CHECK_KEYS).toHaveLength(54);
+    // last three, and hand height vs shoulder at Finish. D38: one upper-arm
+    // angle replaces elbow height and forward.
+    expect(ALL_CHECK_KEYS).toHaveLength(48);
     expect(ALL_CHECK_KEYS).not.toContain("setPoint.knee_bend");
     for (const c of CHECKS) {
       const d = CHECK_DEFS[c];
@@ -74,16 +75,18 @@ describe("keyframe catalog", () => {
     expect(CHECKS as readonly string[]).not.toContain("wrist_hinge");
   });
 
-  it("37 standards (36 scored), all real checks; the rest are style", () => {
+  it("31 standards (30 scored), all real checks; the rest are style", () => {
     // D33: a knee bend floor at each shown keyframe, the form standards, and
     // sequencing as positions: the legs when the ball reaches set point and
     // when the release starts, and the hold. D34: the back at Load; no knee
     // bend at Set point. D35: hand height, ball close, elbow, back and hips
     // over knees at every position they apply to. D37: elbow position replaces
-    // the elbow angle; hand forward and hand reach.
-    expect(STANDARD_CHECK_KEYS).toHaveLength(37);
+    // the elbow angle; hand forward and hand reach. D38: the upper-arm angle
+    // for the elbow; hand height at Load is style.
+    expect(STANDARD_CHECK_KEYS).toHaveLength(31);
     expect(STANDARD_CHECK_KEYS).toContain("setup.back");
-    expect(STANDARD_CHECK_KEYS).toContain("setPoint.elbow_height");
+    expect(STANDARD_CHECK_KEYS).toContain("setPoint.elbow_lift");
+    expect(STANDARD_CHECK_KEYS).not.toContain("setup.hand_height");
     expect(STANDARD_CHECK_KEYS).toContain("release.hand_reach");
     expect(STANDARD_CHECK_KEYS).not.toContain("setPoint.elbow_bend");
     expect(STANDARD_CHECK_KEYS).not.toContain("setup.leg_drive");
