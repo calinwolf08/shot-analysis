@@ -73,8 +73,9 @@ const UNIT: Record<string, string> = {
   thigh: " thigh",
   arm: " arm",
   s: " s",
+  ms: " ms",
 };
-const digits = (unit: string) => (unit === "deg" ? 0 : 2);
+const digits = (unit: string) => (unit === "deg" || unit === "ms" ? 0 : 2);
 
 async function main(): Promise<void> {
   const cfg = keyframeBuildConfig(readJson(configPath));

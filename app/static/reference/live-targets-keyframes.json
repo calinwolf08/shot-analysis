@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 8 pros, 38 reviewed shots",
   "shootingHand": "right",
   "shots": 38,
-  "generatedAt": "2026-12-13T02:23:31.638Z",
+  "generatedAt": "2026-12-14T03:04:13.192Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -805,6 +805,27 @@
         "passMin": 0.17,
         "passMax": 0.46,
         "rampSd": 0.1,
+        "scored": true
+      }
+    },
+    "setPoint.ball_wait": {
+      "keyframe": "setPoint",
+      "check": "ball_wait",
+      "unit": "ms",
+      "scored": false,
+      "ideal": 113.84521416049701,
+      "sd": 11.928369938970487,
+      "passMin": 95.61151119452106,
+      "passMax": 121.0610495377451,
+      "rampSd": 12.51179667225996,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -1000,
+        "passMax": 25,
+        "rampSd": 25,
         "scored": true
       }
     },

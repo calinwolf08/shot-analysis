@@ -26,7 +26,10 @@
  *  - the hips: across from hips over knees, up and down from the leg drive
  *    (the hip heights its band allows); hips still going down → an arrow
  *    down at the hip;
- *  - load depth (style): a band of hip heights.
+ *  - load depth (style): a band of hip heights;
+ *  - ball keeps moving (D39): a wait bar beside the hand, its length the
+ *    time from Set point to the release starting, red where the ball
+ *    barely rises; its circle at the bar's end, off the wrist's stack.
  *
  * Pure.
  */
@@ -68,7 +71,31 @@ export type Zone =
    * Leg drive, hips still going down: arrows at the hip (`at`), `size`
    * long (frame heights): down = what the hips do, up = what they should.
    */
-  | { readonly kind: "arrows"; readonly at: Pt; readonly size: number };
+  | { readonly kind: "arrows"; readonly at: Pt; readonly size: number }
+  /**
+   * Ball keeps moving (D39): a bar from `at` running `length` (frame
+   * heights) toward `dir` (+1 = image right): Set point → the release
+   * starting. `segs` are its parts (0..1 along it), `slow` where the ball
+   * rose slower than the moving speed; `ms` the waiting time.
+   */
+  | {
+      readonly kind: "wait";
+      readonly at: Pt;
+      readonly length: number;
+      readonly dir: 1 | -1;
+      readonly segs: readonly WaitSeg[];
+      readonly ms: number;
+    };
+
+/** A part of the wait bar (0..1 along it). */
+export interface WaitSeg {
+  readonly a: number;
+  readonly b: number;
+  readonly slow: boolean;
+}
+
+/** Wait bar length per second of wait, in torso lengths (0.25 s = 1 torso). */
+export const WAIT_BAR_PER_S = 4;
 
 export type JointName = "wrist" | "elbow" | "knee" | "shoulders" | "hip";
 
@@ -232,7 +259,9 @@ export function checkGeometry(
     ShotKeyframes,
     "facing" | "nearSide" | "shootingSide" | "xScale" | "lengths" | "centreLine"
   > &
-    Partial<Pick<ShotKeyframes, "points" | "legDrive">>,
+    Partial<
+      Pick<ShotKeyframes, "points" | "legDrive" | "keyframes" | "ballRise">
+    >,
   checks: readonly OverlayCheck[],
 ): Record<string, CheckGeometry> {
   const xs = shot.xScale;
@@ -291,6 +320,8 @@ export function checkGeometry(
     const conv = (z: Zone | null): Zone | null => {
       if (!z) return null;
       if (z.kind === "arrows") return { ...z, at: toLm(z.at) };
+      if (z.kind === "wait")
+        return { ...z, at: toLm(z.at), length: z.length / xs };
       if (z.kind === "wedge") return { kind: "wedge", pts: z.pts.map(toLm) };
       if (z.kind === "ghost")
         return {
@@ -515,6 +546,73 @@ export function checkGeometry(
       case "hold":
         put(c, null, null, null, []);
         break;
+      case "ball_wait": {
+        // A bar above and in front of the hand: Set point → the release
+        // starting, red where the ball barely rose (D39). The circle sits
+        // at its end, so it doesn't stack with the hand's circles.
+        if (!wr || !torso) {
+          put(c, null, null, null, []);
+          break;
+        }
+        const from = shot.keyframes?.arrival ?? null;
+        const to = shot.keyframes?.setPoint ?? null;
+        const rise = shot.ballRise ?? null;
+        /** Seconds at a source frame, from the stored rise (null: none). */
+        const timeOf = (fr: number): number | null => {
+          if (!rise?.times || rise.frames.length < 2) return null;
+          const { frames: F, times: T } = rise;
+          let i = F.findIndex((x) => x >= fr);
+          if (i <= 0) i = i < 0 ? F.length - 1 : 1;
+          const u = (fr - F[i - 1]!) / (F[i]! - F[i - 1]! || 1);
+          return T[i - 1]! + u * (T[i]! - T[i - 1]!);
+        };
+        const ta = from === null ? null : timeOf(from);
+        const tb = to === null ? null : timeOf(to);
+        const secs = ta !== null && tb !== null && tb > ta ? tb - ta : 0;
+        const length = secs * WAIT_BAR_PER_S * torso;
+        const segs: WaitSeg[] = [];
+        if (rise && length > 0 && from !== null && to !== null) {
+          const { frames, speeds } = rise;
+          const speedAt = (fr: number): number | null => {
+            let i = frames.findIndex((x) => x >= fr);
+            if (i < 0) i = frames.length - 1;
+            if (i === 0) return speeds[0] ?? null;
+            const a = frames[i - 1]!;
+            const b = frames[i]!;
+            const va = speeds[i - 1];
+            const vb = speeds[i];
+            if (va == null || vb == null) return va ?? vb ?? null;
+            const u = b > a ? (fr - a) / (b - a) : 0;
+            return va + u * (vb - va);
+          };
+          const N = 24;
+          for (let i = 0; i < N; i++) {
+            const v = speedAt(from + ((i + 0.5) / N) * (to - from));
+            const slow = v !== null && v < rise.moving;
+            const last = segs[segs.length - 1];
+            if (last && last.slow === slow)
+              segs[segs.length - 1] = { ...last, b: (i + 1) / N };
+            else segs.push({ a: i / N, b: (i + 1) / N, slow });
+          }
+        }
+        const at = { x: wr.x + f * 0.25 * torso, y: wr.y - 0.4 * torso };
+        const dot = { x: at.x + f * (length + 0.18 * torso), y: at.y };
+        put(
+          c,
+          null,
+          dot,
+          {
+            kind: "wait",
+            at,
+            length,
+            dir: f > 0 ? 1 : -1,
+            segs,
+            ms: c.value ?? 0,
+          },
+          [],
+        );
+        break;
+      }
     }
   }
   return out;
@@ -576,7 +674,15 @@ export type StageZone =
   | { kind: "rect"; x: number; y: number; w: number; h: number }
   | { kind: "poly"; pts: readonly Pt[] }
   | { kind: "ghost"; pts: readonly Pt[] }
-  | { kind: "arrows"; at: Pt; size: number };
+  | { kind: "arrows"; at: Pt; size: number }
+  | {
+      kind: "wait";
+      at: Pt;
+      len: number;
+      dir: 1 | -1;
+      segs: readonly WaitSeg[];
+      ms: number;
+    };
 
 function insidePoly(pts: readonly Pt[], p: Pt): boolean {
   let c = false;
@@ -594,8 +700,8 @@ function insidePoly(pts: readonly Pt[], p: Pt): boolean {
 
 /** The nearest point of a zone to `p` — null when `p` is inside (no arrow). */
 export function nearestOnZone(z: StageZone, p: Pt): Pt | null {
-  // Arrows carry their own direction: no pointer.
-  if (z.kind === "arrows") return null;
+  // Arrows carry their own direction, the wait bar is its own picture: no pointer.
+  if (z.kind === "arrows" || z.kind === "wait") return null;
   // A ghost limb: point at its knee (none when the dot is already there).
   if (z.kind === "ghost") {
     const k = z.pts[1]!;

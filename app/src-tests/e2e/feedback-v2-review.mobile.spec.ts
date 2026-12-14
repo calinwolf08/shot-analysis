@@ -36,7 +36,7 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/seq-release-late");
   expect(line).toBe(
-    "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    "Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
   );
   // One score, no tabs.
   await expect(page.getByTestId("review-tab-sequencing")).toHaveCount(0);
@@ -46,7 +46,8 @@ test("timing: legs at release and the hold, drawn on the body", async ({
     "data-band",
     n >= 80 ? "green" : n >= 60 ? "yellow" : "red",
   );
-  // Opens on the worst item: the legs straight when the release starts
+  // Opens on the worst item: the ball waiting before the release starts (D39),
+  // with the legs straight there too
   // (the Release keyframe; internal id setPoint).
   await expect(page.getByTestId("review-icon-setPoint")).toHaveAttribute(
     "aria-pressed",
@@ -131,10 +132,16 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/fault-shoulder-shrug");
   expect(line).toBe(
-    "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    "Shoulders, at rise, shrugged. Ball, at release, waits too long by 5. Knees, at set point, too bent by 4.",
   );
-  // The fault (red) is the worst item, so the review opens at Rise.
+  // The ball waits 5 at Release (D39), past red, so the review opens there;
+  // the fault still marks Rise red.
+  await expect(page.getByTestId("review-icon-setPoint")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   const rise = page.getByTestId("review-icon-load");
+  await rise.click();
   await expect(rise).toHaveAttribute("aria-pressed", "true");
   await expect(rise).toHaveAttribute("data-fault", "true");
   await expect(rise).toHaveAttribute("data-band", "red");

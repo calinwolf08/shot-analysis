@@ -21,10 +21,10 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 /** The base shot sits deep, the hips back, at set point (D36 zones). */
 const KNEES = "Knees, at set point, too bent by 4.";
-const HIPS = "Hips, at rise, too far back by 3.";
-const LATE = `Legs, at release, too far ahead by 6. ${KNEES} ${HIPS}`;
+/** The ball waits at set point (D39): longest on the late release. */
+const LATE = `Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. ${KNEES}`;
 const BOTTOM =
-  "Legs, at set point, too slow by 10. Hips, at release, too far back by 5. Knees, at finish, too bent by 5.";
+  "Legs, at set point, too slow by 10. Ball, at release, waits too long by 10. Hips, at release, too far back by 5.";
 
 /**
  * The leg drive at set point moves by a point between runs (9 or 10): the
@@ -56,7 +56,7 @@ const STEPS: Step[] = [
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: `Shoulders, at rise, shrugged. ${KNEES} ${HIPS}`,
+    line: `Shoulders, at rise, shrugged. Ball, at release, waits too long by 5. ${KNEES}`,
     areas: ["fault", "form", "form"],
   },
   // Set at the bottom: the ball waits at set point while the hips are still

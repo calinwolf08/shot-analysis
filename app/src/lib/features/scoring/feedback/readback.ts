@@ -50,12 +50,16 @@ export function faultText(f: FaultResult): string {
 /**
  * "Hands too low" → "Hands, at set point, too low by 3." The catalog phrase
  * split at its first " too "; a parenthetical aside is dropped for the voice.
+ * Words between the body part and " too " stay with the verdict: "Ball
+ * waits too long" → "Ball, at release, waits too long by 2." (D39).
  */
 export function formText(r: CheckResult): string {
   const phrase = (r.phrase ?? r.name).replace(/\s*\(.*?\)\s*/g, " ").trim();
   const i = phrase.indexOf(" too ");
-  const [subject, rest] =
-    i > 0 ? [phrase.slice(0, i), phrase.slice(i + 1)] : [r.name, "off"];
+  if (i <= 0) return `${r.name}, ${at(r.keyframe)}, off ${by(r.score!)}.`;
+  const head = phrase.slice(0, i).split(" ");
+  const subject = head[0];
+  const rest = [...head.slice(1), phrase.slice(i + 1)].join(" ");
   return `${subject}, ${at(r.keyframe)}, ${rest} ${by(r.score!)}.`;
 }
 

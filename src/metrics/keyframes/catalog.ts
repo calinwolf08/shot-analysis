@@ -31,6 +31,7 @@ export const CHECKS = [
   "elbow_lift",
   "hand_forward",
   "hand_reach",
+  "ball_wait",
 ] as const;
 export type CheckId = (typeof CHECKS)[number];
 
@@ -38,6 +39,7 @@ export type CheckId = (typeof CHECKS)[number];
 /** `pct`: % of the shot (hips lowest → arm extended), so shot speed doesn't matter. */
 /** `drive`: where the hips are in the player's own dip (0 = lowest, 100 = highest, −100 = before the dip). */
 /** `arm`: the player's own arm length (shoulder → elbow → wrist), D38. */
+/** `ms`: milliseconds. */
 export type CheckUnit =
   | "deg"
   | "torso"
@@ -45,7 +47,8 @@ export type CheckUnit =
   | "arm"
   | "pct"
   | "ratio"
-  | "drive";
+  | "drive"
+  | "ms";
 
 export const BODY_PARTS = [
   "hands",
@@ -216,6 +219,16 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     low: "Hands too low",
     high: "Hands too high",
   },
+  ball_wait: {
+    id: "ball_wait",
+    name: "Ball keeps moving",
+    part: "hands",
+    unit: "ms",
+    keyframes: ["setPoint"],
+    help: "How long the ball waits between reaching set point and the release starting (time it rises slower than 5 torso lengths a second). The legs should keep it moving into the push; a ball that stops has to be restarted by the arms.",
+    low: "Ball waits too little",
+    high: "Ball waits too long",
+  },
 };
 
 /**
@@ -295,7 +308,8 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
  * Load and Rise, load depth and hips over knees at Finish stay style).
  * D37: the elbow and the hand as positions (elbow height / forward against
  * the shoulder; hand forward, and hand height at Finish); the elbow angle is
- * style (the two positions set it).
+ * style (the two positions set it). D39: the ball keeps moving from set
+ * point into the release (time it waits, at Release).
  */
 export const STANDARD_CHECK_KEYS: readonly string[] = [
   // Load (internal setup)
@@ -327,6 +341,7 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "setPoint.hand_height",
   "setPoint.hand_forward",
   "setPoint.elbow_lift",
+  "setPoint.ball_wait",
   // Finish (release)
   "release.knee_bend",
   "release.hand_reach",

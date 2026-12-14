@@ -54,6 +54,7 @@ import {
   legDrive,
   type LegDriveScale,
 } from "../sequencing/leg-drive";
+import { ballRise, ballWaitMs, type BallRise } from "./ball-wait";
 import { checkSideOnView, viewWindow, type SideOnView } from "../view/side-on";
 import {
   CHECK_DEFS,
@@ -94,8 +95,10 @@ import {
  * the shoulder at Finish. 17 (D38): the elbow as the upper arm's angle
  * (`elbow_lift`); the hand checks in the player's own arm lengths
  * (`lengths.arm`); hips over knees measured whatever the knee bend.
+ * 18 (D39): ball keeps moving (`ball_wait`, ms the ball rises slowly from
+ * set point to the release starting) and the ball's rise speed (`ballRise`).
  */
-export const KEYFRAME_SCHEMA_VERSION = 17 as const;
+export const KEYFRAME_SCHEMA_VERSION = 18 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -172,6 +175,11 @@ export interface ShotKeyframes {
    * measured), for drawing where the hips should be.
    */
   readonly legDrive?: LegDriveScale | null;
+  /**
+   * The ball's (wrist's) upward speed from Load to Finish (schema 18+; null:
+   * not measured), for drawing the wait at set point.
+   */
+  readonly ballRise?: BallRise | null;
   /**
    * Fault amounts (schema 9+), `from` / `to` as fractional SOURCE frames
    * (pass / fail against the targets' fault thresholds).
@@ -484,6 +492,9 @@ export function keyframesFromSignals(
           : norm(fwd("wrist", "head", x), arm);
       case "hand_reach":
         return norm(above("wrist", "shoulder", x), arm);
+      case "ball_wait":
+        // Set point (arrival) → the release starting (setPoint, read here).
+        return kf.arrival === null ? null : ballWaitMs(sig, kf.arrival, x);
     }
   };
 
@@ -542,6 +553,7 @@ export function keyframesFromSignals(
     lengths: { torso: seg.torso, thigh: seg.thigh, leg: legAtLoad, arm },
     sequencing: sequencingFromSignals(sig, ev),
     legDrive: legs.scale,
+    ballRise: ballRise(sig, kf.setup ?? kf.load, kf.release),
     faults: Object.fromEntries(
       Object.values(faultMeasures(sig, ev, kf)).map((f) => [
         f.id,

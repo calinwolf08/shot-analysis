@@ -80,7 +80,10 @@ export function standardValue(r: CheckResult): string {
   const words = (phrase: string, dir: "low" | "high") => {
     const p = phrase.replace(/\s*\(.*?\)\s*/g, " ").trim();
     const i = p.indexOf(" too ");
-    return i > 0 ? p.slice(i + 1) : dir;
+    if (i <= 0) return dir;
+    // Words after the body part stay ("Ball waits too long" → "waits too long").
+    const verb = p.slice(0, i).split(" ").slice(1).join(" ");
+    return verb ? `${verb} ${p.slice(i + 1)}` : p.slice(i + 1);
   };
   if (shown === 0) return "in zone";
   return `${words(r.phrase ?? "", r.direction === "low" ? "low" : "high")} by ${shown}`;
@@ -106,6 +109,8 @@ export function plainValue(value: number | null, unit: CheckUnit): string {
       return value < 0 ? "still going down" : `legs ${Math.round(value)}% up`;
     case "ratio":
       return value.toFixed(2);
+    case "ms":
+      return value < 1 ? "no wait" : `waits ${(value / 1000).toFixed(2)} s`;
     default:
       return `${value.toFixed(2)} ${unit}`;
   }

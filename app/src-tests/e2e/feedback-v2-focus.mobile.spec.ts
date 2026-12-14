@@ -18,7 +18,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 /** seq-release-late through the practice loop (every check). */
 const LATE =
-  "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.";
+  "Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.";
 
 /** Opens the sheet from practice (the replay loop's camera view). */
 async function openFromPractice(page: Page) {

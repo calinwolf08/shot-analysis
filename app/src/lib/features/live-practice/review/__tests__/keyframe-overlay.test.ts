@@ -8,6 +8,7 @@ import {
   nearestOnZone,
   placeCallout,
   poseIcons,
+  WAIT_BAR_PER_S,
   type OverlayCheck,
   type OverlayLandmark,
   type Pt,
@@ -22,7 +23,8 @@ const angle = (a: Pt, j: Pt, b: Pt) => {
   );
 };
 const inside = (z: Zone, p: Pt) => {
-  if (z.kind === "ghost" || z.kind === "arrows") return false;
+  if (z.kind === "ghost" || z.kind === "arrows" || z.kind === "wait")
+    return false;
   if (z.kind === "wedge") {
     let c = false;
     const q = z.pts;
@@ -178,6 +180,61 @@ describe("checkGeometry", () => {
       // Holds the elbow pointing straight forward.
       expect(inside(low, { x: sh.x + L, y: sh.y })).toBe(true);
     }
+  });
+
+  it("ball keeps moving: a wait bar beside the hand, its circle off the wrist (D39)", () => {
+    const wr = lm[16]!;
+    const rise = {
+      frames: [10, 11, 12, 13, 14, 15, 16],
+      times: [0, 1 / 30, 2 / 30, 3 / 30, 4 / 30, 5 / 30, 6 / 30],
+      // Moving into set point (frame 11), crawling, then pushing again.
+      speeds: [6, 6, 2, 2, 2, 6, 7],
+      moving: 5,
+    };
+    const waiting = {
+      ...shot,
+      keyframes: {
+        setup: 8,
+        load: 9,
+        rise: 10,
+        arrival: 11,
+        setPoint: 15,
+        release: 18,
+      },
+      ballRise: rise,
+    };
+    const c = {
+      ...check("setPoint.ball_wait", -1000, 25),
+      value: 100,
+      score: 3,
+    };
+    const g = checkGeometry(lm, waiting, [c])["setPoint.ball_wait"]!;
+    expect(g.joint).toBeNull();
+    const z = g.zone!;
+    expect(z.kind).toBe("wait");
+    if (z.kind !== "wait") return;
+    // 4 frames at 30 fps = 0.133 s → WAIT_BAR_PER_S torsos a second.
+    expect(z.length).toBeCloseTo((4 / 30) * WAIT_BAR_PER_S * 0.25, 6);
+    expect(z.dir).toBe(1);
+    expect(z.ms).toBe(100);
+    // Above and in front of the hand; the circle at the bar's far end.
+    expect(z.at.x).toBeGreaterThan(wr.x);
+    expect(z.at.y).toBeLessThan(wr.y);
+    expect(g.dot!.x).toBeGreaterThan(z.at.x + z.length);
+    // Slow in the middle, moving at both ends.
+    expect(z.segs[0]!.slow).toBe(false);
+    expect(z.segs.some((s) => s.slow)).toBe(true);
+    expect(z.segs[z.segs.length - 1]!.b).toBeCloseTo(1, 9);
+    // Straight through (no hold): no bar, the circle still off the wrist.
+    const through = checkGeometry(
+      lm,
+      { ...waiting, keyframes: { ...waiting.keyframes, setPoint: 11 } },
+      [{ ...c, value: 0, score: 0 }],
+    )["setPoint.ball_wait"]!;
+    expect(through.zone!.kind === "wait" && through.zone!.length).toBe(0);
+    expect(
+      Math.hypot(through.dot!.x - wr.x, through.dot!.y - wr.y),
+    ).toBeGreaterThan(0.05);
   });
 
   it("hand forward and hand height at Set point: one box vs the head (D37)", () => {

@@ -184,6 +184,12 @@
       "rampSd": 8,
       "reason": "D38: the upper arm's angle (0° down, 90° forward, 180° up), so arm length doesn't matter. The 0 zone = the pros' 10th–90th percentile (Ben Simmons left out, 54 shots); each 8 outside adds 1."
     },
+    "setPoint.ball_wait": {
+      "passMin": -1000,
+      "passMax": 25,
+      "rampSd": 25,
+      "reason": "D39: time the ball rises slower than 5 torso lengths a second between reaching set point and the release starting. Zone 0–25 ms (one-sided: the low bound is never reached); each 25 ms over adds 1. Pros: Curry and Hield 0 ms on every shot, Redick 17, Durant 33, Klay 67, Lillard 0 / 117, Westbrook 75 / 133, Luka 200–233, Ben Simmons 200–258."
+    },
     "release.elbow_lift": {
       "passMin": 125,
       "passMax": 144,

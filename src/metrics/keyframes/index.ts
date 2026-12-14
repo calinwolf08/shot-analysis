@@ -4,5 +4,6 @@
  */
 export * from "./catalog";
 export * from "./measure";
+export * from "./ball-wait";
 export * from "./targets";
 export * from "./coach-targets";

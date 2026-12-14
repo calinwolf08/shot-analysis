@@ -61,7 +61,7 @@ function filesUnder(dir: string): string[] {
           : filesUnder(join(dir, e.name))
         : [join(dir, e.name)],
     )
-    .filter((f) => f.endsWith(".ts"))
+    .filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"))
     .sort();
 }
 
@@ -70,6 +70,8 @@ function algorithmHash(): string {
   const app = resolve(process.cwd(), "src/lib/features");
   const files = [
     join(ROOT, "dist/index.js"),
+    // The library's measuring code (dist/index.js only re-exports it).
+    ...filesUnder(join(ROOT, "src/metrics")),
     ...filesUnder(join(app, "scoring/keyframes")),
     ...filesUnder(join(app, "live-practice/pipeline")),
     ...filesUnder(join(app, "analysis")),
@@ -169,19 +171,21 @@ function sources(targets: KeyframeTargets): Source[] {
       const dir = join(players, p, c);
       if (!existsSync(join(dir, "labels.json"))) continue;
       const src = labeledSource(
-          dir,
-          info.name,
-          c === "clip-1" ? p : `${p} ${c}`,
-          "pro",
-          info.shootingHand,
-          (s) => s.status === "approved",
-        );
+        dir,
+        info.name,
+        c === "clip-1" ? p : `${p} ${c}`,
+        "pro",
+        info.shootingHand,
+        (s) => s.status === "approved",
+      );
       out.push(
         info.bands === false
           ? {
               ...src,
               measure: (poses) =>
-                src.measure(poses).map((x) => ({ ...x, inBands: false as const })),
+                src
+                  .measure(poses)
+                  .map((x) => ({ ...x, inBands: false as const })),
             }
           : src,
       );

@@ -774,6 +774,18 @@
       const end = P({ x: z.at.x, y: z.at.y + z.size });
       return { kind: "arrows", at, size: Math.abs(end.y - at.y) };
     }
+    if (z.kind === "wait") {
+      const at = P(z.at);
+      const end = P({ x: z.at.x + z.dir * z.length, y: z.at.y });
+      return {
+        kind: "wait",
+        at,
+        len: Math.abs(end.x - at.x),
+        dir: end.x >= at.x ? 1 : -1,
+        segs: z.segs,
+        ms: z.ms,
+      };
+    }
     const a = P({ x: z.x, y: z.y });
     const b = P({ x: z.x + z.w, y: z.y + z.h });
     return { kind: "rect", x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y };
@@ -867,11 +879,76 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-    } else {
+    } else if (z.kind === "rect") {
       ctx.fillRect(z.x, z.y, z.w, z.h);
       ctx.strokeRect(z.x, z.y, z.w, z.h);
     }
     ctx.setLineDash([]);
+  }
+
+  /**
+   * Ball keeps moving (D39): the wait bar, Set point → the release starting,
+   * in the check's color where the ball barely rose and green where it kept
+   * moving, the wait above it. No wait: just the words.
+   */
+  function drawWait(
+    ctx: CanvasRenderingContext2D,
+    z: Extract<StageZone, { kind: "wait" }>,
+    color: string,
+    on: boolean,
+  ) {
+    const H = 10;
+    const x0 = z.dir > 0 ? z.at.x : z.at.x - z.len;
+    const y = z.at.y;
+    ctx.save();
+    ctx.globalAlpha = on ? 1 : 0.85;
+    ctx.setLineDash([]);
+    const words = z.ms < 1 ? "no wait" : `waits ${(z.ms / 1000).toFixed(2)} s`;
+    ctx.font = "600 12px system-ui, sans-serif";
+    ctx.textBaseline = "alphabetic";
+    if (z.len >= 4) {
+      ctx.fillStyle = "rgb(16 19 26 / 85%)";
+      ctx.strokeStyle = on ? "#ffffff" : "rgb(150 160 175 / 60%)";
+      ctx.lineWidth = on ? 1.5 : 1;
+      ctx.beginPath();
+      ctx.roundRect(x0 - 3, y - H / 2 - 3, z.len + 6, H + 6, 5);
+      ctx.fill();
+      ctx.stroke();
+      for (const g of z.segs) {
+        const a = z.dir > 0 ? z.at.x + g.a * z.len : z.at.x - g.b * z.len;
+        ctx.fillStyle = g.slow ? color : BAND_COLOR.green;
+        ctx.fillRect(a, y - H / 2, (g.b - g.a) * z.len + 0.5, H);
+      }
+      ctx.font = "500 10px system-ui, sans-serif";
+      ctx.fillStyle = "rgb(200 206 216 / 85%)";
+      // Each label reads inward from its end, clear of the circle; a bar
+      // too short for both drops them (the words above still say it).
+      const ends =
+        ctx.measureText("Set pt").width + ctx.measureText("Release").width;
+      if (z.len >= ends + 8) {
+        ctx.textAlign = z.dir > 0 ? "left" : "right";
+        ctx.fillText("Set pt", z.at.x, y + H / 2 + 14);
+        ctx.textAlign = z.dir > 0 ? "right" : "left";
+        ctx.fillText("Release", z.at.x + z.dir * z.len, y + H / 2 + 14);
+      }
+      ctx.font = "600 12px system-ui, sans-serif";
+    }
+    ctx.textAlign = z.dir > 0 ? "left" : "right";
+    ctx.fillStyle = "rgb(16 19 26 / 85%)";
+    const tw = ctx.measureText(words).width;
+    const tx = z.at.x - z.dir * 2;
+    ctx.beginPath();
+    ctx.roundRect(
+      z.dir > 0 ? tx - 5 : tx - tw - 5,
+      y - H / 2 - 24,
+      tw + 10,
+      18,
+      9,
+    );
+    ctx.fill();
+    ctx.fillStyle = color;
+    ctx.fillText(words, tx, y - H / 2 - 10);
+    ctx.restore();
   }
 
   function arrow(ctx: CanvasRenderingContext2D, a: Pt, b: Pt) {
@@ -962,10 +1039,21 @@
       )
         continue;
       seen.push(key);
-      drawZone(ctx, toStageZone(z, P), z.kind, false);
+      const sz = toStageZone(z, P);
+      if (sz.kind === "wait") drawWait(ctx, sz, sevColor(r), false);
+      else drawZone(ctx, sz, z.kind, false);
     }
     const selZone = selGeo?.zone ? toStageZone(selGeo.zone, P) : null;
-    if (selGeo?.zone && selZone) drawZone(ctx, selZone, selGeo.zone.kind, true);
+    if (selGeo?.zone && selZone) {
+      if (selZone.kind === "wait")
+        drawWait(
+          ctx,
+          selZone,
+          sevColor(results.find((r) => r.id === pick)),
+          true,
+        );
+      else drawZone(ctx, selZone, selGeo.zone.kind, true);
+    }
     c.dataset.zone = selGeo?.zone?.kind ?? "";
 
     // The spine line (always), and the selected check's measured limbs.

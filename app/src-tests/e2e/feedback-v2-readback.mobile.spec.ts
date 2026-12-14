@@ -23,6 +23,8 @@ interface Case {
 // The generated fixtures' base shot sits deep, with the hips back, at set
 // point; the real side-on clip is upright at Load.
 // D38: hips over knees is measured with straight legs too.
+// D39: the generated fixtures' base shot waits ~150 ms at set point (ball
+// keeps moving); the late-release shots longest.
 const CASES: Case[] = [
   {
     fixture: "20190103_180930",
@@ -32,24 +34,24 @@ const CASES: Case[] = [
   },
   {
     fixture: "generated/seq-base",
-    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Leaning, at set point, too far forward by 2.",
-    bands: ["red", "yellow", "yellow"],
+    line: "Ball, at release, waits too long by 5. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/seq-dip-late",
-    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Leaning, at set point, too far forward by 2.",
-    bands: ["red", "yellow", "yellow"],
+    line: "Ball, at release, waits too long by 5. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/seq-release-late",
-    line: "Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
-    bands: ["red", "red", "yellow"],
+    line: "Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
+    bands: ["red", "red", "red"],
     screenshot: "practice-card-timing",
   },
   {
     fixture: "generated/seq-set-point-late",
-    line: "Legs, at release, too far ahead by 6. Hips, at rise, too far back by 3. Knees, at set point, too bent by 3.",
-    bands: ["red", "yellow", "yellow"],
+    line: "Ball, at release, waits too long by 8. Legs, at release, too far ahead by 6. Hips, at rise, too far back by 3.",
+    bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/seq-set-point-early",
@@ -58,30 +60,30 @@ const CASES: Case[] = [
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
-    bands: ["red", "red", "yellow"],
+    line: "Shoulders, at rise, shrugged. Ball, at release, waits too long by 5. Knees, at set point, too bent by 4.",
+    bands: ["red", "red", "red"],
     screenshot: "practice-card-fault",
   },
   {
     fixture: "generated/fault-elbow-hitch",
-    line: "Elbow, at set point, hitched. Knees, at set point, too bent by 4. Hips, at set point, too far back by 3.",
-    bands: ["red", "red", "yellow"],
+    line: "Elbow, at set point, hitched. Ball, at release, waits too long by 8. Knees, at set point, too bent by 4.",
+    bands: ["red", "red", "red"],
   },
   {
     fixture: "generated/fault-head-drift",
-    line: "Head, at finish, drifted forward. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
-    bands: ["red", "red", "yellow"],
+    line: "Head, at finish, drifted forward. Ball, at release, waits too long by 5. Knees, at set point, too bent by 4.",
+    bands: ["red", "red", "red"],
   },
   {
     fixture: "generated/fault-lean-back",
-    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Leaning, at set point, too far forward by 2.",
-    bands: ["red", "yellow", "yellow"],
+    line: "Ball, at release, waits too long by 5. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    bands: ["red", "red", "yellow"],
     screenshot: "practice-card-form",
   },
   {
     fixture: "generated/seq-rise-early",
-    line: "Knees, at set point, too bent by 4. Leaning, at set point, too far forward by 3. Hips, at set point, too far back by 3.",
-    bands: ["red", "yellow", "yellow"],
+    line: "Ball, at release, waits too long by 8. Knees, at set point, too bent by 4. Leaning, at set point, too far forward by 3.",
+    bands: ["red", "red", "yellow"],
   },
 ];
 

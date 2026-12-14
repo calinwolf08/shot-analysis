@@ -75,8 +75,8 @@ describe("tuning model", () => {
     // D31: no load depth upper limit, ball path hidden; D33: Set point always
     // counted; D34: #2's straight knees at Load (173°) count.
     // D37: elbow and hand positions; D38: the elbow as an angle, the hands
-    // in arm lengths.
-    expect(round1(klay(app).overall)).toBe(97.6);
+    // in arm lengths. D39: the ball waits 75–83 ms at set point (2–3).
+    expect(round1(klay(app).overall)).toBe(93.6);
     expect(klay(app).sequencing).toBe(100);
     // A shorter hold limit can only lower it.
     const narrow = withCheck(app, "arrival.hold", {

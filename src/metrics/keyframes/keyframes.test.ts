@@ -14,6 +14,7 @@ import {
   parseCheckKey,
 } from "./catalog";
 import { computeShotKeyframes, type ShotKeyframes } from "./measure";
+import { BALL_MOVING_SPEED } from "./ball-wait";
 import { MIN_RAMP, buildKeyframeTargets, scoreCheck } from "./targets";
 
 type Lm = { x: number; y: number; z?: number; visibility: number };
@@ -45,13 +46,13 @@ const measure = (frames: F[], aspect = P.width / P.height) =>
 const shots: ShotKeyframes[] = L.shots.map((s) => measure(windowOf(s)));
 
 describe("keyframe catalog", () => {
-  it("has the agreed 48 checks, every one with a name, help and both phrases", () => {
+  it("has the agreed 49 checks, every one with a name, help and both phrases", () => {
     // 30 form checks (five at Arrival too), leg drive at four keyframes; no
     // knee bend at Set point (D34: the leg drive says it).
     // D37: elbow position (height, forward) everywhere, hand forward at the
     // last three, and hand height vs shoulder at Finish. D38: one upper-arm
     // angle replaces elbow height and forward.
-    expect(ALL_CHECK_KEYS).toHaveLength(48);
+    expect(ALL_CHECK_KEYS).toHaveLength(49);
     expect(ALL_CHECK_KEYS).not.toContain("setPoint.knee_bend");
     for (const c of CHECKS) {
       const d = CHECK_DEFS[c];
@@ -75,15 +76,17 @@ describe("keyframe catalog", () => {
     expect(CHECKS as readonly string[]).not.toContain("wrist_hinge");
   });
 
-  it("31 standards (30 scored), all real checks; the rest are style", () => {
+  it("32 standards (31 scored), all real checks; the rest are style", () => {
     // D33: a knee bend floor at each shown keyframe, the form standards, and
     // sequencing as positions: the legs when the ball reaches set point and
     // when the release starts, and the hold. D34: the back at Load; no knee
     // bend at Set point. D35: hand height, ball close, elbow, back and hips
     // over knees at every position they apply to. D37: elbow position replaces
     // the elbow angle; hand forward and hand reach. D38: the upper-arm angle
-    // for the elbow; hand height at Load is style.
-    expect(STANDARD_CHECK_KEYS).toHaveLength(31);
+    // for the elbow; hand height at Load is style. D39: ball keeps moving
+    // at Release.
+    expect(STANDARD_CHECK_KEYS).toHaveLength(32);
+    expect(STANDARD_CHECK_KEYS).toContain("setPoint.ball_wait");
     expect(STANDARD_CHECK_KEYS).toContain("setup.back");
     expect(STANDARD_CHECK_KEYS).toContain("setPoint.elbow_lift");
     expect(STANDARD_CHECK_KEYS).not.toContain("setup.hand_height");
@@ -263,6 +266,58 @@ describe("sequencing as positions (generated fixtures)", () => {
       expect(arrival!).toBeGreaterThanOrEqual(rise!);
       expect(v(s, "arrival.hold") > 0).toBe(arrival! < setPoint!);
     }
+  });
+});
+
+describe("ball keeps moving (D39)", () => {
+  const GEN = path.resolve(
+    __dirname,
+    "../../../app/src-tests/fixtures/poses/generated",
+  );
+  const gen = (id: string) => {
+    const p = JSON.parse(
+      fs.readFileSync(path.join(GEN, `${id}.json`), "utf8"),
+    ) as { width: number; height: number; frames: F[] };
+    return computeShotKeyframes(p.frames as SignalFrame[], {
+      aspect: p.width / p.height,
+      shootingHand: "right",
+    });
+  };
+  const wait = (k: ShotKeyframes) => k.checks["setPoint.ball_wait"]!.value;
+
+  it("0 when the ball goes straight through set point", () => {
+    for (const s of shots) {
+      const { arrival, setPoint } = s.keyframes;
+      if (arrival === setPoint) expect(wait(s)).toBe(0);
+    }
+  });
+
+  it("never longer than Set point → Release; a longer hold waits longer", () => {
+    for (const id of ["seq-base", "seq-release-late", "style-set-and-hold"]) {
+      const k = gen(id);
+      const r = k.ballRise!;
+      expect(r.moving).toBe(BALL_MOVING_SPEED);
+      expect(r.frames).toHaveLength(r.speeds.length);
+      expect(r.times).toHaveLength(r.frames.length);
+      // Set point → Release in seconds (the stored times are per sample).
+      const ms = ((k.keyframes.setPoint! - k.keyframes.arrival!) / 30) * 1000;
+      expect(wait(k), id).toBeLessThanOrEqual(ms + 1);
+    }
+    expect(wait(gen("style-set-and-hold"))).toBeGreaterThan(
+      wait(gen("seq-base")),
+    );
+    expect(wait(gen("seq-release-late"))).toBeGreaterThan(
+      wait(gen("seq-base")),
+    );
+  });
+
+  it("speeds in torso lengths a second: the ball rises fast before set point", () => {
+    const k = gen("seq-base");
+    const r = k.ballRise!;
+    const before = r.speeds.filter(
+      (v, i) => v !== null && r.frames[i]! < k.keyframes.arrival!,
+    ) as number[];
+    expect(Math.max(...before)).toBeGreaterThan(BALL_MOVING_SPEED);
   });
 });
 

@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { KeyframeTargets, ShotKeyframes } from "basketball-shot-analysis";
+import {
+  STANDARD_CHECK_KEYS,
+  type KeyframeTargets,
+  type ShotKeyframes,
+} from "basketball-shot-analysis";
 import { keyframesForPoses } from "../../keyframes";
 import {
   DEFAULT_FOCUS,
@@ -43,10 +47,17 @@ const score = (id: string) => scoreShot(fixture(id), targets);
 
 describe("opening keyframe", () => {
   it("the worst item's keyframe", () => {
-    expect(openingKeyframe(score("fault-shoulder-shrug"))).toBe("load");
-    expect(openingKeyframe(score("fault-head-drift"))).toBe("release");
+    // The base shot waits ~150 ms at set point: Release (D39).
+    expect(openingKeyframe(score("seq-base"))).toBe("setPoint");
+    // With the wait unchecked, the next worst item's keyframe.
+    const noWait = {
+      ...DEFAULT_FOCUS,
+      form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.ball_wait"),
+    };
+    expect(openingKeyframe(score("fault-shoulder-shrug"), noWait)).toBe("load");
+    expect(openingKeyframe(score("fault-head-drift"), noWait)).toBe("release");
     // The base shot's knees at Set point (84°, past the 100° floor).
-    expect(openingKeyframe(score("seq-base"))).toBe("arrival");
+    expect(openingKeyframe(score("seq-base"), noWait)).toBe("arrival");
     // Legs straight before the release starts: Set point.
     expect(openingKeyframe(score("seq-set-point-late"), DEFAULT_FOCUS)).toBe(
       "setPoint",
