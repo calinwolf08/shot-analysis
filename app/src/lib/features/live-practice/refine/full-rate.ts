@@ -129,14 +129,87 @@ export function keyframeSpan(opts: LiveKeyframeOpts): KeyframeSpan {
 }
 
 /**
+ * A release only ends a rep once the shooting arm has been this straight
+ * (shoulder–elbow–wrist, degrees) since it: at set point the elbow is bent
+ * (~60–90°), so a hold there, which freezes the estimate on the frames so far,
+ * can't end the rep before the ball is released.
+ */
+export const RELEASE_ARM_EXTENDED_DEG = 135;
+
+/**
+ * …or the shooting wrist this high above the shoulders (torso lengths), which
+ * any camera angle shows: from behind or in front the elbow never looks
+ * straight in 2D. Held set points peak at ~0.6 (pros with a high set point,
+ * up to 0.69); releases reach ~0.8–0.9.
+ */
+export const RELEASE_WRIST_HEIGHT_TORSO = 0.75;
+
+const ARM = {
+  left: { shoulder: 11, elbow: 13, wrist: 15 },
+  right: { shoulder: 12, elbow: 14, wrist: 16 },
+} as const;
+
+/** The shooting wrist's height above the shoulders, in torso lengths. */
+export function wristHeight(
+  frame: LandmarkFrame,
+  hand: "left" | "right",
+): number | null {
+  const l = frame.landmarks;
+  const w = l?.[ARM[hand].wrist];
+  const [ls, rs, lh, rh] = [l?.[11], l?.[12], l?.[23], l?.[24]];
+  if (!w || !ls || !rs || !lh || !rh) return null;
+  const sy = (ls.y + rs.y) / 2;
+  const torso = (lh.y + rh.y) / 2 - sy;
+  return torso > 0 ? (sy - w.y) / torso : null;
+}
+
+/** The shooting arm's elbow angle (degrees, aspect-corrected), or null. */
+export function elbowAngle(
+  frame: LandmarkFrame,
+  hand: "left" | "right",
+  aspect: number,
+): number | null {
+  const l = frame.landmarks;
+  const s = l?.[ARM[hand].shoulder];
+  const e = l?.[ARM[hand].elbow];
+  const w = l?.[ARM[hand].wrist];
+  if (!s || !e || !w) return null;
+  const ax = (s.x - e.x) * aspect;
+  const ay = s.y - e.y;
+  const bx = (w.x - e.x) * aspect;
+  const by = w.y - e.y;
+  const n = Math.hypot(ax, ay) * Math.hypot(bx, by);
+  if (n === 0) return null;
+  const c = Math.max(-1, Math.min(1, (ax * bx + ay * by) / n));
+  return (Math.acos(c) * 180) / Math.PI;
+}
+
+/**
  * The shot's release (pose clock) in the live frames so far, for ending a
  * rep at the release (LiveRepCoordinatorDeps.releaseAt): the same keyframe
  * detection the scoring uses, so the two can't disagree about the moment.
+ * Null until the shooting arm has extended or the wrist has risen above set
+ * point height at or after it (RELEASE_ARM_EXTENDED_DEG,
+ * RELEASE_WRIST_HEIGHT_TORSO): on the frames so far, the estimate sits at the
+ * newest high point, which is set point while the ball is held there.
  */
 export function keyframeRelease(
   opts: LiveKeyframeOpts,
 ): (frames: readonly LandmarkFrame[]) => number | null {
-  return (frames) => keyframeTimes(frames, opts)?.release ?? null;
+  return (frames) => {
+    const r = keyframeTimes(frames, opts)?.release ?? null;
+    const aspect = opts.aspect();
+    if (r === null || !aspect) return null;
+    for (let i = frames.length - 1; i >= 0; i--) {
+      const f = frames[i]!;
+      if (f.timestamp < r) break;
+      const a = elbowAngle(f, opts.shootingHand, aspect);
+      if (a !== null && a >= RELEASE_ARM_EXTENDED_DEG) return r;
+      const h = wristHeight(f, opts.shootingHand);
+      if (h !== null && h >= RELEASE_WRIST_HEIGHT_TORSO) return r;
+    }
+    return null;
+  };
 }
 
 export interface RefineReport {
