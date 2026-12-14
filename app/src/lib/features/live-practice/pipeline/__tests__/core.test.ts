@@ -52,9 +52,9 @@ describe("analyzeAndScore (isomorphic core)", () => {
 
     const { score, analysis, reviewPoses } = shots[0]!;
     // The score /100, from the shot's checks.
-    expect(score.score).not.toBeNull();
-    expect(score.score!).toBeGreaterThanOrEqual(0);
-    expect(score.score!).toBeLessThanOrEqual(100);
+    expect(score.scores.form).not.toBeNull();
+    expect(score.scores.form!).toBeGreaterThanOrEqual(0);
+    expect(score.scores.form!).toBeLessThanOrEqual(100);
     for (const c of score.form.standards) {
       if (c.score !== null) expect(c.score).toBeGreaterThanOrEqual(0);
     }
@@ -98,7 +98,7 @@ describe("analyzeAndScore (isomorphic core)", () => {
     expect(migrated.recomputed).toBe(true);
     const a = scoreShot(migrated.analysis.keyframes!, targets);
     const b = scoreShot(analysis.keyframes!, targets);
-    expect(a.score!).toBeCloseTo(b.score!, 6);
+    expect(a.scores).toEqual(b.scores);
     // An older definition is recomputed too…
     const outdated = {
       ...analysis,

@@ -58,6 +58,7 @@
 
   const COLOR = { green: "#3ddc84", yellow: "#ffc24b", red: "#ff5c5c" };
   const LINE = "#60a5fa";
+  const LINE_TIMING = "#c084fc";
   const pct = (n: number) => `${Math.round(n * 100)}%`;
   const shareColor = (n: number) =>
     n >= 0.8 ? COLOR.green : n >= 0.6 ? COLOR.yellow : COLOR.red;
@@ -71,7 +72,7 @@
   const chart = $derived.by(() => {
     if (!p || p.trend.length === 0) return null;
     const vals = p.trend
-      .map((t) => t.score)
+      .flatMap((t) => [t.form, t.timing])
       .filter((n): n is number => n !== null);
     const lo = Math.min(60, Math.floor((Math.min(...vals) - 5) / 10) * 10);
     const y = (v: number) => BOTTOM - ((v - lo) / (100 - lo)) * (BOTTOM - TOP);
@@ -87,7 +88,10 @@
     const grid = [100, 80, 60, 40, 20, 0].filter((g) => g >= lo);
     return {
       grid: grid.map((g) => ({ v: g, y: y(g) })),
-      score: line((t) => t.score),
+      lines: [
+        { id: "form", color: LINE, pts: line((t) => t.form) },
+        { id: "timing", color: LINE_TIMING, pts: line((t) => t.timing) },
+      ],
     };
   });
   const pts = (l: { x: number; y: number }[]) =>
@@ -124,7 +128,7 @@
     </p>
 
     <section class="avgs" aria-label="Averages">
-      {#each [["score", "Score", p.score, p.change]] as const as [id, name, v, d] (id)}
+      {#each [["form", "Form", p.form, p.change.form], ["timing", "Timing", p.timing, p.change.timing]] as const as [id, name, v, d] (id)}
         <div class="card avg">
           <p class="lbl">{name}</p>
           <div class="val">
@@ -157,6 +161,10 @@
       <section class="card" aria-label="Trend">
         <div class="head">
           <p class="lbl">Trend</p>
+          <p class="sub legend">
+            <span style="color:{LINE}">● Form</span>
+            <span style="color:{LINE_TIMING}">● Timing</span>
+          </p>
           <p class="sub">per {p.trendBy}</p>
         </div>
         <svg
@@ -172,17 +180,20 @@
               >{g.v}</text
             >
           {/each}
-          {#if chart.score.length > 1}
-            <polyline
-              points={pts(chart.score)}
-              fill="none"
-              stroke={LINE}
-              stroke-width="2.5"
-              stroke-linejoin="round"
-            />
-          {/if}
-          {#each chart.score as q, j (j)}
-            <circle cx={q.x} cy={q.y} r="3" fill={LINE} />
+          {#each chart.lines as l (l.id)}
+            {#if l.pts.length > 1}
+              <polyline
+                points={pts(l.pts)}
+                fill="none"
+                stroke={l.color}
+                stroke-width="2.5"
+                stroke-linejoin="round"
+                data-testid="progress-line-{l.id}"
+              />
+            {/if}
+            {#each l.pts as q, j (j)}
+              <circle cx={q.x} cy={q.y} r="3" fill={l.color} />
+            {/each}
           {/each}
           <text x={X0} y={H - 4} class="axis">{p.trend[0]!.label}</text>
           {#if p.trend.length > 1}
@@ -329,7 +340,7 @@
   }
   .avgs {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
   .avg {
@@ -358,6 +369,11 @@
   }
   .head .sub {
     margin: 0 0 0 auto;
+  }
+  .head .legend {
+    margin: 0 0 0 12px;
+    display: flex;
+    gap: 8px;
   }
   svg {
     width: 100%;

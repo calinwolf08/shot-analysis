@@ -106,7 +106,8 @@ test("an unchecked check isn't spoken or highlighted; the score is unchanged", a
     pause: false,
   });
   expect(lines!.at(-1)).toBe(LATE);
-  const before = await score(page, "rep-score");
+  const before = await score(page, "rep-score-form");
+  const beforeT = await score(page, "rep-score-timing");
 
   // Uncheck the legs at set point (from practice): not spoken, same score.
   await openFromPractice(page);
@@ -117,12 +118,18 @@ test("an unchecked check isn't spoken or highlighted; the score is unchanged", a
     pause: false,
   });
   expect(lines!.at(-1)).not.toContain("Legs, at release");
-  expect(await score(page, "rep-score")).toBe(before);
+  expect(await score(page, "rep-score-form")).toBe(before);
+  expect(await score(page, "rep-score-timing")).toBe(beforeT);
 
   // Review: the row is still red, but dimmed (not highlighted).
   await page.getByTestId("practice-pause").click();
   await openShot(page);
-  await expect(page.getByTestId("review-score")).toHaveText(before.toFixed(1));
+  await expect(page.getByTestId("review-score-form")).toHaveText(
+    before.toFixed(1),
+  );
+  await expect(page.getByTestId("review-score-timing")).toHaveText(
+    beforeT.toFixed(1),
+  );
   await page.getByTestId("review-icon-setPoint").click();
   const row = page.getByTestId("review-row-setPoint.leg_drive");
   await expect(row).toHaveAttribute("data-band", "red");

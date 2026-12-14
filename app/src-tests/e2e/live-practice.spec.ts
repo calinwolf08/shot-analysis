@@ -18,7 +18,8 @@ test("live practice: replayed reps score and persist to the Shots tab", async ({
   await expect(page.getByTestId("rep-feedback")).toBeVisible({
     timeout: 30_000,
   });
-  await expect(page.getByTestId("rep-score")).toHaveText(/\d+\.\d\s*$/);
+  await expect(page.getByTestId("rep-score-form")).toHaveText(/\d+\.\d\s*$/);
+  await expect(page.getByTestId("rep-score-timing")).toHaveText(/\d+\.\d\s*$/);
   // Each item: "<subject>, at <keyframe>, ..." — no degrees or percentages.
   const items = page.getByTestId("feedback-item");
   expect(await items.count()).toBeLessThanOrEqual(3);
@@ -36,7 +37,7 @@ test("live practice: replayed reps score and persist to the Shots tab", async ({
 
   await expect(page.getByTestId("shot-review")).toBeVisible();
   await expect(page.getByTestId("review-scrubber")).toBeVisible();
-  // The review: one score and a chip per keyframe.
+  // The review: Form and Timing and a chip per keyframe.
   await expect(page.getByTestId("review-score")).toBeVisible();
   await expect(page.getByTestId("review-icon-setup")).toBeVisible();
   await expect(page.getByTestId("review-icon-release")).toBeVisible();

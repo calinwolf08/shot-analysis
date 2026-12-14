@@ -267,8 +267,10 @@ it.skipIf(!OUT)("scoring simulation", () => {
   }
   const rows: Row[] = scored.map(({ shot, s }) => {
     const it = items(s);
-    expect(s.score === null).toBe(it.length === 0);
-    return { shot, score: variants(it, s.score), items: it };
+    expect(s.scores.form === null && s.scores.timing === null).toBe(
+      it.length === 0,
+    );
+    return { shot, score: variants(it, s.scores.form), items: it };
   });
 
   const L: string[] = [

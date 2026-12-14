@@ -1230,14 +1230,17 @@
     <p class="dim" data-testid="shot-review-missing">Shot not found.</p>
   {:else if shot && (score || unavailable)}
     {#if score}
-      <div class="score-row">
-        <span class="score-label">Score</span>
-        <span
-          class="score"
-          data-testid="review-score"
-          data-band={scoreBand(score.score) ?? "none"}
-          >{score.score === null ? "–" : score.score.toFixed(1)}</span
-        >
+      <div class="score-row" data-testid="review-score">
+        {#each [["form", "Form"], ["timing", "Timing"]] as const as [k, name] (k)}
+          {@const v = score.scores[k]}
+          <span class="score-label">{name}</span>
+          <span
+            class="score"
+            data-testid="review-score-{k}"
+            data-band={scoreBand(v) ?? "none"}
+            >{v === null ? "–" : v.toFixed(1)}</span
+          >
+        {/each}
       </div>
     {/if}
 
@@ -1587,6 +1590,9 @@
     display: flex;
     align-items: baseline;
     gap: 8px;
+  }
+  .score + .score-label {
+    margin-left: 12px;
   }
   .score-label {
     color: var(--sc-text-dim);

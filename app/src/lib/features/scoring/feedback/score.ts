@@ -10,10 +10,16 @@
  * - The review always shows the same five keyframes (SHOWN_KEYFRAMES, D33):
  *   Load, Rise, Set point, Release, Finish. The ball passing the chest
  *   (internal `rise`) isn't shown, scored or spoken.
- * - Score /100 (graded, docs/scoring-simulation.md): each item 0–100 — 100
+ * - Two scores /100 (D41): Form and Timing. Each item is 0–100 — 100
  *   inside its zone (D36: the zone is the 0 area), then −10 per ramp outside
- *   (1 → 90, 6 → 40, 10 → 0); a FAILING fault 40. The shot: ¾ × mean + ¼ × worst item, one decimal. Unmeasured
- *   items are left out; no measured item → null. Every item counts, whatever
+ *   (1 → 90, 6 → 40, 10 → 0). The items are grouped (SCORE_GROUPS): Depth
+ *   (knee bend), Balance (back, hips over knees), Elbow (elbow lift),
+ *   Ball path (the hands and ball) and Timing (leg drive, the hold, the
+ *   ball wait). A group scores its worst item; a FAILING fault caps its
+ *   group at 40 (shrug, hitch → Elbow; head drift → Balance).
+ *   Form = the mean of Depth, Balance, Elbow and Ball path; Timing = the
+ *   Timing group. One decimal. Unmeasured items are left out; a group with
+ *   none is left out; nothing measured → null. Every item counts, whatever
  *   the player's feedback focus: the focus only chooses what is spoken and
  *   highlighted.
  *
@@ -58,10 +64,8 @@ export const IDEAL: Readonly<Record<string, readonly [number, number]>> = {};
 export const EDGE_POINTS = 100;
 /** Lost per ramp outside the zone. */
 export const PER_RAMP = 10;
-/** A failing fault. */
+/** A failing fault (caps its group). */
 export const FAULT_POINTS = 40;
-/** Share of the shot score that is the worst item. */
-export const WORST_WEIGHT = 0.25;
 
 /**
  * The scoring numbers, as one value: the app uses `DEFAULT_SCORING`; the
@@ -72,7 +76,6 @@ export interface ScoringParams {
   readonly edgePoints: number;
   readonly perRamp: number;
   readonly faultPoints: number;
-  readonly worstWeight: number;
 }
 
 export const DEFAULT_SCORING: ScoringParams = {
@@ -80,7 +83,6 @@ export const DEFAULT_SCORING: ScoringParams = {
   edgePoints: EDGE_POINTS,
   perRamp: PER_RAMP,
   faultPoints: FAULT_POINTS,
-  worstWeight: WORST_WEIGHT,
 };
 
 /** An item's points, 0–100 (see the file comment). */
@@ -109,15 +111,92 @@ export function itemPoints(
   return 100;
 }
 
-/** ¾ × mean + ¼ × worst item, one decimal (null: no item). */
-export function shotScore(
-  points: readonly number[],
-  p: Pick<ScoringParams, "worstWeight"> = DEFAULT_SCORING,
-): number | null {
-  if (points.length === 0) return null;
-  const mean = points.reduce((a, b) => a + b, 0) / points.length;
-  const s = (1 - p.worstWeight) * mean + p.worstWeight * Math.min(...points);
-  return Math.round(s * 10) / 10;
+// ---- groups and the two scores ---------------------------------------------
+
+export type ScoreGroup = "depth" | "balance" | "elbow" | "ballPath" | "timing";
+
+/** The groups, Form's four then Timing, with their names. */
+export const SCORE_GROUPS: readonly { id: ScoreGroup; name: string }[] = [
+  { id: "depth", name: "Depth" },
+  { id: "balance", name: "Balance" },
+  { id: "elbow", name: "Elbow" },
+  { id: "ballPath", name: "Ball path" },
+  { id: "timing", name: "Timing" },
+];
+export const FORM_GROUPS: readonly ScoreGroup[] = [
+  "depth",
+  "balance",
+  "elbow",
+  "ballPath",
+];
+
+/** A check's group, from its part (`arrival.leg_drive` → timing). */
+export function checkGroup(id: string): ScoreGroup {
+  const part = id.slice(id.indexOf(".") + 1);
+  switch (part) {
+    case "knee_bend":
+      return "depth";
+    case "leg_drive":
+    case "hold":
+    case "ball_wait":
+      return "timing";
+    case "back":
+    case "hips_over_knees":
+      return "balance";
+    case "elbow_lift":
+      return "elbow";
+    default:
+      return "ballPath";
+  }
+}
+
+export const FAULT_GROUP: Readonly<Record<FaultId, ScoreGroup>> = {
+  shoulder_shrug: "elbow",
+  elbow_hitch: "elbow",
+  head_drift: "balance",
+};
+
+/** The two shown scores (null: nothing measured). */
+export interface FormTiming {
+  readonly form: number | null;
+  readonly timing: number | null;
+}
+
+export const NO_SCORES: FormTiming = { form: null, timing: null };
+
+/** A shot's two shown scores. */
+export function formTiming(s: { readonly scores: FormTiming }): FormTiming {
+  return { form: s.scores.form, timing: s.scores.timing };
+}
+
+/** Form = mean of Depth, Balance, Elbow, Ball path; Timing = the Timing group. */
+export interface ShotScores extends FormTiming {
+  /** Each group: its worst item (null: nothing measured). */
+  readonly groups: Readonly<Record<ScoreGroup, number | null>>;
+}
+
+const round1 = (x: number) => Math.round(x * 10) / 10;
+
+/** The two scores from the items' points (see the file comment). */
+export function groupedScores(
+  items: readonly { readonly group: ScoreGroup; readonly points: number }[],
+): ShotScores {
+  const groups = Object.fromEntries(
+    SCORE_GROUPS.map(({ id }) => {
+      const pts = items.filter((i) => i.group === id).map((i) => i.points);
+      return [id, pts.length ? round1(Math.min(...pts)) : null];
+    }),
+  ) as Record<ScoreGroup, number | null>;
+  const form = FORM_GROUPS.map((g) => groups[g]).filter(
+    (x): x is number => x !== null,
+  );
+  return {
+    form: form.length
+      ? round1(form.reduce((a, b) => a + b, 0) / form.length)
+      : null,
+    timing: groups.timing,
+    groups,
+  };
 }
 
 // ---- faults -------------------------------------------------------------------
@@ -227,8 +306,8 @@ function withReleaseWindow(
 export interface ShotScore {
   /** Shot style (information only). */
   readonly style: ShotStyle | null;
-  /** The shot's score /100 (null: nothing measured). */
-  readonly score: number | null;
+  /** Form and Timing /100 (D41). */
+  readonly scores: ShotScores;
   /** The keyframes the review shows, in shot order. */
   readonly keyframes: readonly Keyframe[];
   readonly form: {
@@ -264,12 +343,14 @@ export function scoreShot(
   const points = [
     ...standards
       .filter((r) => r.score !== null)
-      .map((r) => itemPoints(r, params)),
-    ...faults.filter((f) => f.fails).map(() => params.faultPoints),
+      .map((r) => ({ group: checkGroup(r.id), points: itemPoints(r, params) })),
+    ...faults
+      .filter((f) => f.fails)
+      .map((f) => ({ group: FAULT_GROUP[f.id], points: params.faultPoints })),
   ];
   return {
     style: shot.sequencing?.style ?? null,
-    score: shotScore(points, params),
+    scores: groupedScores(points),
     keyframes: SHOWN_KEYFRAMES,
     form: {
       standards,

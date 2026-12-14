@@ -77,13 +77,15 @@ describe("progress ranges", () => {
     expect(p.dayCount).toBe(3);
     expect(p.trendBy).toBe("day");
     expect(p.trend).toHaveLength(3);
-    const sc = [0, 1, 2, 3, 4].map((i) => shots[i]!.score.score!);
-    expect(p.score).toBeCloseTo(sc.reduce((a, b) => a + b) / 5, 1);
-    // Last day vs first day.
-    expect(p.change).toBeCloseTo(sc[4]! - sc[0]!, 1);
+    for (const k of ["form", "timing"] as const) {
+      const sc = [0, 1, 2, 3, 4].map((i) => shots[i]!.score.scores[k]!);
+      expect(p[k]).toBeCloseTo(sc.reduce((a, b) => a + b) / 5, 1);
+      // Last day vs first day.
+      expect(p.change[k]).toBeCloseTo(sc[4]! - sc[0]!, 1);
+    }
     expect(p.changeNote).toMatch(/^since [A-Z][a-z]{2} \d+$/);
     expect(trendDescription(p)).toMatch(
-      /^Daily averages over 3 days: Score rose from \d+ to \d+/,
+      /^Daily averages over 3 days: Form (rose|fell|held) from \d+ to \d+; Timing (rose|fell|held) from \d+ to \d+/,
     );
   });
 
@@ -91,7 +93,7 @@ describe("progress ranges", () => {
     const p = summarizeProgress(shots, "today", NOW);
     expect(p.trendBy).toBe("shot");
     expect(p.trend).toHaveLength(2);
-    expect(p.change).toBeNull();
+    expect(p.change).toEqual({ form: null, timing: null });
   });
 
   it("least consistent, most improved, faults", () => {
@@ -120,7 +122,8 @@ describe("progress ranges", () => {
   it("empty range", () => {
     const p = summarizeProgress([], "7d", NOW);
     expect(p.shotCount).toBe(0);
-    expect(p.score).toBeNull();
+    expect(p.form).toBeNull();
+    expect(p.timing).toBeNull();
     expect(trendDescription(p)).toBe("No shots in this range.");
   });
 });

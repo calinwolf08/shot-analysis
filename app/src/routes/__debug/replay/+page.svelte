@@ -111,8 +111,13 @@
       <p class="scores">
         <span
           data-testid="replay-score"
-          data-band={scoreBand(current.score.score) ?? "none"}
-          >Score {fmt(current.score.score)}</span
+          data-band={scoreBand(current.score.scores.form) ?? "none"}
+          >Form {fmt(current.score.scores.form)}</span
+        >
+        <span
+          data-testid="replay-score-timing"
+          data-band={scoreBand(current.score.scores.timing) ?? "none"}
+          >Timing {fmt(current.score.scores.timing)}</span
         >
       </p>
       <p class="readback" data-testid="replay-readback">🔊 “{fb.spoken}”</p>

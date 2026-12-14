@@ -40,7 +40,7 @@ import {
   type Zone,
 } from "$lib/features/live-practice/review/keyframe-overlay";
 import {
-  SEQUENCING_KEYS,
+  isTimingKey,
   diffParams,
   exportParams,
   importParams,
@@ -119,7 +119,7 @@ const S = {
     "fault-clip",
     "loaded",
   ]),
-  sort: { key: "overall" as string, dir: -1 },
+  sort: { key: "form" as string, dir: -1 },
   loadedN: 0,
 };
 
@@ -393,13 +393,13 @@ function renderShotList(): void {
     html += `<div class="pl" style="color:var(--text)">${GROUP_NAME[g]}</div>`;
     for (const [player, ss] of players) {
       const row = S.rows.find((r) => r.player === player);
-      html += `<div class="pl"><span>${esc(player)}</span><span>${s100(row?.overall ?? null)}</span></div>`;
+      html += `<div class="pl"><span>${esc(player)}</span><span>${s100(row?.form ?? null)} · ${s100(row?.timing ?? null)}</span></div>`;
       for (const s of ss) {
         const k = shotKey(s);
         const r = S.results.get(k);
         const a = S.appResults.get(k);
         html += `<div class="sh ${k === S.shot ? "on" : ""}" data-k="${esc(k)}"><span>${esc(s.id)}</span>
-          <span class="sc">${s100(r?.overall ?? null)} ${delta(r?.overall ?? null, a?.overall ?? null)}</span></div>`;
+          <span class="sc">${s100(r?.form ?? null)} ${delta(r?.form ?? null, a?.form ?? null)} · ${s100(r?.timing ?? null)} ${delta(r?.timing ?? null, a?.timing ?? null)}</span></div>`;
       }
     }
   }
@@ -458,14 +458,14 @@ function renderMetrics(): void {
   let html = `<div class="note">${esc(shot.player)} · ${esc(shot.id)}${shot.fault ? ` · practiced fault: ${esc(shot.fault)}` : ""}${
     view?.angle !== undefined ? ` · camera ${Math.round(view.angle)}°` : ""
   }${r.score.arrival ? " · Arrival shown" : ""}</div>`;
-  html += `<div class="scores">${card("Overall", r.overall, a.overall)}${card("Sequencing", r.sequencing, a.sequencing)}${card("Form", r.form, a.form)}</div>`;
+  html += `<div class="scores">${card("Form", r.form, a.form)}${card("Timing", r.timing, a.timing)}</div>`;
   html += `<table><thead><tr><th>Item</th><th class="num">Value</th><th class="num">Zone</th><th class="num">0–10</th><th class="num">App</th><th class="num">Points</th></tr></thead><tbody>`;
   const unitOf = (id: string) => {
     const k = parseCheckKey(id);
     return k ? CHECK_DEFS[k.check].unit : "";
   };
   const groups: [string, (i: ItemResult) => boolean][] = [
-    ["Sequencing", (i) => i.kind === "sequencing"],
+    ["Timing", (i) => i.kind === "timing"],
     ["Form", (i) => i.kind === "form"],
     ["Faults", (i) => i.kind === "fault"],
   ];
@@ -490,7 +490,7 @@ function renderMetrics(): void {
   html += `</tbody></table>`;
   if (hidden.length)
     html += `<p class="note">Not scored with these windows: ${hidden.map((h) => esc(h.name)).join(", ")}.</p>`;
-  html += `<p class="note">0–10: 0 inside the zone, +1 per ramp outside (app colours: 0 green, ≤3 yellow, &gt;3 red). Points: 100 inside the ideal band, 80 at the zone edge, −${S.params!.scoring.perRamp} per ramp outside. Shot = ${(1 - S.params!.scoring.worstWeight).toFixed(2)} × mean + ${S.params!.scoring.worstWeight.toFixed(2)} × worst. Click a row to see it on the body.</p>`;
+  html += `<p class="note">0–10: 0 inside the zone, +1 per ramp outside (app colours: 0 green, ≤3 yellow, &gt;3 red). Points: 100 inside the ideal band, the edge points at the zone edge, −${S.params!.scoring.perRamp} per ramp outside. Each group (Depth, Balance, Elbow, Ball path, Timing) scores its worst item; a failing fault caps its group at ${S.params!.scoring.faultPoints}. Form = mean of the four form groups; Timing = the Timing group. Click a row to see it on the body.</p>`;
   el.innerHTML = html;
 }
 $("metricCol").addEventListener("click", (e) => {
@@ -900,14 +900,10 @@ function renderWindows(force: boolean): void {
     <label>Edge points ${numInput("scoring", "edgePoints", p.scoring.edgePoints, app.scoring.edgePoints, "1")}</label>
     <label>Per ramp outside ${numInput("scoring", "perRamp", p.scoring.perRamp, app.scoring.perRamp, "1")}</label>
     <label>Failing fault ${numInput("scoring", "faultPoints", p.scoring.faultPoints, app.scoring.faultPoints, "1")}</label>
-    <label>Worst-item weight ${numInput("scoring", "worstWeight", p.scoring.worstWeight, app.scoring.worstWeight, "0.05")}</label>
-    </div><p class="note">Shot = (1 − w) × mean item + w × worst item. Item: 100 inside the ideal band, the edge points at the zone edge, minus per-ramp points for each ramp outside.</p></div>`;
+    </div><p class="note">Groups score their worst item; Form = mean of Depth, Balance, Elbow, Ball path; Timing = the Timing group. Item: 100 inside the ideal band, the edge points at the zone edge, minus per-ramp points for each ramp outside.</p></div>`;
   for (const [title, keys] of [
-    [
-      "Sequencing",
-      Object.keys(p.checks).filter((k) => SEQUENCING_KEYS.includes(k)),
-    ],
-    ["Form", Object.keys(p.checks).filter((k) => !SEQUENCING_KEYS.includes(k))],
+    ["Timing", Object.keys(p.checks).filter((k) => isTimingKey(k))],
+    ["Form", Object.keys(p.checks).filter((k) => !isTimingKey(k))],
   ] as const) {
     html += `<h3>${title}</h3>`;
     for (const id of keys) {
@@ -1044,14 +1040,12 @@ window.addEventListener("pointermove", (e) => {
 window.addEventListener("pointerup", () => (drag = null));
 
 function renderSideRanks(): void {
-  const rows = [...S.rows].sort(
-    (a, b) => (b.overall ?? -1) - (a.overall ?? -1),
-  );
-  let html = `<h3 style="margin-top:0">Rankings (live)</h3><table><thead><tr><th>#</th><th>Player</th><th class="num">Overall</th><th class="num">Seq</th><th class="num">Form</th></tr></thead><tbody>`;
+  const rows = [...S.rows].sort((a, b) => (b.form ?? -1) - (a.form ?? -1));
+  let html = `<h3 style="margin-top:0">Rankings (live)</h3><table><thead><tr><th>#</th><th>Player</th><th class="num">Form</th><th class="num">Timing</th></tr></thead><tbody>`;
   for (const r of rows) {
     const a = S.rowsApp.find((x) => x.player === r.player);
-    html += `<tr><td>${r.rank.overall ?? "–"} ${rankDelta(r.rank.overall, a?.rank.overall ?? null)}</td><td>${esc(r.player)}</td>
-      <td class="num">${s100(r.overall)} ${delta(r.overall, a?.overall ?? null)}</td><td class="num">${s100(r.sequencing)}</td><td class="num">${s100(r.form)}</td></tr>`;
+    html += `<tr><td>${r.rank.form ?? "–"} ${rankDelta(r.rank.form, a?.rank.form ?? null)}</td><td>${esc(r.player)}</td>
+      <td class="num">${s100(r.form)} ${delta(r.form, a?.form ?? null)}</td><td class="num">${s100(r.timing)} ${delta(r.timing, a?.timing ?? null)}</td></tr>`;
   }
   $("winSide").innerHTML = html + `</tbody></table>`;
 }
@@ -1075,9 +1069,8 @@ function renderRankings(): void {
   const cols: [string, string][] = [
     ["player", "Player"],
     ["shots", "Shots"],
-    ["overall", "Overall"],
-    ["sequencing", "Sequencing"],
     ["form", "Form"],
+    ["timing", "Timing"],
     ...items.map(
       (id) =>
         [id, `${checkName(id)}<br><span class="dim">${checkKf(id)}</span>`] as [
@@ -1126,11 +1119,11 @@ function renderRankings(): void {
     const score = (k: RankKey) =>
       `<td class="num">${s100(r[k])} ${delta(r[k], a?.[k] ?? null)}<br><span class="dim">#${r.rank[k] ?? "–"}</span> ${rankDelta(r.rank[k], a?.rank[k] ?? null)}</td>`;
     html += `<tr><td>${esc(r.player)}<br><span class="dim">${GROUP_NAME[r.group === "pro" ? (r.inBands ? "band" : "comparison") : r.group]}</span></td><td class="num">${r.shots}</td>
-      ${score("overall")}${score("sequencing")}${score("form")}
+      ${score("form")}${score("timing")}
       ${items.map((id) => `<td class="num">${zoneHtml(r.zones[id] ?? null)}</td>`).join("")}
       <td class="num">${fails.get(r.player) ? `<span class="z r">${fails.get(r.player)}</span>` : `<span class="dim">0</span>`}</td></tr>`;
   }
-  html += `</tbody></table><p class="note">Overall = the app's shot score, averaged over the player's shots. Sequencing = legs at arrival / set point and the hold; Form = the other scored standards and failing faults, each scored the same way. Metric columns: mean 0–10 (0 inside the zone).</p>`;
+  html += `</tbody></table><p class="note">Form and Timing = the app's two shot scores, averaged over the player's shots. Timing = the worst of leg drive, the hold and the ball wait; Form = the mean of the Depth, Balance, Elbow and Ball path groups (each its worst item; a failing fault caps its group). Metric columns: mean 0–10 (0 inside the zone).</p>`;
   el.innerHTML = html;
 }
 $("rankMain").addEventListener("click", (e) => {

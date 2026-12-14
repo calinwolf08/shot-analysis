@@ -80,7 +80,10 @@ test(`walkthrough: ${FIXTURE}`, async ({ page }) => {
     }
   }
 
-  const score = await page.getByTestId("review-score").textContent();
+  const score = {
+    form: await page.getByTestId("review-score-form").textContent(),
+    timing: await page.getByTestId("review-score-timing").textContent(),
+  };
   // What the live loop stored, for checking against the offline analysis.
   writeFileSync(
     `${OUT}/stored-shot.json`,

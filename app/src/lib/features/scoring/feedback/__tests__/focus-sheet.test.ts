@@ -179,7 +179,7 @@ describe("the focus in review and readback", () => {
       "setPoint.leg_drive",
     );
     // The score ignores the focus.
-    expect(s.score).toBe(score("seq-release-late").score);
+    expect(s.scores).toEqual(score("seq-release-late").scores);
   });
 
   it("faults off: no fault spoken", () => {

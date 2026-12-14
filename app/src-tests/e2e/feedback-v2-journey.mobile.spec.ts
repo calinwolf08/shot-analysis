@@ -39,6 +39,8 @@ interface Step {
   line: string;
   /** The card items' areas, in order (the in-zone clip: checked in the drawer). */
   areas: string[] | null;
+  /** The card's tag per item (D41: a Timing item is tagged Timing). */
+  tags?: string[];
 }
 
 const STEPS: Step[] = [
@@ -53,11 +55,13 @@ const STEPS: Step[] = [
     fixture: "generated/seq-release-late",
     line: LATE,
     areas: ["form", "form", "form"],
+    tags: ["Timing", "Timing", "Form"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",
     line: `Shoulders, at rise, shrugged. Ball, at release, waits too long by 5. ${KNEES}`,
     areas: ["fault", "form", "form"],
+    tags: ["Fault", "Timing", "Form"],
   },
   // Set at the bottom: the ball waits at set point while the hips are still
   // going down.
@@ -65,13 +69,9 @@ const STEPS: Step[] = [
     fixture: "generated/style-two-motion-bottom",
     line: BOTTOM,
     areas: ["form", "form", "form"],
+    tags: ["Timing", "Timing", "Form"],
   },
 ];
-
-const TAG: Record<string, string> = {
-  fault: "Fault",
-  form: "Form",
-};
 
 /** A "/100" score shown with one decimal, or null for "–". */
 const score = (t: string | null) => {
@@ -100,7 +100,7 @@ async function checkCard(page: Page, step: Step) {
     })),
   );
   expect(tags.map((t) => t.area)).toEqual(step.areas);
-  expect(tags.map((t) => t.tag)).toEqual(step.areas!.map((a) => `"${TAG[a]}"`));
+  expect(tags.map((t) => t.tag)).toEqual(step.tags!.map((a) => `"${a}"`));
 }
 
 test("user journey: practice, review, focus, progress", async ({ page }) => {
@@ -142,19 +142,23 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   await page.getByTestId("rep-drawer-toggle").click();
   const drawer = page.getByTestId("rep-drawer");
   await expect(drawer).toBeVisible();
-  const scores: number[] = [];
+  const KS = ["form", "timing"] as const;
+  type Two = Record<(typeof KS)[number], number>;
+  const scores: Two[] = [];
   for (const [i, step] of STEPS.entries()) {
     const row = drawer.getByTestId(`rep-row-${i + 1}`);
     await expect(row.getByTestId("rep-row-note")).toBeVisible();
     expect(
       steady((await row.getByTestId("rep-row-note").textContent())!.trim()),
     ).toBe(step.line.split(/(?<=\.) /)[0]!);
-    const f = score(await row.getByTestId("rep-row-score").textContent());
-    scores.push(f!);
-    await expect(row.getByTestId("rep-row-score")).toHaveAttribute(
-      "data-band",
-      band(f!),
-    );
+    const two = {} as Two;
+    for (const k of KS) {
+      const cell = row.getByTestId(`rep-row-score-${k}`);
+      const f = score(await cell.textContent());
+      two[k] = f!;
+      await expect(cell).toHaveAttribute("data-band", band(f!));
+    }
+    scores.push(two);
   }
   const order = await drawer
     .locator('[data-testid^="rep-row-"][href]')
@@ -163,15 +167,17 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   await screen(page, "phase7", "practice-today-drawer");
   await expect(drawer).toHaveScreenshot("practice-today-drawer.png");
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-  await expect(page.getByTestId("session-avg")).toHaveText(
-    String(Math.round(mean(scores))),
-  );
+  for (const k of KS)
+    await expect(page.getByTestId(`session-avg-${k}`)).toHaveText(
+      String(Math.round(mean(scores.map((s) => s[k])))),
+    );
   // A row opens that shot's review.
   await drawer.getByTestId("rep-row-2").click();
   await expect(page.getByTestId("shot-review")).toBeVisible();
-  await expect(page.getByTestId("review-score")).toHaveText(
-    scores[1]!.toFixed(1),
-  );
+  for (const k of KS)
+    await expect(page.getByTestId(`review-score-${k}`)).toHaveText(
+      scores[1]![k].toFixed(1),
+    );
 
   // 3. The Shots tab: the same scores and lines; review each shot.
   await page.getByTestId("tab-shots").click();
@@ -186,9 +192,10 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
         (await rows.nth(i).getByTestId("shot-note").textContent())!.trim(),
       ),
     ).toBe(step.line.split(/(?<=\.) /)[0]!);
-    await expect(rows.nth(i).getByTestId("shot-score")).toHaveText(
-      String(Math.round(scoresNewestFirst[i]!)),
-    );
+    for (const k of KS)
+      await expect(rows.nth(i).getByTestId(`shot-score-${k}`)).toHaveText(
+        new RegExp(`${Math.round(scoresNewestFirst[i]![k])}$`),
+      );
   }
   await screen(page, "phase7", "shots-list");
   await expect(page.getByTestId("shots-list")).toHaveScreenshot(
@@ -199,9 +206,10 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
   for (const [i, step] of newestFirst.entries()) {
     await openShot(page, i + 1);
     await expect(page.getByTestId("review-skeleton")).toBeVisible();
-    await expect(page.getByTestId("review-score")).toHaveText(
-      scoresNewestFirst[i]!.toFixed(1),
-    );
+    for (const k of KS)
+      await expect(page.getByTestId(`review-score-${k}`)).toHaveText(
+        scoresNewestFirst[i]![k].toFixed(1),
+      );
     // Each of the five keyframes moves the clip; the scrubber moves the frame.
     const kfs = ["setup", "load", "arrival", "setPoint", "release"];
     await expect(page.locator('[data-testid^="review-icon-"]')).toHaveCount(5);
@@ -254,6 +262,7 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
     fixture: "generated/fault-lean-back",
     line: "Elbow, at finish, too high by 1. Leaning, at finish, too far back by 1. Hands, at finish, too high by 1.",
     areas: ["form", "form", "form"],
+    tags: ["Form", "Form", "Form"],
   });
   await screen(page, "phase7", "practice-focused");
   await expect(page.getByTestId("rep-feedback")).toHaveScreenshot(
@@ -273,7 +282,7 @@ test("user journey: practice, review, focus, progress", async ({ page }) => {
     await expect(page.getByTestId("progress-count")).toHaveText(
       /^5 shots over 1 day · everything below is for this range$/,
     );
-    await expect(page.getByTestId("progress-avg-score")).toHaveText(/\d/);
+    await expect(page.getByTestId("progress-avg-form")).toHaveText(/\d/);
     await screen(page, "phase7", `progress-${r}`);
     // (The trend is left out: its labels are clock times.)
     await expect(page.locator("section.avgs")).toHaveScreenshot(

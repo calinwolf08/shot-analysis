@@ -44,6 +44,7 @@
   import { loadKeyframeTargets } from "$lib/features/scoring/keyframes";
   import {
     DEFAULT_FOCUS,
+    formTiming,
     loadFocus,
     readbackItems,
     saveFocus,
@@ -585,7 +586,7 @@
         .map(({ record, score }, i) => ({
           index: i + 1,
           shotId: record.id,
-          score: score!.score,
+          scores: formTiming(score!),
           items: readbackItems(score!, fo),
           excluded: record.excluded,
         }));

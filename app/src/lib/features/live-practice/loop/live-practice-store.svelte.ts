@@ -36,7 +36,9 @@ import {
   READBACK_COUNT,
   readbackItems,
   readbackText,
+  formTiming,
   type FeedbackFocus,
+  type FormTiming,
   type ReadbackItem,
 } from "$lib/features/scoring/feedback";
 import type {
@@ -70,8 +72,8 @@ export interface ShotEntry {
   /** 1-based position in the continuous history. */
   index: number;
   shotId: string;
-  /** The shot's score /100 (null: nothing measured). */
-  score: number | null;
+  /** The shot's Form and Timing /100 (null: nothing measured). */
+  scores: FormTiming;
   /** The readback items (spoken, or for shots from history: in the focus). */
   items: readonly ReadbackItem[];
   excluded: boolean;
@@ -92,8 +94,8 @@ export interface ShotFeedback {
   index: number;
   /** The items spoken, in the order spoken, with their colors. */
   items: readonly ReadbackItem[];
-  /** The shot's score /100 (null: nothing measured). */
-  score: number | null;
+  /** The shot's Form and Timing /100 (null: nothing measured). */
+  scores: FormTiming;
   /** Release hands low: the arc hint (screen only). */
   arcHint: string | null;
   /** The text spoken for this shot. */
@@ -172,13 +174,16 @@ export class LivePracticeStore {
     this.focus = focus;
   }
 
-  /** Mean score across included shots (null: none). */
-  get average(): number | null {
-    const xs = this.shots
-      .filter((s) => !s.excluded)
-      .map((s) => s.score)
-      .filter((n): n is number => n !== null);
-    return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+  /** Mean Form and Timing across included shots (null: none). */
+  get average(): FormTiming {
+    const mean = (k: keyof FormTiming) => {
+      const xs = this.shots
+        .filter((s) => !s.excluded)
+        .map((s) => s.scores[k])
+        .filter((n): n is number => n !== null);
+      return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+    };
+    return { form: mean("form"), timing: mean("timing") };
   }
 
   get shotCount(): number {
@@ -334,7 +339,7 @@ export class LivePracticeStore {
     const entry: ShotEntry = {
       index: this.shots.length + 1,
       shotId: first.shot.id,
-      score: v2.score,
+      scores: formTiming(v2),
       items,
       excluded: false,
       capture: {
@@ -351,7 +356,7 @@ export class LivePracticeStore {
     this.feedback = {
       index: entry.index,
       items,
-      score: entry.score,
+      scores: entry.scores,
       arcHint: v2.form.arcHint,
       spoken,
     };

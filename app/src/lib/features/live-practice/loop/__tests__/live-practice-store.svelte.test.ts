@@ -225,14 +225,16 @@ describe("LivePracticeStore — per-shot cycle", () => {
       "earcon:ready",
     ]);
     expect(store.shots).toHaveLength(1);
-    // The shot's score (score.ts), carried to the card.
-    expect(store.feedback?.score).toBe(
-      scoreShot(
-        keyframes(["arrival.elbow_lift", "arrival.hand_height"]),
-        targets,
-      ).score,
-    );
-    expect(store.feedback?.score).toBeLessThan(100);
+    // The shot's Form and Timing (score.ts), carried to the card.
+    const sc = scoreShot(
+      keyframes(["arrival.elbow_lift", "arrival.hand_height"]),
+      targets,
+    ).scores;
+    expect(store.feedback?.scores).toEqual({
+      form: sc.form,
+      timing: sc.timing,
+    });
+    expect(store.feedback?.scores.form).toBeLessThan(100);
     expect(store.feedback?.items.map((i) => i.band)).toEqual([
       "yellow",
       "yellow",
@@ -293,10 +295,10 @@ describe("LivePracticeStore — per-shot cycle", () => {
     await vi.waitFor(() => expect(unfiltered.store.cycle).toBe("tracking"));
     expect(unfiltered.store.feedback?.items).toHaveLength(3);
     // Unchecked checks still count: the same Form score either way.
-    const score = scoreShot(keyframes(offs), targets).score;
-    expect(score).toBeLessThan(100);
-    expect(focused.store.feedback?.score).toBe(score);
-    expect(unfiltered.store.feedback?.score).toBe(score);
+    const { form, timing } = scoreShot(keyframes(offs), targets).scores;
+    expect(form).toBeLessThan(100);
+    expect(focused.store.feedback?.scores).toEqual({ form, timing });
+    expect(unfiltered.store.feedback?.scores).toEqual({ form, timing });
   });
 
   it("holds shot detection until the readback has FINISHED", async () => {
@@ -427,7 +429,7 @@ describe("LivePracticeStore — per-shot cycle", () => {
     expect(excluded).toEqual(["s1"]);
     expect(store.shots[0]!.excluded).toBe(true);
     expect(store.shotCount).toBe(0);
-    expect(store.average).toBeNull();
+    expect(store.average).toEqual({ form: null, timing: null });
     expect(store.feedback).toBeNull();
     await vi.waitFor(() => expect(store.cycle).toBe("tracking"));
   });
@@ -462,28 +464,28 @@ describe("LivePracticeStore — per-shot cycle", () => {
         {
           index: 1,
           shotId: "old",
-          score: 90,
+          scores: { form: 90, timing: 70 },
           items: [],
           excluded: false,
         },
         {
           index: 2,
           shotId: "older",
-          score: null,
+          scores: { form: null, timing: null },
           items: [],
           excluded: false,
         },
         {
           index: 3,
           shotId: "not-a-shot",
-          score: 0,
+          scores: { form: 0, timing: 0 },
           items: [],
           excluded: true,
         },
       ],
     });
     expect(store.shotCount).toBe(2);
-    expect(store.average).toBe(90);
+    expect(store.average).toEqual({ form: 90, timing: 70 });
     expect(store.running).toBe(false);
     store.start();
     expect(store.running).toBe(true);

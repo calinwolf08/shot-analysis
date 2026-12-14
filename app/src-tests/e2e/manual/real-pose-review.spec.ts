@@ -37,7 +37,7 @@ test("real shot: card, drawer, list and review screens", async ({ page }) => {
   // One shot read back: the card shows its scores and items.
   const card = page.getByTestId("rep-feedback");
   await expect(card).toBeVisible({ timeout: 240_000 });
-  await expect(page.getByTestId("rep-score")).toHaveText(/\d+\.\d$/);
+  await expect(page.getByTestId("rep-score-form")).toHaveText(/\d+\.\d$/);
   const phase = "phase7-real";
   await screen(page, phase, "practice-card");
   await page.getByTestId("practice-pause").click();

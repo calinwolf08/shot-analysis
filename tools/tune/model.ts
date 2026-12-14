@@ -2,15 +2,13 @@
  * Metric window tuning (the validator's /tune page): the scored standards'
  * windows, the fault thresholds and the score weights as one editable value,
  * every shot scored against it with the APP'S OWN scoring
- * (`scoreShot` in app/src/lib/features/scoring/feedback/score.ts), split
- * into Sequencing and Form, and ranked by player against the app's current
+ * (`scoreShot` in app/src/lib/features/scoring/feedback/score.ts): its two
+ * scores, Form and Timing (D41), ranked by player against the app's current
  * settings.
  *
- * - Sequencing = the timing positions: legs when the ball arrives at set
- *   point (shown only when Arrival is), the hold, legs when the release
- *   starts. Form = every other scored standard plus the failing faults.
- *   Each is scored like the shot (¾ mean + ¼ worst item); the Overall is the
- *   app's shot score.
+ * - Timing = the timing items (leg drive, the hold, the ball wait): the
+ *   worst one. Form = the mean of the Depth, Balance, Elbow and Ball path
+ *   groups, each its worst item (a failing fault caps its group).
  * - Export: the windows in the coach-targets.json shape plus the ideal bands
  *   and weights, with a list of what differs from the app.
  *
@@ -26,17 +24,14 @@ import {
 import {
   DEFAULT_SCORING,
   itemPoints,
+  checkGroup,
   scoreShot,
-  shotScore,
   type ScoringParams,
   type ShotScore,
 } from "$lib/features/scoring/feedback/score";
 
-export const SEQUENCING_KEYS: readonly string[] = [
-  "arrival.leg_drive",
-  "arrival.hold",
-  "setPoint.leg_drive",
-];
+/** A check id is a Timing item (else Form). */
+export const isTimingKey = (id: string) => checkGroup(id) === "timing";
 
 export interface CheckWindow {
   /** Zone: inside scores 0 on the 0–10 scale. */
@@ -141,7 +136,7 @@ export interface TuneShot {
 
 export interface ItemResult {
   readonly id: string;
-  readonly kind: "sequencing" | "form" | "fault";
+  readonly kind: "timing" | "form" | "fault";
   readonly name: string;
   readonly value: number | null;
   /** 0–10 zone scale, unrounded (capped at 10); null: not measured. */
@@ -155,9 +150,8 @@ export interface ItemResult {
 export interface ShotResult {
   readonly shot: TuneShot;
   readonly score: ShotScore;
-  readonly overall: number | null;
-  readonly sequencing: number | null;
   readonly form: number | null;
+  readonly timing: number | null;
   readonly items: readonly ItemResult[];
 }
 
@@ -169,7 +163,7 @@ export function scoreTuneShot(
   const s = scoreShot(shot.keyframes, targets, scoring);
   const items: ItemResult[] = s.form.standards.map((r) => ({
     id: r.id,
-    kind: SEQUENCING_KEYS.includes(r.id) ? "sequencing" : "form",
+    kind: isTimingKey(r.id) ? "timing" : "form",
     name: r.name,
     value: r.value,
     zone: r.score === null ? null : Math.min(10, r.score),
@@ -190,20 +184,11 @@ export function scoreTuneShot(
       passMax: targets.faults?.[f.id]?.passMax ?? NaN,
       frame: f.from === null ? null : Math.round(f.from),
     });
-  const pts = (k: (i: ItemResult) => boolean) =>
-    items.filter((i) => k(i) && i.points !== null).map((i) => i.points!);
   return {
     shot,
     score: s,
-    overall: s.score,
-    sequencing: shotScore(
-      pts((i) => i.kind === "sequencing"),
-      scoring,
-    ),
-    form: shotScore(
-      pts((i) => i.kind !== "sequencing"),
-      scoring,
-    ),
+    form: s.scores.form,
+    timing: s.scores.timing,
     items,
   };
 }
@@ -220,16 +205,15 @@ export function scoreAll(
 
 // ---- rankings ------------------------------------------------------------------
 
-export type RankKey = "overall" | "sequencing" | "form";
+export type RankKey = "form" | "timing";
 
 export interface PlayerRow {
   readonly player: string;
   readonly group: ShotGroup;
   readonly inBands: boolean;
   readonly shots: number;
-  readonly overall: number | null;
-  readonly sequencing: number | null;
   readonly form: number | null;
+  readonly timing: number | null;
   /** Per check id (and fault.<id>): mean 0–10 zone value. */
   readonly zones: Readonly<Record<string, number | null>>;
   readonly rank: Readonly<Record<RankKey, number | null>>;
@@ -261,14 +245,13 @@ export function playerRows(results: readonly ShotResult[]): PlayerRow[] {
       group: rs[0]!.shot.group,
       inBands: rs[0]!.shot.inBands !== false,
       shots: rs.length,
-      overall: num("overall"),
-      sequencing: num("sequencing"),
       form: num("form"),
+      timing: num("timing"),
       zones,
-      rank: { overall: null, sequencing: null, form: null },
+      rank: { form: null, timing: null },
     };
   });
-  for (const k of ["overall", "sequencing", "form"] as const) {
+  for (const k of ["form", "timing"] as const) {
     const sorted = rows
       .filter((r) => r[k] !== null)
       .sort((a, b) => b[k]! - a[k]!);
@@ -359,9 +342,8 @@ export interface TuneExport {
   readonly changes: readonly TuneChange[];
   readonly rankings?: readonly {
     player: string;
-    overall: number | null;
-    sequencing: number | null;
     form: number | null;
+    timing: number | null;
     rank: Record<RankKey, number | null>;
   }[];
 }
@@ -394,9 +376,8 @@ export function exportParams(
       ? {
           rankings: rows.map((r) => ({
             player: r.player,
-            overall: r.overall,
-            sequencing: r.sequencing,
             form: r.form,
+            timing: r.timing,
             rank: { ...r.rank },
           })),
         }

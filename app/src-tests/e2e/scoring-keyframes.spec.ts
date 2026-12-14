@@ -19,7 +19,7 @@ test("replayed shot: Sequencing and Form /100, readback and every item off", asy
     .setInputFiles("src-tests/fixtures/poses/20201212_134104.json");
   const el = page.getByTestId("replay-score");
   await expect(el).toBeVisible({ timeout: 30_000 });
-  const m = (await el.textContent())!.match(/^Score (\d+\.\d|–)$/);
+  const m = (await el.textContent())!.match(/^Form (\d+\.\d|–)$/);
   expect(m).not.toBeNull();
   if (m![1] !== "–") {
     const n = Number(m![1]);

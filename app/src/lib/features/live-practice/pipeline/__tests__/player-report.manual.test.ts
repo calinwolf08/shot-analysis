@@ -173,7 +173,7 @@ it.skipIf(!OUT)("player metrics report", () => {
   for (const p of order) {
     const rs = rows.filter((r) => r.player === p);
     const sc = rs
-      .map((r) => r.score.score)
+      .map((r) => r.score.scores.form)
       .filter((x): x is number => x !== null);
     const faults = rs.filter((r) =>
       r.score.form.faults.some((f) => f.fails),
@@ -222,7 +222,7 @@ it.skipIf(!OUT)("player metrics report", () => {
         ),
     ];
     lines.push(
-      `| ${r.id} | ${r.score.score ?? "–"} | ${items.join("; ") || "all in zone"} |`,
+      `| ${r.id} | ${r.score.scores.form ?? "–"} | ${items.join("; ") || "all in zone"} |`,
     );
   }
   writeFileSync(OUT!, lines.join("\n") + "\n");

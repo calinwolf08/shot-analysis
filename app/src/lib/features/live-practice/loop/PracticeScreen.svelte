@@ -40,6 +40,8 @@
     MOVE_CAMERA,
     ALL_IN_ZONE,
     scoreBand,
+    checkGroup,
+    type ReadbackItem,
   } from "$lib/features/scoring/feedback";
   import type { SideOrientation } from "../setup/angle-gate";
   import { createPresenceTracker, type PresenceState } from "./presence";
@@ -386,11 +388,12 @@
     store.shots.find((s) => s.index === store.feedback?.index)?.shotId ?? null,
   );
   /** The card items' area tags (CSS only, so the text matches what's spoken). */
-  const AREA_TAG = {
-    sequencing: "Sequencing",
-    fault: "Fault",
-    form: "Form",
-  } as const;
+  const itemTag = (item: ReadbackItem) =>
+    item.area === "fault"
+      ? "Fault"
+      : checkGroup(item.id) === "timing"
+        ? "Timing"
+        : "Form";
 
   /**
    * One glanceable line mirroring what the player hears — for a spotter
@@ -415,7 +418,7 @@
       if (store.cycle === "readback")
         return {
           state: "readback",
-          text: `Shot ${store.feedback?.index ?? ""} · Score ${fmt100(store.feedback?.score ?? null)}`,
+          text: `Shot ${store.feedback?.index ?? ""} · Form ${fmt100(store.feedback?.scores.form ?? null)} · Timing ${fmt100(store.feedback?.scores.timing ?? null)}`,
         };
       if (gateActive && !positioned)
         return { state: "notready", text: "Get in position" };
@@ -590,14 +593,16 @@
       {@const fb = store.feedback}
       <div class="feedback" data-testid="rep-feedback">
         <div class="scores">
-          <p
-            class="score sc-numeral"
-            data-band={scoreBand(fb.score) ?? "none"}
-            data-testid="rep-score"
-          >
-            <span class="score-label">Score</span>
-            {fmt100(fb.score)}
-          </p>
+          {#each [["form", "Form"], ["timing", "Timing"]] as const as [k, name] (k)}
+            <p
+              class="score sc-numeral"
+              data-band={scoreBand(fb.scores[k]) ?? "none"}
+              data-testid="rep-score-{k}"
+            >
+              <span class="score-label">{name}</span>
+              {fmt100(fb.scores[k])}
+            </p>
+          {/each}
         </div>
         <div class="fb-body">
           {#if fb.items.length > 0}
@@ -608,7 +613,7 @@
                   data-testid="feedback-item"
                   data-band={item.band}
                   data-area={item.area}
-                  data-tag={AREA_TAG[item.area]}
+                  data-tag={itemTag(item)}
                 >
                   {item.text}
                 </li>
@@ -657,11 +662,17 @@
       Today ▴
     </button>
     <span class="avg" data-testid="session-average">
-      avg
+      avg form
       <strong
         class="sc-numeral"
-        data-band={scoreBand(avg) ?? "none"}
-        data-testid="session-avg">{fmtAvg(avg)}</strong
+        data-band={scoreBand(avg.form) ?? "none"}
+        data-testid="session-avg-form">{fmtAvg(avg.form)}</strong
+      >
+      timing
+      <strong
+        class="sc-numeral"
+        data-band={scoreBand(avg.timing) ?? "none"}
+        data-testid="session-avg-timing">{fmtAvg(avg.timing)}</strong
       >
     </span>
   </footer>
@@ -682,10 +693,14 @@
                 <span class="rep-head">
                   <span class="rep-name">Shot {shot.index}</span>
                   <span class="rep-scores sc-numeral">
-                    <span
-                      data-band={scoreBand(shot.score) ?? "none"}
-                      data-testid="rep-row-score">{fmt100(shot.score)}</span
-                    >
+                    {#each [["form", "Form"], ["timing", "Timing"]] as const as [k, tag] (k)}
+                      <span class="rep-tag">{tag}</span>
+                      <span
+                        data-band={scoreBand(shot.scores[k]) ?? "none"}
+                        data-testid="rep-row-score-{k}"
+                        >{fmt100(shot.scores[k])}</span
+                      >
+                    {/each}
                   </span>
                 </span>
                 <span class="rep-note" data-testid="rep-row-note"
@@ -1165,8 +1180,14 @@
   }
   .rep-scores {
     display: flex;
-    gap: 10px;
+    align-items: baseline;
+    gap: 4px;
     font-weight: 700;
+  }
+  .rep-tag {
+    font-size: 10px;
+    color: var(--sc-text-dim);
+    margin-left: 6px;
   }
   .rep-note {
     font-size: 12px;

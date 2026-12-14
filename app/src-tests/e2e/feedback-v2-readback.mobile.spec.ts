@@ -113,12 +113,14 @@ for (const c of CASES) {
         ),
       ).toEqual(c.bands);
     }
-    // The score out of 100, colored by band.
-    const s = page.getByTestId("rep-score");
-    await expect(s).toHaveText(/\d+\.\d$/);
-    const score = Number((await s.textContent())!.match(/[\d.]+$/)![0]);
-    const band = score >= 80 ? "green" : score >= 60 ? "yellow" : "red";
-    await expect(s).toHaveAttribute("data-band", band);
+    // Form and Timing out of 100, each colored by band.
+    for (const k of ["form", "timing"]) {
+      const s = page.getByTestId(`rep-score-${k}`);
+      await expect(s).toHaveText(/\d+\.\d$/);
+      const score = Number((await s.textContent())!.match(/[\d.]+$/)![0]);
+      const band = score >= 80 ? "green" : score >= 60 ? "yellow" : "red";
+      await expect(s).toHaveAttribute("data-band", band);
+    }
     if (c.screenshot) await screen(page, "phase3", c.screenshot);
   });
 }

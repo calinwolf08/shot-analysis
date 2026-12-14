@@ -76,7 +76,9 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await expect(listed.getByTestId("shot-note")).toHaveText(
     /^(.+, (at .+, .+ by \d+|.+ by \d+|out of sequence, .+)\.|.+, at .+, .+\.|All in zone\.)$/,
   );
-  await expect(listed.getByTestId("shot-score")).toHaveText(/^\d{1,3}$/);
+  await expect(listed.getByTestId("shot-score-form")).toHaveText(
+    /^Form\d{1,3}$/,
+  );
   // …and saves the result.
   await expect
     .poll(
@@ -100,6 +102,6 @@ test("an older shot gets its keyframe checks on read, saved, and shows them in r
   await expect(page.getByTestId("progress-count")).toHaveText(
     /^\d+ shots? over /,
   );
-  await expect(page.getByTestId("progress-avg-score")).toHaveText(/^\d+\.\d$/);
+  await expect(page.getByTestId("progress-avg-form")).toHaveText(/^\d+\.\d$/);
   await page.screenshot({ path: screenPath("keyframes", "insights") });
 });

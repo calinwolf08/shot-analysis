@@ -38,14 +38,16 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   expect(line).toBe(
     "Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
   );
-  // One score, no tabs.
+  // Two scores (Form, Timing), no tabs.
   await expect(page.getByTestId("review-tab-sequencing")).toHaveCount(0);
-  const score = page.getByTestId("review-score");
-  const n = await num(score);
-  await expect(score).toHaveAttribute(
-    "data-band",
-    n >= 80 ? "green" : n >= 60 ? "yellow" : "red",
-  );
+  for (const k of ["form", "timing"]) {
+    const score = page.getByTestId(`review-score-${k}`);
+    const n = await num(score);
+    await expect(score).toHaveAttribute(
+      "data-band",
+      n >= 80 ? "green" : n >= 60 ? "yellow" : "red",
+    );
+  }
   // Opens on the worst item: the ball waiting before the release starts (D39),
   // with the legs straight there too
   // (the Release keyframe; internal id setPoint).

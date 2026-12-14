@@ -19,7 +19,8 @@ import {
   resolveFocus,
   scoreBand,
   scoreShot,
-  shotScore,
+  checkGroup,
+  groupedScores,
   type FeedbackFocus,
 } from "..";
 
@@ -75,10 +76,44 @@ describe("scores /100", () => {
     expect(itemPoints(item("setPoint.leg_drive", 100, 1))).toBe(90);
     expect(itemPoints(item("setPoint.leg_drive", 100, 6))).toBe(40);
     expect(itemPoints(item("setPoint.leg_drive", 120, 46))).toBe(0);
-    // ¾ mean + ¼ worst.
-    expect(shotScore([100, 60])).toBe(75);
-    expect(shotScore([100, 100, 90])).toBe(95);
-    expect(shotScore([])).toBeNull();
+    // Groups: the worst item each; Form = mean of the four form groups,
+    // Timing = the Timing group (D41).
+    expect(checkGroup("arrival.knee_bend")).toBe("depth");
+    expect(checkGroup("setPoint.leg_drive")).toBe("timing");
+    expect(checkGroup("arrival.hold")).toBe("timing");
+    expect(checkGroup("setPoint.ball_wait")).toBe("timing");
+    expect(checkGroup("load.back")).toBe("balance");
+    expect(checkGroup("arrival.hips_over_knees")).toBe("balance");
+    expect(checkGroup("arrival.elbow_lift")).toBe("elbow");
+    expect(checkGroup("release.hand_forward")).toBe("ballPath");
+    const g = groupedScores([
+      { group: "depth", points: 70 },
+      { group: "depth", points: 90 },
+      { group: "balance", points: 100 },
+      { group: "elbow", points: 40 },
+      { group: "timing", points: 55 },
+      { group: "timing", points: 100 },
+    ]);
+    expect(g.groups).toEqual({
+      depth: 70,
+      balance: 100,
+      elbow: 40,
+      ballPath: null,
+      timing: 55,
+    });
+    expect(g.form).toBe(70); // (70 + 100 + 40) / 3: Ball path unmeasured
+    expect(g.timing).toBe(55);
+    expect(groupedScores([])).toEqual({
+      form: null,
+      timing: null,
+      groups: {
+        depth: null,
+        balance: null,
+        elbow: null,
+        ballPath: null,
+        timing: null,
+      },
+    });
     expect(scoreBand(80)).toBe("green");
     expect(scoreBand(79.9)).toBe("yellow");
     expect(scoreBand(60)).toBe("yellow");
@@ -94,9 +129,9 @@ describe("scores /100", () => {
   // The fixtures' base shot sits deep: knees 84° at Set point (past the
   // 100° floor) and 89° at Rise (just past 90°); release hands are hidden;
   // the other items in or near their ideal bands.
-  it("the base shot: ¾ mean + ¼ worst (the knees at set point)", () => {
+  it("the base shot: Form and Timing", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.score).toBe(82.7);
+    expect(s.scores).toMatchObject({ form: 80.4, timing: 50 });
     expect(s.form.standards).toHaveLength(31);
     expect(s.keyframes).toEqual([
       "setup",
@@ -123,7 +158,7 @@ describe("scores /100", () => {
     expect(
       s.form.standards.find((r) => r.id === "arrival.hold")!.score,
     ).toBeGreaterThan(0);
-    expect(s.score).toBe(68.1);
+    expect(s.scores).toMatchObject({ form: 80.5, timing: 3.6 });
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -133,12 +168,13 @@ describe("scores /100", () => {
     expect(legs.direction).toBe("low");
   });
 
-  it("a failing fault counts 40 points (and is the worst item)", () => {
+  it("a failing fault caps its group at 40 (shrug → Elbow)", () => {
     const s = scoreShot(fixture("fault-shoulder-shrug"), targets);
     expect(s.form.faults.find((f) => f.id === "shoulder_shrug")!.fails).toBe(
       true,
     );
-    expect(s.score).toBe(79.2);
+    expect(s.scores.groups.elbow).toBe(40);
+    expect(s.scores).toMatchObject({ form: 66.5, timing: 46.7 });
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -160,7 +196,7 @@ describe("scores /100", () => {
     };
     const s = scoreShot(low, targets);
     expect(s.form.arcHint).toBeNull();
-    expect(s.score).toBe(scoreShot(shot, targets).score);
+    expect(s.scores).toEqual(scoreShot(shot, targets).scores);
     expect(ARC_HINT).toMatch(/arc/);
   });
 });
@@ -245,7 +281,9 @@ describe("readback focus", () => {
     expect(spoken("seq-set-point-late", focus)).toBe(
       "Ball, at release, waits too long by 9. Hips, at rise, too far back by 3. Knees, at set point, too bent by 3.",
     );
-    expect(scoreShot(fixture("seq-set-point-late"), targets).score).toBe(73.4);
+    expect(
+      scoreShot(fixture("seq-set-point-late"), targets).scores,
+    ).toMatchObject({ form: 83.5, timing: 19.2 });
   });
   it("faults off", () => {
     expect(

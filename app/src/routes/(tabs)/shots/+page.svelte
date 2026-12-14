@@ -9,7 +9,13 @@
     timeLabel,
   } from "$lib/features/live-practice/review/shot-list";
   import { loadKeyframeTargets } from "$lib/features/scoring/keyframes";
-  import { loadFocus, scoreBand } from "$lib/features/scoring/feedback";
+  import {
+    formTiming,
+    loadFocus,
+    NO_SCORES,
+    scoreBand,
+    type FormTiming,
+  } from "$lib/features/scoring/feedback";
   import { scoreStoredShots } from "$lib/features/live-practice/review/scored-shots";
   import { EmptyState } from "$lib/shared/ui";
 
@@ -17,7 +23,7 @@
 
   let shots = $state<ShotRecord[]>([]);
   /** Per shot: its score and its first readback line. */
-  let rowInfo = $state<Record<string, { score: number | null; note: string }>>(
+  let rowInfo = $state<Record<string, { scores: FormTiming; note: string }>>(
     {},
   );
   const groups = $derived(groupByDay(shots, Date.now()));
@@ -50,7 +56,7 @@
     const info: typeof rowInfo = {};
     for (const { record, score } of scored) {
       info[record.id] = {
-        score: score?.score ?? null,
+        scores: score ? formTiming(score) : NO_SCORES,
         note: shotNote(score, focus),
       };
     }
@@ -89,12 +95,15 @@
                 onclick={() => open(s.id)}
               >
                 <span class="badges">
-                  <span
-                    class="badge"
-                    data-band={scoreBand(info?.score ?? null) ?? "none"}
-                    data-testid="shot-score"
-                    title="Score">{fmt(info?.score)}</span
-                  >
+                  {#each [["form", "Form"], ["timing", "Timing"]] as const as [k, name] (k)}
+                    <span
+                      class="badge"
+                      data-band={scoreBand(info?.scores[k] ?? null) ?? "none"}
+                      data-testid="shot-score-{k}"
+                      title={name}
+                      ><small>{name}</small>{fmt(info?.scores[k])}</span
+                    >
+                  {/each}
                 </span>
                 <span class="meta" data-testid="shot-label">
                   <span class="time">{timeLabel(s.createdAt)}</span>
@@ -169,6 +178,11 @@
     background: #6b7280;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
+  }
+  .badge small {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
   }
   .badge[data-band="green"] {
     background: #34d399;

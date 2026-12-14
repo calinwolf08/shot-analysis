@@ -61,14 +61,17 @@ describe("tuning model", () => {
     });
     expect(app.checks["load.load_depth"]).toBeUndefined();
     expect(app.checks["release.hand_height"]?.scored).toBe(false);
-    expect(app.scoring.worstWeight).toBe(0.25);
+    expect(app.scoring.faultPoints).toBe(40);
   });
 
   it("the app's settings give the app's scores, shot by shot", () => {
     const results = scoreAll(shots, targets, app);
     expect(results.length).toBeGreaterThan(60);
     for (const r of results)
-      expect(r.overall).toBe(scoreShot(r.shot.keyframes, targets).score);
+      expect({ form: r.form, timing: r.timing }).toEqual({
+        form: scoreShot(r.shot.keyframes, targets).scores.form,
+        timing: scoreShot(r.shot.keyframes, targets).scores.timing,
+      });
   });
 
   it("matches the offline experiments for Klay", () => {
@@ -76,14 +79,16 @@ describe("tuning model", () => {
     // counted; D34: #2's straight knees at Load (173°) count.
     // D37: elbow and hand positions; D38: the elbow as an angle, the hands
     // in arm lengths. D39: the ball waits 75–83 ms at set point (2–3).
-    expect(round1(klay(app).overall)).toBe(93.6);
-    expect(klay(app).sequencing).toBe(100);
-    // A shorter hold limit can only lower it.
+    // D41: Form and Timing.
+    expect(round1(klay(app).form)).toBe(95.6);
+    expect(round1(klay(app).timing)).toBe(78.4);
+    // A shorter hold limit can only lower Timing.
     const narrow = withCheck(app, "arrival.hold", {
       passMax: 5,
       ideal: [0, 5],
     });
-    expect(klay(narrow).overall!).toBeLessThan(klay(app).overall!);
+    expect(klay(narrow).timing!).toBeLessThan(klay(app).timing!);
+    expect(klay(narrow).form).toBe(klay(app).form);
   });
 
   it("disabling a fault removes its threshold", () => {
@@ -99,19 +104,18 @@ describe("tuning model", () => {
 
   it("ranks players, ties sharing a rank", () => {
     const rows = playerRows(scoreAll(shots, targets, app));
-    const ranks = rows.map((r) => r.rank.overall).filter((x) => x !== null);
+    const ranks = rows.map((r) => r.rank.form).filter((x) => x !== null);
     expect(Math.min(...(ranks as number[]))).toBe(1);
     // Ties (equal to one decimal) share a rank.
-    const fake = (player: string, overall: number) =>
+    const fake = (player: string, form: number) =>
       ({
         shot: { player, group: "pro" },
-        overall,
-        sequencing: null,
-        form: null,
+        form,
+        timing: null,
         items: [],
       }) as never;
     const t = playerRows([fake("a", 90.04), fake("b", 89.96), fake("c", 80)]);
-    expect(t.map((r) => r.rank.overall)).toEqual([1, 1, 3]);
+    expect(t.map((r) => r.rank.form)).toEqual([1, 1, 3]);
   });
 
   it("exports the changes and imports them back", () => {

@@ -1,6 +1,6 @@
 /**
  * Progress (docs/feedback-v2-plan.md, Phase 6): aggregations over the shots in
- * a range, from each shot's v2 score (one score /100, check results,
+ * a range, from each shot's v2 score (Form and Timing /100, check results,
  * faults). Pure: the caller scores the stored shots (`scoreShot` over their
  * stored keyframes, backfilled for old shots on read).
  *
@@ -72,7 +72,8 @@ export interface TrendPoint {
   /** Shot time, or the day's start. */
   readonly t: number;
   readonly label: string;
-  readonly score: number | null;
+  readonly form: number | null;
+  readonly timing: number | null;
   readonly shots: number;
 }
 
@@ -102,10 +103,14 @@ export interface ProgressSummary {
   readonly range: ProgressRange;
   readonly shotCount: number;
   readonly dayCount: number;
-  /** The average score /100 (null: nothing measured). */
-  readonly score: number | null;
-  /** Change in the average over the range (null: not enough data). */
-  readonly change: number | null;
+  /** The average Form and Timing /100 (null: nothing measured). */
+  readonly form: number | null;
+  readonly timing: number | null;
+  /** Change in each average over the range (null: not enough data). */
+  readonly change: {
+    readonly form: number | null;
+    readonly timing: number | null;
+  };
   /** "since Nov 21" / "second half vs first". */
   readonly changeNote: string;
   readonly trendBy: "shot" | "day";
@@ -162,7 +167,8 @@ export function summarizeProgress(
   now: number,
 ): ProgressSummary {
   const shots = inRange(all, range, now);
-  const scoreOf = (s: ProgressShot) => s.score.score;
+  const formOf = (s: ProgressShot) => s.score.scores.form;
+  const timingOf = (s: ProgressShot) => s.score.scores.timing;
   const avg = (
     xs: readonly ProgressShot[],
     f: (s: ProgressShot) => number | null,
@@ -177,7 +183,8 @@ export function summarizeProgress(
       ? shots.map((s) => ({
           t: s.createdAt,
           label: fmtTime(s.createdAt),
-          score: round1(scoreOf(s)),
+          form: round1(formOf(s)),
+          timing: round1(timingOf(s)),
           shots: 1,
         }))
       : days.map((d) => {
@@ -185,7 +192,8 @@ export function summarizeProgress(
           return {
             t: d,
             label: fmtDay(d),
-            score: round1(avg(on, scoreOf)),
+            form: round1(avg(on, formOf)),
+            timing: round1(avg(on, timingOf)),
             shots: on.length,
           };
         });
@@ -201,10 +209,15 @@ export function summarizeProgress(
   if (trendBy === "day") {
     const a = trend[0];
     const b = trend.at(-1);
-    change = trend.length > 1 ? diff(a!.score, b!.score) : null;
+    change = {
+      form: trend.length > 1 ? diff(a!.form, b!.form) : null,
+      timing: trend.length > 1 ? diff(a!.timing, b!.timing) : null,
+    };
     changeNote = trend.length > 1 ? `since ${a!.label}` : "one day so far";
   } else {
-    change = half >= 2 ? diff(avg(first, scoreOf), avg(second, scoreOf)) : null;
+    const halves = (f: (s: ProgressShot) => number | null) =>
+      half >= 2 ? diff(avg(first, f), avg(second, f)) : null;
+    change = { form: halves(formOf), timing: halves(timingOf) };
     changeNote =
       half >= 2 ? "second half vs first" : "too few shots to compare";
   }
@@ -261,7 +274,8 @@ export function summarizeProgress(
     range,
     shotCount: shots.length,
     dayCount: days.length,
-    score: round1(avg(shots, scoreOf)),
+    form: round1(avg(shots, formOf)),
+    timing: round1(avg(shots, timingOf)),
     change,
     changeNote,
     trendBy,
@@ -290,5 +304,5 @@ export function trendDescription(p: ProgressSummary): string {
       ? `${name} ${a}`
       : `${name} ${b > a ? "rose" : b < a ? "fell" : "held"} from ${a} to ${b}`;
   };
-  return `${unit} over ${span}: ${move("Score", (x) => x.score)}.`;
+  return `${unit} over ${span}: ${move("Form", (x) => x.form)}; ${move("Timing", (x) => x.timing)}.`;
 }

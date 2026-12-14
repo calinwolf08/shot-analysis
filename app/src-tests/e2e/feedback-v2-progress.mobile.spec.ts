@@ -21,7 +21,8 @@ test.use({ viewport: { width: 390, height: 844 } });
 interface Seeded {
   id: string;
   daysAgo: number;
-  score: number;
+  form: number;
+  timing: number;
 }
 
 async function practiceAndDate(
@@ -86,8 +87,12 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
   const shots: Seeded[] = [];
   for (const s of plan) {
     await page.goto(`/shots/${s.id}`);
-    await expect(page.getByTestId("review-score")).toHaveText(/\d/);
-    shots.push({ ...s, score: await num(page, "review-score") });
+    await expect(page.getByTestId("review-score-form")).toHaveText(/\d/);
+    shots.push({
+      ...s,
+      form: await num(page, "review-score-form"),
+      timing: await num(page, "review-score-timing"),
+    });
   }
 
   await page.goto("/insights");
@@ -105,16 +110,18 @@ test("each range recalculates from the seeded shots", async ({ page }) => {
         `^${set.length} shots? over ${days} days? · everything below is for this range$`,
       ),
     );
-    const shown = await num(page, "progress-avg-score");
-    expect(Math.abs(shown - mean(set.map((s) => s.score)))).toBeLessThanOrEqual(
-      0.1,
-    );
+    for (const k of ["form", "timing"] as const) {
+      const shown = await num(page, `progress-avg-${k}`);
+      expect(Math.abs(shown - mean(set.map((s) => s[k])))).toBeLessThanOrEqual(
+        0.1,
+      );
+    }
     const trend = page.getByTestId("progress-trend");
     await expect(trend).toHaveAttribute("data-points", String(points));
     await expect(trend).toHaveAttribute(
       "aria-label",
       new RegExp(
-        `^(Per-shot scores|Daily averages) over ${points} (shots?|days?): Score`,
+        `^(Per-shot scores|Daily averages) over ${points} (shots?|days?): Form .*; Timing`,
       ),
     );
     await screen(page, "phase6", name);
