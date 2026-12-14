@@ -1026,6 +1026,24 @@
       results.filter((r) => r.value !== null),
     );
     const P = (p: Pt) => project(p);
+    // A long wait bar (D39) can run off the frame beside a hand near its
+    // edge: slide it and its circle back inside, keeping its length.
+    for (const [id, g] of Object.entries(geo)) {
+      const z = g.zone;
+      if (z?.kind !== "wait" || !g.dot) continue;
+      const a = P(z.at);
+      const unit = P({ x: z.at.x + 1, y: z.at.y }).x - a.x;
+      if (!unit) continue;
+      const end = P(g.dot).x + Math.sign(z.dir * unit) * 32;
+      const over = end > w ? end - w : end < 0 ? end : 0;
+      if (!over) continue;
+      const dx = over / unit;
+      geo[id] = {
+        ...g,
+        zone: { ...z, at: { x: z.at.x - dx, y: z.at.y } },
+        dot: { x: g.dot.x - dx, y: g.dot.y },
+      };
+    }
     const selGeo = pick ? geo[pick] : undefined;
     // Zones: the others faint, the selected one bright and on top.
     const seen: string[] = [];
