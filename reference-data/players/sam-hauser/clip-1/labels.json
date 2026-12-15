@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-15T06:02:02.739Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 36,
+      "endFrame": 68,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 15,
+        "autoDetail": {
+          "shoulders": 8.4,
+          "hips": 21.5,
+          "frames": [
+            34,
+            54
+          ]
+        },
+        "angle": 15,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": true
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 136,
+      "endFrame": 163,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 22.4,
+        "autoDetail": {
+          "shoulders": 24.2,
+          "hips": 20.6,
+          "frames": [
+            135,
+            153
+          ]
+        },
+        "angle": 22.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 240,
+      "endFrame": 263,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 17.6,
+        "autoDetail": {
+          "shoulders": 16.3,
+          "hips": 19,
+          "frames": [
+            230,
+            249
+          ]
+        },
+        "angle": 17.6,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 337,
+      "endFrame": 356,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 17.4,
+        "autoDetail": {
+          "shoulders": 17.8,
+          "hips": 16.9,
+          "frames": [
+            330,
+            346
+          ]
+        },
+        "angle": 17.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 434,
+      "endFrame": 460,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 20.5,
+        "autoDetail": {
+          "shoulders": 21.7,
+          "hips": 19.4,
+          "frames": [
+            433,
+            450
+          ]
+        },
+        "angle": 20.5,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    }
+  ]
+}

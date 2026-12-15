@@ -131,7 +131,7 @@ describe("scores /100", () => {
   // the other items in or near their ideal bands.
   it("the base shot: Form and Timing", () => {
     const s = scoreShot(fixture("seq-base"), targets);
-    expect(s.scores).toMatchObject({ form: 80.4, timing: 76.3 });
+    expect(s.scores).toMatchObject({ form: 82.2, timing: 76.3 });
     expect(s.form.standards).toHaveLength(32);
     expect(s.keyframes).toEqual([
       "setup",
@@ -158,7 +158,7 @@ describe("scores /100", () => {
     expect(
       s.form.standards.find((r) => r.id === "arrival.hold")!.score,
     ).toBeGreaterThan(0);
-    expect(s.scores).toMatchObject({ form: 80.5, timing: 32.9 });
+    expect(s.scores).toMatchObject({ form: 82.3, timing: 32.9 });
   });
 
   it("set at the bottom: legs still going down when the ball arrives", () => {
@@ -174,7 +174,7 @@ describe("scores /100", () => {
       true,
     );
     expect(s.scores.groups.elbow).toBe(40);
-    expect(s.scores).toMatchObject({ form: 66.5, timing: 74.2 });
+    expect(s.scores).toMatchObject({ form: 72.8, timing: 74.2 });
   });
 
   it("release hands (the arc) is hidden: not scored, shown or hinted, however low", () => {
@@ -211,62 +211,64 @@ describe("readback per fixture (Auto focus)", () => {
   // the late-release and set-and-hold shots wait longest. D42: the wait
   // counts half while the legs rise, so it drops behind the knees on most;
   // the two-motion and rise-early shots set the ball before the legs drive.
+  // D43: the 9 range pros' zones allow deeper knees and less trunk lean at
+  // Set point (0–4° there), so the lean leads and the knees drop to 2.
   const cases: [string, string][] = [
     [
       "seq-base",
-      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at release, waits too long by 3.",
+      "Leaning, at set point, too far forward by 4. Ball, at release, waits too long by 3. Knees, at set point, too bent by 2.",
     ],
     [
       "seq-dip-early",
-      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at release, waits too long by 3.",
+      "Leaning, at set point, too far forward by 4. Ball, at release, waits too long by 3. Knees, at set point, too bent by 2.",
     ],
     [
       "seq-dip-late",
-      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at release, waits too long by 3.",
+      "Leaning, at set point, too far forward by 3. Ball, at release, waits too long by 3. Knees, at set point, too bent by 2.",
     ],
     [
       "seq-rise-late",
-      "Knees, at rise, too bent by 3. Hips, at rise, too far back by 3. Ball, at load, too close to body by 2.",
+      "Leaning, at release, too far forward by 2. Hands, at set point, too far back by 1. Elbow, at load, too low by 1.",
     ],
     [
       "style-two-motion-bottom",
-      "Legs, at set point, too slow by 10. Ball, at set point, set too early by 10. Leaning, at set point, too far forward by 5.",
+      "Legs, at set point, too slow by 10. Ball, at set point, set too early by 10. Leaning, at set point, too far forward by 6.",
     ],
     [
       "seq-release-late",
-      "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
+      "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Leaning, at set point, too far forward by 4.",
     ],
     [
       "seq-set-point-late",
-      "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Hips, at rise, too far back by 3.",
+      "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Leaning, at set point, too far forward by 2.",
     ],
     [
       "seq-set-point-early",
-      "Head, at finish, drifted forward. Knees, at finish, too bent by 7. Hips, at release, too far back by 5.",
+      "Head, at finish, drifted forward. Knees, at finish, too bent by 7. Leaning, at release, too far forward by 7.",
     ],
     [
       "style-set-and-hold",
-      "Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
+      "Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. Leaning, at set point, too far forward by 4.",
     ],
     [
       "seq-rise-early",
-      "Ball, at set point, set too early by 4. Knees, at set point, too bent by 4. Leaning, at set point, too far forward by 3.",
+      "Leaning, at set point, too far forward by 5. Ball, at set point, set too early by 4. Ball, at release, waits too long by 3.",
     ],
     [
       "fault-shoulder-shrug",
-      "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Ball, at release, waits too long by 3.",
+      "Shoulders, at rise, shrugged. Ball, at release, waits too long by 3. Leaning, at set point, too far forward by 3.",
     ],
     [
       "fault-elbow-hitch",
-      "Elbow, at set point, hitched. Knees, at set point, too bent by 4. Ball, at release, waits too long by 4.",
+      "Elbow, at set point, hitched. Leaning, at set point, too far forward by 4. Ball, at release, waits too long by 4.",
     ],
     [
       "fault-head-drift",
-      "Head, at finish, drifted forward. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+      "Head, at finish, drifted forward. Leaning, at set point, too far forward by 4. Ball, at release, waits too long by 3.",
     ],
     [
       "fault-lean-back",
-      "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at release, waits too long by 2.",
+      "Leaning, at set point, too far forward by 4. Knees, at set point, too bent by 2. Ball, at release, waits too long by 2.",
     ],
   ];
   it.each(cases)("%s", (id, line) => {
@@ -281,17 +283,17 @@ describe("readback focus", () => {
       form: STANDARD_CHECK_KEYS.filter((k) => k !== "setPoint.leg_drive"),
     };
     expect(spoken("seq-set-point-late", focus)).toBe(
-      "Ball, at release, waits too long by 7. Hips, at rise, too far back by 3. Knees, at set point, too bent by 3.",
+      "Ball, at release, waits too long by 7. Leaning, at set point, too far forward by 2. Elbow, at rise, too high by 2.",
     );
     expect(
       scoreShot(fixture("seq-set-point-late"), targets).scores,
-    ).toMatchObject({ form: 83.5, timing: 35.6 });
+    ).toMatchObject({ form: 88.2, timing: 35.6 });
   });
   it("faults off", () => {
     expect(
       spoken("fault-elbow-hitch", { ...DEFAULT_FOCUS, faults: false }),
     ).toBe(
-      "Knees, at set point, too bent by 4. Ball, at release, waits too long by 4. Hips, at set point, too far back by 3.",
+      "Leaning, at set point, too far forward by 4. Ball, at release, waits too long by 4. Knees, at set point, too bent by 3.",
     );
   });
   it("at most 3 items, one per body part, faults → form", () => {
@@ -312,18 +314,18 @@ describe("readback focus", () => {
           ...shot.checks["release.hand_height"]!,
           value: 0.1,
         },
-        "load.knee_bend": { ...shot.checks["load.knee_bend"]!, value: 60 },
+        "load.knee_bend": { ...shot.checks["load.knee_bend"]!, value: 40 },
       },
     };
     const items = readbackItems(scoreShot(worse, targets), DEFAULT_FOCUS);
     expect(items.map((i) => i.area)).toEqual(["fault", "form", "form"]);
-    // The elbow fault takes the elbow; the knees at Rise (60°, 5.6 out);
-    // one hands item, the worst: the hands at set point (−0.8 arm lengths)
-    // over the ball waiting at set point (4 since D42: the legs were rising).
+    // The elbow fault takes the elbow; one hands item, the worst: the hands
+    // at set point (−0.8 arm lengths) over the ball waiting at set point
+    // (4 since D42: the legs were rising); the knees at Rise (40°, 6 out).
     expect(items.map((i) => i.id)).toEqual([
       "elbow_hitch",
-      "load.knee_bend",
       "arrival.hand_height",
+      "load.knee_bend",
     ]);
     expect(items[0]!.band).toBe("red");
   });

@@ -51,13 +51,14 @@ describe("tuning model", () => {
   it("reads the app's windows", () => {
     // D33: a "too bent" knee floor at Rise replaces load depth; D34: and a
     // "too straight" ceiling; D36: the zone is the pros' 10th–90th
-    // percentile, and no ideal band (the whole zone is full points).
+    // percentile, and no ideal band (the whole zone is full points); D43:
+    // the 9 range pros, one vote each.
     expect(app.checks["load.knee_bend"]).toMatchObject({
-      passMin: 105,
-      passMax: 160,
+      passMin: 88,
+      passMax: 158,
       rampSd: 8,
       scored: true,
-      ideal: [105, 160],
+      ideal: [88, 158],
     });
     expect(app.checks["load.load_depth"]).toBeUndefined();
     expect(app.checks["release.hand_height"]?.scored).toBe(false);
@@ -81,7 +82,7 @@ describe("tuning model", () => {
     // in arm lengths. D39: the ball waits 75–83 ms at set point (2–3).
     // D41: Form and Timing. D42: the wait counts half while the legs rise
     // and the first 35 ms are free: Timing 94.
-    expect(round1(klay(app).form)).toBe(95.6);
+    expect(round1(klay(app).form)).toBe(97.1);
     expect(round1(klay(app).timing)).toBe(94);
     // A shorter hold limit can only lower Timing.
     const narrow = withCheck(app, "arrival.hold", {
@@ -125,11 +126,11 @@ describe("tuning model", () => {
       ideal: [100, 159],
     });
     expect(diffParams(app, tuned)).toEqual([
-      { id: "load.knee_bend", field: "passMin", app: 105, tuned: 95 },
+      { id: "load.knee_bend", field: "passMin", app: 88, tuned: 95 },
       {
         id: "load.knee_bend",
         field: "ideal",
-        app: [105, 160],
+        app: [88, 158],
         tuned: [100, 159],
       },
     ]);

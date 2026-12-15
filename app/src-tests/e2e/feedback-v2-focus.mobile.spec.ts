@@ -18,7 +18,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 /** seq-release-late through the practice loop (every check). */
 const LATE =
-  "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.";
+  "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Leaning, at set point, too far forward by 4.";
 
 /** Opens the sheet from practice (the replay loop's camera view). */
 async function openFromPractice(page: Page) {
@@ -83,7 +83,7 @@ test("Release: only release items are spoken; review opens at Release", async ({
   expect(lines).toEqual([
     "Shot captured",
     "Analyzing",
-    "Elbow, at finish, too high by 1. Leaning, at finish, too far back by 1. Hands, at finish, too high by 1.",
+    "Hands, at finish, too high by 1. Elbow, at finish, too high by 1.",
   ]);
   await openShot(page);
   await expect(page.getByTestId("review-icon-release")).toHaveAttribute(

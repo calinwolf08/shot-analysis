@@ -1,0 +1,183 @@
+{
+  "version": 2,
+  "video": "video.mp4",
+  "labeledBy": "claude (reviewed from contact sheets)",
+  "labeledAt": "2026-12-15T06:12:27.678Z",
+  "shots": [
+    {
+      "shotNumber": 1,
+      "startFrame": 22,
+      "endFrame": 57,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 22.7,
+        "autoDetail": {
+          "shoulders": 21.5,
+          "hips": 23.8,
+          "frames": [
+            9,
+            45
+          ]
+        },
+        "angle": 22.7,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "rejected",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "rejected: the Load frame tracks the man beside him"
+    },
+    {
+      "shotNumber": 2,
+      "startFrame": 237,
+      "endFrame": 263,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 15.4,
+        "autoDetail": {
+          "shoulders": 17.5,
+          "hips": 13.3,
+          "frames": [
+            231,
+            254
+          ]
+        },
+        "angle": 15.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 3,
+      "startFrame": 326,
+      "endFrame": 362,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 20.4,
+        "autoDetail": {
+          "shoulders": 19.9,
+          "hips": 21,
+          "frames": [
+            333,
+            354
+          ]
+        },
+        "angle": 20.4,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "rejected",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "rejected: a passer-by walks in front and the skeleton follows him"
+    },
+    {
+      "shotNumber": 4,
+      "startFrame": 728,
+      "endFrame": 762,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 31.2,
+        "autoDetail": {
+          "shoulders": 31.1,
+          "hips": 31.3,
+          "frames": [
+            716,
+            753
+          ]
+        },
+        "angle": 31.2,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 5,
+      "startFrame": 839,
+      "endFrame": 862,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 21.9,
+        "autoDetail": {
+          "shoulders": 20.7,
+          "hips": 23.2,
+          "frames": [
+            832,
+            853
+          ]
+        },
+        "angle": 21.9,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 6,
+      "startFrame": 944,
+      "endFrame": 975,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 26.7,
+        "autoDetail": {
+          "shoulders": 27.8,
+          "hips": 25.6,
+          "frames": [
+            938,
+            965
+          ]
+        },
+        "angle": 26.7,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    },
+    {
+      "shotNumber": 7,
+      "startFrame": 1046,
+      "endFrame": 1076,
+      "keyframes": {},
+      "camera": {
+        "autoAngle": 26.2,
+        "autoDetail": {
+          "shoulders": 27.3,
+          "hips": 25.1,
+          "frames": [
+            1037,
+            1064
+          ]
+        },
+        "angle": 26.2,
+        "source": "auto",
+        "confirmed": true,
+        "standingOpen": false
+      },
+      "status": "approved",
+      "excludeReason": null,
+      "metricFlags": {},
+      "notes": "found by the app detector; keyframes checked on a contact sheet"
+    }
+  ]
+}

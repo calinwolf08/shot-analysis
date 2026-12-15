@@ -27,64 +27,66 @@ interface Case {
 // keeps moving); the late-release shots longest.
 // D42: the wait is split by the legs (rising counts half, the first 35 ms
 // free), so it drops; seq-rise-early sets the ball before the legs push.
+// D43: the 9 range pros' zones: less trunk lean allowed at Set point (said
+// first on most), deeper knees allowed.
 const CASES: Case[] = [
   {
     fixture: "20190103_180930",
-    line: "Leaning, at load, too far back by 3. Ball, at load, too close to body by 2. Knees, at load, too straight by 1.",
+    line: "Leaning, at load, too far back by 2. Ball, at rise, too close to body by 1. Hips, at set point, too far forward by 1.",
     bands: ["yellow", "yellow", "yellow"],
     screenshot: "practice-card-near-zone",
   },
   {
     fixture: "generated/seq-base",
-    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at release, waits too long by 2.",
+    line: "Leaning, at set point, too far forward by 4. Knees, at set point, too bent by 2. Ball, at release, waits too long by 2.",
     bands: ["red", "yellow", "yellow"],
   },
   {
     fixture: "generated/seq-dip-late",
-    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at release, waits too long by 2.",
-    bands: ["red", "yellow", "yellow"],
+    line: "Leaning, at set point, too far forward by 3. Ball, at release, waits too long by 2. Knees, at set point, too bent by 2.",
+    bands: ["yellow", "yellow", "yellow"],
   },
   {
     fixture: "generated/seq-release-late",
-    line: "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
+    line: "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Leaning, at set point, too far forward by 4.",
     bands: ["red", "red", "red"],
     screenshot: "practice-card-timing",
   },
   {
     fixture: "generated/seq-set-point-late",
-    line: "Ball, at release, waits too long by 6. Legs, at release, too far ahead by 6. Hips, at rise, too far back by 3.",
+    line: "Ball, at release, waits too long by 6. Legs, at release, too far ahead by 6. Leaning, at set point, too far forward by 2.",
     bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/seq-set-point-early",
-    line: "Head, at finish, drifted forward. Knees, at finish, too bent by 7. Hips, at release, too far back by 5.",
+    line: "Head, at finish, drifted forward. Knees, at finish, too bent by 7. Leaning, at release, too far forward by 7.",
     bands: ["red", "red", "red"],
   },
   {
     fixture: "generated/fault-shoulder-shrug",
-    line: "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Ball, at release, waits too long by 3.",
-    bands: ["red", "red", "yellow"],
+    line: "Shoulders, at rise, shrugged. Leaning, at set point, too far forward by 3. Ball, at release, waits too long by 3.",
+    bands: ["red", "yellow", "yellow"],
     screenshot: "practice-card-fault",
   },
   {
     fixture: "generated/fault-elbow-hitch",
-    line: "Elbow, at set point, hitched. Knees, at set point, too bent by 4. Ball, at release, waits too long by 4.",
+    line: "Elbow, at set point, hitched. Leaning, at set point, too far forward by 4. Ball, at release, waits too long by 4.",
     bands: ["red", "red", "red"],
   },
   {
     fixture: "generated/fault-head-drift",
-    line: "Head, at finish, drifted forward. Knees, at set point, too bent by 4. Hips, at rise, too far back by 3.",
+    line: "Head, at finish, drifted forward. Leaning, at set point, too far forward by 4. Knees, at set point, too bent by 2.",
     bands: ["red", "red", "yellow"],
   },
   {
     fixture: "generated/fault-lean-back",
-    line: "Knees, at set point, too bent by 4. Hips, at rise, too far back by 3. Ball, at release, waits too long by 2.",
+    line: "Leaning, at set point, too far forward by 4. Knees, at set point, too bent by 2. Ball, at release, waits too long by 2.",
     bands: ["red", "yellow", "yellow"],
     screenshot: "practice-card-form",
   },
   {
     fixture: "generated/seq-rise-early",
-    line: "Ball, at set point, set too early by 4. Knees, at set point, too bent by 4. Leaning, at set point, too far forward by 3.",
+    line: "Leaning, at set point, too far forward by 5. Ball, at set point, set too early by 4. Knees, at set point, too bent by 3.",
     bands: ["red", "red", "yellow"],
   },
 ];

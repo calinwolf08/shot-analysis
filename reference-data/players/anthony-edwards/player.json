@@ -1,1 +1,5 @@
-{ "name": "Anthony Edwards", "shootingHand": "right" }
+{
+  "name": "Anthony Edwards",
+  "shootingHand": "right",
+  "bands": false
+}

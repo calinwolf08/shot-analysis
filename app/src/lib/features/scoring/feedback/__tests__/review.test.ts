@@ -131,8 +131,8 @@ describe("form rows", () => {
   });
   it("standards read 'in zone' or the phrase with its score", () => {
     const rows = formRows(score("fault-lean-back"), "release");
-    expect(rows.find((r) => r.id === "release.back")).toMatchObject({
-      label: "No lean back",
+    expect(rows.find((r) => r.id === "release.hand_forward")).toMatchObject({
+      label: "Hand forward",
       value: "too far back by 1",
       band: "yellow",
     });
