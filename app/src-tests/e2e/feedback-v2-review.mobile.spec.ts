@@ -36,7 +36,7 @@ test("timing: legs at release and the hold, drawn on the body", async ({
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/seq-release-late");
   expect(line).toBe(
-    "Ball, at release, waits too long by 10. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
+    "Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. Knees, at set point, too bent by 4.",
   );
   // Two scores (Form, Timing), no tabs.
   await expect(page.getByTestId("review-tab-sequencing")).toHaveCount(0);
@@ -134,11 +134,11 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
   test.setTimeout(150_000);
   const line = await practiceAndOpen(page, "generated/fault-shoulder-shrug");
   expect(line).toBe(
-    "Shoulders, at rise, shrugged. Ball, at release, waits too long by 5. Knees, at set point, too bent by 4.",
+    "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Ball, at release, waits too long by 3.",
   );
-  // The ball waits 5 at Release (D39), past red, so the review opens there;
-  // the fault still marks Rise red.
-  await expect(page.getByTestId("review-icon-setPoint")).toHaveAttribute(
+  // The knees at Set point miss by 4 (the ball wait is 3 since D42), so the
+  // review opens there; the fault still marks Rise red.
+  await expect(page.getByTestId("review-icon-arrival")).toHaveAttribute(
     "aria-pressed",
     "true",
   );

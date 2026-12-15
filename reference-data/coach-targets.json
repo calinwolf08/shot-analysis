@@ -186,9 +186,15 @@
     },
     "setPoint.ball_wait": {
       "passMin": -1000,
-      "passMax": 25,
-      "rampSd": 25,
-      "reason": "D39: time the ball rises slower than 5 torso lengths a second between reaching set point and the release starting. Zone 0–25 ms (one-sided: the low bound is never reached); each 25 ms over adds 1. Pros: Curry and Hield 0 ms on every shot, Redick 17, Durant 33, Klay 67, Lillard 0 / 117, Westbrook 75 / 133, Luka 200–233, Ben Simmons 200–258."
+      "passMax": 10,
+      "rampSd": 20,
+      "reason": "D42: the ball's wait between set point and the release starting, by what the legs were doing: legs rising counts half, legs straight fully, the first 35 ms free (the ball turning over); legs still down is scored at Set point instead. Zone 0–10 ms (one-sided); each 20 ms over adds 1. Pros: Curry, Hield, Redick, Durant, Edwards 0–1; Klay 20–24, Booker 8–49, Wembanyama 4–28, Lillard 0–65, Westbrook 39–51, Robinson 35–62, Luka 7–57; Ben Simmons 110–191; the user's ball-waits-at-the-top reps 200–220."
+    },
+    "arrival.ball_early": {
+      "passMin": -1000,
+      "passMax": 50,
+      "rampSd": 15,
+      "reason": "D42: how long the ball sits at set point before the legs start up (hips under 15% of the way up). Zone 0–50 ms (one-sided); each 15 ms over adds 1. Pros 0 except Booker 0–58, Lillard 0–67, Wembanyama 0–25; Luka 108–183; the user's set-point-early reps (fault clip 1) 175–317."
     },
     "release.elbow_lift": {
       "passMin": 125,

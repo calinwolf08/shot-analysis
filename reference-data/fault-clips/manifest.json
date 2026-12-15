@@ -306,7 +306,10 @@
      "view": "side-on"
     }
    ],
-   "expect": null,
+   "expect": {
+    "check": "setPoint.ball_wait",
+    "direction": "high"
+   },
    "note": "Recorded to show the fault expected of Westbrook. The ball waits 160-175 ms with the legs 90 %+ straight (pros: 0-38 ms; Simmons 58-171 ms); the push starts 29-53 ms after the hips' highest point."
   }
  ]

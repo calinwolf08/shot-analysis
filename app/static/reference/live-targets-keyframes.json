@@ -4,7 +4,7 @@
   "builtFrom": "reference-data: 8 pros, 38 reviewed shots",
   "shootingHand": "right",
   "shots": 38,
-  "generatedAt": "2026-12-14T03:04:13.192Z",
+  "generatedAt": "2026-12-15T04:48:59.053Z",
   "notes": [
     "Band = the 20th–80th percentile of pooled pro shots (each pro weighted equally; near-side-on shots count more): pros can score above 0.",
     "Outside, the score climbs 1 point per rampSd (the pooled robust spread, floored per unit). Display caps at 10+.",
@@ -664,6 +664,27 @@
         "scored": true
       }
     },
+    "arrival.ball_early": {
+      "keyframe": "arrival",
+      "check": "ball_early",
+      "unit": "ms",
+      "scored": false,
+      "ideal": 0,
+      "sd": 0,
+      "passMin": 0,
+      "passMax": 0,
+      "rampSd": 10,
+      "n": 3,
+      "players": 1,
+      "style": false,
+      "styleRatio": null,
+      "override": {
+        "passMin": -1000,
+        "passMax": 50,
+        "rampSd": 15,
+        "scored": true
+      }
+    },
     "setPoint.hand_height": {
       "keyframe": "setPoint",
       "check": "hand_height",
@@ -813,19 +834,19 @@
       "check": "ball_wait",
       "unit": "ms",
       "scored": false,
-      "ideal": 113.84521416049701,
-      "sd": 11.928369938970487,
-      "passMin": 95.61151119452106,
-      "passMax": 121.0610495377451,
-      "rampSd": 12.51179667225996,
+      "ideal": 54.67854749383038,
+      "sd": 10.74221270587113,
+      "passMin": 36.444844527853284,
+      "passMax": 58.36176510806254,
+      "rampSd": 10,
       "n": 3,
       "players": 1,
       "style": false,
       "styleRatio": null,
       "override": {
         "passMin": -1000,
-        "passMax": 25,
-        "rampSd": 25,
+        "passMax": 10,
+        "rampSd": 20,
         "scored": true
       }
     },

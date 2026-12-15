@@ -27,9 +27,11 @@
  *    (the hip heights its band allows); hips still going down → an arrow
  *    down at the hip;
  *  - load depth (style): a band of hip heights;
- *  - ball keeps moving (D39): a wait bar beside the hand, its length the
- *    time from Set point to the release starting, red where the ball
- *    barely rises; its circle at the bar's end, off the wrist's stack.
+ *  - ball keeps moving (D39, D42): a wait bar beside the hand, Set point →
+ *    Release, its length the time the ball sat still, split by what the
+ *    legs were doing (down / rising / straight); its circle by its title,
+ *    off the wrist's stack;
+ *  - ball set before the legs drive (D42): a down arrow at the hip.
  *
  * Pure.
  */
@@ -37,6 +39,7 @@ import {
   legHeightAt,
   type CheckId,
   type Keyframe,
+  type LegsState,
   type ShotKeyframes,
 } from "basketball-shot-analysis";
 
@@ -70,28 +73,34 @@ export type Zone =
   /**
    * Leg drive, hips still going down: arrows at the hip (`at`), `size`
    * long (frame heights): down = what the hips do, up = what they should.
+   * `words`: the label (default "hips still dropping"), drawn in the
+   * check's color (D42: the ball set before the legs drive).
    */
-  | { readonly kind: "arrows"; readonly at: Pt; readonly size: number }
+  | {
+      readonly kind: "arrows";
+      readonly at: Pt;
+      readonly size: number;
+      readonly words?: string;
+    }
   /**
-   * Ball keeps moving (D39): a bar from `at` running `length` (frame
-   * heights) toward `dir` (+1 = image right): Set point → the release
-   * starting. `segs` are its parts (0..1 along it), `slow` where the ball
-   * rose slower than the moving speed; `ms` the waiting time.
+   * Ball keeps moving (D39, D42): a bar beside the hand starting at `at`
+   * and running `length` (frame heights) toward `dir` (+1 = image right),
+   * Set point → Release. Its length is the time the ball sat still (`ms`),
+   * in `parts`, time order: what the legs were doing meanwhile.
    */
   | {
       readonly kind: "wait";
       readonly at: Pt;
       readonly length: number;
       readonly dir: 1 | -1;
-      readonly segs: readonly WaitSeg[];
+      readonly parts: readonly WaitPart[];
       readonly ms: number;
     };
 
-/** A part of the wait bar (0..1 along it). */
-export interface WaitSeg {
-  readonly a: number;
-  readonly b: number;
-  readonly slow: boolean;
+/** A part of the wait bar: the ball still while the legs were `state`. */
+export interface WaitPart {
+  readonly state: LegsState;
+  readonly ms: number;
 }
 
 /** Wait bar length per second of wait, in torso lengths (0.25 s = 1 torso). */
@@ -260,7 +269,7 @@ export function checkGeometry(
     "facing" | "nearSide" | "shootingSide" | "xScale" | "lengths" | "centreLine"
   > &
     Partial<
-      Pick<ShotKeyframes, "points" | "legDrive" | "keyframes" | "ballRise">
+      Pick<ShotKeyframes, "points" | "legDrive" | "keyframes" | "ballRise" | "ballWait">
     >,
   checks: readonly OverlayCheck[],
 ): Record<string, CheckGeometry> {
@@ -546,69 +555,40 @@ export function checkGeometry(
       case "hold":
         put(c, null, null, null, []);
         break;
+      case "ball_early": {
+        // The ball set before the legs start up (D42): a down arrow at the
+        // hip, beside its circle; in zone, just the circle.
+        const failing = (c.score ?? 0) > 0;
+        const zone: Zone | null =
+          hp && thigh && failing
+            ? { kind: "arrows", at: hp, size: 0.6 * thigh, words: "legs still down" }
+            : null;
+        put(c, "hip", hp, zone, [hp, kn, an]);
+        break;
+      }
       case "ball_wait": {
-        // A bar above and in front of the hand: Set point → the release
-        // starting, red where the ball barely rose (D39). The circle sits
-        // at its end, so it doesn't stack with the hand's circles.
-        if (!wr || !torso) {
+        // A bar above and in front of the hand, Set point → Release: the
+        // time the ball sat still, split by the legs (D42). The circle sits
+        // by its title, so it doesn't stack with the hand's circles.
+        const w = shot.ballWait ?? null;
+        if (!wr || !torso || !w) {
           put(c, null, null, null, []);
           break;
         }
-        const from = shot.keyframes?.arrival ?? null;
-        const to = shot.keyframes?.setPoint ?? null;
-        const rise = shot.ballRise ?? null;
-        /** Seconds at a source frame, from the stored rise (null: none). */
-        const timeOf = (fr: number): number | null => {
-          if (!rise?.times || rise.frames.length < 2) return null;
-          const { frames: F, times: T } = rise;
-          let i = F.findIndex((x) => x >= fr);
-          if (i <= 0) i = i < 0 ? F.length - 1 : 1;
-          const u = (fr - F[i - 1]!) / (F[i]! - F[i - 1]! || 1);
-          return T[i - 1]! + u * (T[i]! - T[i - 1]!);
-        };
-        const ta = from === null ? null : timeOf(from);
-        const tb = to === null ? null : timeOf(to);
-        const secs = ta !== null && tb !== null && tb > ta ? tb - ta : 0;
-        const length = secs * WAIT_BAR_PER_S * torso;
-        const segs: WaitSeg[] = [];
-        if (rise && length > 0 && from !== null && to !== null) {
-          const { frames, speeds } = rise;
-          const speedAt = (fr: number): number | null => {
-            let i = frames.findIndex((x) => x >= fr);
-            if (i < 0) i = frames.length - 1;
-            if (i === 0) return speeds[0] ?? null;
-            const a = frames[i - 1]!;
-            const b = frames[i]!;
-            const va = speeds[i - 1];
-            const vb = speeds[i];
-            if (va == null || vb == null) return va ?? vb ?? null;
-            const u = b > a ? (fr - a) / (b - a) : 0;
-            return va + u * (vb - va);
-          };
-          const N = 24;
-          for (let i = 0; i < N; i++) {
-            const v = speedAt(from + ((i + 0.5) / N) * (to - from));
-            const slow = v !== null && v < rise.moving;
-            const last = segs[segs.length - 1];
-            if (last && last.slow === slow)
-              segs[segs.length - 1] = { ...last, b: (i + 1) / N };
-            else segs.push({ a: i / N, b: (i + 1) / N, slow });
-          }
-        }
+        const parts: WaitPart[] = (["down", "rising", "straight"] as const)
+          .map((state) => ({ state, ms: w[state] }))
+          .filter((p) => p.ms >= 1);
+        const ms = parts.reduce((t, p) => t + p.ms, 0);
+        const length = (ms / 1000) * WAIT_BAR_PER_S * torso;
         const at = { x: wr.x + f * 0.25 * torso, y: wr.y - 0.4 * torso };
-        const dot = { x: at.x + f * (length + 0.18 * torso), y: at.y };
+        // Above the bar's left end (the caller places it exactly).
+        const left = f > 0 ? at.x : at.x - length;
+        const dot = { x: left, y: at.y - 0.35 * torso };
         put(
           c,
           null,
           dot,
-          {
-            kind: "wait",
-            at,
-            length,
-            dir: f > 0 ? 1 : -1,
-            segs,
-            ms: c.value ?? 0,
-          },
+          { kind: "wait", at, length, dir: f > 0 ? 1 : -1, parts, ms },
           [],
         );
         break;
@@ -674,13 +654,13 @@ export type StageZone =
   | { kind: "rect"; x: number; y: number; w: number; h: number }
   | { kind: "poly"; pts: readonly Pt[] }
   | { kind: "ghost"; pts: readonly Pt[] }
-  | { kind: "arrows"; at: Pt; size: number }
+  | { kind: "arrows"; at: Pt; size: number; words?: string }
   | {
       kind: "wait";
       at: Pt;
       len: number;
       dir: 1 | -1;
-      segs: readonly WaitSeg[];
+      parts: readonly WaitPart[];
       ms: number;
     };
 

@@ -32,6 +32,7 @@ export const CHECKS = [
   "hand_forward",
   "hand_reach",
   "ball_wait",
+  "ball_early",
 ] as const;
 export type CheckId = (typeof CHECKS)[number];
 
@@ -225,9 +226,19 @@ export const CHECK_DEFS: Readonly<Record<CheckId, CheckDef>> = {
     part: "hands",
     unit: "ms",
     keyframes: ["setPoint"],
-    help: "How long the ball waits between reaching set point and the release starting (time it rises slower than 5 torso lengths a second). The legs should keep it moving into the push; a ball that stops has to be restarted by the arms.",
+    help: "How long the ball waits between reaching set point and the release starting (time it rises slower than 5 torso lengths a second), by what the legs were doing: while they rise it counts half, once they're straight it counts fully. The first 0.035 s is free (the ball turning over). A ball waiting on straight legs has lost the jump's upward speed.",
     low: "Ball waits too little",
     high: "Ball waits too long",
+  },
+  ball_early: {
+    id: "ball_early",
+    name: "Legs drive the ball",
+    part: "hips",
+    unit: "ms",
+    keyframes: ["arrival"],
+    help: "How long the ball sits at set point before the legs start up (hips under 15% of the way up). The arms arrive with nothing under them and lose their upward speed.",
+    low: "Ball set too late",
+    high: "Ball set too early",
   },
 };
 
@@ -309,7 +320,8 @@ export const ALL_CHECK_KEYS: readonly string[] = KEYFRAMES.flatMap((k) =>
  * D37: the elbow and the hand as positions (elbow height / forward against
  * the shoulder; hand forward, and hand height at Finish); the elbow angle is
  * style (the two positions set it). D39: the ball keeps moving from set
- * point into the release (time it waits, at Release).
+ * point into the release (time it waits, at Release). D42: the ball set
+ * before the legs start up (at Set point).
  */
 export const STANDARD_CHECK_KEYS: readonly string[] = [
   // Load (internal setup)
@@ -334,6 +346,7 @@ export const STANDARD_CHECK_KEYS: readonly string[] = [
   "arrival.elbow_lift",
   "arrival.back",
   "arrival.hips_over_knees",
+  "arrival.ball_early",
   // Release (setPoint)
   "setPoint.leg_drive",
   "setPoint.back",

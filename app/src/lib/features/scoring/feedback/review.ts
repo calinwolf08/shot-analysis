@@ -63,6 +63,7 @@ export const STANDARD_NAME: Readonly<Record<string, string>> = {
   "arrival.leg_drive": "Legs driving",
   "arrival.hand_height": "Hands at head",
   "arrival.hold": "No wait at set point",
+  "arrival.ball_early": "Legs drive the ball",
   "setPoint.leg_drive": "Release before legs straight",
   "release.knee_bend": "Knee bend",
   "release.hand_height": "Hands",
@@ -162,7 +163,7 @@ export function formRows(score: ShotScore, k: Keyframe): FormRow[] {
         hint:
           r.id === "release.hand_height" && score.form.arcHint
             ? score.form.arcHint
-            : null,
+            : (score.form.timingHints?.[r.id] ?? null),
       }),
     );
   const style = score.form.style

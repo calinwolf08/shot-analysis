@@ -47,8 +47,11 @@ const score = (id: string) => scoreShot(fixture(id), targets);
 
 describe("opening keyframe", () => {
   it("the worst item's keyframe", () => {
-    // The base shot waits ~150 ms at set point: Release (D39).
-    expect(openingKeyframe(score("seq-base"))).toBe("setPoint");
+    // The base shot waits at set point while its legs rise (3 since D42),
+    // behind its knees at Set point (4).
+    expect(openingKeyframe(score("seq-base"))).toBe("arrival");
+    // A long wait on straight legs: Release.
+    expect(openingKeyframe(score("seq-release-late"))).toBe("setPoint");
     // With the wait unchecked, the next worst item's keyframe.
     const noWait = {
       ...DEFAULT_FOCUS,

@@ -61,6 +61,7 @@
     type DotStack,
     type Pt,
     type StageZone,
+    type WaitPart,
     type Zone,
   } from "./keyframe-overlay";
   import {
@@ -69,7 +70,7 @@
     type ClipFrames,
   } from "./clip-frames";
   import { REANALYSIS_UNAVAILABLE } from "./shot-list";
-  import { drawSkeleton } from "$lib/shared/ui/pose-skeleton";
+  import { POSE_CONNECTIONS, drawSkeleton } from "$lib/shared/ui/pose-skeleton";
   import {
     MIN_VIS,
     computeShotFraming,
@@ -772,7 +773,12 @@
     if (z.kind === "arrows") {
       const at = P(z.at);
       const end = P({ x: z.at.x, y: z.at.y + z.size });
-      return { kind: "arrows", at, size: Math.abs(end.y - at.y) };
+      return {
+        kind: "arrows",
+        at,
+        size: Math.abs(end.y - at.y),
+        ...(z.words ? { words: z.words } : {}),
+      };
     }
     if (z.kind === "wait") {
       const at = P(z.at);
@@ -782,7 +788,7 @@
         at,
         len: Math.abs(end.x - at.x),
         dir: end.x >= at.x ? 1 : -1,
-        segs: z.segs,
+        parts: z.parts,
         ms: z.ms,
       };
     }
@@ -796,6 +802,7 @@
     z: StageZone,
     kind: Zone["kind"],
     on: boolean,
+    color: string = BAND_COLOR.yellow,
   ) {
     ctx.lineWidth = on ? 2.5 : 1;
     ctx.setLineDash(on ? [] : [4, 3]);
@@ -807,12 +814,19 @@
       : "rgb(56 120 235 / 13%)";
     if (z.kind === "arrows") {
       // Hips still going down: one yellow arrow down, beside the hip (D34).
+      // The ball set before the legs drive (D42): the same arrow in the
+      // check's color, with its own words.
       const L = Math.max(28, Math.min(70, z.size));
-      const gap = 13;
-      const a = 0.92;
+      const gap = 22;
       const pairs: [string, number, number, string][] = [
-        [`rgb(255 194 75 / ${on ? a : 0.4})`, -gap, 1, "hips still dropping"],
+        [
+          z.words ? color : BAND_COLOR.yellow,
+          -gap,
+          1,
+          z.words ?? "hips still dropping",
+        ],
       ];
+      ctx.globalAlpha = on ? 0.92 : 0.4;
       ctx.setLineDash([]);
       for (const [color, dx, dir, words] of pairs) {
         const x = z.at.x + dx;
@@ -851,6 +865,7 @@
           ctx.fillText(words, lx + 6, ly);
         }
       }
+      ctx.globalAlpha = 1;
     } else if (z.kind === "ghost") {
       // The target leg: a wide translucent limb, the knee ringed.
       ctx.setLineDash([]);
@@ -886,27 +901,79 @@
     ctx.setLineDash([]);
   }
 
+  /** What the legs were doing while the ball sat still (D42). */
+  const LEGS_WORDS: Record<WaitPart["state"], string> = {
+    down: "legs down",
+    rising: "legs rising",
+    straight: "legs straight",
+  };
+  const LEGS_COLOR: Record<WaitPart["state"], string> = {
+    down: "#8b94a3",
+    rising: BAND_COLOR.yellow,
+    straight: BAND_COLOR.red,
+  };
+
   /**
-   * Ball keeps moving (D39): the wait bar, Set point → the release starting,
-   * in the check's color where the ball barely rose and green where it kept
-   * moving, the wait above it. No wait: just the words.
+   * Ball keeps moving (D39, D42): the wait bar, Set point → Release, its
+   * length the time the ball sat still, split by what the legs were doing
+   * (grey down, yellow rising, red straight), each part's time and words
+   * under it, "Set point" / "Release" tabs at its ends and "Ball still for
+   * 0.30 s" by its circle (`dot`). No wait: just the words.
    */
   function drawWait(
     ctx: CanvasRenderingContext2D,
     z: Extract<StageZone, { kind: "wait" }>,
     color: string,
     on: boolean,
+    dot: Pt | null,
   ) {
-    const H = 10;
+    const H = 12;
+    const GAP = 2;
     const x0 = z.dir > 0 ? z.at.x : z.at.x - z.len;
     const y = z.at.y;
+    const pill = (
+      x: number,
+      cy: number,
+      words: string,
+      align: "left" | "right",
+      bg: string,
+      fg: string,
+      font: string,
+    ) => {
+      ctx.font = font;
+      const tw = ctx.measureText(words).width;
+      const left = align === "left" ? x : x - tw - 10;
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(left, cy - 9, tw + 10, 18, 7);
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(words, left + 5, cy + 0.5);
+      return tw + 10;
+    };
     ctx.save();
     ctx.globalAlpha = on ? 1 : 0.85;
     ctx.setLineDash([]);
-    const words = z.ms < 1 ? "no wait" : `waits ${(z.ms / 1000).toFixed(2)} s`;
-    ctx.font = "600 12px system-ui, sans-serif";
-    ctx.textBaseline = "alphabetic";
-    if (z.len >= 4) {
+    const title =
+      z.ms < 1 ? "no wait" : `Ball still for ${(z.ms / 1000).toFixed(2)} s`;
+    const tx = dot ? dot.x + 15 : x0;
+    const ty = dot ? dot.y : y - H / 2 - 18;
+    pill(
+      tx,
+      ty,
+      title,
+      "left",
+      "rgb(16 19 26 / 85%)",
+      color,
+      "700 12px system-ui, sans-serif",
+    );
+    if (z.ms >= 1 && z.len >= 4) {
+      const parts = z.parts.filter((p) => p.ms >= 1);
+      const total = parts.reduce((t, p) => t + p.ms, 0) || 1;
+      const usable = z.len - GAP * Math.max(0, parts.length - 1);
+      // The parts, in time order left to right.
       ctx.fillStyle = "rgb(16 19 26 / 85%)";
       ctx.strokeStyle = on ? "#ffffff" : "rgb(150 160 175 / 60%)";
       ctx.lineWidth = on ? 1.5 : 1;
@@ -914,41 +981,107 @@
       ctx.roundRect(x0 - 3, y - H / 2 - 3, z.len + 6, H + 6, 5);
       ctx.fill();
       ctx.stroke();
-      for (const g of z.segs) {
-        const a = z.dir > 0 ? z.at.x + g.a * z.len : z.at.x - g.b * z.len;
-        ctx.fillStyle = g.slow ? color : BAND_COLOR.green;
-        ctx.fillRect(a, y - H / 2, (g.b - g.a) * z.len + 0.5, H);
+      const spans: { a: number; b: number; p: WaitPart }[] = [];
+      let cx = x0;
+      for (const p of parts) {
+        const wPart = (p.ms / total) * usable;
+        ctx.fillStyle = LEGS_COLOR[p.state];
+        ctx.beginPath();
+        ctx.roundRect(cx, y - H / 2, Math.max(1, wPart), H, 2);
+        ctx.fill();
+        spans.push({ a: cx, b: cx + wPart, p });
+        cx += wPart + GAP;
       }
-      ctx.font = "500 10px system-ui, sans-serif";
-      ctx.fillStyle = "rgb(200 206 216 / 85%)";
-      // Each label reads inward from its end, clear of the circle; a bar
-      // too short for both drops them (the words above still say it).
-      const ends =
-        ctx.measureText("Set pt").width + ctx.measureText("Release").width;
-      if (z.len >= ends + 8) {
-        ctx.textAlign = z.dir > 0 ? "left" : "right";
-        ctx.fillText("Set pt", z.at.x, y + H / 2 + 14);
-        ctx.textAlign = z.dir > 0 ? "right" : "left";
-        ctx.fillText("Release", z.at.x + z.dir * z.len, y + H / 2 + 14);
+      // "Set point" / "Release" tabs outside the ends, with end ticks.
+      ctx.strokeStyle = "rgb(203 213 225 / 90%)";
+      ctx.lineWidth = 1.5;
+      for (const ex of [x0 - 3, x0 + z.len + 3]) {
+        ctx.beginPath();
+        ctx.moveTo(ex, y - H / 2 - 12);
+        ctx.lineTo(ex, y + H / 2 + 3);
+        ctx.stroke();
       }
-      ctx.font = "600 12px system-ui, sans-serif";
+      const tabFont = "600 10px system-ui, sans-serif";
+      pill(x0 - 5, y - H / 2 - 6, "Set point", "right", "#cbd5e1", "#10131a", tabFont);
+      pill(x0 + z.len + 5, y - H / 2 - 6, "Release", "left", "#cbd5e1", "#10131a", tabFont);
+      // Under each part: a bracket, its time and what the legs did. Labels
+      // too wide for their part are pushed right so they never overlap.
+      let free = -Infinity;
+      for (const { a, b, p } of spans) {
+        const c = LEGS_COLOR[p.state];
+        ctx.strokeStyle = c;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(a, y + H / 2 + 5);
+        ctx.lineTo(a, y + H / 2 + 9);
+        ctx.lineTo(b, y + H / 2 + 9);
+        ctx.lineTo(b, y + H / 2 + 5);
+        ctx.stroke();
+        const t = `${(p.ms / 1000).toFixed(2)} s`;
+        const words = LEGS_WORDS[p.state];
+        ctx.font = "500 10px system-ui, sans-serif";
+        const lw = Math.max(ctx.measureText(words).width, 30);
+        const mid = Math.max((a + b) / 2, free + lw / 2 + 4);
+        free = mid + lw / 2;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = c;
+        ctx.font = "700 11px system-ui, sans-serif";
+        ctx.fillText(t, mid, y + H / 2 + 22);
+        ctx.font = "500 10px system-ui, sans-serif";
+        ctx.fillText(words, mid, y + H / 2 + 34);
+      }
     }
-    ctx.textAlign = z.dir > 0 ? "left" : "right";
-    ctx.fillStyle = "rgb(16 19 26 / 85%)";
-    const tw = ctx.measureText(words).width;
-    const tx = z.at.x - z.dir * 2;
-    ctx.beginPath();
-    ctx.roundRect(
-      z.dir > 0 ? tx - 5 : tx - tw - 5,
-      y - H / 2 - 24,
-      tw + 10,
-      18,
-      9,
-    );
-    ctx.fill();
-    ctx.fillStyle = color;
-    ctx.fillText(words, tx, y - H / 2 - 10);
     ctx.restore();
+  }
+
+  /**
+   * Where the wait bar goes (stage px): its left end and its centre line.
+   * Its block (tabs, title row above, labels below) is kept inside the
+   * frame; each place costs 20 per circle and 1 per limb point it covers,
+   * plus a little per px from the hand.
+   */
+  function waitPlacement(
+    len: number,
+    stage: { w: number; h: number },
+    lm: readonly { x: number; y: number; visibility: number }[],
+    project: (p: Pt) => Pt,
+    dots: readonly Pt[],
+    hand: Pt,
+  ): { left: number; y: number } {
+    const spanW = Math.max(len + 118, 200);
+    const limbPts: Pt[] = [];
+    for (const [i, j] of POSE_CONNECTIONS) {
+      const p = lm[i];
+      const q = lm[j];
+      if (!p || !q || p.visibility < MIN_VIS || q.visibility < MIN_VIS) continue;
+      const A = project(p);
+      const B = project(q);
+      for (let t = 0; t <= 1; t += 0.125)
+        limbPts.push({ x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t });
+    }
+    let best = { left: hand.x, y: hand.y, cost: Infinity };
+    const x0Min = 66;
+    const x0Max = Math.max(x0Min, stage.w - 4 - (spanW - 62));
+    const yMin = 54;
+    const yMax = Math.max(yMin, stage.h - 46);
+    for (let left = x0Min; left <= x0Max; left += 8)
+      for (let y = yMin; y <= yMax; y += 8) {
+        const x0 = left - 62 - 6;
+        const x1 = left - 62 + spanW + 6;
+        const y0 = y - 50 - 6;
+        const y1 = y + 42 + 6;
+        const inside = (q: Pt, r = 0) =>
+          q.x > x0 - r && q.x < x1 + r && q.y > y0 - r && q.y < y1 + r;
+        let cost = 0;
+        // A circle is 10 px across plus its ring.
+        for (const d of dots) if (inside(d, 14)) cost += 20;
+        for (const q of limbPts) if (inside(q)) cost += 1;
+        const cx = left - 62 + spanW / 2;
+        cost += 0.01 * Math.hypot(cx - hand.x, y - hand.y);
+        if (cost < best.cost) best = { left, y, cost };
+      }
+    return { left: best.left, y: best.y };
   }
 
   function arrow(ctx: CanvasRenderingContext2D, a: Pt, b: Pt) {
@@ -1026,22 +1159,42 @@
       results.filter((r) => r.value !== null),
     );
     const P = (p: Pt) => project(p);
-    // A long wait bar (D39) can run off the frame beside a hand near its
-    // edge: slide it and its circle back inside, keeping its length.
+    // The wait bar (D39, D42) with its "Set point" / "Release" tabs, its
+    // title row above and its labels below: placed inside the frame where
+    // it covers the fewest circles and limbs, near the hand.
     for (const [id, g] of Object.entries(geo)) {
       const z = g.zone;
-      if (z?.kind !== "wait" || !g.dot) continue;
+      if (z?.kind !== "wait") continue;
       const a = P(z.at);
-      const unit = P({ x: z.at.x + 1, y: z.at.y }).x - a.x;
-      if (!unit) continue;
-      const end = P(g.dot).x + Math.sign(z.dir * unit) * 32;
-      const over = end > w ? end - w : end < 0 ? end : 0;
-      if (!over) continue;
-      const dx = over / unit;
+      const ux = P({ x: z.at.x + 1, y: z.at.y }).x - a.x;
+      const uy = P({ x: z.at.x, y: z.at.y + 1 }).y - a.y;
+      if (!ux || !uy) continue;
+      const len = Math.abs(z.length * ux);
+      const sd = z.dir * ux > 0 ? 1 : -1;
+      const place = waitPlacement(
+        len,
+        { w, h },
+        lm,
+        project,
+        Object.entries(geo)
+          .filter(([k, o]) => k !== id && o.dot)
+          .map(([, o]) => P(o.dot!)),
+        a,
+      );
+      const startStage = sd > 0 ? place.left : place.left + len;
       geo[id] = {
         ...g,
-        zone: { ...z, at: { x: z.at.x - dx, y: z.at.y } },
-        dot: { x: g.dot.x - dx, y: g.dot.y },
+        zone: {
+          ...z,
+          at: {
+            x: z.at.x + (startStage - a.x) / ux,
+            y: z.at.y + (place.y - a.y) / uy,
+          },
+        },
+        dot: {
+          x: z.at.x + (place.left + 8 - a.x) / ux,
+          y: z.at.y + (place.y - 36 - a.y) / uy,
+        },
       };
     }
     const selGeo = pick ? geo[pick] : undefined;
@@ -1058,19 +1211,23 @@
         continue;
       seen.push(key);
       const sz = toStageZone(z, P);
-      if (sz.kind === "wait") drawWait(ctx, sz, sevColor(r), false);
-      else drawZone(ctx, sz, z.kind, false);
+      const gd = geo[r.id]?.dot;
+      if (sz.kind === "wait")
+        drawWait(ctx, sz, sevColor(r), false, gd ? P(gd) : null);
+      else drawZone(ctx, sz, z.kind, false, sevColor(r));
     }
     const selZone = selGeo?.zone ? toStageZone(selGeo.zone, P) : null;
     if (selGeo?.zone && selZone) {
+      const selColor = sevColor(results.find((r) => r.id === pick));
       if (selZone.kind === "wait")
         drawWait(
           ctx,
           selZone,
-          sevColor(results.find((r) => r.id === pick)),
+          selColor,
           true,
+          selGeo.dot ? P(selGeo.dot) : null,
         );
-      else drawZone(ctx, selZone, selGeo.zone.kind, true);
+      else drawZone(ctx, selZone, selGeo.zone.kind, true, selColor);
     }
     c.dataset.zone = selGeo?.zone?.kind ?? "";
 

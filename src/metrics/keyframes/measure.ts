@@ -54,7 +54,12 @@ import {
   legDrive,
   type LegDriveScale,
 } from "../sequencing/leg-drive";
-import { ballRise, ballWaitMs, type BallRise } from "./ball-wait";
+import {
+  ballRise,
+  ballWaitSplit,
+  type BallRise,
+  type BallWait,
+} from "./ball-wait";
 import { checkSideOnView, viewWindow, type SideOnView } from "../view/side-on";
 import {
   CHECK_DEFS,
@@ -97,8 +102,10 @@ import {
  * (`lengths.arm`); hips over knees measured whatever the knee bend.
  * 18 (D39): ball keeps moving (`ball_wait`, ms the ball rises slowly from
  * set point to the release starting) and the ball's rise speed (`ballRise`).
+ * 19 (D42): the wait split by the legs (`ballWait`): legs down → Set point
+ * `ball_early`; rising counts half, straight fully, at Release `ball_wait`.
  */
-export const KEYFRAME_SCHEMA_VERSION = 18 as const;
+export const KEYFRAME_SCHEMA_VERSION = 19 as const;
 
 /** Joints a keyframe's checks are measured from (stored per keyframe). */
 export const KEYFRAME_JOINTS = [
@@ -180,6 +187,11 @@ export interface ShotKeyframes {
    * not measured), for drawing the wait at set point.
    */
   readonly ballRise?: BallRise | null;
+  /**
+   * The ball's wait at set point split by what the legs were doing (schema
+   * 19+; null: not measured), for the wait bar.
+   */
+  readonly ballWait?: BallWait | null;
   /**
    * Fault amounts (schema 9+), `from` / `to` as fractional SOURCE frames
    * (pass / fail against the targets' fault thresholds).
@@ -408,6 +420,11 @@ export function keyframesFromSignals(
   const bp = ballPathAt(sig, ev);
   const legs = legDrive(sig, ev);
   const drive = legs.at;
+  // Set point (arrival) → the release starting (setPoint).
+  const wait =
+    kf.arrival === null || kf.setPoint === null
+      ? null
+      : ballWaitSplit(sig, kf.arrival, kf.setPoint, drive);
 
   /** Hip → knee → ankle length at x: the hip's height with straight legs. */
   const legLength = (x: number) => {
@@ -493,8 +510,12 @@ export function keyframesFromSignals(
       case "hand_reach":
         return norm(above("wrist", "shoulder", x), arm);
       case "ball_wait":
-        // Set point (arrival) → the release starting (setPoint, read here).
-        return kf.arrival === null ? null : ballWaitMs(sig, kf.arrival, x);
+        // Set point (arrival) → the release starting (setPoint, read here):
+        // legs rising counts half, straight fully (D42).
+        return wait?.scored ?? null;
+      case "ball_early":
+        // The ball waiting at set point before the legs start up (D42).
+        return wait?.down ?? null;
     }
   };
 
@@ -554,6 +575,7 @@ export function keyframesFromSignals(
     sequencing: sequencingFromSignals(sig, ev),
     legDrive: legs.scale,
     ballRise: ballRise(sig, kf.setup ?? kf.load, kf.release),
+    ballWait: wait,
     faults: Object.fromEntries(
       Object.values(faultMeasures(sig, ev, kf)).map((f) => [
         f.id,

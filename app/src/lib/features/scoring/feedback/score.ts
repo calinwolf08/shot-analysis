@@ -139,6 +139,7 @@ export function checkGroup(id: string): ScoreGroup {
     case "leg_drive":
     case "hold":
     case "ball_wait":
+    case "ball_early":
       return "timing";
     case "back":
     case "hips_over_knees":
@@ -318,7 +319,37 @@ export interface ShotScore {
     readonly faults: readonly FaultResult[];
     /** Release hands low: the hint under its row (screen only). */
     readonly arcHint: string | null;
+    /**
+     * What a missed timing check means, by check id (D42): the ball set
+     * before the legs drive; the ball waiting on straight / rising legs.
+     */
+    readonly timingHints?: Readonly<Record<string, string>>;
   };
+}
+
+/** The hints under the timing rows that miss (D42). */
+export const TIMING_HINT = {
+  early:
+    "The ball is set before your legs push: the arms arrive with nothing under them and lose their upward speed.",
+  straight:
+    "The ball waited after your legs were straight: the jump's upward speed is spent before the push.",
+  rising:
+    "The ball paused while your legs were still rising: a small loss of upward speed.",
+} as const;
+
+function timingHints(
+  shot: ShotKeyframes,
+  standards: readonly CheckResult[],
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  const misses = (id: string) =>
+    standards.some((r) => r.id === id && (r.score ?? 0) > 0);
+  if (misses("arrival.ball_early")) out["arrival.ball_early"] = TIMING_HINT.early;
+  const w = shot.ballWait;
+  if (misses("setPoint.ball_wait") && w)
+    out["setPoint.ball_wait"] =
+      w.straight >= 1 ? TIMING_HINT.straight : TIMING_HINT.rising;
+  return out;
 }
 
 export function scoreShot(
@@ -360,6 +391,7 @@ export function scoreShot(
         rel && rel.score !== null && rel.score > 0 && rel.direction === "low"
           ? ARC_HINT
           : null,
+      timingHints: timingHints(shot, standards),
     },
   };
 }

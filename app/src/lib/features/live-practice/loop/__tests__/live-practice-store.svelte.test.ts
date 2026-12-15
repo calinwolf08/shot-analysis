@@ -103,7 +103,7 @@ const targets: KeyframeTargets = {
 /** Stored keyframe checks: every check in range except `offs` (score 3 each). */
 function keyframes(offs: readonly string[]): ShotKeyframes {
   return {
-    schemaVersion: 18,
+    schemaVersion: 19,
     keyframes: {
       setup: 1,
       load: 2,

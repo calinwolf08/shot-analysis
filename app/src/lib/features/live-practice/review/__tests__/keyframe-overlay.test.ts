@@ -182,59 +182,66 @@ describe("checkGeometry", () => {
     }
   });
 
-  it("ball keeps moving: a wait bar beside the hand, its circle off the wrist (D39)", () => {
+  it("ball keeps moving: a wait bar split by the legs, its circle above (D39, D42)", () => {
     const wr = lm[16]!;
-    const rise = {
-      frames: [10, 11, 12, 13, 14, 15, 16],
-      times: [0, 1 / 30, 2 / 30, 3 / 30, 4 / 30, 5 / 30, 6 / 30],
-      // Moving into set point (frame 11), crawling, then pushing again.
-      speeds: [6, 6, 2, 2, 2, 6, 7],
-      moving: 5,
-    };
     const waiting = {
       ...shot,
-      keyframes: {
-        setup: 8,
-        load: 9,
-        rise: 10,
-        arrival: 11,
-        setPoint: 15,
-        release: 18,
-      },
-      ballRise: rise,
+      ballWait: { down: 0, rising: 120, straight: 180, scored: 222.5 },
     };
     const c = {
-      ...check("setPoint.ball_wait", -1000, 25),
-      value: 100,
-      score: 3,
+      ...check("setPoint.ball_wait", -1000, 10),
+      value: 222.5,
+      score: 6,
     };
     const g = checkGeometry(lm, waiting, [c])["setPoint.ball_wait"]!;
     expect(g.joint).toBeNull();
     const z = g.zone!;
     expect(z.kind).toBe("wait");
     if (z.kind !== "wait") return;
-    // 4 frames at 30 fps = 0.133 s → WAIT_BAR_PER_S torsos a second.
-    expect(z.length).toBeCloseTo((4 / 30) * WAIT_BAR_PER_S * 0.25, 6);
+    // Its length is the time the ball sat still (0.30 s), WAIT_BAR_PER_S
+    // torsos a second; legs-down time (none here) is left out of the parts.
+    expect(z.length).toBeCloseTo(0.3 * WAIT_BAR_PER_S * 0.25, 6);
+    expect(z.ms).toBeCloseTo(300, 9);
+    expect(z.parts).toEqual([
+      { state: "rising", ms: 120 },
+      { state: "straight", ms: 180 },
+    ]);
     expect(z.dir).toBe(1);
-    expect(z.ms).toBe(100);
-    // Above and in front of the hand; the circle at the bar's far end.
+    // Above and in front of the hand; the circle above the bar's start.
     expect(z.at.x).toBeGreaterThan(wr.x);
     expect(z.at.y).toBeLessThan(wr.y);
-    expect(g.dot!.x).toBeGreaterThan(z.at.x + z.length);
-    // Slow in the middle, moving at both ends.
-    expect(z.segs[0]!.slow).toBe(false);
-    expect(z.segs.some((s) => s.slow)).toBe(true);
-    expect(z.segs[z.segs.length - 1]!.b).toBeCloseTo(1, 9);
-    // Straight through (no hold): no bar, the circle still off the wrist.
+    expect(g.dot!.y).toBeLessThan(z.at.y);
+    expect(g.dot!.x).toBeCloseTo(z.at.x, 9);
+    // Straight through (no wait): no bar, the circle still off the wrist.
     const through = checkGeometry(
       lm,
-      { ...waiting, keyframes: { ...waiting.keyframes, setPoint: 11 } },
+      { ...shot, ballWait: { down: 0, rising: 0, straight: 0, scored: 0 } },
       [{ ...c, value: 0, score: 0 }],
     )["setPoint.ball_wait"]!;
     expect(through.zone!.kind === "wait" && through.zone!.length).toBe(0);
     expect(
       Math.hypot(through.dot!.x - wr.x, through.dot!.y - wr.y),
     ).toBeGreaterThan(0.05);
+    // Not measured (an old shot without the split): nothing drawn.
+    expect(checkGeometry(lm, shot, [c])["setPoint.ball_wait"]!.zone).toBeNull();
+  });
+
+  it("ball set before the legs drive: on the hip, a down arrow when it misses (D42)", () => {
+    const hip = lm[24]!;
+    const miss = checkGeometry(lm, shot, [
+      { ...check("arrival.ball_early", -1000, 50), value: 125, score: 5 },
+    ])["arrival.ball_early"]!;
+    expect(miss.joint).toBe("hip");
+    expect(miss.zone!.kind).toBe("arrows");
+    if (miss.zone!.kind === "arrows") {
+      expect(miss.zone!.words).toBe("legs still down");
+      expect(miss.zone!.at.x).toBeCloseTo(hip.x, 6);
+    }
+    const ok = checkGeometry(lm, shot, [
+      { ...check("arrival.ball_early", -1000, 50), value: 0, score: 0 },
+    ])["arrival.ball_early"]!;
+    expect(ok.joint).toBe("hip");
+    expect(ok.zone).toBeNull();
   });
 
   it("hand forward and hand height at Set point: one box vs the head (D37)", () => {

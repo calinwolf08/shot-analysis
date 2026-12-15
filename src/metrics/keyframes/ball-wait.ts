@@ -18,6 +18,37 @@ import type { ShotSignals } from "../v3/signals";
 /** Rising slower than this (torso lengths a second) counts as waiting. */
 export const BALL_MOVING_SPEED = 5;
 
+/**
+ * D42: what the legs are doing while the ball waits, from the leg drive (0 =
+ * hips lowest, 100 = highest). Below LEGS_RISING the legs haven't started up
+ * ("legs down": the ball is set too early, scored at Set point as
+ * `ball_early`); from there to LEGS_STRAIGHT they're rising (the wait counts
+ * RISING_WEIGHT); past it they're straight (the wait counts fully).
+ */
+export const LEGS_RISING = 15;
+export const LEGS_STRAIGHT = 90;
+export const RISING_WEIGHT = 0.5;
+/** The first ms of a wait are free: the ball turning over at the top. */
+export const TURNAROUND_MS = 35;
+
+export type LegsState = "down" | "rising" | "straight";
+
+export const legsState = (drive: number): LegsState =>
+  drive < LEGS_RISING ? "down" : drive < LEGS_STRAIGHT ? "rising" : "straight";
+
+/** The ball's wait at set point split by what the legs were doing (ms). */
+export interface BallWait {
+  readonly down: number;
+  readonly rising: number;
+  readonly straight: number;
+  /**
+   * The Release check's value: rising × RISING_WEIGHT + straight, after the
+   * first TURNAROUND_MS of the wait (whatever the legs did). The "down" part
+   * is scored at Set point instead (`ball_early`).
+   */
+  readonly scored: number;
+}
+
 /** The ball's upward speed through the shot, for drawing (schema 18+). */
 export interface BallRise {
   /** Fractional SOURCE frames, one per sample. */
@@ -68,6 +99,44 @@ export function ballWaitMs(
     if (v < BALL_MOVING_SPEED) slow += timeAt(sig, end) - timeAt(sig, x);
   }
   return seen === 0 ? null : slow * 1000;
+}
+
+/**
+ * The wait between samples `from` (set point) and `to` (the release
+ * starting), split by the legs (`drive(x)`: the leg drive at sample x).
+ * Null when the wrist isn't tracked.
+ */
+export function ballWaitSplit(
+  sig: ShotSignals,
+  from: number,
+  to: number,
+  drive: (x: number) => number | null,
+): BallWait | null {
+  if (to <= from) return { down: 0, rising: 0, straight: 0, scored: 0 };
+  const STEP = 0.25;
+  const out = { down: 0, rising: 0, straight: 0 };
+  let scored = 0;
+  let waited = 0;
+  let seen = 0;
+  for (let x = from; x < to; x += STEP) {
+    const end = Math.min(to, x + STEP);
+    const mid = (x + end) / 2;
+    const v = ballRiseSpeed(sig, mid);
+    if (v === null) continue;
+    seen++;
+    if (v >= BALL_MOVING_SPEED) continue;
+    const d = drive(mid);
+    if (d === null) continue;
+    const ms = (timeAt(sig, end) - timeAt(sig, x)) * 1000;
+    const st = legsState(d);
+    out[st] += ms;
+    // The turnover allowance comes off the start of the wait.
+    const free = Math.min(ms, Math.max(0, TURNAROUND_MS - waited));
+    waited += ms;
+    if (st === "rising") scored += (ms - free) * RISING_WEIGHT;
+    else if (st === "straight") scored += ms - free;
+  }
+  return seen === 0 ? null : { ...out, scored };
 }
 
 /** The ball's upward speed per sample between two samples (for drawing). */

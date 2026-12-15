@@ -14,7 +14,14 @@ import {
   parseCheckKey,
 } from "./catalog";
 import { computeShotKeyframes, type ShotKeyframes } from "./measure";
-import { BALL_MOVING_SPEED } from "./ball-wait";
+import {
+  BALL_MOVING_SPEED,
+  LEGS_RISING,
+  LEGS_STRAIGHT,
+  RISING_WEIGHT,
+  TURNAROUND_MS,
+  legsState,
+} from "./ball-wait";
 import { MIN_RAMP, buildKeyframeTargets, scoreCheck } from "./targets";
 
 type Lm = { x: number; y: number; z?: number; visibility: number };
@@ -46,13 +53,13 @@ const measure = (frames: F[], aspect = P.width / P.height) =>
 const shots: ShotKeyframes[] = L.shots.map((s) => measure(windowOf(s)));
 
 describe("keyframe catalog", () => {
-  it("has the agreed 49 checks, every one with a name, help and both phrases", () => {
+  it("has the agreed 50 checks, every one with a name, help and both phrases", () => {
     // 30 form checks (five at Arrival too), leg drive at four keyframes; no
     // knee bend at Set point (D34: the leg drive says it).
     // D37: elbow position (height, forward) everywhere, hand forward at the
     // last three, and hand height vs shoulder at Finish. D38: one upper-arm
     // angle replaces elbow height and forward.
-    expect(ALL_CHECK_KEYS).toHaveLength(49);
+    expect(ALL_CHECK_KEYS).toHaveLength(50);
     expect(ALL_CHECK_KEYS).not.toContain("setPoint.knee_bend");
     for (const c of CHECKS) {
       const d = CHECK_DEFS[c];
@@ -76,7 +83,7 @@ describe("keyframe catalog", () => {
     expect(CHECKS as readonly string[]).not.toContain("wrist_hinge");
   });
 
-  it("32 standards (31 scored), all real checks; the rest are style", () => {
+  it("33 standards (32 scored), all real checks; the rest are style", () => {
     // D33: a knee bend floor at each shown keyframe, the form standards, and
     // sequencing as positions: the legs when the ball reaches set point and
     // when the release starts, and the hold. D34: the back at Load; no knee
@@ -85,7 +92,7 @@ describe("keyframe catalog", () => {
     // the elbow angle; hand forward and hand reach. D38: the upper-arm angle
     // for the elbow; hand height at Load is style. D39: ball keeps moving
     // at Release.
-    expect(STANDARD_CHECK_KEYS).toHaveLength(32);
+    expect(STANDARD_CHECK_KEYS).toHaveLength(33);
     expect(STANDARD_CHECK_KEYS).toContain("setPoint.ball_wait");
     expect(STANDARD_CHECK_KEYS).toContain("setup.back");
     expect(STANDARD_CHECK_KEYS).toContain("setPoint.elbow_lift");
@@ -309,6 +316,25 @@ describe("ball keeps moving (D39)", () => {
     expect(wait(gen("seq-release-late"))).toBeGreaterThan(
       wait(gen("seq-base")),
     );
+  });
+
+  it("splits the wait by the legs (D42): down → Set point, rising half, straight fully", () => {
+    expect(legsState(LEGS_RISING - 0.1)).toBe("down");
+    expect(legsState(LEGS_RISING)).toBe("rising");
+    expect(legsState(LEGS_STRAIGHT)).toBe("straight");
+    for (const id of ["seq-base", "seq-release-late", "style-set-and-hold"]) {
+      const k = gen(id);
+      const w = k.ballWait!;
+      expect(w, id).not.toBeNull();
+      // The Release check is the scored part; Set point's is the legs-down part.
+      expect(wait(k)).toBeCloseTo(w.scored, 6);
+      expect(k.checks["arrival.ball_early"]!.value).toBeCloseTo(w.down, 6);
+      // Never more than half the rising part plus the straight part, and the
+      // turnover allowance comes off at most TURNAROUND_MS.
+      const full = w.rising * RISING_WEIGHT + w.straight;
+      expect(w.scored).toBeLessThanOrEqual(full + 1e-9);
+      expect(w.scored).toBeGreaterThanOrEqual(full - TURNAROUND_MS - 1e-9);
+    }
   });
 
   it("speeds in torso lengths a second: the ball rises fast before set point", () => {

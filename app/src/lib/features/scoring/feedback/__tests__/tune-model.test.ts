@@ -79,9 +79,10 @@ describe("tuning model", () => {
     // counted; D34: #2's straight knees at Load (173°) count.
     // D37: elbow and hand positions; D38: the elbow as an angle, the hands
     // in arm lengths. D39: the ball waits 75–83 ms at set point (2–3).
-    // D41: Form and Timing.
+    // D41: Form and Timing. D42: the wait counts half while the legs rise
+    // and the first 35 ms are free: Timing 94.
     expect(round1(klay(app).form)).toBe(95.6);
-    expect(round1(klay(app).timing)).toBe(78.4);
+    expect(round1(klay(app).timing)).toBe(94);
     // A shorter hold limit can only lower Timing.
     const narrow = withCheck(app, "arrival.hold", {
       passMax: 5,
