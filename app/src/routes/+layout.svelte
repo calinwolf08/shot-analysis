@@ -1,6 +1,6 @@
 <script lang="ts">
   import "../app.css";
-  import type { Snippet } from "svelte";
+  import { onDestroy, type Snippet } from "svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import {
@@ -14,29 +14,36 @@
   } from "$lib/shared/config/services";
   import { provideAppServices } from "$lib/shared/config/services-context";
   import { Toast } from "$lib/shared/ui";
+  import { isNative } from "$lib/shared/config/platform";
+  import { isPublicPath } from "$lib/features/site/public-paths";
 
   let { children }: { children: Snippet } = $props();
 
   let services = $state<AppServices | null>(null);
   let bootError = $state<string | null>(null);
+  /** The public site renders at once: no database, no session check. */
+  const isPublic = $derived(isPublicPath(page.url.pathname));
 
   const auth = new AuthStore(createBetterAuthApi());
   provideAuth(auth);
 
-  // Route guard: signed-out users only see /auth/* (and debug surfaces);
-  // signed-in users get bounced off the auth pages. Reacts to both auth
-  // status changes (sign-in/out) and navigation.
+  // Route guard: signed-out users only see /auth/*, the public site and
+  // debug surfaces; signed-in users get bounced off the auth pages. A
+  // signed-out web visitor at the root lands on the public site; the native
+  // app goes straight to sign-in. Reacts to both auth status changes
+  // (sign-in/out) and navigation.
   $effect(() => {
     const status = auth.status;
     const path = page.url.pathname;
-    if (status === "unknown") return;
+    if (status === "unknown" || isPublicPath(path)) return;
     const isAuthRoute = path.startsWith("/auth");
     if (
       status === "signed-out" &&
       !isAuthRoute &&
       !path.startsWith("/__debug")
     ) {
-      void goto(`/auth/sign-in${page.url.search}`, { replaceState: true });
+      const to = path === "/" && !isNative() ? "/welcome" : "/auth/sign-in";
+      void goto(`${to}${page.url.search}`, { replaceState: true });
     } else if (status === "signed-in" && isAuthRoute) {
       void goto(`/${page.url.search}`, { replaceState: true });
     }
@@ -54,20 +61,25 @@
   });
   provideAppServices(holder);
 
+  // Boot once, on the first app (non-public) route; a visit to the public
+  // site first doesn't open the database.
+  let booting = false;
+  let destroyed = false;
+  onDestroy(() => {
+    destroyed = true;
+  });
   $effect(() => {
-    let cancelled = false;
+    if (isPublic || booting) return;
+    booting = true;
     Promise.all([createAppServices(), auth.init()])
       .then(([s]) => {
-        if (cancelled) return;
+        if (destroyed) return;
         services = s;
       })
       .catch((err: unknown) => {
-        if (cancelled) return;
+        if (destroyed) return;
         bootError = err instanceof Error ? err.message : String(err);
       });
-    return () => {
-      cancelled = true;
-    };
   });
 
   // Scope player data to the signed-in user, then land users without a
@@ -108,7 +120,9 @@
   <title>ShotCoach</title>
 </svelte:head>
 
-{#if bootError}
+{#if isPublic}
+  {@render children()}
+{:else if bootError}
   <main class="boot-screen" data-testid="boot-error">
     <h1>Something went wrong</h1>
     <p>ShotCoach couldn't open its database. Restart the app to try again.</p>

@@ -7,7 +7,9 @@ import { expect, test } from "./fixtures";
 import { E2E_PASSWORD, onboard, signUp, uniqueEmail } from "./helpers";
 
 test("unauthenticated visits are redirected to sign-in", async ({ page }) => {
-  await page.goto("/?e2e=replay");
+  // The root goes to the public site (src-tests/e2e/site.spec.ts); app
+  // pages go to sign-in.
+  await page.goto("/practice?e2e=replay");
   await page.waitForURL("**/auth/sign-in**");
   await expect(page.getByTestId("auth-sign-in")).toBeVisible();
 

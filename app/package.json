@@ -32,6 +32,7 @@
     "@capacitor/haptics": "^7.0.5",
     "@capacitor/ios": "^7.6.7",
     "@capacitor/screen-orientation": "^7.0.4",
+    "@lucide/svelte": "^1.92.0",
     "basketball-shot-analysis": "file:..",
     "better-auth": "^1.6.23",
     "better-sqlite3": "^12.11.1",
