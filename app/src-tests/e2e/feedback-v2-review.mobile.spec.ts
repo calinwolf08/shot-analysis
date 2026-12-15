@@ -136,9 +136,9 @@ test("form: a fault is first on its keyframe and marks the chip and scrubber", a
   expect(line).toBe(
     "Shoulders, at rise, shrugged. Knees, at set point, too bent by 4. Ball, at release, waits too long by 3.",
   );
-  // The knees at Set point miss by 4 (the ball wait is 3 since D42), so the
-  // review opens there; the fault still marks Rise red.
-  await expect(page.getByTestId("review-icon-arrival")).toHaveAttribute(
+  // The ball wait is 3 since D42 (no longer the worst), so the review opens
+  // on the fault's keyframe, Rise, and marks it red.
+  await expect(page.getByTestId("review-icon-load")).toHaveAttribute(
     "aria-pressed",
     "true",
   );

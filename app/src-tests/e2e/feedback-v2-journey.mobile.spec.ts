@@ -24,7 +24,7 @@ const KNEES = "Knees, at set point, too bent by 4.";
 /** The ball waits at set point (D39, split by the legs D42): longest on the late release. */
 const LATE = `Ball, at release, waits too long by 7. Legs, at release, too far ahead by 6. ${KNEES}`;
 const BOTTOM =
-  "Legs, at set point, too slow by 10. Ball, at release, waits too long by 10. Hips, at release, too far back by 5.";
+  "Legs, at set point, too slow by 10. Ball, at set point, set too early by 10. Knees, at finish, too bent by 5.";
 
 /**
  * The leg drive at set point moves by a point between runs (9 or 10): the
