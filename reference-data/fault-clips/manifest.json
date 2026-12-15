@@ -282,6 +282,32 @@
     "direction": "high"
    },
    "note": "Second take of clip 3 (D32). The wrist hinge itself isn't measured (see clip 3); what reads is the late arm: the legs are 97-99 % straight when the release starts."
+  },
+  {
+   "clip": "clip-10",
+   "source": "20261214_184304",
+   "fault": "Legs finish first, then the ball waits: the push starts at the top of the jump",
+   "shootingHand": "right",
+   "fps": 30,
+   "layout": "two side-on reps; the detector also reads the first landing (frames 88-104) as an attempt; no ball",
+   "sideOnReps": [
+    {
+     "frames": [
+      56,
+      86
+     ],
+     "view": "side-on"
+    },
+    {
+     "frames": [
+      200,
+      232
+     ],
+     "view": "side-on"
+    }
+   ],
+   "expect": null,
+   "note": "Recorded to show the fault expected of Westbrook. The ball waits 160-175 ms with the legs 90 %+ straight (pros: 0-38 ms; Simmons 58-171 ms); the push starts 29-53 ms after the hips' highest point."
   }
  ]
 }

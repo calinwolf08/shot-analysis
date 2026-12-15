@@ -52,7 +52,7 @@ function load(clip: string): PoseData {
 
 describe("fault clips", () => {
   it.skipIf(manifest.clips.length === 0)("manifest is present", () => {
-    expect(manifest.clips).toHaveLength(9);
+    expect(manifest.clips).toHaveLength(10);
   });
 
   for (const c of manifest.clips) {
