@@ -103,8 +103,27 @@ async function checkCard(page: Page, step: Step) {
   expect(tags.map((t) => t.tag)).toEqual(step.tags!.map((a) => `"${a}"`));
 }
 
+/**
+ * The screen baselines below compare pixels, so text must lay out the same on
+ * every machine. The app's system-ui font is Inter on the dev container and
+ * something else on CI's Ubuntu runner, which moves line wraps. Liberation
+ * Sans is on both (CI: fonts-liberation, via `playwright install --with-deps`).
+ */
+const PIN_FONT = `*, *::before, *::after {
+  font-family: "Liberation Sans", sans-serif !important;
+}`;
+
 test("user journey: practice, review, focus, progress", async ({ page }) => {
   test.setTimeout(600_000);
+  await page.addInitScript((css) => {
+    const add = () => {
+      const s = document.createElement("style");
+      s.textContent = css;
+      document.head.appendChild(s);
+    };
+    if (document.head) add();
+    else document.addEventListener("DOMContentLoaded", add);
+  }, PIN_FONT);
   await onboard(page, "?e2e=replay", "Journey");
 
   // 1. Practice four shots, hearing each readback.

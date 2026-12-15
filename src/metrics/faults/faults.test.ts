@@ -59,7 +59,7 @@ describe("fault thresholds", () => {
     expect(failing("fault-lean-back")).toEqual([]);
   });
 
-  it("no accepted reference shot fails a fault", () => {
+  it("no range pro's shot fails a fault; comparison players' flags are known", () => {
     const ref = read<{
       shots: {
         id: string;
@@ -69,6 +69,13 @@ describe("fault thresholds", () => {
     }>(`${ROOT}/reference-data/coach-reference.json`);
     const accepted = ref.shots.filter((s) => s.view.accepted);
     expect(accepted.length).toBeGreaterThanOrEqual(30);
+    // Range pros set the standards (D43); comparison players ("bands":
+    // false) are scored against them and may show faults.
+    const isRangePro = (id: string) =>
+      read<{ bands?: boolean }>(
+        `${ROOT}/reference-data/players/${id.split(" ")[0]}/player.json`,
+      ).bands !== false;
+    const flagged: string[] = [];
     for (const s of accepted) {
       for (const f of FAULTS) {
         const m = {
@@ -78,9 +85,13 @@ describe("fault thresholds", () => {
           to: 0,
           value: s.faults[f].value,
         };
-        expect(faultFails(m, thresholds[f]), `${s.id} ${f}`).not.toBe(true);
+        if (faultFails(m, thresholds[f]) !== true) continue;
+        expect(isRangePro(s.id), `${s.id} ${f}: a range pro fails`).toBe(false);
+        flagged.push(`${s.id} ${f}`);
       }
     }
+    // Westbrook #3: the elbow dips and re-bends by ~45° on the way up.
+    expect(flagged.sort()).toEqual(["russell-westbrook #3 elbow_hitch"]);
   });
 
   it("are stored with the keyframes, read between source frames", () => {

@@ -64,7 +64,7 @@ describe("view check: the multi-angle clip", () => {
 
 describe("view check: approved pro shots", () => {
   const players = fs.readdirSync(path.join(R, "players"));
-  it("accepts every shot filmed from the shooting side; rejects the two from the guide side", () => {
+  it("accepts every shot filmed from the shooting side; rejects those from the guide side", () => {
     const rejected: string[] = [];
     let n = 0;
     for (const p of players) {
@@ -84,12 +84,19 @@ describe("view check: approved pro shots", () => {
         }
       }
     }
-    expect(n).toBe(21);
+    expect(n).toBe(81);
     // Both face screen-left: a right-hander's guide arm is the near arm.
-    expect(rejected.sort()).toEqual([
-      "anthony-edwards #2 wrong-side",
-      "kevin-durant #4 wrong-side",
-    ]);
+    // Wembanyama's whole clip is filmed from his left (guide) side.
+    const wemby = [1, 2, 3, 6, 7, 10, 13, 15, 16, 17, 19].map(
+      (k) => `victor-wembanyama #${k} wrong-side`,
+    );
+    expect(rejected.sort()).toEqual(
+      [
+        "anthony-edwards #2 wrong-side",
+        "kevin-durant #4 wrong-side",
+        ...wemby,
+      ].sort(),
+    );
   });
 });
 
