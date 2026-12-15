@@ -106,6 +106,12 @@ const svelteTestingPlugin = svelteTesting() as unknown as PluginOption;
 
 export default defineConfig({
   plugins: [sveltekit(), devReplayFixtures()],
+  define: {
+    // Prerender the landing page `/` only in the web (node) build. The
+    // static (native) build serves index.html as its SPA fallback for every
+    // route, so `/` must stay the plain app shell there (src/routes/+page.ts).
+    __PRERENDER_HOME__: JSON.stringify(process.env.BUILD_TARGET === "node"),
+  },
   // Keep these external in the adapter-node SSR bundle (resolved from
   // node_modules at runtime). This never affects the client bundle — ssr.external
   // only applies to server builds, and the client still bundles

@@ -152,7 +152,7 @@
 
 <main class="results" data-testid="assess-results">
   <header>
-    <Button variant="ghost" onclick={() => goto(`/${page.url.search}`)}>
+    <Button variant="ghost" onclick={() => goto(`/practice${page.url.search}`)}>
       ✕
     </Button>
     <h1>Your results</h1>
@@ -250,7 +250,10 @@
             ? "Build my next training plan"
             : "Build my training plan"}
       </Button>
-      <Button variant="secondary" onclick={() => goto(`/${page.url.search}`)}>
+      <Button
+        variant="secondary"
+        onclick={() => goto(`/practice${page.url.search}`)}
+      >
         Done
       </Button>
     </div>

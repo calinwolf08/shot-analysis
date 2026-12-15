@@ -98,7 +98,7 @@
     <Button
       variant="ghost"
       testid="assess-close"
-      onclick={() => goto(`/${page.url.search}`)}
+      onclick={() => goto(`/practice${page.url.search}`)}
     >
       ✕
     </Button>
@@ -191,8 +191,9 @@
   {:else if store.phase === "aborted"}
     <section class="aborted" data-testid="assess-aborted">
       <h2>Assessment cancelled</h2>
-      <Button variant="secondary" onclick={() => goto(`/${page.url.search}`)}
-        >Back home</Button
+      <Button
+        variant="secondary"
+        onclick={() => goto(`/practice${page.url.search}`)}>Back home</Button
       >
     </section>
   {/if}

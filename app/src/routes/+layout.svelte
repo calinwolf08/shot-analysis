@@ -15,23 +15,35 @@
   import { provideAppServices } from "$lib/shared/config/services-context";
   import { Toast } from "$lib/shared/ui";
   import { isNative } from "$lib/shared/config/platform";
-  import { isPublicPath } from "$lib/features/site/public-paths";
+  import { APP_HOME, isPublicPath } from "$lib/features/site/public-paths";
 
   let { children }: { children: Snippet } = $props();
 
   let services = $state<AppServices | null>(null);
   let bootError = $state<string | null>(null);
-  /** The public site renders at once: no database, no session check. */
-  const isPublic = $derived(isPublicPath(page.url.pathname));
+  /**
+   * The public site renders at once: no database, no session check. The
+   * native app has no landing page: its home is the app.
+   */
+  const native = isNative();
+  const isPublic = $derived(!native && isPublicPath(page.url.pathname));
 
   const auth = new AuthStore(createBetterAuthApi());
   provideAuth(auth);
 
+  // Native: `/` is the app's start page, so go straight into the app (the
+  // guard below then sends a signed-out user to sign-in). On the web,
+  // src/app.html does the same for players with a saved session before
+  // anything loads.
+  $effect(() => {
+    if (native && isPublicPath(page.url.pathname)) {
+      void goto(`${APP_HOME}${page.url.search}`, { replaceState: true });
+    }
+  });
+
   // Route guard: signed-out users only see /auth/*, the public site and
-  // debug surfaces; signed-in users get bounced off the auth pages. A
-  // signed-out web visitor at the root lands on the public site; the native
-  // app goes straight to sign-in. Reacts to both auth status changes
-  // (sign-in/out) and navigation.
+  // debug surfaces; signed-in users get bounced off the auth pages. Reacts
+  // to both auth status changes (sign-in/out) and navigation.
   $effect(() => {
     const status = auth.status;
     const path = page.url.pathname;
@@ -42,10 +54,9 @@
       !isAuthRoute &&
       !path.startsWith("/__debug")
     ) {
-      const to = path === "/" && !isNative() ? "/welcome" : "/auth/sign-in";
-      void goto(`${to}${page.url.search}`, { replaceState: true });
+      void goto(`/auth/sign-in${page.url.search}`, { replaceState: true });
     } else if (status === "signed-in" && isAuthRoute) {
-      void goto(`/${page.url.search}`, { replaceState: true });
+      void goto(`${APP_HOME}${page.url.search}`, { replaceState: true });
     }
   });
 

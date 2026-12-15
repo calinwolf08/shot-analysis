@@ -101,7 +101,7 @@
 <div class="site" data-testid="site">
   <header class="bar">
     <div class="wrap bar-inner">
-      <a class="brand" href="/welcome" aria-label="ShotCoach home">
+      <a class="brand" href="/" aria-label="ShotCoach home">
         <span class="dot" aria-hidden="true"></span>ShotCoach
       </a>
       <nav class="links" aria-label="Sections">

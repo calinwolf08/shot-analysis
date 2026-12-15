@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-test("app boots with no console errors (fresh profile → welcome → sign-in)", async ({
+test("app boots with no console errors (fresh profile → landing page → sign-in)", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -11,8 +11,7 @@ test("app boots with no console errors (fresh profile → welcome → sign-in)",
 
   await page.goto("/");
 
-  // A fresh (signed-out) web visitor lands on the public site…
-  await page.waitForURL("**/welcome");
+  // A fresh (signed-out) web visitor sees the public landing page…
   await expect(page.getByTestId("site-headline")).toBeVisible();
 
   // …and signs in from there; the app boots on the way.

@@ -49,7 +49,7 @@
   }
 
   function back() {
-    void goto(`/${page.url.search}`);
+    void goto(`/practice${page.url.search}`);
   }
 </script>
 

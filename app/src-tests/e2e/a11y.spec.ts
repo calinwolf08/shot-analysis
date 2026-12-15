@@ -28,11 +28,11 @@ test("main screens have no serious/critical axe violations", async ({
   page,
 }) => {
   // The public site, with every FAQ answer open.
-  await page.goto("/welcome");
+  await page.goto("/");
   await page
     .locator("details")
     .evaluateAll((els) => els.forEach((el) => el.setAttribute("open", "")));
-  await expectClean(page, "welcome");
+  await expectClean(page, "landing");
 
   // Auth screens.
   await page.goto("/auth/sign-in?e2e=replay");

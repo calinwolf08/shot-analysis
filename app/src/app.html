@@ -8,6 +8,24 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
     />
     <meta name="color-scheme" content="dark" />
+    <script>
+      // `/` is the public landing page; the app starts at /practice. Players
+      // with a saved session, and the native app, skip straight to the app
+      // before anything paints. Keep the key in step with SESSION_TOKEN_KEY
+      // (src/lib/features/site/public-paths.ts).
+      (function () {
+        if (location.pathname !== "/") return;
+        var cap = window.Capacitor;
+        var native = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
+        var token = null;
+        try {
+          token = localStorage.getItem("shotcoach.bearer_token");
+        } catch (e) {}
+        if (native || token) {
+          location.replace("/practice" + location.search + location.hash);
+        }
+      })();
+    </script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">

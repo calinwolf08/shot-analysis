@@ -70,7 +70,9 @@
       variant="ghost"
       testid="shot-detail-back"
       onclick={() =>
-        history.length > 1 ? history.back() : goto(`/${page.url.search}`)}
+        history.length > 1
+          ? history.back()
+          : goto(`/practice${page.url.search}`)}
     >
       ← Back
     </Button>

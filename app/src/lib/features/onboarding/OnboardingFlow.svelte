@@ -44,7 +44,7 @@
         level,
       });
       await services.repos.settings.set("onboarded", true);
-      await goto(`/${page.url.search}`); // keep e2e/debug flags across the flow
+      await goto(`/practice${page.url.search}`); // keep e2e/debug flags across the flow
     } catch (err) {
       error = err instanceof Error ? err.message : String(err);
       saving = false;

@@ -5,6 +5,9 @@ import type { Auth } from "$lib/server/auth";
 type Session = Awaited<ReturnType<Auth["api"]["getSession"]>>;
 
 declare global {
+  /** Build-time flag from vite.config.ts: prerender the landing page. */
+  const __PRERENDER_HOME__: boolean;
+
   namespace App {
     // interface Error {}
     interface Locals {

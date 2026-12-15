@@ -22,7 +22,7 @@
 
   function back() {
     if (history.length > 1) history.back();
-    else void goto(`/${page.url.search}`);
+    else void goto(`/practice${page.url.search}`);
   }
 
   async function complete() {

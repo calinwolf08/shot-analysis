@@ -161,7 +161,7 @@
     const player = await services.repos.player.getFirst();
     if (destroyed) return;
     if (!player) {
-      await goto(`/${page.url.search}`);
+      await goto(`/practice${page.url.search}`);
       return;
     }
     playerId = player.id;
