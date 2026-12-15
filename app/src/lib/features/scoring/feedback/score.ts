@@ -344,7 +344,8 @@ function timingHints(
   const out: Record<string, string> = {};
   const misses = (id: string) =>
     standards.some((r) => r.id === id && (r.score ?? 0) > 0);
-  if (misses("arrival.ball_early")) out["arrival.ball_early"] = TIMING_HINT.early;
+  if (misses("arrival.ball_early"))
+    out["arrival.ball_early"] = TIMING_HINT.early;
   const w = shot.ballWait;
   if (misses("setPoint.ball_wait") && w)
     out["setPoint.ball_wait"] =

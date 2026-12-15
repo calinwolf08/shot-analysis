@@ -269,7 +269,10 @@ export function checkGeometry(
     "facing" | "nearSide" | "shootingSide" | "xScale" | "lengths" | "centreLine"
   > &
     Partial<
-      Pick<ShotKeyframes, "points" | "legDrive" | "keyframes" | "ballRise" | "ballWait">
+      Pick<
+        ShotKeyframes,
+        "points" | "legDrive" | "keyframes" | "ballRise" | "ballWait"
+      >
     >,
   checks: readonly OverlayCheck[],
 ): Record<string, CheckGeometry> {
@@ -561,7 +564,12 @@ export function checkGeometry(
         const failing = (c.score ?? 0) > 0;
         const zone: Zone | null =
           hp && thigh && failing
-            ? { kind: "arrows", at: hp, size: 0.6 * thigh, words: "legs still down" }
+            ? {
+                kind: "arrows",
+                at: hp,
+                size: 0.6 * thigh,
+                words: "legs still down",
+              }
             : null;
         put(c, "hip", hp, zone, [hp, kn, an]);
         break;

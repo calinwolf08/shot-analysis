@@ -1002,8 +1002,24 @@
         ctx.stroke();
       }
       const tabFont = "600 10px system-ui, sans-serif";
-      pill(x0 - 5, y - H / 2 - 6, "Set point", "right", "#cbd5e1", "#10131a", tabFont);
-      pill(x0 + z.len + 5, y - H / 2 - 6, "Release", "left", "#cbd5e1", "#10131a", tabFont);
+      pill(
+        x0 - 5,
+        y - H / 2 - 6,
+        "Set point",
+        "right",
+        "#cbd5e1",
+        "#10131a",
+        tabFont,
+      );
+      pill(
+        x0 + z.len + 5,
+        y - H / 2 - 6,
+        "Release",
+        "left",
+        "#cbd5e1",
+        "#10131a",
+        tabFont,
+      );
       // Under each part: a bracket, its time and what the legs did. Labels
       // too wide for their part are pushed right so they never overlap.
       let free = -Infinity;
@@ -1054,7 +1070,8 @@
     for (const [i, j] of POSE_CONNECTIONS) {
       const p = lm[i];
       const q = lm[j];
-      if (!p || !q || p.visibility < MIN_VIS || q.visibility < MIN_VIS) continue;
+      if (!p || !q || p.visibility < MIN_VIS || q.visibility < MIN_VIS)
+        continue;
       const A = project(p);
       const B = project(q);
       for (let t = 0; t <= 1; t += 0.125)
